@@ -1,0 +1,561 @@
+---
+layout: null
+title: 전세 vs 월세 · HUG 보증보험 계산기
+permalink: /tools/jeonse-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>전세 vs 월세 계산기 · HUG 전세보증금반환보증 한도·보증료 (2026)</title>
+<meta name="description" content="전세대출 이자·보증료와 보증금 기회비용까지 넣어 전세와 월세를 연간 비용으로 비교합니다. HUG 전세보증금반환보증 가입 가능 여부, 보증한도, 보증료(2025.3.31 요율표)를 한 화면에서 계산합니다.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전세 vs 월세 계산기 · HUG 보증보험 한도·보증료">
+<meta property="og:description" content="전세대출 이자·보증료·기회비용을 포함해 전세와 월세를 같은 기준으로 비교하고, HUG 전세보증금반환보증 한도와 보증료를 계산합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/jeonse-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전세 vs 월세 · HUG 보증보험 계산기",
+  "url": "https://dkdleljh.github.io/tools/jeonse-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "전세대출 이자·보증료와 보증금 기회비용을 포함해 전세와 월세를 비교하고, HUG 전세보증금반환보증의 가입 한도와 보증료를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전세와 월세 중 무엇이 유리한지는 어떻게 판단하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전세는 대출 이자와 보증료, 보증금 중 내 돈으로 넣은 부분의 기회비용이 듭니다. 월세는 매달 내는 월세와 보증금의 기회비용이 듭니다. 두 옵션을 같은 기간의 연간 비용으로 환산해 비교하면 차이가 드러납니다. 이 계산기는 월세 세액공제까지 반영해 비교합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금 기회비용은 왜 계산에 넣나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전세보증금과 월세보증금은 그 자체로 사라지는 돈이 아니지만 계약 기간 동안 묶입니다. 같은 돈을 예금이나 다른 곳에 두었다면 얻을 수 있었던 수익을 비용으로 보는 것이 기회비용입니다. 기본값은 연 3%이며 본인의 예금 금리에 맞춰 바꿀 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "HUG 전세보증금반환보증은 어떤 집까지 가입되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전세보증금이 수도권 7억원, 그 외 지역 5억원 이하여야 합니다. 선순위채권과 전세보증금의 합계가 주택가액(주택가격의 90%) 이내여야 하고, 선순위채권은 주택가액의 60%를 넘을 수 없습니다. 주택 유형은 아파트, 연립·다세대, 단독·다가구, 주거용 오피스텔 등이 대상입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금이 7억원을 넘으면 다른 방법이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "HUG 반환보증은 보증금 한도를 넘으면 가입할 수 없습니다. 이때는 HUG 전세금안심대출보증이나 HF(한국주택금융공사) 전세자금보증처럼 보증기관과 상품이 다른 선택지를 확인해야 합니다. 기관마다 보증금 상한과 요율 체계가 다릅니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세보증금반환보증 보증료는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보증료는 보증금액 × 보증료율 × 전세계약기간 ÷ 365로 계산합니다. 보증료율은 보증금액 구간(1억·2억·5억), 주택 유형(아파트/그 외), 부채비율(70% 이하·80% 이하·80% 초과)에 따라 연 0.097%~0.211%입니다. 선순위채권이 주택가액의 50%를 넘으면 10% 할증되고, 무주택자 중 저소득·신혼부부 등은 할인이 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출 한도는 얼마까지 가능한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상품에 따라 다릅니다. HUG 전세금안심대출보증은 보증금의 80%(청년·신혼 90%), 지역 상한 수도권 4억원·그 외 3.2억원 수준이고, 버팀목 전세자금대출은 일반가구 수도권 1.2억원·그 외 8,000만원(보증금의 70%)입니다. 신혼·자녀 가구는 조건이 달라지므로 취급 은행에서 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과와 실제 은행 조건이 다른 이유는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "금리와 보증료율은 은행 심사, 소득·신용도, 주택 시세 산정 방식, 우대·할증 조건에 따라 달라집니다. 이 계산기는 공개된 요율표와 입력값으로 추정한 참고값이며, 실제 조건은 취급 기관의 심사 결과로 확정됩니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">기준 2026년 12월 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">전세 · 월세 · 보증보험</p>
+    <h1>전세로 갈까, 월세로 갈까 — 숫자로 비교</h1>
+    <p class="lede">전세대출 이자와 보증료, 보증금이 묶이는 기회비용까지 넣어 두 선택지를 같은 기준으로 놓고 비교합니다. HUG 전세보증금반환보증 가입 한도와 보증료도 같은 화면에서 계산합니다.</p>
+    <ul class="hero-facts">
+      <li>HUG 요율표 <b>2025.3.31</b> 적용분</li>
+      <li>보증금 한도 <b>수도권 7억</b> · <b>그 외 5억</b></li>
+      <li>월세 세액공제 <b>17% / 15%</b></li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-cmp" aria-controls="panel-cmp" aria-selected="true">전세 vs 월세</button>
+    <button class="tab" role="tab" id="tab-hug" aria-controls="panel-hug" aria-selected="false" tabindex="-1">HUG 보증보험</button>
+    <button class="tab" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">전세대출 이자</button>
+  </div>
+
+  <!-- ================================================== 1. 전세 vs 월세 -->
+  <section class="panel" id="panel-cmp" role="tabpanel" aria-labelledby="tab-cmp">
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>전세</legend>
+        <div class="field">
+          <label for="cmp-jeonse-deposit">전세보증금</label>
+          <input id="cmp-jeonse-deposit" type="text" inputmode="numeric" autocomplete="off" value="300,000,000" data-money>
+          <p class="hint" data-korean-for="cmp-jeonse-deposit"></p>
+        </div>
+        <div class="field">
+          <label for="cmp-loan">전세대출금</label>
+          <input id="cmp-loan" type="text" inputmode="numeric" autocomplete="off" value="200,000,000" data-money>
+          <p class="hint" data-korean-for="cmp-loan"></p>
+        </div>
+        <div class="field">
+          <label for="cmp-loan-rate">대출금리 <span class="unit">연 %</span></label>
+          <input id="cmp-loan-rate" type="number" inputmode="decimal" step="0.01" min="0" max="20" value="3.8">
+          <p class="hint">만기일시상환(매달 이자만 납부) 기준입니다.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>월세</legend>
+        <div class="field">
+          <label for="cmp-wolse-deposit">보증금</label>
+          <input id="cmp-wolse-deposit" type="text" inputmode="numeric" autocomplete="off" value="100,000,000" data-money>
+          <p class="hint" data-korean-for="cmp-wolse-deposit"></p>
+        </div>
+        <div class="field">
+          <label for="cmp-wolse-rent">월세 <span class="unit">원/월</span></label>
+          <input id="cmp-wolse-rent" type="text" inputmode="numeric" autocomplete="off" value="650,000" data-money>
+          <p class="hint" data-korean-for="cmp-wolse-rent"></p>
+        </div>
+        <div class="field">
+          <label for="cmp-tax">월세 세액공제</label>
+          <select id="cmp-tax">
+            <option value="0" selected>미적용</option>
+            <option value="17">17% · 총급여 5,500만원 이하</option>
+            <option value="15">15% · 총급여 5,500만~8,000만원</option>
+          </select>
+          <p class="hint">무주택 세대주, 전입신고, 연 한도 1,000만원. 실제 환급액은 결정세액에 따라 달라집니다.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <details class="assumptions">
+      <summary>세부 가정 <span class="summary-hint">그대로 두어도 됩니다 · 바꾸면 바로 다시 계산됩니다</span></summary>
+      <div class="assumption-grid">
+        <div class="field">
+          <label for="cmp-alt-rate">자기자본 기회수익률 <span class="unit">연 %</span></label>
+          <input id="cmp-alt-rate" type="number" inputmode="decimal" step="0.1" min="0" max="20" value="3.0">
+          <p class="hint">보증금 중 내 돈으로 넣는 부분을 예금 등에 두었다면 얻을 수익률.</p>
+        </div>
+        <div class="field">
+          <label for="cmp-loan-fee">전세대출 보증료율 <span class="unit">연 %</span></label>
+          <input id="cmp-loan-fee" type="number" inputmode="decimal" step="0.001" min="0" max="1" value="0.031">
+          <p class="hint">HUG 전세금안심대출보증 대출특약 0.031%. HF 보증은 0.06~0.20% 구간 요율입니다.</p>
+        </div>
+        <div class="field">
+          <label for="cmp-return-fee">반환보증료율 <span class="unit">연 %</span></label>
+          <input id="cmp-return-fee" type="number" inputmode="decimal" step="0.001" min="0" max="1" value="0.107">
+          <p class="hint">HUG 요율표에서 0.097~0.211% 사이. 정확한 값은 ‘HUG 보증보험’ 탭에서.</p>
+        </div>
+        <div class="field">
+          <label for="cmp-years">계약기간 <span class="unit">년</span></label>
+          <input id="cmp-years" type="number" inputmode="decimal" step="0.5" min="0.5" max="10" value="2">
+        </div>
+        <label class="check">
+          <input type="checkbox" id="cmp-include-return" checked>
+          <span>전세보증금반환보증료 포함</span>
+        </label>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="cmp-copy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="cmp-reset">예시값으로 되돌리기</button>
+    </div>
+    <p class="example-note">예시 값으로 계산해 두었습니다. 본인 조건으로 바꾸면 결과가 바로 갱신됩니다.</p>
+
+    <div class="results" id="cmp-results" aria-live="polite">
+      <div class="verdict" id="cmp-verdict">
+        <strong id="cmp-verdict-main">값을 입력하면 결과가 나타납니다</strong>
+        <span id="cmp-verdict-sub"></span>
+      </div>
+
+      <div class="cost-cards">
+        <article class="cost-card is-jeonse">
+          <header><span class="tag tag-jeonse">전세</span><span class="cost-desc" id="cmp-jeonse-desc"></span></header>
+          <p class="cost-value"><span id="cmp-jeonse-total">–</span><small>원/년</small></p>
+          <p class="cost-sub">월 환산 <span id="cmp-jeonse-month">–</span>원</p>
+          <p class="cost-sub">내 돈(자기자본) <span id="cmp-jeonse-equity">–</span></p>
+        </article>
+        <article class="cost-card is-wolse">
+          <header><span class="tag tag-wolse">월세</span><span class="cost-desc" id="cmp-wolse-desc"></span></header>
+          <p class="cost-value"><span id="cmp-wolse-total">–</span><small>원/년</small></p>
+          <p class="cost-sub">월 환산 <span id="cmp-wolse-month">–</span>원</p>
+          <p class="cost-sub">내 돈(자기자본) <span id="cmp-wolse-equity">–</span></p>
+        </article>
+      </div>
+
+      <div class="bar-chart" aria-hidden="true">
+        <div class="bar-row"><span>전세</span><div class="bar"><i id="cmp-bar-jeonse" class="bar-jeonse"></i></div></div>
+        <div class="bar-row"><span>월세</span><div class="bar"><i id="cmp-bar-wolse" class="bar-wolse"></i></div></div>
+      </div>
+
+      <div class="callout" id="cmp-breakeven">
+        <h3>손익분기 월세</h3>
+        <p id="cmp-breakeven-text">보증금을 그대로 두고 월세만 바꾼다면, 어디까지가 월세가 유리한지 계산합니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>연간 비용 구성 <span class="caption-unit">(단위: 원)</span></caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">전세</th><th scope="col">월세</th></tr>
+          </thead>
+          <tbody id="cmp-breakdown"></tbody>
+        </table>
+      </div>
+
+      <div class="cumulative" id="cmp-cumulative"></div>
+    </div>
+
+    <div class="notes">
+      <h2>무엇을 넣었고, 무엇을 빼놨나</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>계산에 포함</h3>
+          <ul>
+            <li>전세대출 이자(만기일시상환)와 대출 보증료</li>
+            <li>전세보증금반환보증 보증료(켜 둔 경우)</li>
+            <li>보증금 중 자기자본의 기회비용</li>
+            <li>월세 세액공제(선택한 경우)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>빠져 있는 것</h3>
+          <ul>
+            <li>중개보수·이사비·관리비·수리비</li>
+            <li>보증금을 돌려받지 못하는 위험(전세사기)</li>
+            <li>금리 변동, 대출 만기 연장 비용</li>
+            <li>월세 인상, 2년 뒤 재계약 조건</li>
+            <li>전세대출 원리금 상환액 소득공제, 보증료 세액공제</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">보증금은 계약이 끝나면 돌아오는 돈이지만, 그때까지 쓸 수 없다는 점이 두 옵션 모두에 똑같이 작용합니다. 차이는 ‘얼마가 묶이는지’와 ‘그 대신 매달 얼마를 내는지’입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================================================== 2. HUG 보증보험 -->
+  <section class="panel" id="panel-hug" role="tabpanel" aria-labelledby="tab-hug" hidden>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>주택과 계약</legend>
+        <div class="field">
+          <label for="hug-region">지역</label>
+          <select id="hug-region">
+            <option value="capital" selected>수도권(서울·경기·인천)</option>
+            <option value="other">그 외 지역</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hug-type">주택 유형</label>
+          <select id="hug-type">
+            <option value="apt" selected>아파트</option>
+            <option value="etc">아파트 외(연립·다세대·단독·주거용 오피스텔)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hug-price">주택가격</label>
+          <input id="hug-price" type="text" inputmode="numeric" autocomplete="off" value="400,000,000" data-money>
+          <p class="hint" data-korean-for="hug-price"></p>
+          <p class="hint">아파트는 KB시세·부동산원 시세, 그 외는 공시가격 140% 등을 순서대로 적용합니다. 시세를 모르면 공시가격 × 140%로 넣어 보세요.</p>
+        </div>
+        <div class="field">
+          <label for="hug-senior">선순위채권</label>
+          <input id="hug-senior" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+          <p class="hint" data-korean-for="hug-senior"></p>
+          <p class="hint">등기부등본 을구의 근저당권 채권최고액. 단독·다가구는 먼저 들어온 세입자 보증금도 포함합니다.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>보증 조건</legend>
+        <div class="field">
+          <label for="hug-deposit">전세보증금</label>
+          <input id="hug-deposit" type="text" inputmode="numeric" autocomplete="off" value="250,000,000" data-money>
+          <p class="hint" data-korean-for="hug-deposit"></p>
+        </div>
+        <div class="field">
+          <label for="hug-monthly">월세 <span class="unit">원/월 · 보증부 월세만</span></label>
+          <input id="hug-monthly" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+          <p class="hint">보증부 월세는 월세 × 12 ÷ 6.5%를 보증금에 더해 한도와 요율을 판단합니다.</p>
+        </div>
+        <div class="field">
+          <label for="hug-months">계약기간 <span class="unit">개월</span></label>
+          <input id="hug-months" type="number" inputmode="numeric" step="1" min="1" max="120" value="24">
+        </div>
+        <div class="field">
+          <label for="hug-discount">보증료 할인</label>
+          <select id="hug-discount">
+            <option value="0" selected>없음</option>
+            <option value="3">전자계약 3%</option>
+            <option value="40">신혼부부·다자녀·고령자 등 40%</option>
+            <option value="60">저소득·한부모·1인 고령 60%</option>
+          </select>
+          <p class="hint">할인은 무주택 임차인에게만 적용되며 증빙이 필요합니다.</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="hug-detached">
+          <span>단독·다중·다가구 (다른 세입자 보증금 합산 80% 기준 적용)</span>
+        </label>
+      </fieldset>
+    </div>
+
+    <p class="example-note">예시 조건(수도권 아파트 시세 4억원·전세보증금 2억 5,000만원)으로 판정했습니다. 본인 계약 조건으로 바꿔 확인하세요.</p>
+
+    <div class="results" id="hug-results" aria-live="polite">
+      <div class="verdict" id="hug-verdict">
+        <strong id="hug-verdict-main">조건을 입력하면 가입 가능 여부를 판정합니다</strong>
+        <span id="hug-verdict-sub"></span>
+      </div>
+      <ul class="checklist" id="hug-checks"></ul>
+      <div class="stat-grid">
+        <div class="stat"><span>보증한도</span><strong id="hug-limit">–</strong><small>주택가액 − 선순위채권</small></div>
+        <div class="stat"><span>부채비율</span><strong id="hug-ratio">–</strong><small id="hug-ratio-tier"></small></div>
+        <div class="stat"><span>적용 연 요율</span><strong id="hug-rate">–</strong><small id="hug-rate-note"></small></div>
+        <div class="stat"><span>보증료</span><strong id="hug-fee">–</strong><small id="hug-fee-month"></small></div>
+      </div>
+      <p class="fine" id="hug-fee-detail"></p>
+    </div>
+
+    <div class="notes">
+      <h2>가입 전에 확인할 것</h2>
+      <ul class="plain">
+        <li><b>신청 기한</b> — 신규 계약은 잔금일과 전입신고일 중 늦은 날부터, 갱신은 갱신계약서 작성일부터 계약기간의 2분의 1이 지나기 전까지.</li>
+        <li><b>갖춰야 하는 것</b> — 전입신고와 확정일자, 계약기간 1년 이상, 공인중개사를 통해 체결한 계약서.</li>
+        <li><b>주택 쪽 요건</b> — 등기부 갑구에 경매신청·압류·가압류·가처분·가등기가 없고, 건물과 토지(대지권)가 모두 임대인 소유여야 합니다.</li>
+        <li><b>2026년 10월 30일 신청분부터</b> 상품명이 ‘전세반환보증’으로 바뀌고, 보증한도 안에서 전세보증금 전액만 보증할 수 있습니다(일부 보증 불가).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================= 3. 전세대출 이자 -->
+  <section class="panel" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>대출 조건</legend>
+        <div class="field">
+          <label for="loan-deposit">전세보증금</label>
+          <input id="loan-deposit" type="text" inputmode="numeric" autocomplete="off" value="300,000,000" data-money>
+          <p class="hint" data-korean-for="loan-deposit"></p>
+        </div>
+        <div class="field">
+          <label for="loan-amount">대출금액</label>
+          <input id="loan-amount" type="text" inputmode="numeric" autocomplete="off" value="200,000,000" data-money>
+          <p class="hint" data-korean-for="loan-amount"></p>
+        </div>
+        <div class="field">
+          <label for="loan-rate">대출금리 <span class="unit">연 %</span></label>
+          <input id="loan-rate" type="number" inputmode="decimal" step="0.01" min="0" max="20" value="3.8">
+        </div>
+        <div class="field">
+          <label for="loan-months">대출기간 <span class="unit">개월</span></label>
+          <input id="loan-months" type="number" inputmode="numeric" step="1" min="1" max="120" value="24">
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>보증</legend>
+        <div class="field">
+          <label for="loan-agency">보증기관</label>
+          <select id="loan-agency">
+            <option value="hug" selected>HUG 전세금안심대출보증 (0.031%)</option>
+            <option value="hf">HF 일반전세자금보증 (보증금 구간 0.06~0.20%)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="loan-ratio">보증비율 <span class="unit">%</span></label>
+          <input id="loan-ratio" type="number" inputmode="numeric" step="1" min="1" max="100" value="80">
+          <p class="hint">수도권·규제지역 80%, 그 외 지역 90%. 보증료는 대출금 전액이 아니라 이 비율만큼의 금액에 붙습니다.</p>
+        </div>
+        <div class="field" id="loan-custom-wrap" hidden>
+          <label for="loan-custom">보증료율 <span class="unit">연 %</span></label>
+          <input id="loan-custom" type="number" inputmode="decimal" step="0.001" min="0" max="1" value="0.10">
+        </div>
+        <p class="fine">HUG 전세금안심대출보증은 반환보증료가 따로 붙습니다. ‘HUG 보증보험’ 탭에서 보증금 기준 보증료를 확인해 더하세요.</p>
+      </fieldset>
+    </div>
+
+    <p class="example-note">예시 값(대출 2억원·연 3.8%)으로 계산했습니다. 은행에서 안내받은 조건으로 바꿔 보세요.</p>
+
+    <div class="results" id="loan-results" aria-live="polite">
+      <div class="stat-grid">
+        <div class="stat"><span>월 이자</span><strong id="loan-monthly-interest">–</strong><small>만기일시상환</small></div>
+        <div class="stat"><span>기간 총이자</span><strong id="loan-total-interest">–</strong><small id="loan-total-interest-note"></small></div>
+        <div class="stat"><span>보증료</span><strong id="loan-fee">–</strong><small id="loan-fee-rate"></small></div>
+        <div class="stat"><span>월 환산 총부담</span><strong id="loan-monthly-burden">–</strong><small>이자 + 보증료 월할</small></div>
+      </div>
+      <p class="fine" id="loan-fee-detail"></p>
+    </div>
+
+    <div class="notes">
+      <h2>상품별 한도·금리 참고</h2>
+      <div class="table-wrap">
+        <table class="ref">
+          <caption>2026년 12월 공개 안내 기준 · 실제 조건은 취급 기관 심사로 확정</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">한도</th><th scope="col">금리</th><th scope="col">보증료</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">버팀목 전세자금<br><small>주택도시기금</small></th>
+              <td>일반 수도권 1.2억 · 그 외 8,000만 (보증금의 70%)<br>신혼·2자녀 이상은 별도</td>
+              <td>연 2.5~3.5%<br>신혼 1.9~3.3%</td>
+              <td>기금 수탁은행 보증 방식에 따름</td>
+            </tr>
+            <tr>
+              <th scope="row">HUG 전세금안심대출보증<br><small>은행 전세대출</small></th>
+              <td>보증금의 80%(청년·신혼 90%)<br>수도권 4억 · 그 외 3.2억</td>
+              <td>은행별 상품 금리</td>
+              <td>대출특약 0.031% + 반환보증료</td>
+            </tr>
+            <tr>
+              <th scope="row">HF 일반전세자금보증<br><small>은행 전세대출</small></th>
+              <td>보증금의 80% 수준</td>
+              <td>은행별 상품 금리</td>
+              <td>보증금 구간 0.06~0.20%<br>(우대·가산 반영)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">버팀목은 부부합산 연소득 5,000만원 이하(신혼 7,500만원·2자녀 6,000만원), 순자산 3억 4,500만원 이하, 무주택 세대주 조건이 붙습니다. 신혼·자녀 가구의 호당 한도는 안내에 따라 2.5억~3억원으로 표기 차이가 있어 은행 확인이 필요합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 안내 -->
+  <section class="guide">
+    <h2>보증료율표 (HUG, 2025.3.31 신청분부터)</h2>
+    <p class="fine">부채비율 = (선순위채권 + 전세보증금) ÷ 주택가액, 주택가액 = 주택가격 × 90%. 보증료 = 보증금액 × 보증료율 × 전세계약기간 ÷ 365. 선순위채권이 주택가액의 50%를 넘으면 10% 할증, 무주택 저소득·신혼부부 등은 할인이 적용됩니다.</p>
+    <div class="table-wrap">
+      <table class="rates">
+        <caption>HUG 전세보증금반환보증 연 보증료율</caption>
+        <thead>
+          <tr>
+            <th scope="col" rowspan="2">보증금액</th>
+            <th scope="col" rowspan="2">주택 유형</th>
+            <th scope="colgroup" colspan="3">부채비율</th>
+          </tr>
+          <tr><th scope="col">70% 이하</th><th scope="col">80% 이하</th><th scope="col">80% 초과</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="2">1억원 이하</th><th scope="row">아파트</th><td>0.097%</td><td>0.117%</td><td>0.137%</td></tr>
+          <tr><th scope="row">아파트 외</th><td>0.111%</td><td>0.142%</td><td>0.172%</td></tr>
+          <tr><th scope="rowgroup" rowspan="2">1억원 초과 ~ 2억원 이하</th><th scope="row">아파트</th><td>0.102%</td><td>0.124%</td><td>0.146%</td></tr>
+          <tr><th scope="row">아파트 외</th><td>0.117%</td><td>0.151%</td><td>0.184%</td></tr>
+          <tr><th scope="rowgroup" rowspan="2">2억원 초과 ~ 5억원 이하</th><th scope="row">아파트</th><td>0.107%</td><td>0.131%</td><td>0.154%</td></tr>
+          <tr><th scope="row">아파트 외</th><td>0.124%</td><td>0.161%</td><td>0.197%</td></tr>
+          <tr><th scope="rowgroup" rowspan="2">5억원 초과</th><th scope="row">아파트</th><td>0.113%</td><td>0.138%</td><td>0.164%</td></tr>
+          <tr><th scope="row">아파트 외</th><td>0.132%</td><td>0.172%</td><td>0.211%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>전세와 월세, 결국 무엇이 유리한가요?</summary>
+      <p>같은 집을 전세로 얻을 때와 월세로 얻을 때의 <b>연간 총비용</b>을 같은 조건으로 놓고 봐야 합니다. 전세는 대출 이자와 보증료, 보증금 자기자본의 기회비용이 들고, 월세는 매달 나가는 월세와 보증금 기회비용이 듭니다. 전세대출 금리가 낮을수록, 월세가 비쌀수록 전세가 유리해지고, 반대로 금리가 높거나 보증금을 다른 곳에 굴릴 수 있다면 월세 쪽이 나아질 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>기회비용은 왜 넣어야 하나요?</summary>
+      <p>보증금은 계약이 끝나면 돌아오지만 그동안 쓸 수 없습니다. 전세 3억과 월세 보증금 1억은 묶이는 금액이 2억만큼 다르고, 그 2억을 예금에 넣었다면 받았을 이자가 사라지는 셈입니다. 이 계산기는 기본값 연 3%로 그 차이를 비용에 넣습니다. 본인의 실제 예금 금리로 바꾸면 결과가 더 정확해집니다.</p>
+    </details>
+    <details class="faq">
+      <summary>전세대출 이자는 왜 원금을 갚지 않는 계산인가요?</summary>
+      <p>전세자금대출은 보통 만기일시상환, 즉 계약 기간 동안 이자만 내고 만기에 원금을 한 번에 갚는 구조입니다. 그래서 매달 나가는 돈은 이자와 보증료입니다. 원금을 나눠 갚는 상품이라면 은행의 상환 스케줄을 따로 확인해야 합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>HUG 보증보험에 가입하면 보증금을 다 돌려받나요?</summary>
+      <p>임대인이 계약이 끝난 뒤 보증금을 돌려주지 않을 때 HUG가 보증한 금액을 대신 지급하는 구조입니다. 다만 가입 시점에 보증한도·선순위채권·주택 요건을 심사하고, 계약기간의 절반이 지나기 전에 신청해야 합니다. 또 보증금 전액이 아니라 심사를 통과한 금액까지만 보증됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>보증금이 수도권 7억원을 넘으면 어떻게 하나요?</summary>
+      <p>HUG 반환보증은 보증금 한도를 넘으면 가입할 수 없습니다. 이 경우 HF 전세지킴보증이나 HUG 전세금안심대출보증 등 다른 상품의 보증금 상한과 요율을 확인해야 합니다. 기관마다 상한·부채비율 기준·요율표가 다르므로 계약 전에 두 곳을 비교해 보는 편이 좋습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>계산 결과를 계약 판단에 그대로 써도 되나요?</summary>
+      <p>이 계산기는 공개된 요율표와 입력값으로 만든 참고값입니다. 실제 금리와 보증료는 은행 심사, 소득·신용도, 주택 시세 산정 결과, 우대·할증 조건에 따라 달라집니다. 계약 전에는 취급 은행과 HUG(1566-9009) 안내로 최종 금액을 확인하세요.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <!-- 앱인토스 미니앱은 아직 웹 공개 주소가 없어 링크 없이 소개만 둡니다.
+           공개 주소가 생기면 이 div를 <a class="related-card" href="주소">로 바꾸세요. -->
+      <div class="related-card is-static">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">앱인토스 미니앱 — 물건값과 배송비를 넣어 ‘본전’을 넘는지 계산합니다. 토스 앱에서 ‘본전 계산기’로 찾을 수 있습니다.</span>
+        <span class="related-go">앱인토스 미니앱</span>
+      </div>
+      <a class="related-card" href="https://dkdleljh.github.io/projects/">
+        <span class="related-title">ZENITH 프로젝트</span>
+        <span class="related-desc">직접 만든 앱과 도구의 설명, 버전, 사용설명서를 모아 둔 페이지.</span>
+        <span class="related-go">프로젝트 보기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">돈이 되는 계산과 자동화 기록을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>근거와 기준일</h2>
+    <ul>
+      <li>주택도시보증공사(HUG) 전세보증금반환보증 상품 안내 — 보증요건·보증한도·보증료율표: <a href="https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp" rel="noopener nofollow" target="_blank">khug.or.kr</a></li>
+      <li>HUG 전세금안심대출보증 상품 안내 — 한도·대출특약 보증료 0.031%: <a href="https://www.khug.or.kr/hug/web/ig/dl/igdl000001.jsp" rel="noopener nofollow" target="_blank">khug.or.kr</a></li>
+      <li>주택도시기금 버팀목 전세자금 대출 안내 — 한도·금리: <a href="http://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp" rel="noopener nofollow" target="_blank">nhuf.molit.go.kr</a></li>
+      <li>국세청 월세액 세액공제 안내 — 공제율 17%·15%, 한도 1,000만원: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
+    </ul>
+    <p class="fine">요율과 한도는 기관이 수시로 바꿉니다. 이 페이지의 값은 2026년 12월에 확인한 공개 자료를 바탕으로 하며, 계산 결과는 참고용입니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a></span>
+    <span class="foot-note">계산 결과는 참고용이며, 금융·계약 판단의 책임은 본인에게 있습니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
