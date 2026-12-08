@@ -974,3 +974,6 @@ table.breakdown th.cell-note {
   table.breakdown td, table.breakdown th { padding: 9px 10px; font-size: 0.8rem; }
   table.breakdown td.cell-note { min-width: 120px; font-size: 0.72rem; }
 }
+
+/* 카드 높이를 내용에 맞춘다 (한쪽 카드만 길 때 빈 공간이 남지 않도록) */
+.cards2 { align-items: start; }
