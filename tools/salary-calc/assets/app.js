@@ -76,6 +76,17 @@
     });
   });
 
+  // 주소의 해시만 바뀌어도(다른 탭 링크로 이동) 탭이 따라간다.
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', '');
+    if (h === 'compare') h = 'cmp2';
+    if (h === 'employer') h = 'emp';
+    var idx = TAB_IDS.indexOf(h);
+    if (idx >= 0 && tabs[idx] && tabs[idx].getAttribute('aria-selected') !== 'true') {
+      selectTab(idx, false);
+    }
+  });
+
   /* --------------------------------------------------------- 월 실수령액 */
 
   var PAY_DEFAULTS = {

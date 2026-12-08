@@ -128,14 +128,15 @@ class ToolPageTests(unittest.TestCase):
                 for link in page.assets + page.hrefs:
                     if link.startswith(('http://', 'https://', 'data:', 'mailto:', '#')):
                         continue
-                    self.assertTrue((directory / link).exists(), link)
+                    local = link.split('?', 1)[0]
+                    self.assertTrue((directory / local).exists(), link)
 
     def test_scripts_load_calculator_before_ui(self):
         for tool in TOOLS:
             with self.subTest(tool=tool):
                 _, _, page = load(tool)
-                self.assertLess(page.scripts.index('assets/calc.js'),
-                                page.scripts.index('assets/app.js'))
+                names = [s.split('?', 1)[0] for s in page.scripts]
+                self.assertLess(names.index('assets/calc.js'), names.index('assets/app.js'))
 
     def test_ui_script_only_uses_existing_ids(self):
         for tool in TOOLS:
