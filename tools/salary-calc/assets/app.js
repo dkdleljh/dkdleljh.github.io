@@ -136,7 +136,7 @@
       n0(r.monthlyIncomeTax + r.monthlyLocalTax) + '원';
     $('pay-net-year').textContent = C.formatKorean(r.annualNet);
     $('pay-effective-tax').textContent = pct(r.effectiveTaxRate, 2);
-    $('pay-effective-tax').nextElementSibling.textContent = '결정세액 ' + n0(r.tax.totalTax) + '원 ÷ 총급여';
+    $('pay-effective-tax').nextElementSibling.textContent = '소득세+지방세 ' + n0(r.tax.totalTax) + '원 ÷ 총급여';
 
     var total = Math.max(r.monthlyNet + r.monthlyDeduction, 1);
     $('pay-bar-net').style.width = (r.monthlyNet / total * 100).toFixed(1) + '%';
@@ -164,7 +164,7 @@
     var note = '연봉 ' + C.formatKorean(r.annualSalary) + ' 가운데 비과세 식대 ' + C.formatKorean(r.mealAllowance) +
       '을 빼면 과세 대상 연봉은 ' + C.formatKorean(r.annualGross) + '입니다. 여기에 4대보험료 ' +
       C.formatKorean(p.total) + '과 소득세·지방소득세 ' + C.formatKorean(r.monthlyIncomeTax + r.monthlyLocalTax) +
-      '를 뺀 금액이 매달 통장에 들어옵니다.';
+      '을 빼고 남는 금액이 매달 통장에 들어옵니다.';
     if (r.mealOverLimit) {
       note += ' 식대는 월 20만원까지만 비과세라서 20만원을 넘는 금액은 과세 대상에 포함했습니다.';
     }
@@ -198,8 +198,10 @@
     row('과세표준', n0(t.taxBase), '근로소득금액 − 소득공제', true);
     row('산출세액', n0(t.grossTax), pct(t.bracket.rate, 0) + ' 구간 · 누진공제 ' + n0(t.bracket.deduction) + '원');
     row('근로소득세액공제', '−' + n0(t.workCredit), '한도 ' + n0(t.workCreditLimit) + '원');
-    row('자녀세액공제', '−' + n0(t.childCredit), t.children > 0 ? '자녀 ' + t.children + '명' : '해당 없음', false, t.childCredit <= 0);
-    row('표준세액공제', '−' + n0(t.basicTaxCredit), t.standardCredit ? '13만원' : '미적용', false, t.basicTaxCredit <= 0);
+    row('자녀세액공제', t.childCredit > 0 ? '−' + n0(t.childCredit) : '–',
+      t.children > 0 ? '자녀 ' + t.children + '명' : '해당 없음', false, t.childCredit <= 0);
+    row('표준세액공제', t.standardCredit ? '−' + n0(t.basicTaxCredit) : '–',
+      t.standardCredit ? '13만원' : '미적용', false, t.basicTaxCredit <= 0);
     row('결정세액', n0(t.determined), '산출세액 − 세액공제', true);
     row('지방소득세', n0(t.localTax), '결정세액의 10%');
 
@@ -317,8 +319,8 @@
       var grossIncrease = input.b - input.a;
       var withheld = grossIncrease - r.annualNetDiff;
       $('cmp2-withheld-text').textContent = '연봉 인상분 ' + C.formatKorean(grossIncrease) + ' 가운데 ' +
-        C.formatKorean(withheld) + '(' + pct(withheld / grossIncrease, 1) + ')가 늘어난 소득세와 4대보험료로 빠지고, ' +
-        C.formatKorean(r.annualNetDiff) + '가 손에 남습니다. 인상분의 ' + pct(1 - r.withheldShare, 1) + '가 실수령으로 이어집니다.';
+        C.formatKorean(withheld) + '(' + pct(withheld / grossIncrease, 1) + ')는 늘어난 소득세와 4대보험료로 빠지고, ' +
+        '손에 남는 금액은 ' + C.formatKorean(r.annualNetDiff) + '입니다. 인상분의 ' + pct(1 - r.withheldShare, 1) + '가 실수령으로 이어집니다.';
     } else if (input.b < input.a) {
       $('cmp2-withheld-text').textContent = '연봉이 ' + C.formatKorean(input.a - input.b) + ' 낮아지면 월 실수령은 ' +
         won(absDiff) + ' 줄어듭니다. 줄어든 연봉 가운데 세금·보험료가 차지하던 몫은 ' +
