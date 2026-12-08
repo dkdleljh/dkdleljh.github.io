@@ -835,7 +835,7 @@ table.ref td { font-size: 0.82rem; }
   grid-template-columns: 1fr;
   gap: 12px;
 }
-@media (min-width: 700px) { .related-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .related-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
 
 .related-card {
   display: flex;
