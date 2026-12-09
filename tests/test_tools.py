@@ -160,6 +160,16 @@ class ToolPageTests(unittest.TestCase):
             with self.subTest(tool=tool):
                 self.assertIn('/tools/%s/' % tool, section)
 
+    def test_adsense_monetization_present(self):
+        ads_txt = (REPO / 'ads.txt').read_text(encoding='utf-8')
+        self.assertEqual(ads_txt.strip(), 'google.com, pub-9544791777233942, DIRECT, f08c47fec0942fa0')
+        publisher = 'adsbygoogle.js?client=ca-pub-9544791777233942'
+        self.assertIn(publisher, (REPO / '_includes' / 'head-custom.html').read_text(encoding='utf-8'))
+        for tool in TOOLS:
+            with self.subTest(tool=tool):
+                _, _, page = load(tool)
+                self.assertTrue(any(publisher in src for src in page.scripts), 'AdSense 로더 스크립트 없음')
+
     def test_no_inline_event_handlers(self):
         for tool in TOOLS:
             with self.subTest(tool=tool):
