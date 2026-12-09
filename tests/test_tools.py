@@ -164,7 +164,7 @@ class ToolPageTests(unittest.TestCase):
         ads_txt = (REPO / 'ads.txt').read_text(encoding='utf-8')
         self.assertEqual(ads_txt.strip(), 'google.com, pub-9544791777233942, DIRECT, f08c47fec0942fa0')
         publisher = 'adsbygoogle.js?client=ca-pub-9544791777233942'
-        self.assertIn(publisher, (REPO / '_includes' / 'head-custom.html').read_text(encoding='utf-8'))
+        self.assertIn(publisher, (REPO / '_includes' / 'head.html').read_text(encoding='utf-8'))
         for tool in TOOLS:
             with self.subTest(tool=tool):
                 _, _, page = load(tool)
