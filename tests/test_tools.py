@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-TOOLS = ['jeonse-calc', 'salary-calc']
+TOOLS = ['jeonse-calc', 'salary-calc', 'cheongyak-calc']
 
 
 class PageParser(HTMLParser):

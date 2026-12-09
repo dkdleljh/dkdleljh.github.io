@@ -1,0 +1,724 @@
+---
+layout: null
+title: 청약 가점 계산기 · 특별공급 자가진단 (2026)
+permalink: /tools/cheongyak-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>청약 가점 계산기 · 2026 특별공급 자가진단 (무주택·부양가족·통장)</title>
+<meta name="description" content="무주택기간 32점·부양가족 35점·청약통장 17점으로 84점 만점 청약 가점을 날짜로 계산하고, 배우자 통장 50% 최대 3점 합산과 신혼부부·생애최초·신생아·다자녀·노부모부양 특별공급 자격을 한 화면에서 진단합니다. 2026년 11월 24일 개정 규칙 반영.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/cheongyak-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="청약 가점 계산기 · 2026 특별공급 자가진단">
+<meta property="og:description" content="무주택기간·부양가족·통장 가입기간으로 84점 만점 청약 가점을 계산하고, 특별공급 5종 자격과 다자녀 배점 100점을 한 화면에서 확인합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/cheongyak-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="청약 가점 계산기 · 2026 특별공급 자가진단">
+<meta name="twitter:description" content="84점 만점 청약 가점과 특별공급 자격을 2026년 현행 규칙으로 계산합니다.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261209">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "청약 가점 계산기 · 특별공급 자가진단",
+  "url": "https://dkdleljh.github.io/tools/cheongyak-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "무주택기간 32점, 부양가족 수 35점, 청약통장 가입기간 17점으로 84점 만점 청약 가점을 계산하고, 신혼부부·생애최초·신생아·다자녀·노부모부양 특별공급 자격과 다자녀 배점 100점을 진단합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/links/" },
+    { "@type": "ListItem", "position": 3, "name": "청약 가점 계산기", "item": "https://dkdleljh.github.io/tools/cheongyak-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "청약 가점 84점은 어떻게 구성되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "무주택기간 최대 32점, 부양가족 수 최대 35점, 청약통장 가입기간 최대 17점을 더해 84점입니다. 여기에 배우자 청약통장 가입기간의 50%를 점수로 바꿔 최대 3점까지 더할 수 있지만, 본인과 배우자의 통장 점수 합계는 17점을 넘지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "무주택기간은 언제부터 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신청자가 만 30세가 되는 날부터 입주자모집공고일까지 셉니다. 만 30세 전에 혼인했다면 혼인신고일부터이고, 본인이나 배우자가 주택을 소유한 적이 있으면 마지막으로 처분해 무주택자가 된 날부터 다시 셉니다. 만 30세 미만 미혼이거나 현재 세대에 주택이 있으면 0점입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "배우자 청약통장 가입기간도 가점에 들어가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2024년 3월 25일부터 민영주택 일반공급 가점제에서 배우자 가입기간의 50%를 점수로 바꿔 최대 3점까지 합산합니다. 배우자 가입기간이 1년 미만이면 1점, 1년 이상 2년 미만이면 2점, 2년 이상이면 3점입니다. 본인과 배우자 점수 합계는 17점이 상한이고, 노부모부양 특별공급에는 적용되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "특별공급은 어떤 것이 있고 저는 무엇이 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "민영주택 특별공급은 신혼부부(혼인 7년 이내), 생애최초(세대 전원 소유 이력 없음·소득세 5년 이상), 신생아(2세 미만 자녀), 다자녀(미성년 자녀 2명 이상), 노부모부양(65세 이상 직계존속 3년 이상 동거) 다섯 가지입니다. 이 계산기는 소득·자산·혼인기간·자녀 수·통장 요건을 입력하면 유형별로 신청 가능 여부와 단계를 보여 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "특별공급 소득 기준은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 공고에는 2025년도 도시근로자 가구원수별 월평균소득이 적용됩니다. 3인 이하 가구 기준으로 100%는 753만 3,763원, 130%는 979만 3,892원, 140%는 1,054만 7,268원, 160%는 1,205만 4,021원입니다. 신혼부부는 140%(맞벌이 160%), 생애최초와 신생아는 160%가 기준이고, 소득이 넘어도 세대 부동산 가액이 3억 3,100만원 이하면 추첨 몫에 신청할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "다자녀 특별공급은 자녀가 몇 명이어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2024년 3월 25일부터 미성년 자녀 2명 이상이면 신청할 수 있습니다. 태아와 입양 자녀도 포함합니다. 민영주택 다자녀 특별공급은 소득 기준이 없고, 자격을 갖춘 사람끼리 미성년 자녀 수 40점, 영유아 자녀 수 15점, 세대구성 5점, 무주택기간 20점, 해당 시·도 거주기간 15점, 청약통장 가입기간 5점으로 100점 배점을 매깁니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부양가족은 누구까지 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "본인을 빼고 배우자, 같은 세대별 주민등록표에 3년 이상 계속 등재되어 함께 거주하는 직계존속(배우자의 직계존속 포함), 미혼 자녀를 셉니다. 만 30세 이상 자녀는 최근 1년 이상 계속 같은 등본에 있어야 하고, 2026년 11월 24일 개정으로 등본 등재만으로는 부족하고 실제로 함께 거주해야 합니다. 직계존속이 주택을 소유하면 부양가족에서 빠집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 청약 신청에 그대로 써도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 공개된 규칙과 입력값으로 만든 참고값입니다. 실제 가점과 자격은 청약홈의 순위확인서, 주민등록등본·초본, 혼인관계증명서, 소득·자산 증빙으로 사업주체가 판정합니다. 단지마다 공고문의 소득 기준표와 특별공급 물량이 다르므로, 신청 전에 반드시 해당 단지 입주자모집공고문과 청약홈 안내를 확인하세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">기준 2026년 12월 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">청약 가점 · 특별공급</p>
+    <h1>내 청약 가점은 84점 중 몇 점, 특별공급은 무엇이 될까</h1>
+    <p class="lede">무주택기간·부양가족·청약통장 가입기간을 날짜로 계산해 84점 만점 가점을 내고, 신혼부부·생애최초·신생아·다자녀·노부모부양 특별공급 자격을 같은 화면에서 확인합니다. 2026년 11월 24일 개정된 「주택공급에 관한 규칙」과 2026년 6월 15일 신설된 민영주택 신생아 특별공급까지 반영했습니다.</p>
+    <ul class="hero-facts">
+      <li>무주택기간 <b>32점</b> · 만 30세·혼인신고일부터</li>
+      <li>부양가족 <b>35점</b> · 본인 제외 1명당 5점</li>
+      <li>통장 <b>17점</b> · 배우자 50% 최대 3점 합산</li>
+    </ul>
+    <p class="app-link">청약 전에 월 주거비부터 정리한다면 <a href="https://dkdleljh.github.io/tools/jeonse-calc/" target="_blank" rel="noopener"><b>전세 vs 월세 계산기</b></a>와 <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener"><b>본전 계산기</b></a>(토스 미니앱)를 함께 쓰세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-score" aria-controls="panel-score" aria-selected="true">청약 가점</button>
+    <button class="tab" role="tab" id="tab-special" aria-controls="panel-special" aria-selected="false" tabindex="-1">특별공급 자가진단</button>
+    <button class="tab" role="tab" id="tab-multi" aria-controls="panel-multi" aria-selected="false" tabindex="-1">다자녀 배점</button>
+  </div>
+
+  <!-- ================================================== 1. 청약 가점 -->
+  <section class="panel" id="panel-score" role="tabpanel" aria-labelledby="tab-score">
+
+    <div class="cards2">
+      <fieldset class="card card-gross">
+        <legend><span class="dot"></span>무주택기간</legend>
+        <div class="field">
+          <label for="sc-notice">기준일 <span class="unit">입주자모집공고일</span></label>
+          <input id="sc-notice" type="date" value="2026-12-09">
+          <p class="hint">가점은 신청일이 아니라 공고일 기준입니다. 공고일을 모르면 오늘 날짜로 두세요.</p>
+        </div>
+        <div class="field">
+          <label for="sc-birth">생년월일</label>
+          <input id="sc-birth" type="date" value="1990-01-01">
+          <p class="hint">만 30세가 되는 날부터 무주택기간을 셉니다. 만 30세 미만 미혼은 0점입니다.</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="sc-married">
+          <span>혼인 중 (혼인신고일이 만 30세 이전이면 그날부터 기산)</span>
+        </label>
+        <div class="field" hidden>
+          <label for="sc-marriage">혼인신고일</label>
+          <input id="sc-marriage" type="date" value="2018-05-20">
+        </div>
+        <div class="field">
+          <label for="sc-owns">주택 소유 이력 <span class="unit">분양권 포함</span></label>
+          <select id="sc-owns">
+            <option value="none" selected>없음 (계속 무주택)</option>
+            <option value="disposed">있음 — 처분해서 지금은 무주택</option>
+            <option value="now">현재 세대에 주택이 있음</option>
+          </select>
+          <p class="hint">한 번이라도 소유했다면 마지막으로 처분한 날부터 다시 셉니다. 현재 보유 중이면 0점입니다.</p>
+        </div>
+        <div class="field" hidden>
+          <label for="sc-disposed">마지막 주택 처분일</label>
+          <input id="sc-disposed" type="date" value="2020-03-02">
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-net">
+        <legend><span class="dot"></span>부양가족과 통장</legend>
+        <label class="check">
+          <input type="checkbox" id="sc-spouse" checked>
+          <span>배우자 있음 (부양가족 1명)</span>
+        </label>
+        <div class="field">
+          <label for="sc-parents">직계존속 <span class="unit">본인 제외</span></label>
+          <select id="sc-parents">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+          </select>
+          <p class="hint">같은 등본에 3년 이상 계속 등재되고 함께 거주하는 부모·조부모(배우자 쪽 포함). 주택을 소유하면 빠집니다.</p>
+        </div>
+        <div class="field">
+          <label for="sc-children">미혼 자녀 <span class="unit">본인 제외</span></label>
+          <select id="sc-children">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명 이상</option>
+          </select>
+          <p class="hint">미혼 자녀만 셉니다. 만 30세 이상은 최근 1년 이상 계속 같은 등본에 있어야 합니다.</p>
+        </div>
+        <div class="field">
+          <label for="sc-join">청약통장 가입일</label>
+          <input id="sc-join" type="date" value="2012-02-01">
+          <p class="hint">통장 종류·금액·명의를 바꿨어도 최초 가입일 기준입니다. 만 19세 미만 가입기간은 최대 5년만 인정됩니다.</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="sc-spouse-join-check" checked>
+          <span>배우자도 청약통장에 가입 (가입기간 50%, 최대 3점 합산)</span>
+        </label>
+        <div class="field">
+          <label for="sc-spouse-join">배우자 청약통장 가입일</label>
+          <input id="sc-spouse-join" type="date" value="2016-04-10">
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="sc-copy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="sc-reset">예시값으로 되돌리기</button>
+    </div>
+    <p class="example-note">예시 값(1990년생 · 2018년 혼인 · 통장 2012년 가입)으로 계산해 두었습니다. 본인 날짜로 바꾸면 점수가 바로 갱신됩니다.</p>
+
+    <div class="results" id="sc-results" aria-live="polite">
+      <div class="verdict is-good">
+        <strong><span id="sc-total">0</span><span class="score-max" id="sc-total-max">/ 84점</span></strong>
+        <span id="sc-total-sub"></span>
+        <span id="sc-verdict-sub"></span>
+      </div>
+      <div class="gauge" aria-hidden="true"><i id="sc-gauge"></i></div>
+
+      <div class="stat-grid is-3">
+        <div class="stat"><span>무주택기간</span><strong id="sc-homeless">–</strong><small id="sc-homeless-note">–</small></div>
+        <div class="stat"><span>부양가족 수</span><strong id="sc-dependent">–</strong><small id="sc-dependent-note">–</small></div>
+        <div class="stat"><span>청약통장</span><strong id="sc-account">–</strong><small id="sc-account-note">–</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>가점 산정 내역 <span class="caption-unit">(단위: 점)</span></caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">산정 내용</th><th scope="col">점수</th><th scope="col">만점</th></tr>
+          </thead>
+          <tbody id="sc-table"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>무주택기간 기산일</h3>
+        <p id="sc-basis">값을 입력하면 기산일이 표시됩니다.</p>
+      </div>
+      <div class="callout">
+        <h3>통장 가입기간과 배우자 합산</h3>
+        <p id="sc-account-detail">값을 입력하면 계산 내역이 표시됩니다.</p>
+      </div>
+
+      <p class="result-links">결과 화면 더 보기 — <a href="https://dkdleljh.github.io/tools/jeonse-calc/">전세 vs 월세 계산기</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+    </div>
+
+    <div class="notes">
+      <h2>무엇을 넣었고, 무엇을 빼놨나</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>계산에 포함</h3>
+          <ul>
+            <li>무주택기간 32점 — 만 30세·혼인신고일·처분일 중 늦은 날부터</li>
+            <li>부양가족 35점 — 배우자, 직계존속, 미혼 자녀</li>
+            <li>청약통장 17점 — 6개월 미만 1점, 이후 1년마다 1점</li>
+            <li>배우자 통장 가입기간 50%, 최대 3점 합산</li>
+            <li>만 19세 미만 가입기간 최대 5년 인정</li>
+            <li>본인+배우자 통장 합계 17점 상한</li>
+          </ul>
+        </div>
+        <div>
+          <h3>빠져 있는 것</h3>
+          <ul>
+            <li>소형·저가주택 1채 보유 시 무주택 간주(규칙 제53조 예외)</li>
+            <li>60세 이상 직계존속의 주택 보유를 무주택으로 보는 예외</li>
+            <li>배우자 분리세대의 등본·주택 소유 관계</li>
+            <li>특별공급 당첨 이력·재당첨 제한</li>
+            <li>지역별 1순위 가입기간·예치금 요건</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">가점은 단지·지역·공급 유형마다 커트라인이 달라 절대적인 합격선이 없습니다. 같은 점수라면 청약통장 가입기간이 긴 사람이 우선하고, 그것도 같으면 추첨입니다(2024. 3. 25. 시행).</p>
+    </div>
+
+    <section class="guide">
+      <h2>청약 가점 점수표 (2026년 현행)</h2>
+      <p class="fine">「주택공급에 관한 규칙」 별표 1 기준입니다. 무주택기간은 1년마다 2점, 부양가족은 1명마다 5점, 통장은 6개월 이후 1년마다 1점씩 올라갑니다.</p>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>무주택기간 (최대 32점)</caption>
+          <thead><tr><th scope="col">기간</th><th scope="col">점수</th><th scope="col">기간</th><th scope="col">점수</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1년 미만</th><td>2</td><th scope="row">8년 이상~9년 미만</th><td>18</td></tr>
+            <tr><th scope="row">1년 이상~2년 미만</th><td>4</td><th scope="row">9년 이상~10년 미만</th><td>20</td></tr>
+            <tr><th scope="row">2년 이상~3년 미만</th><td>6</td><th scope="row">10년 이상~11년 미만</th><td>22</td></tr>
+            <tr><th scope="row">3년 이상~4년 미만</th><td>8</td><th scope="row">11년 이상~12년 미만</th><td>24</td></tr>
+            <tr><th scope="row">4년 이상~5년 미만</th><td>10</td><th scope="row">12년 이상~13년 미만</th><td>26</td></tr>
+            <tr><th scope="row">5년 이상~6년 미만</th><td>12</td><th scope="row">13년 이상~14년 미만</th><td>28</td></tr>
+            <tr><th scope="row">6년 이상~7년 미만</th><td>14</td><th scope="row">14년 이상~15년 미만</th><td>30</td></tr>
+            <tr><th scope="row">7년 이상~8년 미만</th><td>16</td><th scope="row">15년 이상</th><td>32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>부양가족 수 (최대 35점)</caption>
+          <thead><tr><th scope="col">본인 제외 인원</th><th scope="col">0명</th><th scope="col">1명</th><th scope="col">2명</th><th scope="col">3명</th><th scope="col">4명</th><th scope="col">5명</th><th scope="col">6명 이상</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">점수</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>청약통장 가입기간 (최대 17점)</caption>
+          <thead><tr><th scope="col">기간</th><th scope="col">점수</th><th scope="col">기간</th><th scope="col">점수</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6개월 미만</th><td>1</td><th scope="row">8년 이상~9년 미만</th><td>10</td></tr>
+            <tr><th scope="row">6개월 이상~1년 미만</th><td>2</td><th scope="row">9년 이상~10년 미만</th><td>11</td></tr>
+            <tr><th scope="row">1년 이상~2년 미만</th><td>3</td><th scope="row">10년 이상~11년 미만</th><td>12</td></tr>
+            <tr><th scope="row">2년 이상~3년 미만</th><td>4</td><th scope="row">11년 이상~12년 미만</th><td>13</td></tr>
+            <tr><th scope="row">3년 이상~4년 미만</th><td>5</td><th scope="row">12년 이상~13년 미만</th><td>14</td></tr>
+            <tr><th scope="row">4년 이상~5년 미만</th><td>6</td><th scope="row">13년 이상~14년 미만</th><td>15</td></tr>
+            <tr><th scope="row">5년 이상~6년 미만</th><td>7</td><th scope="row">14년 이상~15년 미만</th><td>16</td></tr>
+            <tr><th scope="row">6년 이상~7년 미만</th><td>8</td><th scope="row">15년 이상</th><td>17</td></tr>
+            <tr><th scope="row">7년 이상~8년 미만</th><td>9</td><td colspan="2"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2026년에 달라진 부양가족 기준</h2>
+      <p class="fine">2026년 11월 24일 개정(국토교통부령 제1635호)으로 부양가족은 같은 주민등록표에 등재된 것만으로는 부족하고 <b>실제로 함께 거주</b>해야 합니다. 위장전입을 막기 위한 개정입니다. 30세 이상 미혼 자녀의 등재 요건은 최근 1년에서 3년으로 늘어나지만, 이 조항은 공포 후 1년이 지난 날 이후 모집공고부터 적용되므로 그 전 공고는 종전 기준(1년)을 따릅니다. 개정 전에 공고된 단지는 공고문 기준을 확인하세요.</p>
+      <p class="fine">직계존속은 본인이 세대주여야 하고, 배우자 쪽 부모·조부모도 포함됩니다. 직계존속이나 그 배우자 중 한 명이라도 주택을 소유하면 두 분 모두 부양가족에서 빠집니다(60세 이상 예외는 적용되지 않습니다).</p>
+    </section>
+
+    <section class="guide">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>청약 가점 84점은 어떻게 구성되나요?</summary>
+        <p>무주택기간 최대 <b>32점</b>, 부양가족 수 최대 <b>35점</b>, 청약통장 가입기간 최대 <b>17점</b>을 더해 84점입니다. 배우자 통장 가입기간의 50%를 점수로 바꿔 최대 3점을 더할 수 있지만, 본인과 배우자의 통장 점수 합계는 17점을 넘지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>무주택기간은 언제부터 세나요?</summary>
+        <p>신청자가 만 30세가 되는 날부터 입주자모집공고일까지 셉니다. 만 30세 전에 혼인했다면 혼인신고일부터이고, 본인이나 배우자가 주택을 소유한 적이 있으면 마지막으로 처분해 무주택자가 된 날부터 다시 셉니다. 만 30세 미만 미혼이거나 현재 세대에 주택이 있으면 0점입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>배우자 청약통장 가입기간도 가점에 들어가나요?</summary>
+        <p>네. 2024년 3월 25일부터 민영주택 일반공급 가점제에서 배우자 가입기간의 50%를 점수로 바꿔 최대 3점까지 합산합니다. 배우자 가입기간이 1년 미만이면 1점, 1년 이상 2년 미만이면 2점, 2년 이상이면 3점입니다. 본인과 배우자 점수 합계는 17점이 상한이고, 노부모부양 특별공급에는 적용되지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>만 19세 미만에 가입한 기간은 어떻게 인정되나요?</summary>
+        <p>미성년자로 가입한 기간이 5년을 넘으면 5년만 인정합니다(주택공급에 관한 규칙 제10조제6항, 2024년 7월 1일부터 가점 반영). 2023년 12월 31일 이전 인정기간은 최대 2년이었고, 2024년 1월 1일 이후 기간과 합산해 최대 5년까지 인정됩니다. 이 계산기는 만 19세 생일 전 가입기간이 60개월을 넘으면 초과분을 자동으로 뺍니다.</p>
+      </details>
+      <details class="faq">
+        <summary>부양가족은 누구까지 세나요?</summary>
+        <p>본인을 빼고 배우자, 같은 세대별 주민등록표에 3년 이상 계속 등재되어 함께 거주하는 직계존속(배우자의 직계존속 포함), 미혼 자녀를 셉니다. 만 30세 이상 자녀는 최근 1년 이상 계속 같은 등본에 있어야 하고, 2026년 11월 24일 개정으로 등본 등재만으로는 부족하고 실제로 함께 거주해야 합니다. 직계존속이 주택을 소유하면 부양가족에서 빠집니다.</p>
+      </details>
+      <details class="faq">
+        <summary>가점이 몇 점이면 당첨되나요?</summary>
+        <p>단지·지역·공급 유형마다 커트라인이 달라 절대 기준이 없습니다. 이 계산기는 점수만 보여 주고 당첨 가능성을 예측하지 않습니다. 가점이 낮다면 특별공급 자가진단 탭에서 신혼부부·생애최초·신생아·다자녀·노부모부양 자격을 함께 확인하는 편이 현실적입니다.</p>
+      </details>
+    </section>
+  </section>
+
+  <!-- ============================================== 2. 특별공급 자가진단 -->
+  <section class="panel" id="panel-special" role="tabpanel" aria-labelledby="tab-special" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-gross">
+        <legend><span class="dot"></span>가구·소득</legend>
+        <div class="field">
+          <label for="sp-notice">기준일 <span class="unit">입주자모집공고일</span></label>
+          <input id="sp-notice" type="date" value="2026-12-09">
+        </div>
+        <div class="field">
+          <label for="sp-income">세대 월평균 소득 <span class="unit">세전</span></label>
+          <input id="sp-income" type="text" inputmode="numeric" autocomplete="off" value="6,500,000" data-money>
+          <p class="hint">부부 합산, 세전 기준입니다. 2026년 공고에는 2025년도 도시근로자 월평균소득이 적용됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="sp-size">가구원 수</label>
+          <select id="sp-size">
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3" selected>3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+            <option value="7">7명</option>
+            <option value="8">8명</option>
+            <option value="9">9명 이상</option>
+          </select>
+          <p class="hint">3인 이하는 ‘가구당’ 월평균소득, 4인 이상은 가구원수별 금액을 씁니다.</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="sp-dual" checked>
+          <span>맞벌이 (본인과 배우자 모두 소득)</span>
+        </label>
+        <p class="hint">신혼부부만 소득 기준이 20%p 완화됩니다(100→120%, 140→160%). 생애최초·신생아는 맞벌이 완화가 없습니다.</p>
+        <div class="field">
+          <label for="sp-property">세대 부동산 가액 <span class="unit">건물+토지 합계</span></label>
+          <input id="sp-property" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+          <p class="hint">소득 기준을 넘었을 때 추첨 몫을 노릴 수 있는지는 이 금액으로 갈립니다. 3억 3,100만원 이하여야 합니다.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-net">
+        <legend><span class="dot"></span>가족·주택·통장</legend>
+        <label class="check">
+          <input type="checkbox" id="sp-married" checked>
+          <span>혼인 중 (신혼부부 혼인 7년 이내 판정)</span>
+        </label>
+        <div class="field">
+          <label for="sp-marriage">혼인신고일</label>
+          <input id="sp-marriage" type="date" value="2022-03-12">
+        </div>
+        <div class="field">
+          <label for="sp-children">미성년 자녀 수 <span class="unit">태아·입양 포함</span></label>
+          <select id="sp-children">
+            <option value="0">0명</option>
+            <option value="1" selected>1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명 이상</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sp-infants">2세 미만 자녀 수 <span class="unit">태아·입양 포함</span></label>
+          <select id="sp-infants">
+            <option value="0">0명</option>
+            <option value="1" selected>1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명 이상</option>
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="sp-homeless" checked>
+          <span>무주택세대구성원 (세대 전원 무주택)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sp-never" checked>
+          <span>세대 전원 주택 소유 이력 없음 (생애최초)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sp-firstrank" checked>
+          <span>일반공급 1순위 충족 — 생애최초·신생아·노부모부양</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sp-account6" checked>
+          <span>청약통장 6개월 이상 + 예치금 — 신혼부부·다자녀</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sp-tax5" checked>
+          <span>소득세 5년 이상 납부 (생애최초)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sp-parents">
+          <span>65세 이상 직계존속 3년 이상 같은 등본 + 함께 거주</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sp-householder" checked>
+          <span>세대주 (노부모부양)</span>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="sp-copy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="sp-reset">예시값으로 되돌리기</button>
+    </div>
+    <p class="example-note">예시 값(3인 가구 · 맞벌이 · 월 650만원 · 혼인 4년 · 미성년 자녀 1명 · 2세 미만 1명)입니다. 본인 조건으로 바꾸면 판정이 바로 바뀝니다. <b>민영주택 기준</b>이며 공공분양은 소득·자산 기준이 다릅니다.</p>
+
+    <div class="results" id="sp-results" aria-live="polite">
+      <div class="verdict is-good">
+        <strong id="sp-summary">진단 중</strong>
+        <span id="sp-base">가구원 수 기준 소득표를 불러오는 중입니다.</span>
+      </div>
+
+      <div class="diag-grid" id="sp-cards"></div>
+
+      <p class="result-links">결과 화면 더 보기 — <a href="https://dkdleljh.github.io/tools/jeonse-calc/">전세 vs 월세 계산기</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+    </div>
+
+    <div class="notes">
+      <h2>유형별 핵심 요건</h2>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>민영주택 특별공급 5종 (2026년 12월 기준)</caption>
+          <thead><tr><th scope="col">유형</th><th scope="col">핵심 자격</th><th scope="col">소득 기준</th><th scope="col">선정 방식</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">신혼부부</th><td>혼인 7년 이내 무주택세대구성원, 통장 6개월+예치금</td><td>140% (맞벌이 160%)</td><td>소득 단계 → 자녀 수 → 추첨</td></tr>
+            <tr><th scope="row">생애최초</th><td>세대 전원 소유 이력 없음, 1순위, 소득세 5년 이상</td><td>160%</td><td>소득 단계별 추첨</td></tr>
+            <tr><th scope="row">신생아</th><td>2세 미만 자녀, 1순위 무주택세대구성원</td><td>160% (맞벌이 완화 없음)</td><td>소득 단계별 추첨</td></tr>
+            <tr><th scope="row">다자녀</th><td>미성년 자녀 2명 이상, 통장 6개월+예치금</td><td>민영은 없음</td><td>배점 100점 순</td></tr>
+            <tr><th scope="row">노부모부양</th><td>65세 이상 직계존속 3년 이상 동거, 무주택 세대주, 1순위</td><td>민영은 없음</td><td>청약 가점 84점</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">생애최초·신생아·신혼부부는 소득 기준을 넘어도 세대원 부동산 가액 합계가 3억 3,100만원 이하면 추첨 몫(3단계)에 신청할 수 있습니다. 자동차와 금융자산은 이 금액에 들어가지 않습니다. 특별공급은 한 세대가 한 번만 받을 수 있고, 당첨되면 재당첨 제한이 붙습니다.</p>
+
+      <h2>2026년 공고 소득 기준표</h2>
+      <p class="fine">2025년도 도시근로자 가구원수별 월평균소득입니다. 6인 이상 금액과 실제 적용액은 단지 공고문에서 다시 확인하세요.</p>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>세대 월평균소득 상한 (단위: 원)</caption>
+          <thead><tr><th scope="col">가구원 수</th><th scope="col">100%</th><th scope="col">120%</th><th scope="col">130%</th><th scope="col">140%</th><th scope="col">160%</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3인 이하</th><td>7,533,763</td><td>9,040,516</td><td>9,793,892</td><td>10,547,268</td><td>12,054,021</td></tr>
+            <tr><th scope="row">4인</th><td>8,802,202</td><td>10,562,642</td><td>11,442,863</td><td>12,323,083</td><td>14,083,523</td></tr>
+            <tr><th scope="row">5인</th><td>9,326,985</td><td>11,192,382</td><td>12,125,081</td><td>13,057,779</td><td>14,923,176</td></tr>
+            <tr><th scope="row">6인</th><td>9,906,263</td><td>11,887,516</td><td>12,878,142</td><td>13,868,768</td><td>15,850,021</td></tr>
+            <tr><th scope="row">7인</th><td>10,485,541</td><td>12,582,649</td><td>13,631,203</td><td>14,679,757</td><td>16,776,866</td></tr>
+            <tr><th scope="row">8인</th><td>11,064,819</td><td>13,277,783</td><td>14,384,265</td><td>15,490,747</td><td>17,703,710</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="guide">
+      <h2>신청 전에 준비할 서류</h2>
+      <ul class="plain">
+        <li><b>주민등록등본·초본</b> — 세대 구성, 전입일, 거주기간 확인</li>
+        <li><b>가족관계증명서·혼인관계증명서</b> — 혼인신고일, 자녀 관계</li>
+        <li><b>청약통장 순위확인서</b> — 본인·배우자 가입기간(배우자 합산 시)</li>
+        <li><b>소득증빙</b> — 근로소득 원천징수영수증, 소득금액증명원, 건강보험 자격·보수 확인서</li>
+        <li><b>부동산 가액 증빙</b> — 소득 초과로 추첨 몫에 신청할 때</li>
+        <li><b>출산·입양 서류</b> — 태아·입양 자녀로 신청할 때(당첨 후 제출)</li>
+      </ul>
+      <p class="fine">2025년 6월 10일부터 부양가족으로 직계존속(3년)이나 만 30세 이상 자녀(1년)를 올릴 때는 국민건강보험 요양급여 내역을 제출해야 합니다. 2026년 11월 24일 개정으로 건강보험자격득실확인서도 함께 요구됩니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>특별공급은 어떤 것이 있고 저는 무엇이 되나요?</summary>
+        <p>민영주택 특별공급은 신혼부부(혼인 7년 이내), 생애최초(세대 전원 소유 이력 없음·소득세 5년 이상), 신생아(2세 미만 자녀), 다자녀(미성년 자녀 2명 이상), 노부모부양(65세 이상 직계존속 3년 이상 동거) 다섯 가지입니다. 이 계산기는 소득·자산·혼인기간·자녀 수·통장 요건을 입력하면 유형별로 신청 가능 여부와 단계를 보여 줍니다.</p>
+      </details>
+      <details class="faq">
+        <summary>특별공급 소득 기준은 얼마인가요?</summary>
+        <p>2026년 공고에는 2025년도 도시근로자 가구원수별 월평균소득이 적용됩니다. 3인 이하 가구 기준으로 100%는 753만 3,763원, 130%는 979만 3,892원, 140%는 1,054만 7,268원, 160%는 1,205만 4,021원입니다. 신혼부부는 140%(맞벌이 160%), 생애최초와 신생아는 160%가 기준이고, 소득이 넘어도 세대 부동산 가액이 3억 3,100만원 이하면 추첨 몫에 신청할 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>신생아 특별공급은 신혼부부와 무엇이 다른가요?</summary>
+        <p>2026년 6월 15일부터 민영주택 85㎡ 이하에도 신설되었습니다. 혼인기간 7년 요건이 없어 결혼한 지 오래된 출산 가구도 신청할 수 있고, 맞벌이 소득 완화(20%p)가 적용되지 않습니다. 2세 미만 자녀가 있으면 되고, 소득은 160% 이하입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>다자녀 특별공급은 자녀가 몇 명이어야 하나요?</summary>
+        <p>2024년 3월 25일부터 미성년 자녀 2명 이상이면 신청할 수 있습니다. 태아와 입양 자녀도 포함합니다. 민영주택 다자녀 특별공급은 소득 기준이 없고, 자격을 갖춘 사람끼리 미성년 자녀 수 40점, 영유아 자녀 수 15점, 세대구성 5점, 무주택기간 20점, 해당 시·도 거주기간 15점, 청약통장 가입기간 5점으로 100점 배점을 매깁니다.</p>
+      </details>
+      <details class="faq">
+        <summary>노부모부양 특별공급은 부모님과 따로 살아도 되나요?</summary>
+        <p>안 됩니다. 2026년 11월 24일 개정으로 같은 주민등록표에 3년 이상 계속 등재되어 있고 실제로 함께 거주해야 합니다. 등본만 옮겨 두고 따로 살면 인정되지 않습니다. 신청자는 무주택 세대주여야 하고, 피부양 직계존속과 그 배우자 모두 주택이 없어야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>계산 결과를 청약 신청에 그대로 써도 되나요?</summary>
+        <p>이 계산기는 공개된 규칙과 입력값으로 만든 참고값입니다. 실제 가점과 자격은 청약홈의 순위확인서, 주민등록등본·초본, 혼인관계증명서, 소득·자산 증빙으로 사업주체가 판정합니다. 단지마다 공고문의 소득 기준표와 특별공급 물량이 다르므로, 신청 전에 반드시 해당 단지 입주자모집공고문과 청약홈 안내를 확인하세요.</p>
+      </details>
+    </section>
+  </section>
+
+  <!-- ================================================= 3. 다자녀 배점 -->
+  <section class="panel" id="panel-multi" role="tabpanel" aria-labelledby="tab-multi" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-gross">
+        <legend><span class="dot"></span>자녀 구성</legend>
+        <div class="field">
+          <label for="mc-children">미성년 자녀 수 <span class="unit">태아·입양 포함</span></label>
+          <select id="mc-children">
+            <option value="0">0명</option>
+            <option value="1">1명</option>
+            <option value="2" selected>2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명 이상</option>
+          </select>
+          <p class="hint">4명 이상 40점, 3명 35점, 2명 25점입니다. 2명 미만이면 신청 자격이 없습니다.</p>
+        </div>
+        <div class="field">
+          <label for="mc-infants">영유아 자녀 수 <span class="unit">만 6세 미만</span></label>
+          <select id="mc-infants">
+            <option value="0">0명</option>
+            <option value="1" selected>1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명 이상</option>
+          </select>
+          <p class="hint">3명 이상 15점, 2명 10점, 1명 5점입니다. 태아도 포함합니다.</p>
+        </div>
+        <div class="field">
+          <label for="mc-family">세대구성</label>
+          <select id="mc-family">
+            <option value="none" selected>해당 없음</option>
+            <option value="three">3세대 이상 (직계존속 3년 이상 같은 등본)</option>
+            <option value="single">한부모가족 (5년 경과)</option>
+          </select>
+          <p class="hint">3세대와 한부모에 모두 해당해도 세대구성 점수는 5점이 상한입니다.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-net">
+        <legend><span class="dot"></span>기간 점수</legend>
+        <div class="field">
+          <label for="mc-homeless">무주택기간 <span class="unit">년</span></label>
+          <input id="mc-homeless" type="number" min="0" max="50" step="1" value="6">
+          <p class="hint">만 19세(성년)부터 셉니다. 일반공급 가점의 만 30세 기준과 다릅니다. 10년 이상 20점, 5년 이상 15점, 1년 이상 10점.</p>
+        </div>
+        <div class="field">
+          <label for="mc-resident">해당 시·도 거주기간 <span class="unit">년</span></label>
+          <input id="mc-resident" type="number" min="0" max="50" step="1" value="8">
+          <p class="hint">수도권은 서울·경기·인천 전체를 하나로 봅니다. 10년 이상 15점, 5년 이상 10점, 1년 이상 5점.</p>
+        </div>
+        <div class="field">
+          <label for="mc-account">청약통장 가입기간 <span class="unit">년</span></label>
+          <input id="mc-account" type="number" min="0" max="50" step="1" value="9">
+          <p class="hint">10년 이상이면 5점, 10년 미만은 0점입니다. 9년 11개월도 0점입니다.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="mc-copy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="mc-reset">예시값으로 되돌리기</button>
+    </div>
+    <p class="example-note">예시 값(미성년 2명 · 영유아 1명 · 무주택 6년 · 거주 8년 · 통장 9년)입니다. 배점은 자격이 아니라 <b>순위</b>를 정하는 점수입니다.</p>
+
+    <div class="results" id="mc-results" aria-live="polite">
+      <div class="verdict is-good">
+        <strong><span id="mc-total">0</span><span class="score-max" id="mc-total-max">/ 100점</span></strong>
+        <span id="mc-sub"></span>
+      </div>
+      <div class="gauge" aria-hidden="true"><i id="mc-gauge"></i></div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>다자녀 배점 내역 <span class="caption-unit">(단위: 점)</span></caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">구간</th><th scope="col">점수</th><th scope="col">만점</th></tr>
+          </thead>
+          <tbody id="mc-table"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>이 점수를 읽는 방법</h3>
+        <p id="mc-verdict">값을 입력하면 배점이 계산됩니다.</p>
+      </div>
+
+      <p class="result-links">결과 화면 더 보기 — <a href="https://dkdleljh.github.io/tools/jeonse-calc/">전세 vs 월세 계산기</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+    </div>
+
+    <div class="notes">
+      <h2>다자녀 배점 100점의 구조</h2>
+      <ul class="plain">
+        <li><b>가족 구성 60점</b> — 미성년 자녀 수 40점, 영유아 자녀 수 15점, 세대구성 5점.</li>
+        <li><b>시간 40점</b> — 무주택기간 20점, 해당 시·도 거주기간 15점, 청약통장 가입기간 5점.</li>
+        <li><b>자녀 수가 가장 큰 항목</b>이지만, 2명에서 4명으로 늘어야 15점이 오르는 반면 무주택기간 한 항목으로 20점이 움직입니다.</li>
+        <li><b>동점 처리</b> — 미성년 자녀 수가 많은 사람, 그것도 같으면 신청자 나이가 많은 사람이 우선합니다.</li>
+      </ul>
+      <p class="fine">「다자녀가구 및 노부모부양 주택 특별공급 운용지침」 별표 1 배점기준표(국토교통부 고시 제2026-360호) 기준입니다. 지역우선공급은 배점과 별개로 먼저 적용되며, 단지별 물량과 커트라인은 공고문에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+        <span class="related-title">전세 vs 월세 계산기</span>
+        <span class="related-desc">전세대출 이자·보증료·기회비용과 HUG 보증보험 한도까지 넣어 두 선택지를 같은 기준으로 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 계산기</span>
+        <span class="related-desc">2026년 4대보험 요율과 소득세를 빼고 월 실수령액을 계산합니다. 청약 소득 기준을 가늠할 때도 씁니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">앱인토스 미니앱 — 이용권·구독료와 물건값이 본전을 넘었는지 회당 단가로 계산합니다. 토스 앱에서 ‘본전 계산기’로 찾거나 이 링크로 바로 열 수 있습니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">돈이 되는 계산과 자동화 기록을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>근거와 기준일</h2>
+    <ul>
+      <li>국가법령정보센터 — 「주택공급에 관한 규칙」(국토교통부령 제1635호, 2026. 11. 24. 시행) 제2조·제35조의3·제40조·제41조·제43조·제46조·별표 1: <a href="https://www.law.go.kr/법령/주택공급에관한규칙" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>청약홈 — 청약가점 계산 및 가점제 안내: <a href="https://www.applyhome.co.kr/ap/apg/selectAddpntCalculatorView.do" rel="noopener nofollow" target="_blank">applyhome.co.kr</a></li>
+      <li>청약홈 — 특별공급 유형별 자격·소득 기준: <a href="https://www.applyhome.co.kr/ar/ara/selectSubscrptIntroSpetialView.do" rel="noopener nofollow" target="_blank">applyhome.co.kr</a></li>
+      <li>국토교통부 — 민영주택 신생아 특별공급 신설 등 「주택공급에 관한 규칙」 개정(2026. 6. 15. 시행) 보도자료: <a href="https://www.molit.go.kr/" rel="noopener nofollow" target="_blank">molit.go.kr</a></li>
+      <li>LH청약플러스 — 공공분양 소득·자산 기준(2026년 적용): <a href="https://lh.or.kr/menu.es?mid=a10402010100" rel="noopener nofollow" target="_blank">lh.or.kr</a></li>
+      <li>국토교통부 고시 — 「다자녀가구 및 노부모부양 주택 특별공급 운용지침」 별표 1 배점기준표: <a href="https://www.law.go.kr/" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+    </ul>
+    <p class="fine">규칙과 소득 기준은 수시로 바뀝니다. 이 페이지의 값은 2026년 12월에 확인한 공개 자료를 바탕으로 하며, 계산 결과는 참고용입니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a></span>
+    <span class="foot-note">계산 결과는 참고용이며, 청약 자격 판단의 책임은 본인에게 있습니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js?v=20261209"></script>
+<script src="assets/app.js?v=20261209"></script>
+</body>
+</html>
