@@ -191,6 +191,9 @@ p { margin: 0; }
   padding: 5px 11px;
 }
 .hero-facts b { color: var(--ink); font-weight: 700; }
+.app-link { margin: 10px 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
+.app-link a { color: var(--brand); text-decoration: none; border-bottom: 1px solid currentColor; }
+.app-link b { color: var(--ink); font-weight: 700; }
 
 /* ------------------------------------------------------------------ 탭 */
 

@@ -29,6 +29,7 @@ permalink: /links/
 
 - [전세 vs 월세 · HUG 보증보험 계산기](/tools/jeonse-calc/) — 전세대출 이자·보증료·기회비용까지 넣어 월세와 같은 기준으로 비교
 - [연봉 실수령액 · 4대보험 계산기](/tools/salary-calc/) — 2026년 요율로 4대보험·소득세를 빼고 월 실수령액과 연봉 인상 효과 계산
+- [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가와 남은 횟수로 계산
 
 ## 연락
 
