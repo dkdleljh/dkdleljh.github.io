@@ -1,14 +1,41 @@
 # Zenith 프로젝트 포트폴리오
 
-GitHub Pages와 Jekyll로 공개 프로젝트의 설명·최초 개발일·기술·소스 갱신일·릴리즈 버전을 소개합니다.
+GitHub Pages와 Jekyll로 생활 계산기 도구 허브와 공개 프로젝트의 설명·최초 개발일·기술·소스 갱신일·릴리즈 버전을 소개합니다.
 
-- 홈페이지: https://dkdleljh.github.io/
+- 홈페이지(도구 허브): https://dkdleljh.github.io/
+- 도구 목록: https://dkdleljh.github.io/tools/
 - 프로그램 목록: https://dkdleljh.github.io/projects/
+- 개인정보처리방침: https://dkdleljh.github.io/privacy/ · 이용약관: https://dkdleljh.github.io/terms/
 - 원본 데이터: GitHub 공개 저장소 description 및 최신 정식 Release
 - 공통 카탈로그: `_data/projects.json`
 - 최초 개발일 근거: `_data/project_history.json`의 최초 커밋 SHA와 작성일
 - 프로젝트 상세 목록은 `/projects/` 한곳에서 관리하며 홈과 Links는 이 페이지로 안내합니다.
 - 날짜 표시: 한국 시간(Asia/Seoul)
+
+## 도구(계산기) 추가 방법
+
+도구 페이지는 `tools/{id}/index.html`에 두고, 홈·`/tools/` 목록 카드는 `_data/tools.yml`을 읽어 자동으로 그려집니다.
+새 계산기를 배포할 때는 아래 항목을 목록 끝에 추가하고 `order`를 마지막 번호 +1로 두면 홈 카드·도구 목록·관련 도구 목록에 반영됩니다.
+
+```yaml
+- order: 4
+  id: loan-switch-calc          # tools/{id}/ 폴더명과 같아야 합니다
+  name: "대출 갈아타기 중도상환수수료 계산기"
+  short_name: "대출 갈아타기"
+  url: "/tools/loan-switch-calc/"
+  summary: "한 줄 설명(50~90자)"
+  badges: ["중도상환수수료", "금리 차", "손익분기"]
+  icon: "🏦"
+  updated: "2026-12-11"
+  status: live                    # live | beta | draft
+```
+
+추가로 지켜야 하는 규칙은 `tests/test_tools.py`와 `tests/test_site.py`가 검사합니다.
+
+- 도구 페이지 `<head>`에 AdSense 로더(`ca-pub-9544791777233942`), `WebApplication`·`FAQPage` JSON-LD, `og:image`(공통 카드 `assets/img/og-card.png`)가 있고 `noindex` 로봇 메타는 없는지 확인
+- 푸터에 `개인정보처리방침`(`/privacy/`)·`이용약관`(`/terms/`) 링크 유지 — AdSense 심사 요건
+- `links.md`의 `## 도구` 섹션에도 한 줄 추가(기존 자동화 호환)
+
 
 ## 갱신
 
