@@ -46,6 +46,7 @@ permalink: /links/
 - 블로그(보험·연금): <https://insurebyzenith.tistory.com>
 - 블로그(건강): <https://healthbyzenith.tistory.com>
 - 블로그(여행): <https://tripbyzenith.tistory.com>
+- 블로그(소설): <https://storybyzenith.tistory.com>
 - Google Play: <https://play.google.com/store/apps/developer?id=Dev.Zenith>
 
 ## 약관

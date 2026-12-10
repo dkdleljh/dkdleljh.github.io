@@ -2,7 +2,7 @@
 layout: page
 title: 소개
 permalink: /about/
-description: Zenith는 생활 계산기와 자동화를 만드는 1인 개발·운영자입니다. 전세·연봉·청약 계산기와 티스토리 블로그 4종, Google Play 앱, 토스 본전 계산기를 운영합니다.
+description: Zenith는 생활 계산기와 자동화를 만드는 1인 개발·운영자입니다. 전세·연봉·청약 계산기와 티스토리 블로그 5종, Google Play 앱, 토스 본전 계산기를 운영합니다.
 image: /assets/img/og-card.png
 ---
 
@@ -43,6 +43,7 @@ image: /assets/img/og-card.png
 - [insurebyzenith](https://insurebyzenith.tistory.com/) — 보험 점검, 연금·IRP, 절세
 - [healthbyzenith](https://healthbyzenith.tistory.com/) — 건강검진, 실비·의료비, 영양제
 - [tripbyzenith](https://tripbyzenith.tistory.com/) — 항공·호텔, 마일리지, 환전·로밍
+- [storybyzenith](https://storybyzenith.tistory.com/) — 별빛 소설 공방. 타임루프 미스터리 〈루프의 관찰자〉(완결), 현대 판타지 〈내 계좌에 내일의 입금 알림이 온다〉 연재
 
 ### 앱과 미니앱
 

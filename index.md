@@ -37,7 +37,7 @@ image: /assets/img/og-card.png
 
 ### 전문 블로그
 
-생활 금융·보험·건강·여행 주제를 각각의 블로그에서 더 깊게 다룹니다.
+생활 금융·보험·건강·여행 주제와 소설 연재를 각각의 블로그에서 더 깊게 다룹니다.
 
 <div class="channel-grid">
 <a class="channel-card" href="https://byzenith.tistory.com/">
@@ -59,6 +59,11 @@ image: /assets/img/og-card.png
 <span class="channel-title">tripbyzenith</span>
 <span class="channel-kind">티스토리 · 여행</span>
 <span class="channel-desc">항공·호텔, 마일리지, 환전·로밍 비용</span>
+</a>
+<a class="channel-card" href="https://storybyzenith.tistory.com/">
+<span class="channel-title">storybyzenith</span>
+<span class="channel-kind">티스토리 · 소설</span>
+<span class="channel-desc">별빛 소설 공방 — 타임루프 미스터리·현대 판타지 연재</span>
 </a>
 </div>
 
