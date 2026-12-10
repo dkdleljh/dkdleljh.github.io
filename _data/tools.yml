@@ -10,6 +10,7 @@
 #   name      : 카드·목록에 표시할 정식 이름.
 #   short_name: 좁은 화면·관련 도구 목록에 쓰는 짧은 이름.
 #   url       : 사이트 안 절대 경로(`/tools/{id}/`).
+#   toss_url  : (선택) 앱인토스(토스) 미니앱으로도 출시한 경우 그 공개 URL.
 #   summary   : 한 줄 설명(50~90자 권장).
 #   badges    : 주요 기능 배지 3~4개.
 #   icon      : 카드 상단 이모지 1개.
@@ -35,8 +36,10 @@
   name: "연봉 실수령액 · 4대보험 계산기"
   short_name: "연봉 실수령액"
   url: "/tools/salary-calc/"
+  toss_url: "https://tossminiapp.com/d/salary-net-pay"
   summary: "2026년 요율로 4대보험과 소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다."
   badges:
+    - "토스 미니앱 출시"
     - "2026년 요율"
     - "4대보험"
     - "식대 20만원 비과세"

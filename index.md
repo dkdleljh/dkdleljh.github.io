@@ -70,6 +70,11 @@ image: /assets/img/og-card.png
 ### 앱과 미니앱
 
 <div class="channel-grid">
+<a class="channel-card" href="https://tossminiapp.com/d/salary-net-pay">
+<span class="channel-title">연봉 실수령액</span>
+<span class="channel-kind">앱인토스 미니앱</span>
+<span class="channel-desc">토스 앱에서 설치 없이 4대보험·세금 빼고 월 실수령액 계산</span>
+</a>
 <a class="channel-card" href="https://tossminiapp.com/d/bonjeon-calculator">
 <span class="channel-title">본전 계산기</span>
 <span class="channel-kind">앱인토스 미니앱</span>

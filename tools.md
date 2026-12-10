@@ -29,11 +29,13 @@ image: /assets/img/og-card.png
 
 - 주요 기능: {% for badge in tool.badges %}{{ badge }}{% unless forloop.last %} · {% endunless %}{% endfor %}
 - 기준일: {{ tool.updated }}
-- 바로 가기: [{{ tool.url }}]({{ tool.url | relative_url }})
+- 바로 가기: [{{ tool.url }}]({{ tool.url | relative_url }}){% if tool.toss_url %}
+- 토스 미니앱: [연봉 실수령액]({{ tool.toss_url }}) — 앱인토스에서 설치 없이 열기{% endif %}
 
 {% endfor %}
 ## 함께 보면 좋은 곳
 
+- [연봉 실수령액 (토스 미니앱)](https://tossminiapp.com/d/salary-net-pay) — 앱인토스 미니앱. 토스 앱에서 설치 없이 4대보험·세금을 빼고 월 실수령액을 계산합니다.
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스 미니앱. 이용권·구독료가 본전을 넘었는지 회당 단가로 계산합니다.
 - [프로젝트]({{ "/projects/" | relative_url }}) — 공개 저장소 {{ site.data.projects | size }}개의 기능·버전·사용설명서
 - [byzenith 블로그](https://byzenith.tistory.com/) — 계산기 뒤에 있는 요율과 규정을 글로 정리합니다.
