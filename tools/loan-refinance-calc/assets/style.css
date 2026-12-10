@@ -1138,7 +1138,8 @@ table.breakdown tr.is-total td {
 .bar-row.wide .bar-label { color: var(--text); font-weight: 700; }
 .bar-row.wide .bar-val {
   text-align: right;
-  color: var(--muted);
+  color: var(--ink);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .bar-good { background: var(--good); }
