@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /robots.txt
+sitemap: false
+---
+User-agent: *
+Allow: /
+
+# 개인용 비공개 화면 — 검색 노출 차단
+Disallow: /wedding/
+
+Sitemap: https://dkdleljh.github.io/sitemap.xml

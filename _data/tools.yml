@@ -1,0 +1,59 @@
+# Zenith 도구 허브 카탈로그
+#
+# 홈(`index.md`)과 도구 목록(`tools.md`)의 카드가 이 파일을 그대로 읽어 렌더링됩니다.
+# 새 계산기를 배포할 때는 아래 항목 형식 그대로 목록 끝에 추가하고 `order`만 마지막 번호 +1로 올리면
+# 홈 카드·도구 목록·푸터 연결이 자동으로 반영됩니다. (페이지 자체는 `tools/{id}/index.html`에 둡니다.)
+#
+# 필드
+#   order     : 노출 순서(정수). "1호" 같은 표기에 그대로 쓰입니다.
+#   id        : 디렉터리 이름이자 고유 키. `tools/{id}/` 경로와 같아야 합니다.
+#   name      : 카드·목록에 표시할 정식 이름.
+#   short_name: 좁은 화면·관련 도구 목록에 쓰는 짧은 이름.
+#   url       : 사이트 안 절대 경로(`/tools/{id}/`).
+#   summary   : 한 줄 설명(50~90자 권장).
+#   badges    : 주요 기능 배지 3~4개.
+#   icon      : 카드 상단 이모지 1개.
+#   updated   : 콘텐츠 기준일(YYYY-MM-DD).
+#   status    : live(운영 중) | beta(시험) | draft(비공개)
+
+- order: 1
+  id: jeonse-calc
+  name: "전세 vs 월세 · HUG 보증보험 계산기"
+  short_name: "전세 vs 월세"
+  url: "/tools/jeonse-calc/"
+  summary: "전세대출 이자·보증료·기회비용까지 넣어 전세와 월세를 같은 기준의 연간 비용으로 비교합니다."
+  badges:
+    - "전세대출 이자"
+    - "HUG 보증료·한도"
+    - "월세 세액공제"
+  icon: "🏠"
+  updated: "2026-12-07"
+  status: live
+
+- order: 2
+  id: salary-calc
+  name: "연봉 실수령액 · 4대보험 계산기"
+  short_name: "연봉 실수령액"
+  url: "/tools/salary-calc/"
+  summary: "2026년 요율로 4대보험과 소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다."
+  badges:
+    - "2026년 요율"
+    - "4대보험"
+    - "식대 20만원 비과세"
+  icon: "💰"
+  updated: "2026-12-08"
+  status: live
+
+- order: 3
+  id: cheongyak-calc
+  name: "청약 가점 · 특별공급 자가진단기"
+  short_name: "청약 가점"
+  url: "/tools/cheongyak-calc/"
+  summary: "무주택기간·부양가족·통장 가입기간으로 84점 만점 가점을 내고 특별공급 5종 자격을 진단합니다."
+  badges:
+    - "84점 만점 가점"
+    - "특별공급 5종"
+    - "2026년 개정 반영"
+  icon: "📋"
+  updated: "2026-12-09"
+  status: live

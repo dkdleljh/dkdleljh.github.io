@@ -1,10 +1,9 @@
 title: Zenith
-email: ""
+email: "dev.zenith.official@gmail.com"
 description: >-
-  개인 브랜딩 블로그 — 생각, 기록, 그리고 자동화.
+  생활 계산기와 기록, 그리고 자동화 — Zenith의 작업실.
 baseurl: ""
 url: "https://dkdleljh.github.io"
-# github_username: dkdleljh
 
 theme: minima
 
@@ -29,9 +28,17 @@ github_username: dkdleljh
 show_excerpts: true
 
 header_pages:
-  - links.md
+  - tools.md
   - projects.md
+  - links.md
   - about.md
+
+# 공유 카드 이미지 기본값(jekyll-seo-tag의 og:image)
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-card.png
 
 exclude:
   - tests

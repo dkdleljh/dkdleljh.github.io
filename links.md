@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Links
+title: 링크
 permalink: /links/
 ---
 
@@ -27,6 +27,8 @@ permalink: /links/
 
 ## 도구
 
+[도구 전체 보기 →](/tools/)
+
 - [전세 vs 월세 · HUG 보증보험 계산기](/tools/jeonse-calc/) — 전세대출 이자·보증료·기회비용까지 넣어 월세와 같은 기준으로 비교
 - [연봉 실수령액 · 4대보험 계산기](/tools/salary-calc/) — 2026년 요율로 4대보험·소득세를 빼고 월 실수령액과 연봉 인상 효과 계산
 - [청약 가점 · 특별공급 자가진단기](/tools/cheongyak-calc/) — 무주택기간·부양가족·통장 가입기간으로 84점 만점 가점을 내고, 신혼부부·생애최초·신생아·다자녀·노부모부양 특별공급 자격과 다자녀 배점 100점을 진단
@@ -34,4 +36,19 @@ permalink: /links/
 
 ## 연락
 
-- 공개 가능한 이메일/링크드인/기타 채널은 준비되는 대로 추가합니다.
+- 공식 문의: **dev.zenith.official@gmail.com**
+- GitHub: <https://github.com/dkdleljh>
+- Instagram: <https://instagram.com/by.zenith>
+
+## 운영 채널
+
+- 블로그(종합): <https://byzenith.tistory.com>
+- 블로그(보험·연금): <https://insurebyzenith.tistory.com>
+- 블로그(건강): <https://healthbyzenith.tistory.com>
+- 블로그(여행): <https://tripbyzenith.tistory.com>
+- Google Play: <https://play.google.com/store/apps/developer?id=Dev.Zenith>
+
+## 약관
+
+- [개인정보처리방침](/privacy/)
+- [이용약관](/terms/)
