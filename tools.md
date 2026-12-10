@@ -2,7 +2,7 @@
 layout: page
 title: 도구
 permalink: /tools/
-description: Zenith가 만든 무료 생활 계산기 모음. 전세 vs 월세·HUG 보증보험, 연봉 실수령액·4대보험, 청약 가점·특별공급 자가진단을 회원가입 없이 브라우저에서 바로 계산합니다.
+description: Zenith가 만든 무료 생활 계산기 모음. 전세 vs 월세·HUG 보증보험, 연봉 실수령액·4대보험, 청약 가점·특별공급 자가진단, 대출 갈아타기·중도상환수수료 손익분기를 회원가입 없이 브라우저에서 바로 계산합니다.
 image: /assets/img/og-card.png
 ---
 

@@ -57,3 +57,17 @@
   icon: "📋"
   updated: "2026-12-09"
   status: live
+
+- order: 4
+  id: loan-refinance-calc
+  name: "대출 갈아타기 · 중도상환수수료 손익분기 계산기"
+  short_name: "대출 갈아타기"
+  url: "/tools/loan-refinance-calc/"
+  summary: "중도상환수수료를 잔존일수로 일할 계산해 갈아타기 손익분기 개월 수와 만기 순이익을 비교합니다."
+  badges:
+    - "중도상환수수료 일할"
+    - "손익분기 개월"
+    - "금리 인하폭별 비교"
+  icon: "🔄"
+  updated: "2026-12-10"
+  status: live
