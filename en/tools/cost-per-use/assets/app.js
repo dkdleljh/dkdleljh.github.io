@@ -466,6 +466,7 @@
       renderAll();
       save();
       setText('save-state', preset.note + ' Presets load US prices in USD.');
+      setText('solo-note', preset.label + ' example loaded — change any field to adjust it.');
     });
   });
 
@@ -479,6 +480,7 @@
       renderAll();
       save();
       setText('save-state', 'Back to the gym example. Your edits were replaced.');
+      setText('solo-note', 'Gym example loaded — change any field to adjust it.');
     });
   }
 
@@ -563,4 +565,7 @@
   setText('save-state', restored
     ? 'Restored from this browser. Edits are saved locally.'
     : 'Example values loaded. Your edits are saved in this browser.');
+  setText('solo-note', restored
+    ? 'Restored from this browser — change any field to adjust it.'
+    : 'Gym example loaded — change any field and the result updates as you type.');
 })();
