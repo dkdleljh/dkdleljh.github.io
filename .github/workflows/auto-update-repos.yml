@@ -47,6 +47,23 @@ jobs:
           source: ./
           destination: ./_site
       - uses: actions/upload-pages-artifact@v4
+      - name: Wait for the Pages artifact to register
+        # deploy-pages reads the artifact list immediately after upload; when the
+        # artifacts API is slow the fresh artifact is not listed yet and the
+        # deploy fails with "Found 0 artifact(s)". Poll until it is visible.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 18); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+              -q '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${count:-0}" -ge 1 ]; then
+              echo "github-pages artifact visible after $((i * 10))s"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "github-pages artifact did not appear within 3 minutes"; exit 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
