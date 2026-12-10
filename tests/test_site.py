@@ -80,6 +80,15 @@ class PolicyPageTests(unittest.TestCase):
                 self.assertIn(target, footer)
         self.assertIn(OFFICIAL_EMAIL, footer)
 
+    def test_custom_stylesheet_is_linked(self):
+        """style.scss는 main.css 뒤에 링크되어야 홈 카드·푸터 스타일이 적용된다."""
+        head = read('_includes/head.html')
+        self.assertIn('/assets/css/style.css', head)
+        self.assertLess(head.index('/assets/main.css'), head.index('/assets/css/style.css'))
+        styles = read('assets/css/style.scss')
+        self.assertIn('.tool-grid', styles)
+        self.assertIn('.footer-legal', styles)
+
     def test_config_exposes_official_email_and_menu(self):
         config = read('_config.yml')
         self.assertIn('email: "%s"' % OFFICIAL_EMAIL, config)
