@@ -49,6 +49,7 @@ image: /assets/img/og-card.png
 
 - [Dev.Zenith Google Play 앱](https://play.google.com/store/apps/developer?id=Dev.Zenith) — DevZenith Simple Shooter, Rabbit Skater, 시니어 키오스크 트레이너, Photo Memories Widget
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료가 본전을 넘었는지 계산
+- [연봉 실수령액](https://tossminiapp.com/d/salary-net-pay) — 앱인토스(토스) 미니앱. 4대보험·세금을 빼고 월 실수령액 계산
 
 ## 지금 집중하는 것
 
