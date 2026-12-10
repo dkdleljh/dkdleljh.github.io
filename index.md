@@ -15,6 +15,7 @@ image: /assets/img/og-card.png
 <a class="hero-btn" href="{{ "/tools/" | relative_url }}">도구 전체 보기 →</a>
 <a class="hero-btn ghost" href="{{ "/projects/" | relative_url }}">프로젝트</a>
 <a class="hero-btn ghost" href="{{ "/about/" | relative_url }}">운영자 소개</a>
+<a class="hero-btn ghost" href="{{ "/en/" | relative_url }}" hreflang="en" lang="en">English</a>
 </div>
 
 ## 지금 쓸 수 있는 계산기
@@ -32,6 +33,8 @@ image: /assets/img/og-card.png
 </div>
 
 <p class="grid-note">새 계산기가 배포되면 이 목록에 자동으로 반영됩니다. 도구 전체 설명은 <a href="{{ "/tools/" | relative_url }}">도구 목록</a>에서 볼 수 있습니다.</p>
+
+<p class="grid-note">영문권 방문자를 위한 <a href="{{ "/en/" | relative_url }}" hreflang="en" lang="en"><b>English tools</b></a> 허브도 운영합니다. 첫 영문 도구는 회당 단가·본전 시점을 계산하는 <a href="{{ "/en/tools/cost-per-use/" | relative_url }}" hreflang="en" lang="en">Cost-Per-Use Calculator</a>입니다.</p>
 
 ## 연관 채널
 

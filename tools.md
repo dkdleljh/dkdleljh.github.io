@@ -37,6 +37,7 @@ image: /assets/img/og-card.png
 
 - [연봉 실수령액 (토스 미니앱)](https://tossminiapp.com/d/salary-net-pay) — 앱인토스 미니앱. 토스 앱에서 설치 없이 4대보험·세금을 빼고 월 실수령액을 계산합니다.
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스 미니앱. 이용권·구독료가 본전을 넘었는지 회당 단가로 계산합니다.
+- [English tools](/en/) — 영문권 방문자용 허브. 회당 단가·본전 시점을 계산하는 Cost-Per-Use Calculator부터 시작합니다.
 - [프로젝트]({{ "/projects/" | relative_url }}) — 공개 저장소 {{ site.data.projects | size }}개의 기능·버전·사용설명서
 - [byzenith 블로그](https://byzenith.tistory.com/) — 계산기 뒤에 있는 요율과 규정을 글로 정리합니다.
 - [개인정보처리방침]({{ "/privacy/" | relative_url }}) · [이용약관]({{ "/terms/" | relative_url }})

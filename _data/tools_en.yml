@@ -1,0 +1,64 @@
+# Zenith English tool catalog (/en/)
+#
+# The English hub (en/index.html) reads this file to draw its cards.
+# The Korean catalog lives in _data/tools.yml and is unchanged; this one is
+# separate so the Korean home, tools page and their tests keep their exact shape.
+#
+# Fields
+#   order     : position on the hub, also the "No. N" label.
+#   id        : directory name under en/tools/ (`en/tools/{id}/`).
+#   name      : full name shown on the card.
+#   short_name: narrow-screen name.
+#   url       : absolute path inside the site. Leave empty ("") for planned tools.
+#   summary   : one line, 60-110 characters.
+#   badges    : 3-4 capabilities.
+#   icon      : one emoji.
+#   updated   : content date (YYYY-MM-DD).
+#   status    : live | next | planned
+#   note      : short line for tools that are not live yet.
+
+- order: 1
+  id: cost-per-use
+  name: "Cost-Per-Use Calculator"
+  short_name: "Cost per use"
+  url: "/en/tools/cost-per-use/"
+  summary: "What each gym visit, streamed episode or brewed cup really costs — and how many uses it takes to beat paying as you go."
+  badges:
+    - "Cost per use"
+    - "Break-even uses"
+    - "USD · EUR · GBP · KRW"
+    - "Saved in your browser"
+  icon: "🧾"
+  updated: "2026-12-11"
+  status: live
+  note: ""
+
+- order: 2
+  id: loan-refinance-breakeven
+  name: "Loan Refinance Break-Even Calculator"
+  short_name: "Refinance break-even"
+  url: ""
+  summary: "How many months of a lower rate it takes to recover closing costs and prepayment penalties, and the net gain by the end of the term."
+  badges:
+    - "Closing costs"
+    - "Prepayment penalty"
+    - "Break-even months"
+  icon: "🏦"
+  updated: "2026-12-11"
+  status: next
+  note: "Next in the queue — English version of the Korean refinance calculator."
+
+- order: 3
+  id: salary-take-home
+  name: "Salary Take-Home Calculator"
+  short_name: "Take-home pay"
+  url: ""
+  summary: "Turn a gross salary into take-home pay with US federal income tax, FICA and state tax, then compare a raise or a move to another state."
+  badges:
+    - "Federal + FICA"
+    - "State tax"
+    - "Raise comparison"
+  icon: "💵"
+  updated: "2026-12-11"
+  status: planned
+  note: "Planned. Needs current federal brackets and per-state rules before it can ship."

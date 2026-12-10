@@ -1,0 +1,568 @@
+---
+layout: null
+title: Cost-Per-Use Calculator
+permalink: /en/tools/cost-per-use/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Cost-Per-Use Calculator — What Each Use Really Costs (Break-Even Uses)</title>
+<meta name="description" content="Work out the true cost per use of a gym membership, subscription, appliance or anything else you buy — and how many uses it takes to break even against paying per use. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/tools/cost-per-use/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cost-Per-Use Calculator — Cost per Use and Break-Even Uses">
+<meta property="og:description" content="Turn any price into a cost per use, and see how many uses it takes to beat paying as you go. USD, EUR, GBP and KRW, saved in your browser only.">
+<meta property="og:url" content="https://dkdleljh.github.io/en/tools/cost-per-use/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith Tools — cost-per-use and break-even calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cost-Per-Use Calculator — What Each Use Really Costs">
+<meta name="twitter:description" content="Cost per use and break-even uses for a gym, a streaming bundle, an appliance or anything you buy.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<link rel="alternate" hreflang="ko" href="https://tossminiapp.com/d/bonjeon-calculator">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cost-Per-Use Calculator",
+  "url": "https://dkdleljh.github.io/en/tools/cost-per-use/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "Calculates the cost per use of a purchase, subscription or membership and the number of uses needed to break even against paying per use.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" },
+    { "@type": "ListItem", "position": 3, "name": "Cost-Per-Use Calculator", "item": "https://dkdleljh.github.io/en/tools/cost-per-use/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is cost per use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cost per use is everything you spend on something divided by the number of times you use it. A $499 espresso machine plus $18 a month of beans, kept for five years, costs $1,429 in total. At 60 cups a month that is 3,600 cups, so each cup costs about $0.40 — against roughly $5 at a café."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate cost per use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take the price you paid, subtract what you could resell it for at the end, add any running costs such as beans, filters, add-ons or fees, then divide by the total number of uses: (price − resale value + running costs) ÷ total uses. This calculator does exactly that and shows every line, so you can check the arithmetic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a good cost per use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no universal number, because it depends on what the alternative costs you. The useful test is to compare it with paying per use: $0.40 a cup beats a $5 café latte, but a $45 monthly gym membership used twice a month is $22.50 a visit, which is worse than an $18 drop-in class. Enter the pay-per-use price in the calculator and it will tell you which side you are on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many uses do I need to break even?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the total cost by what a single use would cost you otherwise. A $45-a-month membership over a year is $540; against $18 drop-in visits that is 30 visits. At 12 visits a month you get there in about two and a half months, and every visit after that is money you did not spend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I subtract resale value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract it only if you would really sell the item. A machine that sells used for $150 after five years lowers the net cost by $150. If you know you will keep it in a cupboard, leave resale at zero — a hopeful resale price flatters the answer without changing what you actually spend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do subscriptions work the same way?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. For a subscription, the price is the monthly fee and there is no resale value, so the total is fee × months plus any add-ons. The cost per use then falls as you watch, stream or visit more: a $24.99 bundle watched 20 episodes a month works out at about $1.25 an episode over a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should running costs like coffee beans be included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include them, because they often cost more than the machine. In the espresso example the beans add $1,080 over five years while the machine, net of resale, costs $349 — three quarters of the total is consumables. Leaving them out would show roughly $0.10 a cup instead of $0.40."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two options?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Put each option's fixed monthly cost and cost per use side by side in the second tab. The calculator shows which is cheaper at your current usage and the exact number of uses where they cross: a $45 membership against $18 drop-ins are equal at 2.5 visits a month, so the membership wins above that and loses below it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is what I type saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your numbers stay in this browser. They are stored in localStorage so the page remembers them next time, and nothing is sent to a server. Clearing this site's data in your browser deletes them, and the Reset button puts the example values back."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/" title="Zenith Tools — English home">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">Cost per use · break-even · no sign-up, nothing leaves your browser</span>
+    <a class="lang-switch" href="https://dkdleljh.github.io/" hreflang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Cost per use · Break-even</p>
+    <h1>What does each use actually cost you?</h1>
+    <p class="lede">A $499 espresso machine sounds expensive until you divide it by 3,600 cups. A $45 gym membership sounds cheap until you count the visits. Enter what you paid, how long you will keep it and how often you will use it — this page shows the price of a single use and how many uses it takes to beat paying as you go.</p>
+    <ul class="hero-facts">
+      <li>USD by default · also <b>€</b>, <b>£</b> and <b>₩</b></li>
+      <li>Break-even uses and break-even month</li>
+      <li>Saved in this browser, never uploaded</li>
+    </ul>
+    <p class="app-link">Reading in Korean? The same idea runs as a Toss mini-app: <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener"><b>본전 계산기</b></a>. All Korean calculators are on the <a href="https://dkdleljh.github.io/tools/">Korean tools page</a>.</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <label class="inline-field" for="currency">Currency
+        <select id="currency">
+          <option value="USD" selected>USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="KRW">KRW ₩</option>
+        </select>
+      </label>
+      <span class="toolbar-note" id="currency-note">Amounts are not converted when you change currency — type them in the currency you pick.</span>
+    </div>
+    <div class="presets" role="group" aria-label="Example presets">
+      <span class="presets-label">Try an example</span>
+      <button type="button" class="chip" data-preset="gym">Gym membership</button>
+      <button type="button" class="chip" data-preset="streaming">Streaming bundle</button>
+      <button type="button" class="chip" data-preset="coffee">Coffee machine</button>
+      <button type="button" class="chip" data-preset="headphones">Noise-canceling headphones</button>
+    </div>
+    <p class="save-state" id="save-state" aria-live="polite">Example values loaded. Your edits are saved in this browser.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Calculator view">
+    <button class="tab" role="tab" id="tab-solo" aria-controls="panel-solo" aria-selected="true">Cost per use</button>
+    <button class="tab" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare two options</button>
+  </div>
+
+  <!-- ================================================== 1. Cost per use -->
+  <section class="panel" id="panel-solo" role="tabpanel" aria-labelledby="tab-solo">
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>What you are buying</legend>
+
+        <div class="field">
+          <label for="solo-mode">Type</label>
+          <select id="solo-mode">
+            <option value="subscription" selected>Recurring subscription or membership</option>
+            <option value="purchase">One-time purchase</option>
+          </select>
+          <p class="hint">A gym, a streaming plan or a club is a subscription. A machine, headphones or a bike is a purchase.</p>
+        </div>
+
+        <div class="field">
+          <label for="solo-label">Name <span class="unit">used in the summary</span></label>
+          <input id="solo-label" type="text" autocomplete="off" value="Gym membership" maxlength="60">
+        </div>
+
+        <div class="field mode-purchase" id="solo-price-field">
+          <label for="solo-price">Price paid <span class="unit">total</span></label>
+          <input id="solo-price" type="number" inputmode="decimal" min="0" step="1" value="0">
+          <p class="hint">Include tax, shipping and setup. Add anything you will keep paying for below.</p>
+        </div>
+
+        <div class="field mode-purchase" id="solo-resale-field">
+          <label for="solo-resale">Expected resale value <span class="unit">at the end</span></label>
+          <input id="solo-resale" type="number" inputmode="decimal" min="0" step="1" value="0">
+          <p class="hint">What you could realistically sell it for. Leave 0 if you will never sell it.</p>
+        </div>
+
+        <div class="field mode-subscription" id="solo-fee-field">
+          <label for="solo-fee">Monthly fee</label>
+          <input id="solo-fee" type="number" inputmode="decimal" min="0" step="0.01" value="45">
+          <p class="hint">The amount that leaves your account each month, including tax.</p>
+        </div>
+
+        <div class="field">
+          <label for="solo-extra">Extra cost per month <span class="unit">running costs</span></label>
+          <input id="solo-extra" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+          <p class="hint">Beans, pods, filters, accessories, add-ons or admin fees. This is the line most estimates forget.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>How you will use it</legend>
+
+        <div class="field">
+          <label for="solo-uses">Uses per month</label>
+          <input id="solo-uses" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+          <p class="hint" id="uses-hint">About 2.8 uses a week. Use an honest average, not a good month.</p>
+        </div>
+
+        <div class="field">
+          <label for="solo-unit">Count it in</label>
+          <select id="solo-unit">
+            <option value="use">uses</option>
+            <option value="visit" selected>visits</option>
+            <option value="cup">cups</option>
+            <option value="hour">hours</option>
+            <option value="ride">rides</option>
+            <option value="episode">episodes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="solo-months">How long you will keep it <span class="unit">months</span></label>
+          <input id="solo-months" type="number" inputmode="numeric" min="1" max="600" step="1" value="12">
+          <p class="hint">12 for a year, 24 for two years, 60 for five. The longer you keep it, the lower the cost per use.</p>
+        </div>
+
+        <div class="field">
+          <label for="solo-alt">What one use would cost otherwise <span class="unit">optional</span></label>
+          <input id="solo-alt" type="number" inputmode="decimal" min="0" step="0.01" value="18">
+          <p class="hint">A pay-as-you-go price, a drop-in fee or what you would otherwise spend — a $5 latte, an $18 class. Leave 0 to skip the break-even line.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="solo-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="solo-reset">Reset to example</button>
+    </div>
+    <p class="example-note" id="solo-note">Showing the gym example. Change any field and the result updates as you type.</p>
+
+    <div class="results" id="solo-results" aria-live="polite">
+      <div class="verdict" id="solo-verdict">
+        <strong id="solo-verdict-main">Filling in the example…</strong>
+        <span id="solo-verdict-sub"></span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>Cost per use</span><strong id="solo-cpu">–</strong><small id="solo-cpu-note">total cost ÷ total uses</small></div>
+        <div class="stat"><span>Total cost</span><strong id="solo-total">–</strong><small id="solo-total-note">over the whole period</small></div>
+        <div class="stat"><span>Cost per month</span><strong id="solo-permonth">–</strong><small>what it really costs you monthly</small></div>
+        <div class="stat"><span>Total uses</span><strong id="solo-uses-total">–</strong><small id="solo-uses-note">at your stated rate</small></div>
+      </div>
+
+      <div class="callout" id="solo-breakeven">
+        <h3>Break-even</h3>
+        <p id="solo-breakeven-text">–</p>
+        <p class="callout-sub" id="solo-breakeven-note"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>Where the money goes <span class="caption-unit" id="solo-breakdown-unit">(USD)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody id="solo-breakdown-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>If you use it less — or more</caption>
+          <thead>
+            <tr><th scope="col">Usage</th><th scope="col">Total uses</th><th scope="col">Cost per use</th></tr>
+          </thead>
+          <tbody id="solo-sensitivity-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>What the number includes — and what it leaves out</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li>Price paid, minus a realistic resale value</li>
+            <li>Running costs: consumables, accessories, add-ons</li>
+            <li>Subscription fees across the whole period</li>
+            <li>Your own usage estimate, spread evenly</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Left out</h3>
+          <ul>
+            <li>The interest your money could have earned elsewhere</li>
+            <li>The value of your time to use or maintain it</li>
+            <li>Repairs, warranties and price rises over the years</li>
+            <li>How usage really varies month to month</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">The point of the number is not precision to the cent. It is to make two very different prices comparable: a big payment once, and a small payment every month.</p>
+    </div>
+  </section>
+
+  <!-- ================================================== 2. Compare -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+
+    <p class="lede panel-lede">One option charges you whether you show up or not; the other charges only when you do. Put them side by side and the calculator finds the usage where they cost the same.</p>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Option A — fixed cost</legend>
+        <div class="field">
+          <label for="cmp-a-name">Name</label>
+          <input id="cmp-a-name" type="text" autocomplete="off" value="Gym membership" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="cmp-a-monthly">Fixed cost per month</label>
+          <input id="cmp-a-monthly" type="number" inputmode="decimal" min="0" step="0.01" value="45">
+          <p class="hint">What you pay even in a month you never use it.</p>
+        </div>
+        <div class="field">
+          <label for="cmp-a-peruse">Cost per use on top</label>
+          <input id="cmp-a-peruse" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+          <p class="hint">Per-visit fees or booking charges. Usually 0 for a membership.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>Option B — pay as you go</legend>
+        <div class="field">
+          <label for="cmp-b-name">Name</label>
+          <input id="cmp-b-name" type="text" autocomplete="off" value="Drop-in visits" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="cmp-b-monthly">Fixed cost per month</label>
+          <input id="cmp-b-monthly" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+          <p class="hint">A membership fee you cannot avoid, or 0 for pure pay-as-you-go.</p>
+        </div>
+        <div class="field">
+          <label for="cmp-b-peruse">Cost per use on top</label>
+          <input id="cmp-b-peruse" type="number" inputmode="decimal" min="0" step="0.01" value="18">
+          <p class="hint">The drop-in price, single ticket or per-use fee.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="cards2 compare-shared">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Your usage</legend>
+        <div class="field">
+          <label for="cmp-uses">Uses per month</label>
+          <input id="cmp-uses" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+        </div>
+        <div class="field">
+          <label for="cmp-months">Compare over <span class="unit">months</span></label>
+          <input id="cmp-months" type="number" inputmode="numeric" min="1" max="600" step="1" value="12">
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="cmp-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="cmp-reset">Reset to example</button>
+    </div>
+
+    <div class="results" id="cmp-results" aria-live="polite">
+      <div class="verdict" id="cmp-verdict">
+        <strong id="cmp-verdict-main">Filling in the example…</strong>
+        <span id="cmp-verdict-sub"></span>
+      </div>
+
+      <div class="cost-cards">
+        <article class="cost-card is-a">
+          <header><span class="tag">Option A</span><span class="cost-desc" id="cmp-a-desc"></span></header>
+          <p class="cost-value"><span id="cmp-a-cpu">–</span><small>per use</small></p>
+          <p class="cost-sub">Monthly <span id="cmp-a-month">–</span></p>
+          <p class="cost-sub">Over the period <span id="cmp-a-total">–</span></p>
+        </article>
+        <article class="cost-card is-b">
+          <header><span class="tag">Option B</span><span class="cost-desc" id="cmp-b-desc"></span></header>
+          <p class="cost-value"><span id="cmp-b-cpu">–</span><small>per use</small></p>
+          <p class="cost-sub">Monthly <span id="cmp-b-month">–</span></p>
+          <p class="cost-sub">Over the period <span id="cmp-b-total">–</span></p>
+        </article>
+      </div>
+
+      <div class="callout" id="cmp-breakeven">
+        <h3>Where the two cross</h3>
+        <p id="cmp-breakeven-text">–</p>
+        <p class="callout-sub" id="cmp-breakeven-note"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>Monthly cost at different usage</caption>
+          <thead>
+            <tr><th scope="col">Uses per month</th><th scope="col" id="cmp-table-a">Option A</th><th scope="col" id="cmp-table-b">Option B</th><th scope="col">Cheaper</th></tr>
+          </thead>
+          <tbody id="cmp-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p class="fine">Both options are treated the same way: a fixed monthly amount plus a charge for each use. A one-off joining fee or deposit can go into the fixed amount for the first month only if you compare over one month; over a year, spread it as an average per month.</p>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2>How the math works</h2>
+    <div class="formula-grid">
+      <div class="formula">
+        <h3>Cost per use</h3>
+        <p class="formula-line">(price − resale + running costs) ÷ total uses</p>
+        <p>Everything the thing costs you, divided by every time you use it.</p>
+      </div>
+      <div class="formula">
+        <h3>Break-even uses</h3>
+        <p class="formula-line">total cost ÷ pay-per-use price</p>
+        <p>How many uses it takes before it is cheaper than paying each time.</p>
+      </div>
+      <div class="formula">
+        <h3>Break-even month</h3>
+        <p class="formula-line">break-even uses ÷ uses per month</p>
+        <p>When that happens at your actual pace of use.</p>
+      </div>
+      <div class="formula">
+        <h3>Crossover point</h3>
+        <p class="formula-line">(fixed B − fixed A) ÷ (per-use A − per-use B)</p>
+        <p>The usage where two options cost the same; above or below it, one wins.</p>
+      </div>
+    </div>
+    <p class="fine">Prices, fees and usage are the only inputs. Nothing is fetched from a price list, so the answer is as good as the numbers you type — which is also why the page can be honest about what it does not know.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Questions people ask</h2>
+    <details class="faq" open>
+      <summary>What is cost per use?</summary>
+      <p>Cost per use is everything you spend on something divided by the number of times you use it. A $499 espresso machine plus $18 a month of beans, kept for five years, costs $1,429 in total. At 60 cups a month that is 3,600 cups, so each cup costs about <b>$0.40</b> against roughly $5 at a café.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I calculate cost per use?</summary>
+      <p>Take the price you paid, subtract what you could resell it for, add any running costs, then divide by the total number of uses: <b>(price − resale + running costs) ÷ total uses</b>. The calculator does exactly that and lists every line, so you can check the arithmetic yourself.</p>
+    </details>
+    <details class="faq">
+      <summary>What counts as a good cost per use?</summary>
+      <p>There is no universal number, because it depends on what the alternative costs you. The useful test is to compare it with paying per use: $0.40 a cup beats a $5 latte, but a $45 monthly gym membership used twice a month is $22.50 a visit — worse than an $18 drop-in class. Put the pay-per-use price in and the calculator tells you which side of the line you are on.</p>
+    </details>
+    <details class="faq">
+      <summary>How many uses do I need to break even?</summary>
+      <p>Divide the total cost by the pay-per-use price. A $45-a-month membership over a year is $540; against $18 drop-ins that is 30 visits. At 12 visits a month you get there in about two and a half months, and every visit after that is money you did not spend.</p>
+    </details>
+    <details class="faq">
+      <summary>Should I subtract resale value?</summary>
+      <p>Only if you would really sell it. A machine that sells used for $150 after five years lowers the net cost by $150. If you know it will sit in a cupboard, leave resale at 0 — a hopeful resale price flatters the answer without changing what you spend.</p>
+    </details>
+    <details class="faq">
+      <summary>Do subscriptions work the same way?</summary>
+      <p>Yes. For a subscription the price is the monthly fee, there is no resale value, and the total is fee × months plus add-ons. Cost per use falls the more you use it: a $24.99 bundle watched 20 episodes a month works out at about $1.25 an episode over a year.</p>
+    </details>
+    <details class="faq">
+      <summary>Should running costs like coffee beans be included?</summary>
+      <p>Include them, because they often cost more than the machine. In the espresso example the beans add $1,080 while the machine, net of resale, costs $349 — three quarters of the total is consumables. Leaving them out would show about $0.10 a cup instead of $0.40.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I compare two options?</summary>
+      <p>Use the second tab: give each option a fixed monthly cost and a cost per use. It shows which is cheaper at your usage and the exact usage where they cross. A $45 membership against $18 drop-ins are equal at 2.5 visits a month, so the membership wins above that and loses below it.</p>
+    </details>
+    <details class="faq">
+      <summary>Is what I type saved or sent anywhere?</summary>
+      <p>Your numbers stay in this browser. They are stored in localStorage so the page remembers them next time, and nothing is uploaded. Clearing this site's data deletes them, and Reset puts the example values back.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>More from Zenith</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/en/">
+        <span class="related-title">English tools</span>
+        <span class="related-desc">The English home for these calculators, with what is live and what is coming next.</span>
+        <span class="related-go">Open the hub →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">
+        <span class="related-title">본전 계산기 (Korean)</span>
+        <span class="related-desc">The same cost-per-use idea as a Toss mini-app, in Korean and with no install.</span>
+        <span class="related-go">Open in Toss →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/">
+        <span class="related-title">Korean calculators</span>
+        <span class="related-desc">Jeonse vs monthly rent, take-home pay, housing subscription points and loan refinancing.</span>
+        <span class="related-go">See the list →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/projects/">
+        <span class="related-title">Projects</span>
+        <span class="related-desc">Apps, tools and automation with versions and manuals.</span>
+        <span class="related-go">Browse →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>About this page</h2>
+    <ul>
+      <li>Method: straight-line arithmetic on the numbers you enter; no third-party rates, estimates or scraped prices.</li>
+      <li>Currency: USD by default, with EUR, GBP and KRW for display. No exchange-rate conversion is applied.</li>
+      <li>Privacy: inputs are stored only in your browser's localStorage. See the <a href="https://dkdleljh.github.io/privacy/">privacy policy</a> (in Korean) and <a href="https://dkdleljh.github.io/terms/">terms</a>.</li>
+      <li>Published: December 2026 · Zenith · <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a></li>
+    </ul>
+    <p class="fine">This page is a calculator, not financial advice. It makes a price comparable; whether the thing is worth it to you is a different question.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span class="foot-note">Numbers are saved in this browser only. Results are estimates for your own comparison.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

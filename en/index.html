@@ -1,0 +1,170 @@
+---
+layout: null
+title: Zenith Tools — English
+permalink: /en/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Zenith Tools — Free Calculators for Everyday Money Decisions</title>
+<meta name="description" content="Small, free calculators that answer one money question each: what a thing really costs per use, when refinancing pays off, what a salary leaves in your hand. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://dkdleljh.github.io/">
+<link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://dkdleljh.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zenith Tools — English">
+<meta property="og:description" content="Free calculators for everyday money decisions. Cost per use, refinance break-even, take-home pay. No sign-up, nothing leaves your browser.">
+<meta property="og:url" content="https://dkdleljh.github.io/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith Tools — free everyday calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zenith Tools — English">
+<meta name="twitter:description" content="Free calculators for everyday money decisions. No sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Zenith Tools",
+  "url": "https://dkdleljh.github.io/en/",
+  "inLanguage": "en",
+  "description": "Free calculators for everyday money decisions that run entirely in the browser.",
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to tools</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">Free calculators · one question each · nothing leaves your browser</span>
+    <a class="lang-switch" href="https://dkdleljh.github.io/" hreflang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">English tools</p>
+    <h1>Small calculators for the money questions that keep coming back</h1>
+    <p class="lede">What does a thing actually cost each time you use it? When does refinancing pay for itself? How much of a salary reaches your account? Each tool here answers one question, shows the arithmetic, and asks for nothing — no account, no email, no data leaving the page.</p>
+    <ul class="hero-facts">
+      <li>No sign-up</li>
+      <li>Values stay in <b>your</b> browser</li>
+      <li>Every formula shown</li>
+      <li>Free, with ads</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Live now</h2>
+      <span class="section-count">{{ site.data.tools_en | where: "status", "live" | size }} tool · updated December 2026</span>
+    </div>
+    <div class="grid">
+      {%- for tool in site.data.tools_en %}
+      {%- if tool.status == "live" %}
+      <a class="card" href="{{ tool.url | relative_url }}">
+        <span class="card-top">
+          <span class="order">No. {{ tool.order }}</span>
+          <span class="icon" aria-hidden="true">{{ tool.icon }}</span>
+        </span>
+        <h3>{{ tool.name }}</h3>
+        <p>{{ tool.summary }}</p>
+        <span class="badges">{% for badge in tool.badges %}<span class="badge">{{ badge }}</span>{% endfor %}</span>
+        <span class="go">Open the calculator →</span>
+      </a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Next in the queue</h2>
+      <span class="section-count">Announced, not built yet</span>
+    </div>
+    <div class="grid">
+      {%- for tool in site.data.tools_en %}
+      {%- if tool.status != "live" %}
+      <article class="card is-planned">
+        <span class="card-top">
+          <span class="order">No. {{ tool.order }}</span>
+          <span class="icon" aria-hidden="true">{{ tool.icon }}</span>
+        </span>
+        <h3>{{ tool.name }}</h3>
+        <p>{{ tool.summary }}</p>
+        <span class="badges">{% for badge in tool.badges %}<span class="badge">{{ badge }}</span>{% endfor %}</span>
+        <span class="go">{{ tool.note | default: "Planned." }}</span>
+      </article>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Korean calculators</h2>
+      <span class="section-count">Same standard, different questions</span>
+    </div>
+    <ul class="list">
+      <li>
+        <a class="name" href="https://dkdleljh.github.io/tools/jeonse-calc/">Jeonse vs monthly rent</a>
+        <span class="desc">South Korea's deposit-rent system compared with monthly rent, including loan interest, guarantee fees and the opportunity cost of the deposit.</span>
+      </li>
+      <li>
+        <a class="name" href="https://dkdleljh.github.io/tools/salary-calc/">Take-home pay (Korea)</a>
+        <span class="desc">2026 contribution rates: national pension, health insurance, long-term care and employment insurance, then income tax.</span>
+      </li>
+      <li>
+        <a class="name" href="https://dkdleljh.github.io/tools/cheongyak-calc/">Housing subscription points</a>
+        <span class="desc">The 84-point score used for Korean new-apartment lotteries, plus eligibility for the five special-supply categories.</span>
+      </li>
+      <li>
+        <a class="name" href="https://dkdleljh.github.io/tools/loan-refinance-calc/">Loan refinance break-even (Korea)</a>
+        <span class="desc">Prepayment penalties prorated by remaining days, the month a refinance pays for itself, and the net gain by maturity.</span>
+      </li>
+    </ul>
+    <p class="fine">These pages are in Korean. The <a href="https://dkdleljh.github.io/tools/">Korean tools list</a> has the full set, and the <a href="https://dkdleljh.github.io/">Korean home</a> also links a Toss mini-app version of the cost-per-use idea, <a href="https://tossminiapp.com/d/bonjeon-calculator">본전 계산기</a>.</p>
+  </section>
+
+  <section class="about">
+    <h2>How these tools are built</h2>
+    <p>Every calculator is a single static page. The arithmetic is written as plain functions and covered by tests that run before anything is published, so a change that breaks a number fails the build instead of reaching you. There is no account system and no analytics of your inputs: what you type is kept in your own browser's storage, and only if the page needs to remember it.</p>
+    <p class="fine">The tools are free and supported by ads. Results are estimates from the figures you enter; they are not financial advice. Something wrong, or a tool you wish existed? Write to <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span>Privacy and terms pages are written in Korean. Values you enter stay in your browser.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -36,6 +36,11 @@ permalink: /links/
 - [대출 갈아타기 · 중도상환수수료 손익분기 계산기](/tools/loan-refinance-calc/) — 중도상환수수료를 잔존일수로 일할 계산해 갈아타기 손익분기 개월 수와 만기 순이익, 금리 인하폭별 본전 시점을 비교
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가와 남은 횟수로 계산
 
+## English tools
+
+- [Zenith Tools (English)](/en/) — 영문 도구 허브. 글로벌 시장용 계산기를 모아 둡니다
+- [Cost-Per-Use Calculator](/en/tools/cost-per-use/) — cost per use and break-even uses for a gym membership, a subscription, an appliance or anything you buy
+
 ## 연락
 
 - 공식 문의: **dev.zenith.official@gmail.com**
