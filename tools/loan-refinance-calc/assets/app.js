@@ -228,7 +228,7 @@
 
     rows.push('<tr><th scope="row">남은 기간 총 이자</th>' +
       cell(won(r.old.totalInterest)) + cell(won(r.new.totalInterest)) +
-      cell(signed(-(r.new.totalInterest - r.old.totalInterest)), r.interestSaving > 0 ? 'is-plus' : '') + '</tr>');
+      cell(signed(r.new.totalInterest - r.old.totalInterest), r.interestSaving > 0 ? 'is-plus' : '') + '</tr>');
 
     rows.push('<tr><th scope="row">중도상환수수료</th>' +
       cell('–', 'is-empty') + cell('–', 'is-empty') +
@@ -259,32 +259,43 @@
   }
 
   function renderCumulative(r) {
-    var rows = [];
-    var marks = [];
-    [12, 24, 36].forEach(function (m) { if (m < r.months) marks.push(m); });
-    if (r.breakEven && marks.indexOf(r.breakEven) < 0) marks.push(r.breakEven);
-    marks.sort(function (a, b) { return a - b; });
-
-    marks.forEach(function (m) {
-      if (m === r.breakEven) return;
-      var p = r.points[m - 1];
-      var recovered = p.net >= 0;
-      rows.push('<tr><th scope="row">' + monthsText(m) + '</th>' +
-        cell(won(p.saved)) + cell(signed(p.net), recovered ? 'is-plus' : 'is-minus') +
-        cell(recovered ? '회수' : '미회수', recovered ? 'is-plus' : 'is-empty') + '</tr>');
+    var entries = [];
+    [12, 24, 36].forEach(function (m) {
+      if (m < r.months) entries.push({ month: m, kind: 'mark' });
     });
-
     if (r.breakEven) {
-      var bp = r.points[r.breakEven - 1];
-      rows.push('<tr class="is-breakpoint"><th scope="row">손익분기 ' + r.breakEven + '개월</th>' +
-        cell(won(bp.saved)) + cell(signed(bp.net), bp.net >= 0 ? 'is-plus' : 'is-minus') +
-        cell('본전', 'is-plus') + '</tr>');
+      entries = entries.filter(function (e) { return e.month !== r.breakEven; });
+      entries.push({ month: r.breakEven, kind: 'break' });
     }
+    entries.push({ month: r.months, kind: 'maturity' });
+    entries.sort(function (a, b) { return a.month - b.month; });
 
-    var last = r.points[r.months - 1];
-    rows.push('<tr class="is-total"><th scope="row">만기 (' + monthsText(r.months) + ')</th>' +
-      cell(won(last.saved)) + cell(signed(last.net), last.net > 0 ? 'is-plus' : (last.net < 0 ? 'is-minus' : '')) +
-      cell(last.net > 0 ? '순이익' : (last.net < 0 ? '순손실' : '동일'), last.net > 0 ? 'is-plus' : (last.net < 0 ? 'is-minus' : 'is-empty')) + '</tr>');
+    var rows = [];
+    entries.forEach(function (e) {
+      var p = r.points[e.month - 1];
+      var netClass = p.net > 0 ? 'is-plus' : (p.net < 0 ? 'is-minus' : 'is-empty');
+      var known = p.net >= 0;
+      var label, cls, judge, judgeCls;
+      if (e.kind === 'maturity') {
+        label = '만기 (' + monthsText(e.month) + ')';
+        cls = 'is-total';
+        judge = known ? '순이익' : '순손실';
+        judgeCls = known ? 'is-plus' : 'is-minus';
+      } else if (e.kind === 'break') {
+        label = '손익분기 ' + e.month + '개월';
+        cls = 'is-breakpoint';
+        judge = '본전';
+        judgeCls = 'is-plus';
+      } else {
+        label = monthsText(e.month);
+        cls = '';
+        judge = known ? '회수' : '미회수';
+        judgeCls = known ? 'is-plus' : 'is-empty';
+      }
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + '</th>' +
+        cell(won(p.saved)) + cell(signed(p.net), netClass) +
+        cell(judge, judgeCls) + '</tr>');
+    });
 
     setHTML($('lr-cum-table'), rows.join(''));
   }
