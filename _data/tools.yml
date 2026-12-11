@@ -74,3 +74,18 @@
   icon: "🔄"
   updated: "2026-12-10"
   status: live
+
+- order: 5
+  id: isa-pension-calc
+  name: "ISA·연금저축·IRP 절세·환급 계산기"
+  short_name: "ISA·연금 절세"
+  url: "/tools/isa-pension-calc/"
+  summary: "연금저축 600만·IRP 합산 900만·ISA 만기전환 300만 한도로 2026년 세액공제와 예상 환급액을 내고, ISA 비과세 혜택과 목표 환급액 배분을 비교합니다."
+  badges:
+    - "연금저축 600만 한도"
+    - "ISA 전환 +300만"
+    - "16.5% / 13.2% 환급"
+    - "목표 환급 역산"
+  icon: "🧾"
+  updated: "2026-12-11"
+  status: live
