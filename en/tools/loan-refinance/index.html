@@ -1,0 +1,555 @@
+---
+layout: null
+title: Loan Refinance Break-Even Calculator
+permalink: /en/tools/loan-refinance/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Loan Refinance Break-Even Calculator — When Does Refinancing Pay Off?</title>
+<meta name="description" content="Work out the month a refinance pays for itself: monthly payment change, closing costs and prepayment penalty, total interest saved and the net gain by the end of the term. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/tools/loan-refinance/">
+<link rel="alternate" hreflang="ko" href="https://dkdleljh.github.io/tools/loan-refinance-calc/">
+<link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/tools/loan-refinance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loan Refinance Break-Even Calculator — When Does Refinancing Pay Off?">
+<meta property="og:description" content="Closing costs, prepayment penalty, monthly savings and the month a refinance breaks even — with the interest it saves and the net gain by the end of the term.">
+<meta property="og:url" content="https://dkdleljh.github.io/en/tools/loan-refinance/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith Tools — loan refinance break-even calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loan Refinance Break-Even Calculator">
+<meta name="twitter:description" content="When does a lower rate actually pay back the closing costs? Monthly savings, break-even month and net gain by the end of the term.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Loan Refinance Break-Even Calculator",
+  "url": "https://dkdleljh.github.io/en/tools/loan-refinance/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "Calculates the monthly payment change, break-even month, total interest saved and net lifetime gain when a loan is refinanced at a lower rate, including closing costs and prepayment penalties.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" },
+    { "@type": "ListItem", "position": 3, "name": "Loan Refinance Break-Even Calculator", "item": "https://dkdleljh.github.io/en/tools/loan-refinance/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the break-even month calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator compares the interest the old loan would charge with the interest the new loan charges, month by month. The break-even month is the first month where the interest saved so far is at least what you paid to switch. On a $380,000 balance at 7.25% refinanced to 6.35% with 27 years left and $4,500 in closing costs, the fee is recovered in month 16."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is that different from closing costs divided by the monthly saving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the two questions have different answers when the term changes. Dividing $4,500 by the $221.10 monthly drop gives 21 months. Interest saved reaches $4,500 in month 16, because early payments are mostly interest and the lower rate bites hardest then. When a refinance also resets the term to a longer one, the payment drops for a second reason — more months — and only the interest test measures the actual gain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which costs should I include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include lender fees, origination points, appraisal, title, recording and credit report — the 'total loan costs' line on the Loan Estimate. Add a prepayment penalty on the old loan if your contract has one, and any fee the new lender charges for the old loan's payoff. Prepaid interest and escrow deposits are cash you need at closing but are not a cost of switching, so leave them out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I reset the term to a longer one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the smaller payment is worth more than the extra interest. Rolling $380,000 at 6.35% back to 30 years instead of keeping 27 years lowers the payment from $2,454.84 to $2,364.50, but at the old rate that stretch adds about $66,000 of interest. The Keep vs reset tab shows both side by side with the same rates and costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a prepayment penalty and does it apply when I refinance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a charge for repaying a loan early, usually 1–5% of the outstanding balance or a set number of months of interest, and only during the first few years. Refinancing repays the old loan in full, so a penalty applies if you are still inside that window. Most US first mortgages have none; some auto, personal and hard-money loans do. Put it in and the calculator adds it to the cost of switching."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a lower rate always mean a better deal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Three things can wipe out a lower rate: costs that take longer to recover than you will stay in the loan, a longer term that adds years of interest, and a discount that is only temporary, such as an introductory rate on an adjustable-rate mortgage. The calculator shows the net figure after costs precisely so a small rate cut with big fees does not look like a win."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is this for my loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It assumes a fixed-rate loan with level monthly payments, amortised at APR ÷ 12, which is how US mortgages, auto loans and student loans normally work. Adjustable rates, interest-only periods, biweekly payments, extra principal payments and cash-out amounts are not modelled. Your lender's payoff quote can differ from the balance shown in your account by a few days of interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a good break-even?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common rule of thumb is to recover the costs within the time you expect to keep the loan — often under 24 to 36 months. A break-even of 16 months is comfortable if you plan to stay for years; a break-even of 57 months is risky if you might sell or move in three. The rate-drop table shows how much of a cut you need to bring the break-even into that range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is what I type saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your numbers stay in this browser. They are stored in localStorage so the page remembers them next time, and nothing is sent to a server. Clearing this site's data in your browser deletes them, and the Reset button puts the example values back."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/" title="Zenith Tools — English home">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">Refinance · break-even · no sign-up, nothing leaves your browser</span>
+    <a class="lang-switch" href="https://dkdleljh.github.io/tools/loan-refinance-calc/" hreflang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Refinance · Break-even · Net gain</p>
+    <h1>Does refinancing actually pay off — and in which month?</h1>
+    <p class="lede">A rate cut is only worth what is left after the fees. Enter the balance, both rates, the time left and what the switch costs, and this page shows the monthly difference, the month the closing costs come back, the interest saved and what you are left with by the end. It also shows what happens if the new loan resets the clock instead of keeping your payoff date.</p>
+    <ul class="hero-facts">
+      <li>USD by default · also <b>€</b>, <b>£</b> and <b>₩</b></li>
+      <li>Closing costs, origination and prepayment penalty</li>
+      <li>Keep the term or reset it, side by side</li>
+      <li>Saved in this browser, never uploaded</li>
+    </ul>
+    <p class="app-link">Reading in Korean? The same idea, with Korea's prepayment-penalty rules, is on the <a href="https://dkdleljh.github.io/tools/loan-refinance-calc/"><b>대출 갈아타기 계산기</b></a>. All Korean calculators are on the <a href="https://dkdleljh.github.io/tools/">Korean tools page</a>.</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <label class="inline-field" for="currency">Currency
+        <select id="currency">
+          <option value="USD" selected>USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="KRW">KRW ₩</option>
+        </select>
+      </label>
+      <span class="toolbar-note">Amounts are not converted when you change currency — type them in the currency you pick.</span>
+    </div>
+    <div class="presets" role="group" aria-label="Example presets">
+      <span class="presets-label">Try an example</span>
+      <button type="button" class="chip" data-preset="mortgage">30-year mortgage</button>
+      <button type="button" class="chip" data-preset="auto">Auto loan</button>
+      <button type="button" class="chip" data-preset="student">Student consolidation</button>
+      <button type="button" class="chip" data-preset="personal">Personal loan + penalty</button>
+    </div>
+    <p class="save-state" id="save-state" aria-live="polite">Example values loaded. Your edits are saved in this browser.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Calculator view">
+    <button class="tab" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true">Break-even</button>
+    <button class="tab" role="tab" id="tab-terms" aria-controls="panel-terms" aria-selected="false" tabindex="-1">Keep vs reset</button>
+  </div>
+
+  <!-- ======================================================= 1. Break-even -->
+  <section class="panel" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Your current loan</legend>
+
+        <div class="field">
+          <label for="loan-balance">Remaining balance <span class="unit">what you still owe</span></label>
+          <input id="loan-balance" type="number" inputmode="decimal" min="0" step="100" value="380000">
+          <p class="hint">The payoff figure from your lender, not the original loan amount.</p>
+        </div>
+
+        <div class="field">
+          <label for="loan-old-rate">Current APR <span class="unit">% per year</span></label>
+          <input id="loan-old-rate" type="number" inputmode="decimal" min="0" max="40" step="0.01" value="7.25">
+          <p class="hint">Use the APR on your statement, so the fees already baked into the rate are counted.</p>
+        </div>
+
+        <div class="field">
+          <label for="term-value">Time left on the loan</label>
+          <div class="field-row">
+            <input id="term-value" type="number" inputmode="numeric" min="1" max="720" step="1" value="324">
+            <select id="term-unit" aria-label="Time-left unit">
+              <option value="months" selected>months</option>
+              <option value="years">years</option>
+            </select>
+          </div>
+          <p class="hint" id="term-hint">27 years left — 324 monthly payments.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>The new loan</legend>
+
+        <div class="field">
+          <label for="loan-new-rate">New APR <span class="unit">% per year</span></label>
+          <input id="loan-new-rate" type="number" inputmode="decimal" min="0" max="40" step="0.01" value="6.35">
+          <p class="hint">The rate the new lender quoted, including its own fees.</p>
+        </div>
+
+        <div class="field">
+          <label for="new-term-mode">New term</label>
+          <select id="new-term-mode">
+            <option value="same" selected>Keep the time left — same payoff date</option>
+            <option value="reset">Reset the term — smaller payment, longer loan</option>
+          </select>
+          <p class="hint">Keeping the term makes the two loans directly comparable. Resetting changes both the payment and the total interest.</p>
+        </div>
+
+        <div class="field mode-reset" id="new-term-field" hidden>
+          <label for="new-term-value">Reset the new loan to</label>
+          <div class="field-row">
+            <input id="new-term-value" type="number" inputmode="numeric" min="1" max="720" step="1" value="360">
+            <select id="new-term-unit" aria-label="New term unit">
+              <option value="months" selected>months</option>
+              <option value="years">years</option>
+            </select>
+          </div>
+          <p class="hint" id="new-term-hint">30 years from today.</p>
+        </div>
+
+        <div class="field">
+          <label for="closing-cost">Closing costs <span class="unit">paid up front</span></label>
+          <input id="closing-cost" type="number" inputmode="decimal" min="0" step="50" value="4500">
+          <p class="hint">Lender fees, appraisal, title, recording and credit report — the “total loan costs” line on the Loan Estimate.</p>
+        </div>
+
+        <div class="field">
+          <label for="origination-pct">Origination fee <span class="unit">% of balance, optional</span></label>
+          <input id="origination-pct" type="number" inputmode="decimal" min="0" max="10" step="0.125" value="0">
+          <p class="hint">Points or an origination percentage charged on top of the closing costs above. 1 point = 1% of the balance.</p>
+        </div>
+
+        <div class="field">
+          <label for="penalty-type">Prepayment penalty on the old loan</label>
+          <select id="penalty-type">
+            <option value="none" selected>None</option>
+            <option value="percent">A percentage of the balance</option>
+            <option value="fixed">A fixed amount</option>
+          </select>
+          <p class="hint">Refinancing repays the old loan in full, so a penalty applies if you are still inside its window.</p>
+        </div>
+
+        <div class="field mode-penalty" id="penalty-field" hidden>
+          <label for="penalty-value">Penalty <span class="unit" id="penalty-unit">% of balance</span></label>
+          <input id="penalty-value" type="number" inputmode="decimal" min="0" step="0.1" value="0">
+          <p class="hint">Typically 1–5% of the outstanding balance, or a set number of months of interest. Check the old contract.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="btn-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="btn-reset">Reset to example</button>
+    </div>
+    <p class="example-note" id="example-note">Mortgage example loaded — change any field and the result updates as you type.</p>
+
+    <div class="results" id="results" aria-live="polite">
+      <div class="verdict" id="verdict">
+        <strong id="verdict-main">Working out the example…</strong>
+        <span id="verdict-sub"></span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat" id="stat-payment">
+          <span>Monthly payment change</span>
+          <strong id="stat-payment-value">–</strong>
+          <small id="stat-payment-note">after the switch</small>
+        </div>
+        <div class="stat" id="stat-breakeven">
+          <span>Break-even</span>
+          <strong id="stat-breakeven-value">–</strong>
+          <small id="stat-breakeven-note">interest saved covers the fee</small>
+        </div>
+        <div class="stat" id="stat-interest">
+          <span>Total interest saved</span>
+          <strong id="stat-interest-value">–</strong>
+          <small id="stat-interest-note">over both loans' lives</small>
+        </div>
+        <div class="stat" id="stat-net">
+          <span>Net savings by the end</span>
+          <strong id="stat-net-value">–</strong>
+          <small id="stat-net-note">after the cost of switching</small>
+        </div>
+      </div>
+
+      <div class="callout" id="breakeven">
+        <h3>When the switch pays for itself</h3>
+        <p id="breakeven-text">–</p>
+        <p class="callout-sub" id="breakeven-note"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>Current loan vs refinanced loan <span class="caption-unit" id="summary-unit">(USD)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Current loan</th><th scope="col">Refinanced</th><th scope="col">Difference</th></tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>Year by year <span class="caption-unit" id="yearly-unit">(USD) · every year to 10, then every fifth</span></caption>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Balance now</th><th scope="col">Balance after switch</th><th scope="col">Interest saved so far</th><th scope="col">Net after costs</th></tr>
+          </thead>
+          <tbody id="yearly-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>What a bigger or smaller rate cut does <span class="caption-unit" id="ladder-unit">(USD)</span></caption>
+          <thead>
+            <tr><th scope="col">Rate drop</th><th scope="col">New APR</th><th scope="col">Monthly saving</th><th scope="col">Break-even</th><th scope="col">Net by the end</th></tr>
+          </thead>
+          <tbody id="ladder-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>What the number includes — and what it leaves out</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li>Interest on both loans, month by month</li>
+            <li>Closing costs and origination points</li>
+            <li>A prepayment penalty on the old loan</li>
+            <li>The effect of keeping or resetting the term</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Left out</h3>
+          <ul>
+            <li>Prepaid interest and escrow cash needed at closing</li>
+            <li>Tax deductions on mortgage interest</li>
+            <li>Cash taken out, or the balance growing again</li>
+            <li>Adjustable rates, interest-only periods, extra payments</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">The break-even is a cash question, not a verdict on the loan. A refinance that pays for itself in month 16 is still a bad idea if you sell in month 12 — and a slightly worse rate may be worth paying for a fixed payment you can plan around.</p>
+    </div>
+  </section>
+
+  <!-- ==================================================== 2. Keep vs reset -->
+  <section class="panel" id="panel-terms" role="tabpanel" aria-labelledby="tab-terms" hidden>
+
+    <p class="lede panel-lede">A refinance can shorten the clock, keep it, or push the payoff date further out. The rate is the same in all three; what changes is how long you pay it. Put the two options side by side with the same balance, rates and costs.</p>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Reset the new loan to</legend>
+        <div class="field">
+          <label for="terms-reset-value">New term <span class="unit">from today</span></label>
+          <div class="field-row">
+            <input id="terms-reset-value" type="number" inputmode="numeric" min="1" max="720" step="1" value="360">
+            <select id="terms-reset-unit" aria-label="Reset term unit">
+              <option value="months" selected>months</option>
+              <option value="years">years</option>
+            </select>
+          </div>
+          <p class="hint" id="terms-hint">New loan runs 30 years from today.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="results">
+      <div class="verdict" id="terms-verdict">
+        <strong id="terms-verdict-main">Comparing…</strong>
+        <span id="terms-verdict-sub"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>Keep the time left vs reset the term <span class="caption-unit" id="terms-unit">(USD)</span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Monthly payment</th>
+              <th scope="col">Months</th>
+              <th scope="col">Total interest</th>
+              <th scope="col">Cost to switch</th>
+              <th scope="col">Net by the end</th>
+              <th scope="col">Break-even</th>
+            </tr>
+          </thead>
+          <tbody id="terms-body"></tbody>
+        </table>
+      </div>
+
+      <div class="notes">
+        <p class="fine" id="terms-note">Both columns use the same balance, rates and switching costs.</p>
+        <p class="fine">A longer term buys a smaller payment with months of extra interest. A shorter term does the opposite: it costs more each month and saves interest from the first payment. Neither is wrong — but only one of them matches how long you plan to stay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2>How the math works</h2>
+    <div class="formula-grid">
+      <div class="formula">
+        <h3>Monthly payment</h3>
+        <p class="formula-line">P × i ÷ (1 − (1 + i)<sup>−n</sup>)</p>
+        <p>P is the balance, n the months, i the monthly rate (APR ÷ 1200). The payment that clears the loan exactly at maturity.</p>
+      </div>
+      <div class="formula">
+        <h3>Interest saved</h3>
+        <p class="formula-line">interest(old) − interest(new)</p>
+        <p>Every month of both schedules is summed, so a different term is compared by what each loan really charges over its life.</p>
+      </div>
+      <div class="formula">
+        <h3>Break-even month</h3>
+        <p class="formula-line">first month where saved ≥ cost</p>
+        <p>The month the interest saved so far covers closing costs, origination and any penalty — the point after which the switch is ahead.</p>
+      </div>
+      <div class="formula">
+        <h3>Net by the end</h3>
+        <p class="formula-line">interest saved − cost to switch</p>
+        <p>What you keep over the whole life of the new loan. If this is negative, a smaller payment was bought with interest, not saved.</p>
+      </div>
+    </div>
+    <p class="fine">Everything is arithmetic on the numbers you type. No rate table, lender feed or credit score is consulted — which is also why the page can be explicit about what it does not model.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Questions people ask</h2>
+    <details class="faq" open>
+      <summary>How is the break-even month calculated?</summary>
+      <p>The calculator compares the interest the old loan would charge with the interest the new loan charges, month by month, and finds the first month where the saving covers what you paid to switch. On a $380,000 balance at 7.25% refinanced to 6.35% with 27 years left and $4,500 in closing costs, that is <b>month 16</b>.</p>
+    </details>
+    <details class="faq">
+      <summary>Why is that different from closing costs ÷ monthly saving?</summary>
+      <p>Because they answer different questions. $4,500 ÷ $221.10 gives 21 months. Interest saved reaches $4,500 in month 16, since early payments are mostly interest and a lower rate bites hardest then. When the refinance also resets the term, the payment drops for a second reason — more months — and only the interest test measures the real gain.</p>
+    </details>
+    <details class="faq">
+      <summary>Which costs should I include?</summary>
+      <p>Lender fees, origination points, appraisal, title, recording and credit report — the “total loan costs” line on the Loan Estimate — plus any prepayment penalty and the fee to pay off the old loan. Prepaid interest and escrow deposits are cash you need at closing, but they are not a cost of switching, so leave them out.</p>
+    </details>
+    <details class="faq">
+      <summary>Should I reset the term to a longer one?</summary>
+      <p>Only if the smaller payment is worth more than the extra interest. Rolling $380,000 at 6.35% back to 30 years instead of keeping 27 lowers the payment from $2,454.84 to $2,364.50, but that stretch adds about $66,000 of interest at the old rate. The <b>Keep vs reset</b> tab prices both options with the same rates and costs.</p>
+    </details>
+    <details class="faq">
+      <summary>What is a prepayment penalty and does it apply when I refinance?</summary>
+      <p>It is a charge for repaying early — usually 1–5% of the outstanding balance, or a set number of months of interest, during the first few years. Refinancing repays the old loan in full, so it applies if you are still inside that window. Most first mortgages in the US have none; some auto, personal and hard-money loans do. Add it and it goes straight into the cost of switching.</p>
+    </details>
+    <details class="faq">
+      <summary>Does a lower rate always mean a better deal?</summary>
+      <p>No. Costs that take longer to recover than you will stay in the loan, a longer term that adds years of interest, or a discount that is only temporary can all erase a lower rate. That is why the headline here is the net figure after costs, not the rate.</p>
+    </details>
+    <details class="faq">
+      <summary>How accurate is this for my loan?</summary>
+      <p>It assumes a fixed-rate loan with level monthly payments amortised at APR ÷ 12, which is how US mortgages, auto loans and student loans normally work. Adjustable rates, interest-only periods, biweekly payments, extra principal payments and cash-out amounts are not modelled. Your lender's payoff quote can differ from today's balance by a few days of interest.</p>
+    </details>
+    <details class="faq">
+      <summary>What counts as a good break-even?</summary>
+      <p>A common rule of thumb is to recover the costs within the time you expect to keep the loan — often under 24 to 36 months. 16 months is comfortable if you stay for years; 57 months is risky if you might move in three. The rate-drop table shows how large a cut you need to bring the break-even into range.</p>
+    </details>
+    <details class="faq">
+      <summary>Is what I type saved or sent anywhere?</summary>
+      <p>Your numbers stay in this browser. They are stored in localStorage so the page remembers them next time, and nothing is uploaded. Clearing this site's data deletes them, and Reset puts the example values back.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>More from Zenith</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/en/">
+        <span class="related-title">English tools</span>
+        <span class="related-desc">The English home for these calculators, with what is live and what is coming next.</span>
+        <span class="related-go">Open the hub →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/cost-per-use/">
+        <span class="related-title">Cost-Per-Use Calculator</span>
+        <span class="related-desc">What each gym visit, streamed episode or brewed cup really costs — and how many uses it takes to beat paying as you go.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/loan-refinance-calc/">
+        <span class="related-title">대출 갈아타기 계산기 (Korean)</span>
+        <span class="related-desc">Prepayment penalties prorated by remaining days and Korea's fee rules, for Korean loans.</span>
+        <span class="related-go">Open the Korean version →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/">
+        <span class="related-title">Korean calculators</span>
+        <span class="related-desc">Jeonse vs monthly rent, take-home pay, housing subscription points and loan refinancing.</span>
+        <span class="related-go">See the list →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>About this page</h2>
+    <ul>
+      <li>Method: level-payment amortisation at APR ÷ 12 on the figures you enter, summed month by month. No lender feed, rate table or credit data is used.</li>
+      <li>Currency: USD by default, with EUR, GBP and KRW for display. No exchange-rate conversion is applied.</li>
+      <li>Privacy: inputs are stored only in your browser's localStorage. See the <a href="https://dkdleljh.github.io/privacy/">privacy policy</a> (in Korean) and <a href="https://dkdleljh.github.io/terms/">terms</a>.</li>
+      <li>Published: December 2026 · Zenith · <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a></li>
+    </ul>
+    <p class="fine">This page is a calculator, not financial advice, and not a loan offer. Your lender's Loan Estimate is the document that binds the numbers.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span class="foot-note">Numbers are saved in this browser only. Results are estimates for your own comparison.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261211"></script>
+<script src="assets/app.js?v=20261211"></script>
+</body>
+</html>

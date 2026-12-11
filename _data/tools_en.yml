@@ -34,19 +34,20 @@
   note: ""
 
 - order: 2
-  id: loan-refinance-breakeven
+  id: loan-refinance
   name: "Loan Refinance Break-Even Calculator"
   short_name: "Refinance break-even"
-  url: ""
+  url: "/en/tools/loan-refinance/"
   summary: "How many months of a lower rate it takes to recover closing costs and prepayment penalties, and the net gain by the end of the term."
   badges:
     - "Closing costs"
     - "Prepayment penalty"
-    - "Break-even months"
+    - "Break-even month"
+    - "Keep vs reset term"
   icon: "🏦"
   updated: "2026-12-11"
-  status: next
-  note: "Next in the queue — English version of the Korean refinance calculator."
+  status: live
+  note: ""
 
 - order: 3
   id: salary-take-home
