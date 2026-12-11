@@ -329,7 +329,7 @@
       beText = 'By month ' + C.formatNumber(r.breakEvenMonth, 0) + ' the lower rate has saved ' + m(r.costs.total) +
         ' in interest — exactly what the switch cost. Every month after that is ahead.';
       beNote = 'Counting the smaller payment alone, the fee would be back in ' +
-        (r.paymentBreakEvenMonth === null ? 'more months than the loan has' : monthsText(r.paymentBreakEvenMonth)) +
+        (r.paymentBreakEvenMonth === null ? 'more months than the loan has' : C.formatNumber(r.paymentBreakEvenMonth, 0) + ' months') +
         '. Using interest saved is the stricter test, because a longer term also shrinks the payment.';
       if (r.netAt12 !== null && r.horizon >= 36) {
         beNote += ' At 1, 2 and 3 years you are ' + netPhrase(r.netAt12) + ', ' + netPhrase(r.netAt24) + ' and ' + netPhrase(r.netAt36) + '.';
@@ -356,7 +356,7 @@
       'Interest rate',
       pct(r.oldRate),
       pct(r.newRate),
-      r.rateSpread > 0 ? '−' + C.formatNumber(r.rateSpread, 2) + ' pts' : r.rateSpread < 0 ? '+' + C.formatNumber(Math.abs(r.rateSpread), 2) + ' pts' : 'same'
+      r.rateSpread > 0 ? '−' + C.formatNumber(r.rateSpread, 2, 2) + ' pts' : r.rateSpread < 0 ? '+' + C.formatNumber(Math.abs(r.rateSpread), 2, 2) + ' pts' : 'same'
     ]);
     rows.push([
       'Monthly payment',
