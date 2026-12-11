@@ -207,18 +207,20 @@
     var type = opt.type === 'low' ? 'low' : 'general';
     var profit = num(opt.profit);
     var exempt = type === 'low' ? ISA.lowExempt : ISA.generalExempt;
+    var exemptApplied = Math.min(Math.max(0, profit), exempt);
     var taxable = profit > 0 ? Math.max(0, profit - exempt) : 0;
     var isaTax = roundWon(taxable * ISA.separatedRate);
     var generalTax = roundWon(Math.max(0, profit) * ISA.generalRate);
     var saving = generalTax - isaTax;
     // 비과세 한도 안에서 아낀 세금과, 초과분의 저율(9.9% vs 15.4%)로 아낀 세금을 나눠 본다.
-    var exemptSaving = roundWon(Math.min(Math.max(0, profit), exempt) * ISA.generalRate);
+    var exemptSaving = roundWon(exemptApplied * ISA.generalRate);
     var lowRateSaving = roundWon(taxable * (ISA.generalRate - ISA.separatedRate));
     return {
       type: type,
       typeLabel: type === 'low' ? '서민형·농어민형' : '일반형',
       profit: profit,
       exempt: exempt,
+      exemptApplied: exemptApplied,
       taxable: taxable,
       isaTax: isaTax,
       generalTax: generalTax,
@@ -240,6 +242,7 @@
       rows.push({
         profit: p,
         exempt: r.exempt,
+        exemptApplied: r.exemptApplied,
         taxable: r.taxable,
         isaTax: r.isaTax,
         generalTax: r.generalTax,

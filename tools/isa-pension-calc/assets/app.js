@@ -200,21 +200,18 @@
     }
 
     var rate = r.rate.rate;
+    var direct = r.input.pension + r.input.irp;
     var rows = [];
-    rows.push('<tr><th scope="row">연금저축</th>' +
-      cell(won(r.allocated.pension)) +
-      cell(won(r.recognized.pension)) +
-      cell(won(Math.round(r.recognized.pension * rate))) + '</tr>');
-    rows.push('<tr><th scope="row">IRP</th>' +
-      cell(won(r.allocated.irp)) +
-      cell(won(r.recognized.irp)) +
-      cell(won(Math.round(r.recognized.irp * rate))) + '</tr>');
+    rows.push('<tr><th scope="row">연금저축·IRP 직접 납입</th>' +
+      cell(won(direct)) +
+      cell(won(r.recognized.base)) +
+      cell(won(Math.round(r.recognized.base * rate))) + '</tr>');
     rows.push('<tr><th scope="row">ISA 만기전환 추가</th>' +
       cell(won(r.input.transfer)) +
       cell(won(r.recognized.extra)) +
       cell(won(Math.round(r.recognized.extra * rate))) + '</tr>');
     rows.push('<tr class="is-total"><th scope="row">합계</th>' +
-      cell(won(r.allocated.pension + r.allocated.irp + r.input.transfer)) +
+      cell(won(direct + r.input.transfer)) +
       cell(won(r.recognized.total)) +
       cell(won(r.credit)) + '</tr>');
     setHTML($('ip-account-table'), rows.join(''));
@@ -228,8 +225,9 @@
       detail += 'ISA 전환금은 60일이 지나 추가 한도가 붙지 않았습니다. ';
     }
     detail += won(r.recognized.total) + ' × ' + r.rate.label + ' = ' + won(r.credit) + '.';
-    if (r.uncredited.combined > 0) {
-      detail += ' 합산 한도 900만원을 넘는 ' + won(r.uncredited.combined) + '은 공제되지 않고 과세제외금액으로 남습니다.';
+    var overDirect = Math.max(0, r.input.pension + r.input.irp - C.PENSION.combinedLimit);
+    if (overDirect > 0) {
+      detail += ' 직접 납입 중 합산 한도 900만원을 넘는 ' + won(overDirect) + '은 공제되지 않고 과세제외금액으로 남습니다.';
     }
     if (r.input.transfer > 0 && r.uncredited.transfer > 0) {
       detail += ' 전환금 중 ' + won(r.uncredited.transfer) + '은 추가 한도에 영향을 주지 않습니다.';
@@ -291,7 +289,7 @@
     }
 
     setText($('ip-isa-tax'), won(r.isaTax));
-    setText($('ip-isa-tax-note'), '비과세 ' + n0(r.exempt) + ' · 초과 ' + n0(r.taxable) + '에 9.9%');
+    setText($('ip-isa-tax-note'), '비과세 ' + n0(r.exemptApplied) + ' · 초과 ' + n0(r.taxable) + '에 9.9%');
     setText($('ip-isa-effective'), pct1(r.isaEffectiveRate * 100));
     setText($('ip-isa-effective-note'), '일반 계좌 15.4% 대비');
     setText($('ip-general-tax'), won(r.generalTax));
@@ -315,7 +313,7 @@
       var isCurrent = Math.abs(row.profit - profit) < 1;
       var cls = isCurrent ? ' class="is-breakpoint"' : '';
       return '<tr' + cls + '><th scope="row">' + n0(row.profit) + '</th>' +
-        cell(n0(row.exempt)) +
+        cell(n0(row.exemptApplied)) +
         cell(n0(row.taxable)) +
         cell(n0(row.isaTax)) +
         cell(n0(row.generalTax)) +
@@ -327,7 +325,7 @@
     if (profit <= 0) {
       note = '손실이 난 해에는 ISA·일반 계좌 모두 세금이 없습니다. 다만 ISA는 계좌 안에서 손익을 통산하므로, 다음 해 이익과 상계할 손실로 남겨 두는 편이 유리할 수 있습니다.';
     } else {
-      note = '순이익 ' + won(profit) + ' 중 ' + won(Math.min(profit, r.exempt)) + '은 비과세, ' +
+      note = '순이익 ' + won(profit) + ' 중 ' + won(r.exemptApplied) + '은 비과세, ' +
         won(r.taxable) + '은 9.9% 분리과세로 ISA 세금은 ' + won(r.isaTax) + '입니다. ' +
         '같은 금액을 일반 계좌에서 이자·배당으로 받으면 15.4%인 ' + won(r.generalTax) +
         '을 내므로 차이는 ' + won(r.saving) + '입니다. ' +
