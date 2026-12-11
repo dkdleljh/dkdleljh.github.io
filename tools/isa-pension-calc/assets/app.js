@@ -405,7 +405,7 @@
       note = '올해 결정세액이 ' + won(plan.decisionTax) + '이라 목표를 그 금액으로 맞췄습니다. 결정세액을 넘는 세액공제는 환급되지 않으니, 남은 한도는 다음 해로 미루는 편이 낫습니다.';
     } else if (plan.reached) {
       note = '목표 ' + won(plan.target) + '을 채우려면 공제대상 ' + won(plan.requiredBase) + '이 필요합니다. ' +
-        '연금저축 ' + won(a.pension) + '과 IRP ' + won(a.irp) + '로 ' + won(plan.split.pensionIrpCredit) + '을 받고' +
+        '연금저축 ' + won(a.pension) + '과 IRP ' + won(a.irp) + '으로 ' + won(plan.split.pensionIrpCredit) + '을 받고' +
         (a.extra > 0 ? ', ISA 만기잔액 ' + won(a.transfer) + '을 옮겨 ' + won(a.extra) + '을 추가 인정받아 ' + won(plan.split.extraCredit) + '을 더 받습니다.' : '.') +
         ' 연금계좌에 새로 넣는 돈은 ' + won(a.pension + a.irp) + '입니다.' +
         (a.transfer > 0 ? ' ISA 전환금은 이미 굴리던 돈을 옮기는 것이라 새 돈은 아닙니다.' : '');
