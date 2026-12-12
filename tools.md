@@ -30,7 +30,7 @@ image: /assets/img/og-card.png
 - 주요 기능: {% for badge in tool.badges %}{{ badge }}{% unless forloop.last %} · {% endunless %}{% endfor %}
 - 기준일: {{ tool.updated }}
 - 바로 가기: [{{ tool.url }}]({{ tool.url | relative_url }}){% if tool.toss_url %}
-- 토스 미니앱: [연봉 실수령액]({{ tool.toss_url }}) — 앱인토스에서 설치 없이 열기{% endif %}
+- 토스 미니앱: [{{ tool.short_name }}]({{ tool.toss_url }}) — 앱인토스에서 설치 없이 열기{% endif %}
 
 {% endfor %}
 ## 함께 보면 좋은 곳

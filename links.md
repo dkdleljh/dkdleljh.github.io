@@ -36,6 +36,7 @@ permalink: /links/
 - [대출 갈아타기 · 중도상환수수료 손익분기 계산기](/tools/loan-refinance-calc/) — 중도상환수수료를 잔존일수로 일할 계산해 갈아타기 손익분기 개월 수와 만기 순이익, 금리 인하폭별 본전 시점을 비교
 - [ISA·연금저축·IRP 절세·환급 계산기](/tools/isa-pension-calc/) — 연금저축 600만·IRP 합산 900만·ISA 만기전환 300만 한도로 세액공제·환급액을 계산하고, ISA 비과세와 목표 환급 배분을 비교
 - [퇴직금·연차수당 계산기](/tools/severance-calc/) — 최근 3개월 임금·상여·연차수당으로 퇴직금을 내고 통상임금 하한과 퇴직소득세를 반영한 세후 실수령액, 미사용 연차수당, 이직 전후 총보상을 비교
+- [퇴직금·연차수당 (토스 미니앱)](https://tossminiapp.com/d/zenith-severance-open) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 같은 계산을 바로 할 수 있습니다
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가와 남은 횟수로 계산
 
 ## English tools
