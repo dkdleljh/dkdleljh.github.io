@@ -12,10 +12,15 @@ permalink: /shot/
 <title>capture</title>
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
-  iframe { display: block; width: 531px; height: 944px; border: 0; }
+  iframe { position: absolute; top: 0; width: 531px; height: 944px; border: 0; }
+  #a { left: 0; }
+  #b { left: 600px; }
+  #c { left: 1200px; }
 </style>
 </head>
 <body>
-<iframe id="shot" src="/tools/severance-calc/" title="capture"></iframe>
+<iframe id="a" src="/tools/severance-calc/" title="capture-a"></iframe>
+<iframe id="b" src="/tools/severance-calc/" title="capture-b"></iframe>
+<iframe id="c" src="/tools/severance-calc/" title="capture-c"></iframe>
 </body>
 </html>
