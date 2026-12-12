@@ -377,7 +377,9 @@
         detail.push('다만 이직할 때 받는 퇴직금·연차수당 ' + won(r.payout) + '이 있으므로, 이 돈이 연간 차이를 메우는 데는 약 ' + r.paybackMonths + '개월이 걸립니다.');
       }
     } else if (r.annualDiff > 0) {
-      detail.push('연봉이 ' + won(r.breakEvenSalary) + '보다 낮아도 총보상은 현재보다 많습니다.');
+      detail.push('1년 총보상이 현재와 같아지는 이직 후 연봉은 ' + won(r.breakEvenSalary) + '입니다. 지금 제안(' + won(r.newSalary) + ')은 그보다 ' + won(Math.max(0, r.newSalary - r.breakEvenSalary)) + ' 높습니다.');
+    } else {
+      detail.push('두 회사의 1년 총보상이 같습니다.');
     }
     detail.push('연봉 인상률이 아니라 총보상으로 비교한 값입니다. 4대보험·소득세는 빼지 않았으니 실수령액은 연봉 계산기에서 따로 확인하세요.');
     setText($('cp-detail'), detail.join(' '));
@@ -385,7 +387,7 @@
     var tips = [];
     tips.push('이직하면 근속연수가 새로 시작되므로 퇴직금은 다시 쌓입니다. 오래 다닌 회사일수록 퇴직소득세가 낮아지는 효과도 사라집니다.');
     tips.push('연봉 협상에서는 상여·수당·퇴직금 적립 방식(DB·DC)까지 함께 확인해야 총보상이 맞습니다.');
-    if (r.newSalary > 0) {
+    if (r.newSalary > 0 && r.newSalary < r.breakEvenSalary) {
       tips.push('이직 후 연봉을 ' + won(r.breakEvenSalary) + '까지 올리면 1년 총보상이 현재와 같아집니다.');
     }
     setText($('cp-tip'), tips.join(' '));
