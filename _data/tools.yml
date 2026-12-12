@@ -89,3 +89,18 @@
   icon: "🧾"
   updated: "2026-12-11"
   status: live
+
+- order: 6
+  id: severance-calc
+  name: "퇴직금·연차수당 계산기"
+  short_name: "퇴직금·연차수당"
+  url: "/tools/severance-calc/"
+  summary: "최근 3개월 임금과 상여·연차수당으로 퇴직금을 계산하고, 통상임금 하한과 퇴직소득세·지방소득세를 반영한 세후 실수령액, 미사용 연차수당, 이직 전후 총보상을 비교합니다."
+  badges:
+    - "평균임금·통상임금 하한"
+    - "퇴직소득세 연분연승"
+    - "연차 발생일수 자동"
+    - "이직 총보상 비교"
+  icon: "🧮"
+  updated: "2026-12-12"
+  status: live

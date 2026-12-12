@@ -1,0 +1,669 @@
+---
+layout: null
+title: 퇴직금·연차수당 계산기 · 퇴직소득세 실수령 (2026)
+permalink: /tools/severance-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>퇴직금·연차수당 계산기 · 퇴직소득세 실수령 (2026)</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 임금, 상여금, 연차수당을 넣으면 2026년 근로기준법 기준으로 퇴직금과 퇴직소득세를 계산해 세후 실수령액까지 보여 줍니다. 통상임금 하한을 자동 비교하고, 근속연수별 미사용 연차 발생일수와 연차수당, 이직 전후 1년 총보상과 손익분기 연봉까지 한 화면에서 비교합니다.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/severance-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퇴직금·연차수당 계산기 · 퇴직소득세 실수령">
+<meta property="og:description" content="최근 3개월 임금과 상여·연차수당으로 퇴직금을 내고, 통상임금 하한과 퇴직소득세·지방소득세를 반영한 세후 실수령액을 계산합니다. 미사용 연차수당과 이직 전후 총보상 비교까지.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/severance-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 퇴직금·연차수당·연봉·전세 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금·연차수당 계산기 · 퇴직소득세 실수령">
+<meta name="twitter:description" content="퇴직금과 퇴직소득세, 미사용 연차수당, 이직 전후 총보상을 2026년 근로기준법 기준으로 계산합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "퇴직금·연차수당 계산기 · 퇴직소득세 실수령",
+  "url": "https://dkdleljh.github.io/tools/severance-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "입사일·퇴사일과 최근 3개월 임금·상여금·연차수당으로 퇴직금을 계산하고, 통상임금 하한 비교와 근속연수공제·환산급여공제로 퇴직소득세·지방소득세를 뺀 세후 실수령액을 보여 줍니다. 근속연수별 연차 발생일수와 미사용 연차수당, 이직 전후 1년 총보상 비교를 함께 제공합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "퇴직금·연차수당 계산기", "item": "https://dkdleljh.github.io/tools/severance-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "퇴직금은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직일 전 3개월 동안 지급된 임금총액을 그 기간의 총일수로 나눈 값이고, 임금총액에는 연간 상여금과 연차수당 각각의 3/12을 더합니다. 예를 들어 최근 3개월 임금이 900만원, 연간 상여 600만원, 연간 연차수당 120만원이고 산정기간이 92일이면 임금총액은 1,080만원, 1일 평균임금은 약 11만 7,391원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평균임금이 통상임금보다 낮으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제2조 제2항에 따라 통상임금을 평균임금으로 봅니다. 상여나 연차수당이 거의 없어 3개월 임금총액이 적거나, 단기간에 임금이 크게 오른 경우에 이 하한이 적용됩니다. 이 계산기는 1일 평균임금과 1일 통상임금을 모두 구해 더 큰 쪽을 적용하고, 어느 쪽을 썼는지 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 미만으로 일했는데 퇴직금을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계속근로기간이 1년 미만이면 법정 퇴직금은 발생하지 않습니다(근로자퇴직급여 보장법 제8조). 다만 4주 평균 1주 소정근로시간이 15시간 이상이어야 하고, 취업규칙이나 근로계약에서 더 유리하게 정했다면 그에 따릅니다. 수습기간도 계속근로기간에 포함됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직소득세는 왜 일반 소득세보다 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "여러 해에 걸쳐 쌓인 퇴직금을 한 해 소득으로 과세하면 누진세율이 과도하게 적용되기 때문에 근속연수공제와 환산급여공제를 거쳐 연분연승 방식으로 계산합니다. 퇴직소득에서 근속연수공제를 빼고, 근속연수로 나눠 12를 곱한 환산급여에서 다시 환산급여공제를 뺀 뒤 기본세율을 적용하고, 그 세액을 12로 나눠 근속연수를 곱합니다. 근속연수가 길수록 실효세율이 낮아집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연차는 며칠 발생하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 2년마다 1일이 가산되어 최대 25일이 됩니다. 1년 미만이거나 출근율이 80% 미만이면 1개월 개근 시 1일(최대 11일)이 발생합니다. 2021년 대법원 판결 이후에는 입사 후 366일째에도 근로관계가 유지되어야 15일이 발생하므로, 365일만 일하고 퇴직하면 최대 11일만 인정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미사용 연차수당은 어떤 임금으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "취업규칙 등에 정한 통상임금 또는 평균임금으로 지급하고, 별도 규정이 없으면 통상임금으로 계산합니다. 1일 통상임금은 월 통상임금을 월 소정근로시간(주 40시간제는 209시간)으로 나눈 뒤 1일 소정근로시간(8시간)을 곱합니다. 월 통상임금 350만원이면 1일 통상임금은 약 13만 3,971원이고, 잔여 5일이면 수당은 약 66만 9,856원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연차를 못 쓰고 그냥 없어지면 수당을 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연차는 발생일부터 1년 안에 쓰지 않으면 소멸하고, 회사가 근로기준법 제61조의 사용촉진 절차를 밟았다면 미사용 수당을 지급할 의무가 없습니다. 반대로 회사의 귀책사유로 사용하지 못했다면 소멸하지 않습니다. 사용촉진을 하지 않은 회사라면 소멸된 연차에 대해서도 수당을 청구할 수 있는 경우가 많으니, 급여명세서와 연차 사용 촉진 서류를 확인해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직금을 IRP로 받으면 세금이 줄어드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IRP 등 퇴직연금 계좌로 옮기면 퇴직소득세를 바로 떼지 않고 과세가 미뤄지며, 이후 연금으로 나눠 받으면 퇴직소득세가 감면됩니다. 다만 중도에 연금 외로 인출하면 감면이 취소되고 기타소득세가 붙을 수 있습니다. 당장 쓸 돈이 아니라면 IRP 이체와 연금 수령 조건을 함께 확인하는 편이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이직하면 퇴직금 때문에 손해인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직하면 근속연수가 새로 시작되어 퇴직금이 다시 쌓이고, 근속연수공제·환산급여공제로 줄어들던 퇴직소득세 혜택도 새로 시작됩니다. 그래서 연봉만 보지 말고 상여와 퇴직금 적립분(연 임금총액의 1/12)을 더한 1년 총보상으로 비교해야 합니다. 이 계산기는 두 회사의 총보상 차이와, 총보상이 같아지는 손익분기 연봉을 함께 보여 줍니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">기준 2026년 12월 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">퇴직금 · 퇴직소득세 · 연차수당</p>
+    <h1>퇴직금, 세금 떼고 얼마 받을까</h1>
+    <p class="lede">최근 3개월 임금총액에 상여금·연차수당의 3/12을 더해 <b>1일 평균임금</b>을 구하고, <b>통상임금 하한</b>과 비교해 더 큰 쪽으로 퇴직금을 계산합니다. 이어 근속연수공제·환산급여공제로 <b>퇴직소득세와 지방소득세</b>를 빼 세후 실수령액을 보여 주고, 미사용 연차수당과 이직 전후 1년 총보상까지 한 화면에서 비교합니다.</p>
+    <ul class="hero-facts">
+      <li>퇴직금 = 1일 평균임금 <b>× 30일</b> × 재직일수/365</li>
+      <li>상여·연차수당 <b>3/12</b> 가산 · 통상임금 하한</li>
+      <li>퇴직소득세 <b>연분연승</b> · 지방소득세 10%</li>
+    </ul>
+    <p class="app-link">세전 연봉의 월 실수령액은 <a href="https://dkdleljh.github.io/tools/salary-calc/" target="_blank" rel="noopener"><b>연봉 실수령액 계산기</b></a>, 퇴직금을 연금으로 굴리는 선택은 <a href="https://dkdleljh.github.io/tools/isa-pension-calc/" target="_blank" rel="noopener"><b>ISA·연금 절세 계산기</b></a>, 구독·이용권이 본전인지는 <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener"><b>본전 계산기</b></a>에서 확인하세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-severance" aria-controls="panel-severance" aria-selected="true">퇴직금·실수령</button>
+    <button class="tab" role="tab" id="tab-annual" aria-controls="panel-annual" aria-selected="false" tabindex="-1">미사용 연차수당</button>
+    <button class="tab" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">이직 전후 비교</button>
+  </div>
+
+  <!-- ============================================ 1. 퇴직금·실수령 -->
+  <section class="panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance">
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>재직 기간과 임금</legend>
+        <div class="field">
+          <label for="sv-start">입사일</label>
+          <input id="sv-start" type="date" value="2018-07-01">
+          <p class="hint">수습기간도 계속근로기간에 포함됩니다. 중간정산을 받았다면 그 뒤 기간의 입사일로 넣으세요.</p>
+        </div>
+        <div class="field">
+          <label for="sv-end">퇴사일</label>
+          <input id="sv-end" type="date" value="2026-12-31">
+          <p class="hint">마지막 근무일입니다. 퇴사일을 포함해 재직일수를 세고, 이 날부터 거슬러 3개월을 평균임금 산정기간으로 잡습니다.</p>
+        </div>
+        <div class="field">
+          <label for="sv-wage3m">최근 3개월 임금총액 <span class="unit">원</span></label>
+          <input id="sv-wage3m" type="text" inputmode="numeric" autocomplete="off" value="9,000,000" data-money>
+          <p class="hint">기본급과 매달 나오는 수당, 실제로 지급된 초과근무수당을 3개월분 합친 세전 금액입니다. 상여금과 연차수당은 아래에 따로 넣으세요.</p>
+        </div>
+        <div class="field">
+          <label for="sv-bonus">연간 상여금 총액 <span class="unit">원</span></label>
+          <input id="sv-bonus" type="text" inputmode="numeric" autocomplete="off" value="6,000,000" data-money>
+          <p class="hint">최근 1년간 지급된 상여금 합계입니다. 3개월분(1년분의 3/12)만 평균임금에 더합니다.</p>
+        </div>
+        <div class="field">
+          <label for="sv-leave-pay">연간 연차수당 총액 <span class="unit">원</span></label>
+          <input id="sv-leave-pay" type="text" inputmode="numeric" autocomplete="off" value="1,200,000" data-money>
+          <p class="hint">최근 1년간 지급된 연차휴가 미사용수당입니다. 이것도 3/12만 더합니다. 없으면 0으로 두세요.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>통상임금과 근로시간</legend>
+        <div class="field">
+          <label for="sv-monthly-ordinary">월 통상임금 <span class="unit">원</span></label>
+          <input id="sv-monthly-ordinary" type="text" inputmode="numeric" autocomplete="off" value="3,000,000" data-money>
+          <p class="hint">기본급과 정기적·일률적으로 지급되는 고정수당입니다. 평균임금이 이보다 낮으면 통상임금을 평균임금으로 씁니다.</p>
+        </div>
+        <div class="field">
+          <label for="sv-weekly">주 소정근로시간 <span class="unit">시간</span></label>
+          <input id="sv-weekly" type="text" inputmode="numeric" autocomplete="off" value="40">
+          <p class="hint">주 40시간제면 월 소정근로시간 209시간, 1일 8시간으로 계산합니다. 단시간 근로자는 실제 계약시간을 넣으세요.</p>
+        </div>
+        <div class="notes" style="margin-top: 14px;">
+          <h3>평균임금에 들어가는 것</h3>
+          <ul class="plain">
+            <li><b>최근 3개월 임금총액</b> — 기본급·수당·실제 지급된 초과근무수당</li>
+            <li><b>상여금</b> — 1년분의 3/12</li>
+            <li><b>연차수당</b> — 1년분의 3/12</li>
+            <li>산정기간 총일수 — 퇴사일 포함 3개월(예: 12월 31일 퇴사 → 10월 1일~12월 31일, 92일)</li>
+          </ul>
+          <p class="fine">퇴직금은 계속근로 1년 이상, 4주 평균 1주 소정근로시간 15시간 이상이어야 발생합니다.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="sv-copy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="sv-reset">예시값으로 되돌리기</button>
+    </div>
+    <p class="example-note">예시 값(입사 2018-07-01 · 퇴사 2026-12-31 · 3개월 임금 900만원 · 상여 600만원 · 연차수당 120만원)으로 계산해 두었습니다. 본인 숫자로 바꾸면 바로 갱신됩니다.</p>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict is-good" id="sv-verdict">
+        <strong id="sv-verdict-title">계산 중</strong>
+        <span id="sv-verdict-sub">값을 입력하면 퇴직금이 표시됩니다.</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>재직일수</span><strong id="sv-days">–</strong><small id="sv-days-note">–</small></div>
+        <div class="stat"><span>적용 1일임금</span><strong id="sv-daily">–</strong><small id="sv-daily-note">–</small></div>
+        <div class="stat"><span>퇴직금 (세전)</span><strong id="sv-pay">–</strong><small id="sv-pay-note">–</small></div>
+        <div class="stat"><span>세후 실수령</span><strong id="sv-net">–</strong><small id="sv-net-note">–</small></div>
+      </div>
+
+      <div class="callout">
+        <h3>평균임금 산정기간</h3>
+        <p id="sv-period">–</p>
+        <p class="fine" id="sv-period-note">–</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>퇴직금과 퇴직소득세 계산 과정 <span class="caption-unit">(단위: 원)</span></caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th></tr>
+          </thead>
+          <tbody id="sv-breakdown"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>계산 내역</h3>
+        <p id="sv-detail">값을 입력하면 계산 과정이 표시됩니다.</p>
+      </div>
+      <div class="callout">
+        <h3>받기 전에 확인할 것</h3>
+        <p id="sv-tip">값을 입력하면 안내가 표시됩니다.</p>
+      </div>
+
+      <p class="result-links">결과 화면 더 보기 — <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://dkdleljh.github.io/tools/isa-pension-calc/">ISA·연금 절세 계산기</a> · <a href="https://dkdleljh.github.io/tools/loan-refinance-calc/">대출 갈아타기 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+    </div>
+
+    <div class="notes">
+      <h2>무엇을 넣었고, 무엇을 빼놨나</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>계산에 포함</h3>
+          <ul>
+            <li>최근 3개월 임금총액과 총일수로 1일 평균임금 산정</li>
+            <li>상여금·연차수당 1년분의 3/12 가산</li>
+            <li>1일 통상임금과 비교한 하한 적용(근로기준법 제2조 제2항)</li>
+            <li>재직일수 ÷ 365, 1년 이상 여부 판정</li>
+            <li>근속연수공제·환산급여공제·기본세율·연분연승</li>
+            <li>지방소득세 10%(10원 미만 절사)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>빠져 있는 것</h3>
+          <ul>
+            <li>퇴직연금 DB·DC형 적립금 운용수익</li>
+            <li>중간정산 이력과 이전 직장 퇴직소득 합산</li>
+            <li>임원 퇴직소득 한도(소득세법 제22조 제3항)</li>
+            <li>IRP 이체 후 연금 수령 시 감면·연금소득세</li>
+            <li>회사가 정한 평균임금·통상임금 범위(취업규칙)</li>
+            <li>퇴직금 지연이자, 4대보험 정산</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">퇴직금은 회사(사용자)가 지급하는 돈이고, 이 계산기는 근로기준법과 소득세법의 일반 산식을 그대로 옮긴 참고값입니다. 실제 금액은 급여명세서·취업규칙·퇴직연금 약정에 따라 달라질 수 있습니다.</p>
+    </div>
+
+    <section class="guide">
+      <h2>계산식과 법정 가산</h2>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>1일 평균임금 = 임금총액 ÷ 산정기간 총일수</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">법정 계산</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">최근 3개월 임금총액</th><td>퇴직일 전 3개월에 지급된 임금 전액</td></tr>
+            <tr><th scope="row">상여금 가산</th><td>최근 1년간 상여금 × 3/12</td></tr>
+            <tr><th scope="row">연차수당 가산</th><td>최근 1년간 연차휴가 미사용수당 × 3/12</td></tr>
+            <tr><th scope="row">산정기간 총일수</th><td>퇴직일 포함 3개월의 달력 일수</td></tr>
+            <tr><th scope="row">통상임금 하한</th><td>1일 통상임금 = 월 통상임금 ÷ 209 × 8</td></tr>
+            <tr><th scope="row">퇴직금</th><td>1일 평균임금 × 30일 × 재직일수 ÷ 365</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">2024년 12월 대법원 전원합의체 판결 이후 통상임금의 범위(재직조건부 상여금 포함 여부 등)에 대한 판단이 바뀌고 있습니다. 회사의 통상임금 산정 방식과 다르면 노무사·고용노동부 상담으로 확인하세요.</p>
+    </section>
+  </section>
+
+  <!-- ============================================ 2. 미사용 연차수당 -->
+  <section class="panel" id="panel-annual" role="tabpanel" aria-labelledby="tab-annual" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>근속 기간과 사용일수</legend>
+        <div class="field">
+          <label for="al-start">입사일</label>
+          <input id="al-start" type="date" value="2021-03-02">
+        </div>
+        <div class="field">
+          <label for="al-end">기준일 (퇴사일 또는 오늘)</label>
+          <input id="al-end" type="date" value="2026-12-31">
+          <p class="hint">이 날까지 발생한 연차를 누적해 계산합니다. 퇴직 정산이면 마지막 근무일을 넣으세요.</p>
+        </div>
+        <div class="field">
+          <label for="al-used">사용·정산한 연차 <span class="unit">일</span></label>
+          <input id="al-used" type="text" inputmode="decimal" autocomplete="off" value="76">
+          <p class="hint">반차는 0.5일로 넣으세요. 회사에서 이미 수당으로 정산한 일수도 포함합니다.</p>
+        </div>
+        <div class="field">
+          <label for="al-manual">발생 연차 직접 입력 <span class="unit">일 (비우면 자동)</span></label>
+          <input id="al-manual" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 41">
+          <p class="hint">회계연도 기준으로 운영하거나 회사가 따로 정한 발생일수가 있으면 여기에 넣으세요. 비우면 입사일 기준으로 자동 계산합니다.</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="al-five" checked>
+          <span>상시 근로자 5인 이상 사업장입니다</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>통상임금</legend>
+        <div class="field">
+          <label for="al-monthly-ordinary">월 통상임금 <span class="unit">원</span></label>
+          <input id="al-monthly-ordinary" type="text" inputmode="numeric" autocomplete="off" value="3,500,000" data-money>
+          <p class="hint">기본급과 고정수당입니다. 연차수당은 이 금액을 209시간으로 나눠 하루치를 구합니다.</p>
+        </div>
+        <div class="field">
+          <label for="al-weekly">주 소정근로시간 <span class="unit">시간</span></label>
+          <input id="al-weekly" type="text" inputmode="numeric" autocomplete="off" value="40">
+          <p class="hint">주 40시간제는 209시간, 1일 8시간 기준입니다. 단시간 근로자는 월 소정근로시간이 비례로 줄어듭니다.</p>
+        </div>
+        <div class="notes" style="margin-top: 14px;">
+          <h3>2026년 최저임금 기준</h3>
+          <ul class="plain">
+            <li>시급 <b>10,320원</b> · 월 209시간 <b>2,156,880원</b></li>
+            <li>1일 8시간 기준 <b>82,560원</b></li>
+          </ul>
+          <p class="fine">1일 통상임금이 이보다 낮으면 근로시간이나 통상임금 범위를 다시 확인해 보세요.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict is-good" id="al-verdict">
+        <strong id="al-verdict-title">계산 중</strong>
+        <span id="al-verdict-sub">값을 입력하면 연차수당이 표시됩니다.</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>누적 발생</span><strong id="al-total">–</strong><small id="al-total-note">–</small></div>
+        <div class="stat"><span>미사용 잔여</span><strong id="al-remain">–</strong><small id="al-remain-note">–</small></div>
+        <div class="stat"><span>1일 통상임금</span><strong id="al-daily">–</strong><small id="al-daily-note">–</small></div>
+        <div class="stat"><span>연차수당</span><strong id="al-pay">–</strong><small id="al-pay-note">–</small></div>
+      </div>
+
+      <div class="callout">
+        <h3>근속 기간</h3>
+        <p id="al-work">–</p>
+        <p class="fine" id="al-work-note">–</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>근속연수별 연차 발생 내역 <span class="caption-unit">(일)</span></caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">발생일수</th><th scope="col">근거</th></tr>
+          </thead>
+          <tbody id="al-grants"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>계산 내역</h3>
+        <p id="al-detail">값을 입력하면 계산 과정이 표시됩니다.</p>
+      </div>
+      <div class="callout">
+        <h3>수당을 받으려면</h3>
+        <p id="al-tip">값을 입력하면 안내가 표시됩니다.</p>
+      </div>
+
+      <p class="result-links">결과 화면 더 보기 — <a href="#severance">퇴직금 계산</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://dkdleljh.github.io/tools/jeonse-calc/">전세 vs 월세 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+    </div>
+
+    <div class="notes">
+      <h2>연차 발생과 소멸의 구조</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>발생</h3>
+          <ul>
+            <li>1년간 80% 이상 출근 → 15일</li>
+            <li>3년 이상 → 최초 1년 초과 2년마다 1일 가산(최대 25일)</li>
+            <li>1년 미만·80% 미만 출근 → 1개월 개근 시 1일(최대 11일)</li>
+            <li>육아휴직·업무상 재해 휴업 등은 출근한 것으로 봄</li>
+          </ul>
+        </div>
+        <div>
+          <h3>소멸과 수당</h3>
+          <ul>
+            <li>발생일부터 1년 안에 쓰지 않으면 소멸</li>
+            <li>사용촉진 절차를 밟으면 수당 지급 의무 없음</li>
+            <li>회사 귀책사유로 못 썼다면 소멸하지 않음</li>
+            <li>미사용 수당 청구권 소멸시효는 3년</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">이 계산기는 발생일수를 누적해 보여 주지만, 1년이 지난 미사용분은 원칙적으로 소멸합니다. 실제 청구 가능액은 최근 1년치와 회사의 사용촉진 여부를 함께 확인해야 정확합니다.</p>
+    </div>
+
+    <section class="guide">
+      <h2>근속연수별 연차 일수</h2>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>근로기준법 제60조 · 상시 5인 이상·주 15시간 이상</caption>
+          <thead>
+            <tr><th scope="col">근속연수</th><th scope="col">연차 일수</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1년 미만</th><td>최대 11일</td><td>1개월 개근 시 1일</td></tr>
+            <tr><th scope="row">1년</th><td>15일</td><td>1년간 80% 이상 출근</td></tr>
+            <tr><th scope="row">2년</th><td>15일</td><td>가산 없음</td></tr>
+            <tr><th scope="row">3~4년</th><td>16일</td><td>2년마다 1일 가산 시작</td></tr>
+            <tr><th scope="row">5~6년</th><td>17일</td><td>—</td></tr>
+            <tr><th scope="row">21년 이상</th><td>25일</td><td>법정 상한</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">1년차 연차는 1년 근로를 마친 다음 날 발생합니다. 2021년 대법원 판결과 고용노동부 행정해석 변경으로, 365일만 근무하고 퇴직하면 15일은 발생하지 않고 최대 11일만 인정됩니다.</p>
+    </section>
+  </section>
+
+  <!-- ============================================ 3. 이직 전후 비교 -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>현 직장</legend>
+        <div class="field">
+          <label for="cp-current-salary">현재 연봉 <span class="unit">원 (세전)</span></label>
+          <input id="cp-current-salary" type="text" inputmode="numeric" autocomplete="off" value="42,000,000" data-money>
+        </div>
+        <div class="field">
+          <label for="cp-current-bonus">현재 상여 (연간) <span class="unit">원</span></label>
+          <input id="cp-current-bonus" type="text" inputmode="numeric" autocomplete="off" value="4,000,000" data-money>
+          <p class="hint">정기상여·성과급 등 1년에 실제로 받는 금액입니다.</p>
+        </div>
+        <div class="field">
+          <label for="cp-severance">이직 시 받는 퇴직금 <span class="unit">원 (세전)</span></label>
+          <input id="cp-severance" type="text" inputmode="numeric" autocomplete="off" value="24,000,000" data-money>
+          <p class="hint">퇴직금 탭에서 계산한 금액을 넣으면 일시금 회수 기간까지 계산합니다.</p>
+        </div>
+        <div class="field">
+          <label for="cp-leave">이직 시 받는 연차수당 <span class="unit">원</span></label>
+          <input id="cp-leave" type="text" inputmode="numeric" autocomplete="off" value="1,200,000" data-money>
+          <p class="hint">남은 연차를 정산받는 금액입니다. 없으면 0으로 두세요.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>이직 후</legend>
+        <div class="field">
+          <label for="cp-new-salary">이직 후 연봉 <span class="unit">원 (세전)</span></label>
+          <input id="cp-new-salary" type="text" inputmode="numeric" autocomplete="off" value="48,000,000" data-money>
+        </div>
+        <div class="field">
+          <label for="cp-new-bonus">이직 후 상여 (연간) <span class="unit">원</span></label>
+          <input id="cp-new-bonus" type="text" inputmode="numeric" autocomplete="off" value="4,000,000" data-money>
+        </div>
+        <div class="notes" style="margin-top: 14px;">
+          <h3>왜 퇴직금을 더하나</h3>
+          <p class="fine">퇴직금은 1년 근무에 30일분, 곧 연 임금총액의 1/12이 쌓이는 셈입니다. 연봉만 비교하면 이 적립분과 상여 차이를 놓치기 쉬워, 두 회사 모두 <b>연봉 + 상여 + 적립분(1/12)</b>으로 1년 총보상을 맞춰 비교합니다.</p>
+          <p class="fine">DB형·DC형 모두 적립률은 같지만, DC형은 운용수익에 따라 수령액이 달라집니다.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict is-same" id="cp-verdict">
+        <strong id="cp-verdict-title">계산 중</strong>
+        <span id="cp-verdict-sub">값을 입력하면 총보상 차이가 표시됩니다.</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>현 직장 1년 총보상</span><strong id="cp-cur-total">–</strong><small id="cp-cur-total-note">–</small></div>
+        <div class="stat"><span>이직 후 1년 총보상</span><strong id="cp-new-total">–</strong><small id="cp-new-total-note">–</small></div>
+        <div class="stat"><span>연간 차이</span><strong id="cp-diff">–</strong><small id="cp-diff-note">–</small></div>
+        <div class="stat"><span>손익분기 연봉</span><strong id="cp-breakeven">–</strong><small id="cp-breakeven-note">–</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>항목별 비교 <span class="caption-unit">(단위: 원)</span></caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">현 직장</th><th scope="col">이직 후</th><th scope="col">차이</th></tr>
+          </thead>
+          <tbody id="cp-table"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>이직 일시금 회수</h3>
+        <p id="cp-payback">–</p>
+        <p class="fine" id="cp-payback-note">–</p>
+      </div>
+
+      <div class="callout">
+        <h3>계산 내역</h3>
+        <p id="cp-detail">값을 입력하면 계산 과정이 표시됩니다.</p>
+      </div>
+      <div class="callout">
+        <h3>협상 전에 확인할 것</h3>
+        <p id="cp-tip">값을 입력하면 안내가 표시됩니다.</p>
+      </div>
+
+      <p class="result-links">결과 화면 더 보기 — <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="#severance">퇴직금 계산</a> · <a href="https://dkdleljh.github.io/tools/isa-pension-calc/">ISA·연금 절세 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+    </div>
+
+    <div class="notes">
+      <h2>연봉만 보면 놓치는 것</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>총보상에 넣은 것</h3>
+          <ul>
+            <li>연봉(기본급·고정수당)</li>
+            <li>상여·성과급</li>
+            <li>퇴직금 적립분(연 임금총액의 1/12)</li>
+            <li>이직 시 정산받는 퇴직금·연차수당(일시금)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>따로 봐야 하는 것</h3>
+          <ul>
+            <li>4대보험·소득세를 뺀 실수령액</li>
+            <li>식대·차량·통신비 등 비과세 수당</li>
+            <li>근무지 거리와 통근시간, 재택 여부</li>
+            <li>연차 일수와 사용 분위기, 초과근무 보상</li>
+            <li>퇴직연금 DB·DC형과 운용수익</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">이직하면 근속연수가 새로 시작되어 퇴직소득세가 다시 누진 구간에서 계산됩니다. 오래 다닌 회사에서 받는 퇴직금일수록 근속연수공제 효과가 크다는 점도 함께 보세요.</p>
+    </div>
+
+    <section class="guide">
+      <h2>1년 총보상 계산식</h2>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>두 회사를 같은 기준으로 놓는 방법</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">계산</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">연봉 패키지</th><td>연봉 + 연간 상여</td></tr>
+            <tr><th scope="row">퇴직금 적립분</th><td>연봉 패키지 × 1/12 (1년에 30일분)</td></tr>
+            <tr><th scope="row">1년 총보상</th><td>연봉 패키지 × 13/12</td></tr>
+            <tr><th scope="row">손익분기 연봉</th><td>현 직장 총보상 × 12/13 − 이직 후 상여</td></tr>
+            <tr><th scope="row">일시금 회수 기간</th><td>이직 일시금 ÷ (연간 차이 ÷ 12)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">실수령액 비교가 필요하면 연봉 실수령액 계산기에 두 회사의 연봉을 각각 넣어 보세요. 4대보험료는 보수월액 상한(2026.7~2027.6 기준 659만원)이 있어 연봉이 아주 높으면 차이가 줄어듭니다.</p>
+    </section>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 계산기</span>
+        <span class="related-desc">2026년 4대보험 요율과 소득세를 빼고 월 실수령액을 구합니다. 퇴직 전 월급과 이직 후 실수령을 비교할 때 씁니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/isa-pension-calc/">
+        <span class="related-title">ISA·연금 절세 계산기</span>
+        <span class="related-desc">퇴직금을 IRP로 옮겼을 때의 세액공제와 ISA 비과세 혜택을 계산합니다. 퇴직소득세를 미루는 선택을 비교할 때 씁니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/loan-refinance-calc/">
+        <span class="related-title">대출 갈아타기 계산기</span>
+        <span class="related-desc">중도상환수수료를 잔존일수로 일할 계산해 손익분기 개월 수와 만기 순이익을 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+        <span class="related-title">전세 vs 월세 계산기</span>
+        <span class="related-desc">전세대출 이자·보증료·기회비용과 HUG 보증보험 한도까지 넣어 두 선택지를 같은 기준으로 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">앱인토스 미니앱 — 이용권·구독료와 물건값이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">퇴직금·연차·연말정산처럼 돈이 걸린 노동·세금 이야기를 글로 정리합니다. 계산에 쓴 근거를 더 자세히 볼 수 있습니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>근거와 기준일</h2>
+    <ul>
+      <li>국가법령정보센터 — 「근로기준법」 제2조(평균임금·통상임금, 제2항 하한), 제60조(연차 유급휴가), 제61조(사용 촉진): <a href="https://www.law.go.kr/법령/근로기준법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「근로기준법 시행령」 제2조(평균임금 산정 특례: 상여금·연차휴가수당의 3/12): <a href="https://www.law.go.kr/법령/근로기준법시행령" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「근로자퇴직급여 보장법」 제8조(퇴직금제도), 제9조(퇴직금의 지급): <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「소득세법」 제48조(퇴직소득공제), 제55조(세율·퇴직소득 산출세액), 제22조(퇴직소득): <a href="https://www.law.go.kr/법령/소득세법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>고용노동부 — 2026년 적용 최저임금 고시(시간급 10,320원, 월 2,156,880원): <a href="https://www.moel.go.kr/" rel="noopener nofollow" target="_blank">moel.go.kr</a></li>
+      <li>고용노동부 고객상담센터 — 연차휴가 미사용수당 산정(월급 ÷ 209시간 × 1일 소정근로시간): <a href="https://1350.moel.go.kr/" rel="noopener nofollow" target="_blank">1350.moel.go.kr</a></li>
+      <li>대법원 2021. 10. 14. 선고 2021다227100 판결 · 고용노동부 2021.12.16 행정해석 변경 — 365일 근무 후 퇴직 시 연차 15일 미발생: <a href="https://www.scourt.go.kr/" rel="noopener nofollow" target="_blank">scourt.go.kr</a></li>
+      <li>국세청 — 퇴직소득세 계산 구조와 원천징수 안내: <a href="https://www.nts.go.kr/" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
+    </ul>
+    <p class="fine">법령·요율은 2026년 12월에 확인했습니다. 퇴직금과 퇴직소득세는 근속기간·중간정산·퇴직연금 약정에 따라 달라지므로, 실제 지급 전에는 급여명세서와 회사 원천징수 내역을 함께 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">계산 결과는 참고용이며, 실제 퇴직금·퇴직소득세는 취업규칙과 회사 정산에 따라 달라집니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js?v=20261212"></script>
+<script src="assets/app.js?v=20261212"></script>
+</body>
+</html>
