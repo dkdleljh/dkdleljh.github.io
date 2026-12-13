@@ -279,7 +279,7 @@ permalink: /tools/freelance-tax-calc/
         <div class="stat"><span>3.3% 원천징수</span><strong id="wt-withhold">–</strong><small id="wt-withhold-note">–</small></div>
         <div class="stat"><span>1차 실수령 (3.3% 차감)</span><strong id="wt-net">–</strong><small id="wt-net-note">–</small></div>
         <div class="stat"><span>5월 종합소득세 정산</span><strong id="wt-settle">–</strong><small id="wt-settle-note">–</small></div>
-        <div class="stat"><span>연 최종 현금</span><strong id="wt-final">–</strong><small id="wt-final-note">–</small></div>
+        <div class="stat"><span>연 최종 현금 (경비 추정 반영)</span><strong id="wt-final">–</strong><small id="wt-final-note">–</small></div>
       </div>
 
       <div class="callout">
@@ -441,6 +441,11 @@ permalink: /tools/freelance-tax-calc/
         <div class="field mode-block" data-mode="actual">
           <label for="vs-actual-expense">실제 경비 합계 <span class="unit">원</span></label>
           <input id="vs-actual-expense" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+        </div>
+        <div class="field">
+          <label for="vs-cash-expense">실제 사업 경비 (연, 현금 지출) <span class="unit">원</span></label>
+          <input id="vs-cash-expense" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+          <p class="hint">장비·프로그램·교통비처럼 프리랜서가 직접 쓰는 돈입니다. 위 경비율은 세금 계산용 추정치라 실제 지출과 다릅니다. 0이면 경비 지출이 없는 것으로 봅니다.</p>
         </div>
         <div class="field">
           <label for="vs-property">지역가입자 재산 부과점수 <span class="unit">점</span></label>
@@ -786,6 +791,6 @@ permalink: /tools/freelance-tax-calc/
 -->
 
 <script src="assets/calc.js?v=20261213"></script>
-<script src="assets/app.js?v=20261213-2"></script>
+<script src="assets/app.js?v=20261213-3"></script>
 </body>
 </html>

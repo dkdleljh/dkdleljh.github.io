@@ -296,6 +296,7 @@
       standardRate: price('vs-standard-rate'),
       mainExpense: price('vs-main-expense'),
       actualExpense: price('vs-actual-expense'),
+      cashExpense: price('vs-cash-expense'),
       propertyPoints: price('vs-property'),
       yellowFund: price('vs-yellow')
     };
@@ -363,7 +364,7 @@
 
     var detail = [];
     detail.push('근로자: 4대보험 ' + won(emp.insuranceAnnual) + '과 소득세·지방세 ' + won(emp.totalTax) + '을 빼고 ' + won(emp.netAnnual) + '을 받습니다. 여기에 퇴직금 적립 ' + won(emp.severanceAccrual) + '이 따로 쌓입니다.');
-    detail.push('프리랜서: 수입 ' + won(free.income) + '에서 경비 ' + won(free.plan.expense) + ', 국민연금 ' + won(free.pension.annual) + ', 건강보험·장기요양 ' + won(free.health.annual) + ', 세금 ' + won(free.tax.totalTax) + '을 빼면 ' + won(free.netAnnual) + '입니다.');
+    detail.push('프리랜서: 수입 ' + won(free.income) + '에서 실제 사업 경비 ' + won(free.cashExpense) + ', 국민연금 ' + won(free.pension.annual) + ', 건강보험·장기요양 ' + won(free.health.annual) + ', 세금 ' + won(free.tax.totalTax) + '을 빼면 ' + won(free.netAnnual) + '입니다.');
     detail.push('프리랜서가 같은 세후 현금을 받으려면 계약금액이 ' + won(r.requiredContract) + '은 되어야 합니다(현재 ' + won(free.income) + ').');
     setText($('vs-detail'), detail.join(' '));
 
@@ -518,7 +519,7 @@
     'wt-dependents': '1', 'wt-children': '0', 'wt-yellow': '0', 'wt-net-target': '3,000,000',
     'vs-gross': '50,000,000', 'vs-meal': '200,000', 'vs-dependents': '1', 'vs-children': '0',
     'vs-mode': 'simple', 'vs-preset': '940909', 'vs-simple-rate': '64.1', 'vs-over-rate': '49.7',
-    'vs-standard-rate': '17.4', 'vs-main-expense': '0', 'vs-actual-expense': '0',
+    'vs-standard-rate': '17.4', 'vs-main-expense': '0', 'vs-actual-expense': '0', 'vs-cash-expense': '0',
     'vs-property': '0', 'vs-yellow': '0',
     'nj-salary': '50,000,000', 'nj-side': '10,000,000', 'nj-dependents': '1', 'nj-children': '0',
     'nj-mode': 'simple', 'nj-preset': '940909', 'nj-simple-rate': '64.1', 'nj-over-rate': '49.7',

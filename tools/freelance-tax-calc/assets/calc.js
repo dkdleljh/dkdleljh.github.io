@@ -493,11 +493,15 @@
     });
     var withheld = withholding(income);
     var extra = tax.totalTax - withheld.total;   // 양수면 5월 추가납부, 음수면 환급
-    var netAnnual = income - plan.expense - pension.annual - health.annual - tax.totalTax;
+    // 경비율은 세금 계산용 추정치라 현금 지출과 다르다. 실제 사업 경비를 따로 받으면 그 값을 쓴다.
+    var hasCashExpense = o.cashExpense !== undefined && o.cashExpense !== null && String(o.cashExpense) !== '';
+    var cashExpense = hasCashExpense ? Math.max(0, num(o.cashExpense)) : plan.expense;
+    var netAnnual = income - cashExpense - pension.annual - health.annual - tax.totalTax;
 
     return {
       income: income,
       plan: plan,
+      cashExpense: cashExpense,
       businessIncome: plan.incomeAmount,
       pension: pension,
       health: health,
