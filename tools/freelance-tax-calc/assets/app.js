@@ -346,7 +346,8 @@
 
     var rows = [
       ['세전 총보수', emp.grossAnnual, free.income],
-      ['사업 경비 (필요경비)', 0, free.plan.expense],
+      ['필요경비 (세금 계산용 추정)', 0, free.plan.expense],
+      ['실제 사업 경비 (현금 지출)', 0, free.cashExpense],
       ['4대보험 (본인 부담)', emp.insuranceAnnual, free.pension.annual + free.health.annual],
       ['소득세 + 지방소득세 (최종)', emp.totalTax, free.tax.totalTax],
       ['세후 현금', emp.netAnnual, free.netAnnual],
