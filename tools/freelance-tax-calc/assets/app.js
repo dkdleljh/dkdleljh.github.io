@@ -176,7 +176,7 @@
     } else if (r.extra < 0) {
       setClass(verdict, 'verdict is-good');
       setText(title, '5월에 ' + won(-r.extra) + ' 환급 예상');
-      setText(sub, '3.3% ' + won(r.withheld.total) + '를 냈지만 결정세액은 ' + won(r.tax.totalTax) + '입니다.');
+      setText(sub, '3.3%로 ' + won(r.withheld.total) + '을 냈지만 결정세액은 ' + won(r.tax.totalTax) + '입니다.');
     } else if (r.extra > 0) {
       setClass(verdict, 'verdict is-bad');
       setText(title, '5월에 ' + won(r.extra) + ' 추가납부 예상');
@@ -198,7 +198,7 @@
 
     var target = price('wt-net-target');
     var rev = C.contractFromNet(target);
-    setText($('wt-reverse'), '실수령 ' + won(rev.requestedNet) + '을 받으려면 계약금액 ' + won(rev.contract) + '원입니다. 3.3%로 ' + won(rev.contract - rev.net) + '이 빠지고 실제 입금은 ' + won(rev.net) + '입니다.');
+    setText($('wt-reverse'), '실수령 ' + won(rev.requestedNet) + '을 받으려면 계약금액 ' + n0(rev.contract) + '원입니다. 3.3%로 ' + won(rev.contract - rev.net) + '이 빠지고 실제 입금은 ' + won(rev.net) + '입니다.');
 
     var rows = [
       ['수입금액 (연)', r.income],
@@ -226,7 +226,7 @@
     var detail = [];
     detail.push('수입 ' + won(r.income) + '에서 ' + r.plan.label + '로 경비 ' + won(r.plan.expense) + '을 인정받아 소득금액은 ' + won(r.businessIncome) + '입니다.');
     detail.push('여기에 기본공제 ' + won(r.tax.basicDeduction) + (r.tax.pensionDeduction ? ', 국민연금 공제 ' + won(r.tax.pensionDeduction) : '') + (r.tax.yellowFund ? ', 노란우산공제 ' + won(r.tax.yellowFund) : '') + '을 빼 과세표준 ' + won(r.tax.taxBase) + ', 산출세액 ' + won(r.tax.grossTax) + '이 나왔습니다.');
-    detail.push('표준·자녀 세액공제 ' + won(r.tax.credits) + '을 빼고 지방소득세 10%를 더해 총 결정세액은 ' + won(r.tax.totalTax) + '입니다. 여기서 미리 낸 3.3% ' + won(r.withheld.total) + '을 빼면 5월에 ' + (r.extra >= 0 ? won(r.extra) + '을 더 내야' : won(-r.extra) + '을 돌려받') + ' 합니다.');
+    detail.push('표준·자녀 세액공제 ' + won(r.tax.credits) + '을 빼고 지방소득세 10%를 더해 총 결정세액은 ' + won(r.tax.totalTax) + '입니다. 여기서 미리 낸 3.3% ' + won(r.withheld.total) + '을 빼면 5월에 ' + (r.extra >= 0 ? won(r.extra) + '을 더 내야' : won(-r.extra) + '을 돌려받') + '습니다.');
     if (!r.plan.simpleEligible && r.plan.mode === 'simple') {
       detail.push('수입이 7,500만원 이상이라 단순경비율 대상이 아닙니다. 기준경비율이나 장부 경비를 적용해 보세요.');
     }
