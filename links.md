@@ -37,6 +37,7 @@ permalink: /links/
 - [ISA·연금저축·IRP 절세·환급 계산기](/tools/isa-pension-calc/) — 연금저축 600만·IRP 합산 900만·ISA 만기전환 300만 한도로 세액공제·환급액을 계산하고, ISA 비과세와 목표 환급 배분을 비교
 - [퇴직금·연차수당 계산기](/tools/severance-calc/) — 최근 3개월 임금·상여·연차수당으로 퇴직금을 내고 통상임금 하한과 퇴직소득세를 반영한 세후 실수령액, 미사용 연차수당, 이직 전후 총보상을 비교
 - [퇴직금·연차수당 (토스 미니앱)](https://tossminiapp.com/d/zenith-severance-open) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 같은 계산을 바로 할 수 있습니다
+- [3.3% 원천징수 · 프리랜서 종합소득세 계산기](/tools/freelance-tax-calc/) — 3.3% 실수령액과 단순·기준경비율·장부 경비를 반영한 5월 종합소득세 환급·추가납부, 같은 총보수의 사업소득 vs 근로소득 세후 비교, 부업·N잡 합산 세금 계산
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가와 남은 횟수로 계산
 
 ## English tools

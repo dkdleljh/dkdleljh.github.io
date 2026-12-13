@@ -106,3 +106,18 @@
   icon: "🧮"
   updated: "2026-12-12"
   status: live
+
+- order: 7
+  id: freelance-tax-calc
+  name: "3.3% 원천징수 · 프리랜서 종합소득세 계산기"
+  short_name: "3.3% 프리랜서 세금"
+  url: "/tools/freelance-tax-calc/"
+  summary: "3.3% 원천징수 실수령액과 단순·기준경비율을 반영한 5월 종합소득세 환급·추가납부액, 사업소득 vs 근로소득 세후 비교, 부업 합산 세금을 계산합니다."
+  badges:
+    - "단순·기준경비율"
+    - "5월 종합소득세 정산"
+    - "사업소득 vs 근로소득"
+    - "부업·N잡 합산"
+  icon: "💼"
+  updated: "2026-12-13"
+  status: live
