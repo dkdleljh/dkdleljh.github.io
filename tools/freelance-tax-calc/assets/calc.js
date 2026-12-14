@@ -22,6 +22,8 @@
  *  - 2026년 4대보험(근로자) — 국민연금 9.5%(근로자 4.75%, 기준소득월액 41만~659만원),
  *    건강보험 7.19%(근로자 3.595%), 장기요양 0.9448%(건강보험료의 13.14%),
  *    고용보험(실업급여) 1.8%(근로자 0.9%)
+ *  - 보험료 특별소득공제(소득세법 제52조 제1항) — 근로자가 부담한 건강보험료·장기요양보험료·
+ *    고용보험료 × 12를 과세표준에서 뺀다. 국민연금보험료는 제51조의3 연금보험료공제로 따로 전액 공제
  *  - 2026년 지역가입자 건강보험 — 소득월액(연 소득÷12) × 7.19% + 재산부과점수 × 211.5원,
  *    장기요양은 건강보험료 × 0.9448% ÷ 7.19%, 월 하한 20,160원·상한 4,591,740원
  *    (사업소득은 100% 반영, 재산은 1억원 공제 후 60등급 점수)
@@ -421,12 +423,15 @@
     var children = clamp(int(o.children), 0, RULES.maxChildren);
     var pensionAnnual = premiums.pension * 12;
     var healthAnnual = (premiums.health + premiums.ltci) * 12;
+    var employmentAnnual = premiums.employment * 12;
+    // 보험료 특별소득공제 합계(건강보험 + 장기요양 + 고용보험)
+    var insuranceDeduction = healthAnnual + employmentAnnual;
 
     var laborDeduction = laborIncomeDeduction(annualGross);
     var earnedIncome = Math.max(0, annualGross - laborDeduction);
     var basicDeduction = dependents * RULES.basicDeductionPerPerson;
-    // 표준세액공제를 쓰지 않고 건강보험료 특별소득공제를 받는 기본 연말정산 구조
-    var deductions = basicDeduction + pensionAnnual + healthAnnual;
+    // 표준세액공제를 쓰지 않고 보험료 특별소득공제(건강·장기요양·고용보험)를 받는 기본 연말정산 구조
+    var deductions = basicDeduction + pensionAnnual + insuranceDeduction;
     var taxBase = Math.max(0, earnedIncome - deductions);
     var grossTax = bracketTax(taxBase);
     var credits = workTaxCredit(grossTax, annualGross) + childCredit(children);
@@ -448,6 +453,9 @@
       basicDeduction: basicDeduction,
       pensionDeduction: pensionAnnual,
       healthDeduction: healthAnnual,
+      employmentDeduction: employmentAnnual,
+      // 보험료 특별소득공제 합계(건강보험 + 장기요양 + 고용보험)
+      insuranceDeduction: insuranceDeduction,
       deductions: deductions,
       taxBase: taxBase,
       bracket: bracketOf(taxBase),
@@ -583,9 +591,11 @@
     var basicDeduction = dependents * RULES.basicDeductionPerPerson;
     var pensionDeduction = employee.pensionDeduction;
     var healthDeduction = employee.healthDeduction;
+    var employmentDeduction = employee.employmentDeduction;
+    var insuranceDeduction = employee.insuranceDeduction;
     var yellowLimit = yellowUmbrellaLimit(sideBusinessIncome);
     var yellowFund = Math.min(Math.max(0, num(o.yellowFund)), yellowLimit);
-    var deductions = basicDeduction + pensionDeduction + healthDeduction + yellowFund;
+    var deductions = basicDeduction + pensionDeduction + insuranceDeduction + yellowFund;
     var taxBase = Math.max(0, totalIncome - deductions);
 
     var grossTax = bracketTax(taxBase);
@@ -622,6 +632,9 @@
       basicDeduction: basicDeduction,
       pensionDeduction: pensionDeduction,
       healthDeduction: healthDeduction,
+      employmentDeduction: employmentDeduction,
+      // 보험료 특별소득공제 합계(건강보험 + 장기요양 + 고용보험)
+      insuranceDeduction: insuranceDeduction,
       yellowFund: yellowFund,
       yellowLimit: yellowLimit,
       deductions: deductions,

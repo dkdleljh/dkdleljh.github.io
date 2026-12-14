@@ -469,7 +469,7 @@
 
     var detail = [];
     detail.push('근로소득금액 ' + won(r.earnedIncome) + '과 부업 소득금액 ' + won(r.sideBusinessIncome) + '을 더해 종합소득금액 ' + won(r.totalIncome) + '이 됩니다.');
-    detail.push('기본공제 ' + won(r.basicDeduction) + ', 국민연금 ' + won(r.pensionDeduction) + ', 건강보험료 ' + won(r.healthDeduction) + (r.yellowFund ? ', 노란우산 ' + won(r.yellowFund) : '') + '을 빼 과세표준 ' + won(r.taxBase) + ', 산출세액 ' + won(r.grossTax) + '이 나왔습니다.');
+    detail.push('기본공제 ' + won(r.basicDeduction) + ', 국민연금 ' + won(r.pensionDeduction) + ', 보험료 특별소득공제(건강·장기요양·고용보험) ' + won(r.insuranceDeduction) + (r.yellowFund ? ', 노란우산 ' + won(r.yellowFund) : '') + '을 빼 과세표준 ' + won(r.taxBase) + ', 산출세액 ' + won(r.grossTax) + '이 나왔습니다.');
     detail.push('근로소득세액공제는 전체 산출세액 중 근로소득 몫(' + pct1(r.totalIncome > 0 ? r.earnedIncome / r.totalIncome : 0) + ')에만 적용해 ' + won(r.workCredit) + '을 공제했습니다.');
     setText($('nj-detail'), detail.join(' '));
 

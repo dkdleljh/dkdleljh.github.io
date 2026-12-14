@@ -105,7 +105,7 @@ permalink: /tools/freelance-tax-calc/
       "name": "사업소득과 근로소득 중 어느 쪽이 유리한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "같은 총보수라면 대개 근로소득이 유리합니다. 근로자는 국민연금 4.75%·건강보험 3.595%만 내고 나머지는 회사가 부담하며 퇴직금(연 임금의 1/12)도 쌓이지만, 프리랜서는 국민연금 9.5%와 건강보험 7.19%를 전액 부담하고 퇴직금이 없습니다. 다만 프리랜서는 필요경비를 인정받고 소득이 적으면 세금이 0원이 될 수 있어, 경비가 큰 업종은 계산 결과가 달라질 수 있습니다. 이 계산기의 두 번째 탭에서 같은 총보수로 직접 비교할 수 있습니다."
+        "text": "같은 총보수라면 대개 근로소득이 유리합니다. 근로자는 국민연금 4.75%·건강보험 3.595%·고용보험 0.9%만 내고 나머지는 회사가 부담하며, 이 중 건강보험료·장기요양보험료·고용보험료는 보험료 특별소득공제(소득세법 제52조)로 과세표준에서 빠지고 퇴직금(연 임금의 1/12)도 쌓입니다. 프리랜서는 국민연금 9.5%와 건강보험 7.19%를 전액 부담하고 사업소득에는 이 특별소득공제가 없으며 퇴직금도 없습니다. 다만 프리랜서는 필요경비를 인정받고 소득이 적으면 세금이 0원이 될 수 있어, 경비가 큰 업종은 계산 결과가 달라질 수 있습니다. 이 계산기의 두 번째 탭에서 같은 총보수로 직접 비교할 수 있습니다."
       }
     },
     {
@@ -511,6 +511,7 @@ permalink: /tools/freelance-tax-calc/
             <li>퇴직금 = 연 임금의 1/12 적립</li>
             <li>연말정산으로 세금 정리, 5월 신고 없음</li>
             <li>근로소득공제·근로소득세액공제 적용</li>
+            <li>건강보험·장기요양·고용보험료는 보험료 특별소득공제(소득세법 제52조)</li>
           </ul>
         </div>
         <div>
@@ -709,7 +710,7 @@ permalink: /tools/freelance-tax-calc/
           </thead>
           <tbody>
             <tr><th scope="row">1. 소득 합산</th><td>근로소득금액 + 부업 사업소득금액</td></tr>
-            <tr><th scope="row">2. 소득공제</th><td>기본공제(1명 150만) + 국민연금 + 건강보험료 + 노란우산</td></tr>
+            <tr><th scope="row">2. 소득공제</th><td>기본공제(1명 150만) + 국민연금 + 보험료 특별소득공제(건강·장기요양·고용보험) + 노란우산</td></tr>
             <tr><th scope="row">3. 세율</th><td>과세표준 × 6~45% 누진세율</td></tr>
             <tr><th scope="row">4. 세액공제</th><td>근로소득세액공제(근로소득 몫) + 자녀세액공제</td></tr>
             <tr><th scope="row">5. 정산</th><td>결정세액 + 지방소득세 − 기납부(연말정산 + 3.3%)</td></tr>
@@ -764,7 +765,7 @@ permalink: /tools/freelance-tax-calc/
   <section class="sources">
     <h2>근거와 기준일</h2>
     <ul>
-      <li>국가법령정보센터 — 「소득세법」 제55조(세율), 제47조(근로소득공제), 제50조(기본공제), 제59조(근로소득세액공제), 제59조의2(자녀세액공제), 제59조의4(표준세액공제), 제127조·제129조(원천징수): <a href="https://www.law.go.kr/법령/소득세법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「소득세법」 제55조(세율), 제47조(근로소득공제), 제50조(기본공제), 제51조의3(연금보험료공제), 제52조(보험료 특별소득공제), 제59조(근로소득세액공제), 제59조의2(자녀세액공제), 제59조의4(표준세액공제), 제127조·제129조(원천징수): <a href="https://www.law.go.kr/법령/소득세법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
       <li>국가법령정보센터 — 「소득세법 시행령」 제143조(단순경비율·기준경비율·배율), 제145조, 제208조: <a href="https://www.law.go.kr/법령/소득세법시행령" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
       <li>국세청 — 2025년 귀속 경비율 고시(국세청 고시 제2026-14호, 2026.3.30.): <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2219&nttSn=1350024" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
       <li>국민건강보험공단 — 2026년도 보험료율 기준(건강보험 7.19%, 장기요양 0.9448%, 재산 점수당 211.5원): <a href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?articleNo=11008009&mode=view" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
@@ -790,7 +791,7 @@ permalink: /tools/freelance-tax-calc/
 </div>
 -->
 
-<script src="assets/calc.js?v=20261213"></script>
-<script src="assets/app.js?v=20261213-4"></script>
+<script src="assets/calc.js?v=20261214"></script>
+<script src="assets/app.js?v=20261214"></script>
 </body>
 </html>
