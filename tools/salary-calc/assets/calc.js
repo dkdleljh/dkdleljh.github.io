@@ -11,6 +11,8 @@
  *  - 산재보험: 사업주 전액 부담, 업종별 요율
  *  - 근로소득공제: 소득세법 제47조 (한도 2,000만원)
  *  - 기본공제: 1명당 연 150만원 / 표준세액공제 13만원(특별소득공제 미신청 시)
+ *  - 보험료 특별소득공제: 근로자가 부담한 건강보험료·장기요양보험료·고용보험료 × 12 (소득세법 제52조 제1항)
+ *    국민연금보험료는 제51조의3 연금보험료공제로 따로 전액 공제한다.
  *  - 근로소득세액공제: 소득세법 제59조 (산출세액 130만원 이하 55%, 초과분 30%, 총급여별 한도 74·66·50·20만원)
  *  - 자녀세액공제: 소득세법 제59조의2 (1명 25만·2명 55만·3명 이상 55만+1명당 40만)
  *    2026년 귀속분은 9세 이상 자녀부터 적용 (아동수당 연령 상향에 따른 경과규정)
@@ -189,7 +191,8 @@
   /**
    * 연간 근로소득세 계산 (연말정산 구조를 그대로 따른다)
    * @param {object} o annualGross(총급여), pensionAnnual, healthAnnual(건강+장기요양),
-   *                   dependents(본인 포함 1~11), children(0~5), standardCredit(bool)
+   *                   employmentAnnual(고용보험), dependents(본인 포함 1~11), children(0~5),
+   *                   standardCredit(bool)
    */
   function incomeTax(o) {
     o = o || {};
@@ -203,10 +206,12 @@
 
     var basicDeduction = dependents * LIMITS_2026.basicDeductionPerPerson;
     var pensionDeduction = Math.max(0, num(o.pensionAnnual));
-    // 표준세액공제를 받으면 특별소득공제(건강보험료)는 신청하지 않은 것으로 본다
+    // 표준세액공제를 받으면 특별소득공제(건강보험료·장기요양보험료·고용보험료)는 신청하지 않은 것으로 본다
     var healthDeduction = standardCredit ? 0 : Math.max(0, num(o.healthAnnual));
+    var employmentDeduction = standardCredit ? 0 : Math.max(0, num(o.employmentAnnual));
+    var insuranceDeduction = healthDeduction + employmentDeduction;
 
-    var deductions = basicDeduction + pensionDeduction + healthDeduction;
+    var deductions = basicDeduction + pensionDeduction + insuranceDeduction;
     var taxBase = Math.max(0, earnedIncome - deductions);
 
     var grossTax = grossIncomeTax(taxBase);
@@ -229,6 +234,9 @@
       basicDeduction: basicDeduction,
       pensionDeduction: pensionDeduction,
       healthDeduction: healthDeduction,
+      employmentDeduction: employmentDeduction,
+      // 보험료 특별소득공제 합계(건강보험 + 장기요양 + 고용보험)
+      insuranceDeduction: insuranceDeduction,
       totalIncomeDeduction: deductions,
       taxBase: taxBase,
       bracket: bracketOf(taxBase),
@@ -280,6 +288,7 @@
       annualGross: annualGross,
       pensionAnnual: premiums.pension * 12,
       healthAnnual: (premiums.health + premiums.ltci) * 12,
+      employmentAnnual: premiums.employment * 12,
       dependents: o.dependents,
       children: o.children,
       standardCredit: o.standardCredit

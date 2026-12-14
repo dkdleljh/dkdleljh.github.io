@@ -183,7 +183,7 @@
       note += ' 국민연금 납부 예외를 선택해 연금보험료와 그 소득공제를 빼고 계산했습니다.';
     }
     if (input.standardCredit) {
-      note += ' 표준세액공제를 선택해 건강보험료 특별소득공제는 적용하지 않았습니다.';
+      note += ' 표준세액공제를 선택해 보험료 특별소득공제(건강·장기요양·고용보험)는 적용하지 않았습니다.';
     }
     note += ' 소득세는 연말정산 구조로 한 해 세액을 계산해 12로 나눈 값이라, 회사의 간이세액표 원천징수액과는 매달 조금씩 다를 수 있습니다.';
     $('pay-note-text').textContent = note;
@@ -202,9 +202,9 @@
     row('기본공제', '−' + n0(t.basicDeduction), '부양가족 ' + t.dependents + '명 × 150만원');
     row('연금보험료공제', '−' + n0(t.pensionDeduction), '국민연금 근로자분 × 12');
     if (t.standardCredit) {
-      row('건강보험료 특별소득공제', '미적용', '표준세액공제 선택');
+      row('보험료 특별소득공제', '미적용', '표준세액공제 선택');
     } else {
-      row('건강보험료 특별소득공제', '−' + n0(t.healthDeduction), '건강보험 + 장기요양 × 12');
+      row('보험료 특별소득공제', '−' + n0(t.insuranceDeduction), '건강·장기요양·고용보험 × 12');
     }
     row('과세표준', n0(t.taxBase), '근로소득금액 − 소득공제', true);
     row('산출세액', n0(t.grossTax), pct(t.bracket.rate, 0) + ' 구간 · 누진공제 ' + n0(t.bracket.deduction) + '원');
