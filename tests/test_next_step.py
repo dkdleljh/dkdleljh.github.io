@@ -125,9 +125,11 @@ class NextStepTests(unittest.TestCase):
                     self.assertIn('sponsored', (a.get('rel') or ''), '제휴 링크에 rel=sponsored 없음')
                     self.assertEqual(a.get('target'), '_blank')
                     self.assertIn('noopener', a.get('rel') or '')
-        self.assertEqual([t for t, _ in sponsored], ['salary-calc'],
-                         '금융 제휴 캠페인이 실제로 매칭된 페이지는 연봉 계산기 한 곳이어야 함')
-        self.assertEqual(sponsored[0][1]['href'], 'https://poery.me/t8hhl6k4nn')
+        self.assertEqual([t for t, _ in sponsored], ['jeonse-calc', 'salary-calc'],
+                         '제휴 링크는 전세(이사 견적)·연봉(카드) 두 페이지에만 있어야 함')
+        hrefs = {t: a['href'] for t, a in sponsored}
+        self.assertEqual(hrefs['jeonse-calc'], 'https://poery.me/t8hhl6whmc')
+        self.assertEqual(hrefs['salary-calc'], 'https://poery.me/t8hhl6k4nn')
 
 
 class KitLandingTests(unittest.TestCase):
