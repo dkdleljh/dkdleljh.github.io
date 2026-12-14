@@ -1,0 +1,505 @@
+---
+layout: null
+title: Korea Jeonse Deposit Safety Calculator
+permalink: /en/tools/en-jeonse/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Korea Jeonse Deposit Safety Calculator — HUG Guarantee Check and Rent Comparison</title>
+<meta name="description" content="Check whether a Korean jeonse deposit would be covered by a HUG return guarantee, what the premium costs, and whether the deposit beats monthly rent once loan interest, guarantee fees and the rent tax credit are counted. Free, no sign-up.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/tools/en-jeonse/">
+<link rel="alternate" hreflang="ko" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+<link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/tools/en-jeonse/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea Jeonse Deposit Safety Calculator">
+<meta property="og:description" content="Is the deposit protected? What does the HUG guarantee cost? And is jeonse cheaper than monthly rent once the loan is counted?">
+<meta property="og:url" content="https://dkdleljh.github.io/en/tools/en-jeonse/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea jeonse deposit safety and rent comparison calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea Jeonse Deposit Safety Calculator">
+<meta name="twitter:description" content="HUG guarantee eligibility, premium, and jeonse against monthly rent in one page.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Korea Jeonse Deposit Safety Calculator",
+  "url": "https://dkdleljh.github.io/en/tools/en-jeonse/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "Checks HUG jeonse deposit return guarantee eligibility and premium from the house price, senior debt and deposit, and compares the annual cost of a jeonse deposit with monthly rent.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" },
+    { "@type": "ListItem", "position": 3, "name": "Korea Jeonse Deposit Safety Calculator", "item": "https://dkdleljh.github.io/en/tools/en-jeonse/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is jeonse and why is the deposit so large?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jeonse is a Korean lease where instead of monthly rent you lend the landlord a large deposit — often 40–70% of the flat's value — and get it back when you leave, usually after two years. The landlord invests the money, so you pay no rent. The catch is that your whole deposit sits with a private person for the term: if prices fall and the landlord cannot repay, you are an unsecured creditor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When will HUG guarantee a jeonse deposit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HUG gives the deposit return guarantee when the deposit (plus any rent converted at 6.5% a year) is within the cap — ₩700,000,000 in the capital region, ₩500,000,000 elsewhere — and when senior debt plus the deposit stays within 90% of the house price. Senior debt above 60% of that value, or any excess of the limit, blocks the guarantee. In a detached or multi-household house the combined figure must stay within 80%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the guarantee cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The premium depends on the deposit size, the property type and the debt ratio: about 0.097–0.164% a year for an apartment and 0.111–0.211% for other housing. A ₩250,000,000 deposit on a ₩400,000,000 flat in the capital region, with no senior debt, works out at 0.107% a year and about ₩535,000 for two years — roughly ₩22,300 a month. Senior debt above half the house value adds 10%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is jeonse cheaper than paying monthly rent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually, but the gap is narrower than the rent alone suggests. A ₩250,000,000 deposit financed with a ₩180,000,000 loan at 3.5% costs about ₩6,300,000 of interest plus guarantee fees and the return of your own money elsewhere — roughly ₩9,130,800 a year. A ₩30,000,000 deposit with ₩1,100,000 monthly rent costs ₩13,200,000 a year, less a 15% rent credit, about ₩12,750,000. Jeonse wins by around ₩3,619,200 a year, and the break-even rent is about ₩792,000 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the debt ratio HUG looks at?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Senior debt plus the deposit, divided by 90% of the house price. The 90% is HUG's coverage ratio, not the price itself, which makes the test stricter than it looks: on a ₩400,000,000 flat the value used is ₩360,000,000, so a ₩250,000,000 deposit alone is already 69.4%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the opportunity cost in the comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The money you put into the deposit could otherwise earn a return. The calculator charges that at the rate you enter for the part of the deposit that is your own cash, on both options, so the comparison does not flatter whichever one ties up more money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the rent tax credit apply to me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The monthly rent tax credit is 17% of rent for total salary up to ₩55,000,000 and 15% up to ₩80,000,000, on rent of up to ₩10,000,000 a year, and only for a lease in your own name with the right conditions. Foreign residents with taxable Korean income can claim it at the year-end settlement; if your salary is above the limits, set the credit to 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What else should I check before signing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Get the register (등기부등본) on the day you pay and compare the mortgage with the price, confirm the landlord is the registered owner, check the building register for illegal extensions, and make sure your deposit is protected by a guarantee or at least that the debt ratio leaves room. Move-in registration (전입신고) with a fixed date gives you priority over later creditors — do it the day you move in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my deposit or address stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything is computed in this page and saved in this browser's localStorage only. Nothing is uploaded and there is no account."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/" title="Zenith Tools — English home">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">Jeonse safety · HUG premium · jeonse vs rent</span>
+    <a class="lang-switch" href="https://dkdleljh.github.io/tools/jeonse-calc/" hreflang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Korea · Jeonse · Deposit</p>
+    <h1>Is that jeonse deposit safe — and is it cheaper than rent?</h1>
+    <p class="lede">Jeonse means lending the landlord a large deposit instead of paying monthly rent. The rent disappears, but so does your money for two years, and whether you get it back depends on the flat's value and the mortgage already on it. This page checks the deposit against HUG's guarantee rules, prices the guarantee, and compares the annual cost of the two ways to live in the same flat.</p>
+    <ul class="hero-facts">
+      <li>HUG eligibility and premium</li>
+      <li>Debt ratio on 90% of the price</li>
+      <li>Jeonse <b>vs</b> monthly rent</li>
+      <li>Nothing uploaded</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Calculator view">
+    <button class="tab js-tab" role="tab" id="tab-safety" aria-controls="panel-safety" data-tab="safety" aria-selected="true">Deposit safety</button>
+    <button class="tab js-tab" role="tab" id="tab-compare" aria-controls="panel-compare" data-tab="compare" aria-selected="false" tabindex="-1">Jeonse vs rent</button>
+  </div>
+
+  <!-- ================================================== 1. Safety -->
+  <section class="panel" id="panel-safety" role="tabpanel" aria-labelledby="tab-safety">
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>The flat</legend>
+        <div class="field">
+          <label for="hug-price">House price <span class="unit">KRW, HUG basis</span></label>
+          <input id="hug-price" type="number" inputmode="numeric" min="0" step="10000000" value="400000000">
+          <p class="hint">The KB market price or an appraisal — not the deposit.</p>
+        </div>
+        <div class="field">
+          <label for="hug-region">Region</label>
+          <select id="hug-region">
+            <option value="capital" selected>Capital region (Seoul, Incheon, Gyeonggi)</option>
+            <option value="other">Elsewhere in Korea</option>
+          </select>
+          <p class="hint">The deposit cap is ₩700,000,000 in the capital region and ₩500,000,000 elsewhere.</p>
+        </div>
+        <div class="field">
+          <label for="hug-type">Property type</label>
+          <select id="hug-type">
+            <option value="apartment" selected>Apartment</option>
+            <option value="other">House, officetel, villa, one-room</option>
+          </select>
+          <p class="hint">Non-apartments carry a higher premium rate.</p>
+        </div>
+        <label class="check-line" for="hug-detached">
+          <input id="hug-detached" type="checkbox">
+          <span>Detached, multi-household or multi-family house</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>The contract</legend>
+        <div class="field">
+          <label for="hug-senior">Senior debt <span class="unit">KRW, the landlord's mortgage</span></label>
+          <input id="hug-senior" type="number" inputmode="numeric" min="0" step="10000000" value="0">
+          <p class="hint">From the register (등기부등본). This is paid before you if the flat is sold.</p>
+        </div>
+        <div class="field">
+          <label for="hug-deposit">Deposit <span class="unit">KRW</span></label>
+          <input id="hug-deposit" type="number" inputmode="numeric" min="0" step="10000000" value="250000000">
+        </div>
+        <div class="field">
+          <label for="hug-rent">Monthly rent, if any <span class="unit">KRW, deposit-plus-rent lease</span></label>
+          <input id="hug-rent" type="number" inputmode="numeric" min="0" step="10000" value="0">
+          <p class="hint">Rent is converted to deposit at 6.5% a year for the guarantee.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="hug-months">Lease months</label>
+            <input id="hug-months" type="number" inputmode="numeric" min="1" max="120" step="1" value="24">
+          </div>
+          <div class="field">
+            <label for="hug-discount">Discount %</label>
+            <input id="hug-discount" type="number" inputmode="decimal" min="0" max="100" step="1" value="0">
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="btn-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="btn-reset">Reset to example</button>
+    </div>
+    <p class="save-state" id="save-state" aria-live="polite">Example values loaded. Your edits are saved in this browser.</p>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="hug-verdict">Calculating…</strong>
+        <span id="hug-sub"></span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>Debt ratio</span><strong id="hug-ratio">–</strong><small id="hug-ratio-note">of 90% of the price</small></div>
+        <div class="stat"><span>Guarantee limit</span><strong id="hug-limit">–</strong><small>house value − senior debt</small></div>
+        <div class="stat"><span>Premium rate</span><strong id="hug-rate">–</strong><small id="hug-rate-note">a year</small></div>
+        <div class="stat"><span>Premium</span><strong id="hug-fee">–</strong><small>for the whole lease</small></div>
+        <div class="stat"><span>Premium a month</span><strong id="hug-monthly">–</strong><small>spread over the term</small></div>
+      </div>
+
+      <div class="callout">
+        <h3>What HUG would say</h3>
+        <ul class="notes-list" id="hug-problems"></ul>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>The guarantee, line by line <span class="caption-unit">(KRW)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody id="hug-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>What decides whether the deposit comes back</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Covered here</h3>
+          <ul>
+            <li>The debt ratio against 90% of the price</li>
+            <li>Deposit caps by region</li>
+            <li>Senior debt limits of 60% and 80%</li>
+            <li>The HUG premium for the term</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Check yourself</h3>
+          <ul>
+            <li>The register on the day you pay, not a week earlier</li>
+            <li>That the landlord is the registered owner</li>
+            <li>Illegal extensions in the building register</li>
+            <li>Move-in registration with a fixed date, on moving day</li>
+            <li>The deposit return guarantee in your own name</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">A guarantee protects the deposit, not the move: it still takes time to claim. The premium rates here follow the HUG table for applications from 31 March 2025; HUG revises them, so confirm the current rate at hug.or.kr before signing.</p>
+    </div>
+  </section>
+
+  <!-- ================================================= 2. Compare -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+
+    <p class="lede panel-lede">The same flat, two ways to pay for it: a large deposit that comes back, or a smaller deposit and rent that does not. The comparison charges loan interest, guarantee fees, the return your own cash could earn, and the rent tax credit.</p>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Jeonse</legend>
+        <div class="field">
+          <label for="cmp-deposit">Deposit <span class="unit">KRW</span></label>
+          <input id="cmp-deposit" type="number" inputmode="numeric" min="0" step="10000000" value="250000000">
+        </div>
+        <div class="field">
+          <label for="cmp-loan">Jeonse loan <span class="unit">KRW</span></label>
+          <input id="cmp-loan" type="number" inputmode="numeric" min="0" step="10000000" value="180000000">
+          <p class="hint">Typically up to 80% of the deposit for a guaranteed loan.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cmp-rate">Loan rate %</label>
+            <input id="cmp-rate" type="number" inputmode="decimal" min="0" step="0.1" value="3.5">
+          </div>
+          <div class="field">
+            <label for="cmp-loanfee">Guarantee fee %</label>
+            <input id="cmp-loanfee" type="number" inputmode="decimal" min="0" step="0.001" value="0.031">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cmp-return">Deposit guarantee %</label>
+            <input id="cmp-return" type="number" inputmode="decimal" min="0" step="0.01" value="0.13">
+          </div>
+          <div class="field">
+            <label for="cmp-alt">Return on your cash %</label>
+            <input id="cmp-alt" type="number" inputmode="decimal" min="0" step="0.1" value="3.5">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>Deposit plus monthly rent</legend>
+        <div class="field">
+          <label for="cmp-wdeposit">Deposit <span class="unit">KRW</span></label>
+          <input id="cmp-wdeposit" type="number" inputmode="numeric" min="0" step="1000000" value="30000000">
+        </div>
+        <div class="field">
+          <label for="cmp-rent">Monthly rent <span class="unit">KRW</span></label>
+          <input id="cmp-rent" type="number" inputmode="numeric" min="0" step="10000" value="1100000">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cmp-tax">Rent tax credit %</label>
+            <input id="cmp-tax" type="number" inputmode="decimal" min="0" max="100" step="1" value="15">
+          </div>
+          <div class="field">
+            <label for="cmp-years">Years</label>
+            <input id="cmp-years" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="2">
+          </div>
+        </div>
+        <p class="hint">17% up to ₩55,000,000 of salary, 15% up to ₩80,000,000, on rent of up to ₩10,000,000 a year.</p>
+      </fieldset>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="cmp-verdict">Calculating…</strong>
+        <span id="cmp-sub"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>Annual cost of each option <span class="caption-unit">(KRW a year)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Jeonse</th><th scope="col">Deposit + rent</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>Where the rent would make them equal</h3>
+        <p id="cmp-breakeven">–</p>
+        <p class="callout-sub">Above that rent the deposit is better; below it, paying rent and keeping your cash wins. The deposit is still yours at the end in both cases — this compares what each costs to hold.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p class="fine">The deposit itself is not a cost: it comes back. What costs money is the interest on the loan, the guarantee premiums, and the return your own cash gives up. Rent also tends to rise at renewal, while a deposit does not.</p>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2>How the numbers are worked out</h2>
+    <div class="formula-grid">
+      <div class="formula">
+        <h3>Debt ratio</h3>
+        <p class="formula-line">(senior debt + deposit) ÷ (price × 90%)</p>
+        <p>Under 70%, 70–80% and above 80% each carry their own premium rate.</p>
+      </div>
+      <div class="formula">
+        <h3>HUG premium</h3>
+        <p class="formula-line">deposit × rate × days ÷ 365</p>
+        <p>With a 10% surcharge when senior debt passes half the house value.</p>
+      </div>
+      <div class="formula">
+        <h3>Jeonse cost</h3>
+        <p class="formula-line">loan interest + loan guarantee + deposit guarantee + opportunity cost</p>
+        <p>Only the part of the deposit that is your own money carries an opportunity cost.</p>
+      </div>
+      <div class="formula">
+        <h3>Rent cost</h3>
+        <p class="formula-line">rent × 12 + deposit opportunity cost − rent tax credit</p>
+        <p>The credit is capped at ₩10,000,000 of rent a year.</p>
+      </div>
+    </div>
+    <p class="fine">Deposit-plus-rent leases are converted at 6.5% a year for the guarantee, so ₩500,000 of monthly rent counts as about ₩92,300,000 of deposit.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Questions people ask</h2>
+    <details class="faq" open>
+      <summary>What is jeonse and why is the deposit so large?</summary>
+      <p>You lend the landlord a large deposit — often 40–70% of the flat's value — and pay no monthly rent; the deposit comes back when you leave, usually after two years. The landlord invests the money instead of collecting rent. The risk is that your whole deposit sits with a private person: if prices fall and the landlord cannot repay, you are an unsecured creditor unless you have a guarantee.</p>
+    </details>
+    <details class="faq">
+      <summary>When will HUG guarantee the deposit?</summary>
+      <p>When the deposit (plus any rent converted at 6.5% a year) is within the cap — <b>₩700,000,000</b> in the capital region, <b>₩500,000,000</b> elsewhere — and senior debt plus the deposit stays within 90% of the house price. Senior debt above 60% of that value, or any excess of the limit, blocks it. In a detached or multi-household house the combined figure must stay within 80%.</p>
+    </details>
+    <details class="faq">
+      <summary>What does the guarantee cost?</summary>
+      <p>About 0.097–0.164% a year for an apartment and 0.111–0.211% for other housing, depending on the deposit and debt ratio. A ₩250,000,000 deposit on a ₩400,000,000 flat in the capital region with no senior debt is <b>0.107% a year</b>, about <b>₩535,000 for two years</b> — roughly ₩22,300 a month. Senior debt above half the house value adds 10%.</p>
+    </details>
+    <details class="faq">
+      <summary>Is jeonse cheaper than monthly rent?</summary>
+      <p>Usually, but by less than the rent alone suggests. A ₩250,000,000 deposit with a ₩180,000,000 loan at 3.5% costs about <b>₩9,130,800</b> a year once interest, guarantee fees and the opportunity cost are counted. A ₩30,000,000 deposit with ₩1,100,000 rent costs about <b>₩12,750,000</b> after the 15% credit. Jeonse wins by roughly ₩3,619,200 a year; the break-even rent is about ₩792,000 a month.</p>
+    </details>
+    <details class="faq">
+      <summary>Why is the debt ratio measured against 90% of the price?</summary>
+      <p>Because that is HUG's coverage ratio, not the price. On a ₩400,000,000 flat the value used is ₩360,000,000, so a ₩250,000,000 deposit alone is already 69.4%. A mortgage on top pushes the ratio into a higher premium band, and past 60% it adds a surcharge.</p>
+    </details>
+    <details class="faq">
+      <summary>What is the opportunity cost?</summary>
+      <p>The return your own cash could earn elsewhere. The calculator charges it on the part of the deposit that is not borrowed, for both options, so neither is flattered by tying up more money.</p>
+    </details>
+    <details class="faq">
+      <summary>Does the rent tax credit apply to me?</summary>
+      <p>17% of rent for total salary up to ₩55,000,000, 15% up to ₩80,000,000, on rent of up to ₩10,000,000 a year, for a lease in your own name. Foreign residents with taxable Korean income can claim it at the year-end settlement; above the salary limits, set the credit to 0.</p>
+    </details>
+    <details class="faq">
+      <summary>What should I check before signing?</summary>
+      <p>The register (등기부등본) on the day you pay, the mortgage against the price, that the landlord is the registered owner, illegal extensions in the building register, and that the guarantee is issued in your name. Register your move-in (전입신고) with a fixed date on moving day — that is what gives you priority over later creditors.</p>
+    </details>
+    <details class="faq">
+      <summary>Is my deposit or address stored anywhere?</summary>
+      <p>No. The numbers stay in this browser's localStorage and nothing is uploaded.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>More from Zenith</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/loan-refinance/">
+        <span class="related-title">Refinance break-even</span>
+        <span class="related-desc">When a lower rate pays back the closing costs and prepayment penalty.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-salary/">
+        <span class="related-title">Take-home pay</span>
+        <span class="related-desc">What a Korean salary leaves after the four insurances and income tax.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/compound-fire/">
+        <span class="related-title">Compound &amp; FIRE</span>
+        <span class="related-desc">What monthly saving turns into, and when work becomes optional.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/">
+        <span class="related-title">English tools</span>
+        <span class="related-desc">Every English calculator, live and planned.</span>
+        <span class="related-go">Open the hub →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>About this page</h2>
+    <ul>
+      <li>Rates: HUG deposit return guarantee table for applications from 31 March 2025; deposit-plus-rent conversion 6.5% a year; HUG loan guarantee special agreement 0.031%; rent tax credit under the Income Tax Act.</li>
+      <li>Method: the premium is deposit × rate × days ÷ 365, with the statutory surcharge and any discount you enter.</li>
+      <li>Privacy: inputs stay in this browser. See the <a href="https://dkdleljh.github.io/privacy/">privacy policy</a> and <a href="https://dkdleljh.github.io/terms/">terms</a>.</li>
+      <li>Published: December 2026 · Zenith · <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a></li>
+    </ul>
+    <p class="fine">This is a calculator, not legal or financial advice. HUG rules and premium tables change; confirm the current terms with HUG or a bank before signing a lease.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span class="foot-note">Numbers are saved in this browser only. Results are estimates from the figures you enter.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261214"></script>
+<script src="assets/app.js?v=20261214"></script>
+</body>
+</html>

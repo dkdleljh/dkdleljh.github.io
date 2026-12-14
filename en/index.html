@@ -10,15 +10,15 @@ permalink: /en/
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<title>Zenith Tools — Free Calculators for Everyday Money Decisions</title>
-<meta name="description" content="Small, free calculators that answer one money question each: what a thing really costs per use, when refinancing pays off, what a salary leaves in your hand. No sign-up, nothing uploaded.">
+<title>Zenith Tools — Free Calculators for Everyday Money and Life in Korea</title>
+<meta name="description" content="Seven free English calculators that answer one money question each: what a thing costs per use, when refinancing pays off, what a Korean salary leaves in your hand, whether a jeonse deposit is safe, severance and freelancer tax, and when saving makes work optional. No sign-up, nothing uploaded.">
 <link rel="canonical" href="https://dkdleljh.github.io/en/">
 <link rel="alternate" hreflang="ko" href="https://dkdleljh.github.io/">
 <link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://dkdleljh.github.io/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zenith Tools — English">
-<meta property="og:description" content="Free calculators for everyday money decisions. Cost per use, refinance break-even, take-home pay. No sign-up, nothing leaves your browser.">
+<meta property="og:description" content="Seven free English calculators: cost per use, refinance break-even, Korean take-home pay, jeonse safety, severance, 3.3% freelance tax and FIRE. No sign-up, nothing leaves your browser.">
 <meta property="og:url" content="https://dkdleljh.github.io/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -32,7 +32,7 @@ permalink: /en/
 <meta name="twitter:description" content="Free calculators for everyday money decisions. No sign-up, nothing uploaded.">
 <meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261211">
+<link rel="stylesheet" href="assets/style.css?v=20261214">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -72,8 +72,9 @@ permalink: /en/
   <section class="hero">
     <p class="eyebrow">English tools</p>
     <h1>Small calculators for the money questions that keep coming back</h1>
-    <p class="lede">What does a thing actually cost each time you use it? When does refinancing pay for itself? How much of a salary reaches your account? Each tool here answers one question, shows the arithmetic, and asks for nothing — no account, no email, no data leaving the page.</p>
+    <p class="lede">What does a thing actually cost each time you use it? When does refinancing pay for itself? How much of a Korean salary reaches your account, and is that jeonse deposit safe? Seven tools, each answering one question and showing its arithmetic — three for money anywhere in the world, four for living and working in Korea. No account, no email, no data leaving the page.</p>
     <ul class="hero-facts">
+      <li>7 calculators</li>
       <li>No sign-up</li>
       <li>Values stay in <b>your</b> browser</li>
       <li>Every formula shown</li>
@@ -83,12 +84,13 @@ permalink: /en/
 
   <section class="section">
     <div class="section-head">
-      <h2>Live now</h2>
-      <span class="section-count">{{ site.data.tools_en | where: "status", "live" | size }} live · updated December 2026</span>
+      <h2>Living and working in Korea</h2>
+      <span class="section-count">{{ site.data.tools_en | where: "group", "korea" | size }} calculators · 2026 Korean rules, in English</span>
     </div>
+    <p class="section-lede">Korean contracts and leases come with their own arithmetic — four insurances before pay arrives, a deposit instead of rent, severance when a job ends, 3.3% off every freelance invoice. Each page explains the system as it goes, because the number is only useful if you can see where it came from.</p>
     <div class="grid">
       {%- for tool in site.data.tools_en %}
-      {%- if tool.status == "live" %}
+      {%- if tool.status == "live" and tool.group == "korea" %}
       <a class="card" href="{{ tool.url | relative_url }}">
         <span class="card-top">
           <span class="order">No. {{ tool.order }}</span>
@@ -106,13 +108,14 @@ permalink: /en/
 
   <section class="section">
     <div class="section-head">
-      <h2>Next in the queue</h2>
-      <span class="section-count">Announced, not built yet</span>
+      <h2>Money decisions anywhere</h2>
+      <span class="section-count">{{ site.data.tools_en | where: "group", "global" | size }} calculators · USD, EUR, GBP or KRW</span>
     </div>
+    <p class="section-lede">Not tied to Korea and not tied to a currency: what a purchase costs each time you use it, when a refinance repays its own fees, and what saving every month turns into over decades.</p>
     <div class="grid">
       {%- for tool in site.data.tools_en %}
-      {%- if tool.status != "live" %}
-      <article class="card is-planned">
+      {%- if tool.status == "live" and tool.group == "global" %}
+      <a class="card" href="{{ tool.url | relative_url }}">
         <span class="card-top">
           <span class="order">No. {{ tool.order }}</span>
           <span class="icon" aria-hidden="true">{{ tool.icon }}</span>
@@ -120,8 +123,8 @@ permalink: /en/
         <h3>{{ tool.name }}</h3>
         <p>{{ tool.summary }}</p>
         <span class="badges">{% for badge in tool.badges %}<span class="badge">{{ badge }}</span>{% endfor %}</span>
-        <span class="go">{{ tool.note | default: "Planned." }}</span>
-      </article>
+        <span class="go">Open the calculator →</span>
+      </a>
       {%- endif %}
       {%- endfor %}
     </div>
@@ -130,7 +133,7 @@ permalink: /en/
   <section class="section">
     <div class="section-head">
       <h2>Korean calculators</h2>
-      <span class="section-count">Same standard, different questions</span>
+      <span class="section-count">Same standard, in Korean</span>
     </div>
     <ul class="list">
       <li>

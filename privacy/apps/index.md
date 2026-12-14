@@ -1,14 +1,14 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 8종)
+title: 앱 개인정보처리방침 (Android 계산기 15종)
 permalink: /privacy/apps/
-description: Zenith가 Google Play에 출시한 Android 계산기 8종(본전 계산기·연봉 실수령액·전세 안전·청약 가점·대출 갈아타기·ISA·연금저축·IRP 절세·퇴직금·연차수당·3.3% 프리랜서 세금)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다.
+description: Zenith가 Google Play에 출시한 Android 계산기 15종(국문 8종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version: /privacy/apps/en/
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 13일
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 14일 (영문 앱 7종 추가)
 
-이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다.
+이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
 | 앱 이름 | 패키지 이름 |
 | --- | --- |
@@ -21,7 +21,19 @@ image: /assets/img/og-card.png
 | 퇴직금·연차수당 계산기 | `com.devbyzenith.severancecalc` |
 | 3.3% 프리랜서 세금 계산기 | `com.devbyzenith.freelancetax` |
 
-여덟 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 여덟 앱 모두에 적용됩니다.
+영문 앱 7종은 같은 계산 내용을 영어로 제공하는 별도 앱이며, 아래 방침이 똑같이 적용됩니다.
+
+| English app | Package name |
+| --- | --- |
+| Korea Salary & Take-Home Pay Calculator | `com.devbyzenith.en.salary` |
+| Korea Jeonse Deposit Safety Calculator | `com.devbyzenith.en.jeonse` |
+| Korea Severance & Leave Pay Calculator | `com.devbyzenith.en.severance` |
+| Korea 3.3% Freelancer Tax Calculator | `com.devbyzenith.en.freelance` |
+| Cost-Per-Use Calculator | `com.devbyzenith.en.costperuse` |
+| Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
+| Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
+
+열다섯 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열다섯 앱 모두에 적용됩니다.
 
 ## 1. 앱이 직접 수집하지 않는 정보
 

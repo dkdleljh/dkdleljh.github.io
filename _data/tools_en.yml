@@ -7,6 +7,7 @@
 # Fields
 #   order     : position on the hub, also the "No. N" label.
 #   id        : directory name under en/tools/ (`en/tools/{id}/`).
+#   group     : korea (Korean system, KRW) | global (any currency, everyday money)
 #   name      : full name shown on the card.
 #   short_name: narrow-screen name.
 #   url       : absolute path inside the site. Leave empty ("") for planned tools.
@@ -19,6 +20,7 @@
 
 - order: 1
   id: cost-per-use
+  group: global
   name: "Cost-Per-Use Calculator"
   short_name: "Cost per use"
   url: "/en/tools/cost-per-use/"
@@ -35,6 +37,7 @@
 
 - order: 2
   id: loan-refinance
+  group: global
   name: "Loan Refinance Break-Even Calculator"
   short_name: "Refinance break-even"
   url: "/en/tools/loan-refinance/"
@@ -50,16 +53,86 @@
   note: ""
 
 - order: 3
-  id: salary-take-home
-  name: "Salary Take-Home Calculator"
+  id: en-salary
+  group: korea
+  name: "Korea Salary & Take-Home Pay Calculator"
   short_name: "Take-home pay"
-  url: ""
-  summary: "Turn a gross salary into take-home pay with US federal income tax, FICA and state tax, then compare a raise or a move to another state."
+  url: "/en/tools/en-salary/"
+  summary: "What a Korean salary leaves in your account after the four insurances and income tax — with the 19% flat rate for foreign employees beside it."
   badges:
-    - "Federal + FICA"
-    - "State tax"
+    - "2026 contribution rates"
+    - "Progressive vs 19% flat"
     - "Raise comparison"
+    - "Saved in your browser"
   icon: "💵"
-  updated: "2026-12-11"
-  status: planned
-  note: "Planned. Needs current federal brackets and per-state rules before it can ship."
+  updated: "2026-12-14"
+  status: live
+  note: ""
+
+- order: 4
+  id: en-jeonse
+  group: korea
+  name: "Korea Jeonse Deposit Safety Calculator"
+  short_name: "Jeonse safety"
+  url: "/en/tools/en-jeonse/"
+  summary: "Whether a jeonse deposit would be covered by a HUG guarantee, what the premium costs, and how it compares with monthly rent."
+  badges:
+    - "HUG eligibility"
+    - "Debt ratio"
+    - "Premium cost"
+    - "Jeonse vs rent"
+  icon: "🔑"
+  updated: "2026-12-14"
+  status: live
+  note: ""
+
+- order: 5
+  id: en-severance
+  group: korea
+  name: "Korea Severance & Leave Pay Calculator"
+  short_name: "Severance & leave"
+  url: "/en/tools/en-severance/"
+  summary: "Severance pay from your service dates and last three months of wages, the tax taken from it, and what unused annual leave is worth."
+  badges:
+    - "Average wage"
+    - "Severance income tax"
+    - "Unused annual leave"
+    - "2026 minimum wage"
+  icon: "📄"
+  updated: "2026-12-14"
+  status: live
+  note: ""
+
+- order: 6
+  id: en-freelance
+  group: korea
+  name: "Korea 3.3% Freelancer Tax Calculator"
+  short_name: "Freelancer 3.3%"
+  url: "/en/tools/en-freelance/"
+  summary: "What a Korean freelance or teaching contract really pays: the 3.3% on each invoice, the expense rate for your work, and the May refund."
+  badges:
+    - "3.3% withholding"
+    - "Expense rate by work"
+    - "Regional insurance"
+    - "May refund"
+  icon: "🧮"
+  updated: "2026-12-14"
+  status: live
+  note: ""
+
+- order: 7
+  id: compound-fire
+  group: global
+  name: "Compound Interest & FIRE Calculator"
+  short_name: "Compound & FIRE"
+  url: "/en/tools/compound-fire/"
+  summary: "What monthly saving becomes at a chosen return and inflation, the FIRE number your spending implies, and the age work becomes optional."
+  badges:
+    - "Monthly compounding"
+    - "Inflation-adjusted"
+    - "FIRE age · Coast FIRE"
+    - "USD · EUR · GBP · KRW"
+  icon: "📈"
+  updated: "2026-12-14"
+  status: live
+  note: ""

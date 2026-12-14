@@ -1,0 +1,475 @@
+---
+layout: null
+title: Korea Severance and Leave Pay Calculator
+permalink: /en/tools/en-severance/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Korea Severance &amp; Unused Leave Pay Calculator — What You Are Owed When a Job Ends</title>
+<meta name="description" content="Work out Korean severance pay from your dates and last three months of wages, the tax taken from it, and the pay for unused annual leave — following the Labour Standards Act and the 2026 minimum wage. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/tools/en-severance/">
+<link rel="alternate" hreflang="ko" href="https://dkdleljh.github.io/tools/severance-calc/">
+<link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/tools/en-severance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea Severance &amp; Unused Leave Pay Calculator">
+<meta property="og:description" content="Severance pay from your service dates and last three months of wages, the tax on it, and what unused annual leave is worth.">
+<meta property="og:url" content="https://dkdleljh.github.io/en/tools/en-severance/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea severance and unused leave pay calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea Severance &amp; Leave Pay Calculator">
+<meta name="twitter:description" content="What a Korean job owes you when it ends: severance pay, its tax, and unused leave days.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Korea Severance and Leave Pay Calculator",
+  "url": "https://dkdleljh.github.io/en/tools/en-severance/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "Calculates Korean severance pay from service dates and the last three months of wages, the severance income tax on it, and the pay for unused annual leave days.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" },
+    { "@type": "ListItem", "position": 3, "name": "Korea Severance and Leave Pay Calculator", "item": "https://dkdleljh.github.io/en/tools/en-severance/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is severance pay calculated in Korea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Severance pay is the daily average wage × 30 days × (days of service ÷ 365). The daily average wage is the last three months of wages divided by the days in those months, with 3/12 of the annual bonus and 3/12 of the annual leave pay added. If that comes out below the ordinary daily wage, the ordinary wage is used instead. Someone who worked from 2 March 2021 to 14 December 2026 at a ₩3,500,000 monthly ordinary wage is owed about ₩23,277,920 before tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who qualifies for severance pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Employees with one year or more of continuous service and an average of 15 contracted hours a week or more. Part-timers qualify on the same test, and a fixed-term contract that ran a full year counts. Under a year, there is no statutory severance — though the contract or company rules may still promise something."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much tax is taken from severance pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Severance is taxed separately from salary. The service-year deduction is subtracted, the rest is converted to a yearly figure (÷ service years × 12), a converted-salary deduction applies, the basic rates run on that, and the result is divided by 12 and multiplied by the service years. Local income tax adds 10%. On ₩23,277,920 for 5 years 9 months, the tax is about ₩324,130, leaving ₩22,953,790."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is unused annual leave paid when I leave?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — unused days are paid at the ordinary daily wage when employment ends, unless the company has a valid rule that leave lapses. Korean law gives 15 days after a year with 80%+ attendance, one extra day every two years from year three up to 25, and a day for each full month in the first year up to 11. On ₩3,500,000 a month, a day is worth ₩133,971, so 82 unused days come to about ₩10,985,622."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a bonus count towards severance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only 3/12 of the bonus paid over the last year enters the three-month wage total, and the same goes for annual leave pay. Regular allowances — position, meal, transport — count in full for the months they were paid. Overtime and holiday work count when they are regular and predictable. Enter the total you were actually paid in the last three months, then the bonus for the year separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the last three months include the leaving day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The period runs from the day after the date three months before leaving up to and including the leaving day: leaving on 14 December 2026 means 14 September to 14 December, 92 days. Service days include the first and last day, so 1 January to 31 December is a full 365 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I am on a fixed-term contract?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A contract of exactly 365 days counts as one year of service for severance, but the annual leave rules changed in 2021: a worker employed for 365 days and then leaving accrues at most 11 monthly days, not the 15 days of a second year. The calculator counts service days from the dates, so enter the real contract dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this what I will actually receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an estimate from the figures you enter. The employer computes the average wage from its payroll and may treat allowances differently; if the amount is disputed, the Labour Office or a labour attorney can check the calculation. The severance system (퇴직연금) may also hold the money in a DC or IRP account rather than paying it directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my salary data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs in this page and the numbers are stored only in this browser's localStorage. Nothing is uploaded and there is no account."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/" title="Zenith Tools — English home">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">Severance · unused leave · nothing leaves your browser</span>
+    <a class="lang-switch" href="https://dkdleljh.github.io/tools/severance-calc/" hreflang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Korea · Severance · Leave</p>
+    <h1>What does a Korean job owe you when it ends?</h1>
+    <p class="lede">Severance pay in Korea is one month of average wages for every year worked, and unused holiday days are paid out as well. Enter your dates and what you were paid, and this page works out the daily average wage, the severance figure, the separate severance income tax, and what the days you never took are worth.</p>
+    <ul class="hero-facts">
+      <li>Labour Standards Act rules</li>
+      <li>Severance income tax included</li>
+      <li>Unused annual leave</li>
+      <li>Nothing uploaded</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Calculator view">
+    <button class="tab js-tab" role="tab" id="tab-severance" aria-controls="panel-severance" data-tab="severance" aria-selected="true">Severance pay</button>
+    <button class="tab js-tab" role="tab" id="tab-leave" aria-controls="panel-leave" data-tab="leave" aria-selected="false" tabindex="-1">Unused leave</button>
+  </div>
+
+  <!-- ================================================== 1. Severance -->
+  <section class="panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance">
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Your service</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="sev-start">Start date</label>
+            <input id="sev-start" type="date" value="2021-03-02">
+          </div>
+          <div class="field">
+            <label for="sev-end">Last day</label>
+            <input id="sev-end" type="date" value="2026-12-14">
+          </div>
+        </div>
+        <div class="field">
+          <label for="sev-weekly">Contracted hours a week</label>
+          <input id="sev-weekly" type="number" inputmode="decimal" min="1" max="60" step="1" value="40">
+          <p class="hint">Below an average of 15 hours a week, severance pay does not apply.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>What you were paid</legend>
+        <div class="field">
+          <label for="sev-wage">Monthly ordinary wage <span class="unit">KRW</span></label>
+          <input id="sev-wage" type="number" inputmode="numeric" min="0" step="100000" value="3500000">
+          <p class="hint">Base pay plus fixed allowances, before overtime. Used as a floor for the average wage.</p>
+        </div>
+        <div class="field">
+          <label for="sev-3m">Wages in the last three months <span class="unit">KRW, total</span></label>
+          <input id="sev-3m" type="number" inputmode="numeric" min="0" step="100000" value="10500000">
+          <p class="hint">Everything paid in those months, overtime included.</p>
+        </div>
+        <div class="field">
+          <label for="sev-bonus">Bonus paid over the last year <span class="unit">KRW</span></label>
+          <input id="sev-bonus" type="number" inputmode="numeric" min="0" step="100000" value="0">
+          <p class="hint">Only 3/12 of it enters the three-month total, as the law requires.</p>
+        </div>
+        <div class="field">
+          <label for="sev-leavepay">Annual leave pay over the last year <span class="unit">KRW</span></label>
+          <input id="sev-leavepay" type="number" inputmode="numeric" min="0" step="100000" value="0">
+          <p class="hint">Leave encashment already paid. Leave that will be paid on leaving goes in the other tab.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="btn-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="btn-reset">Reset to example</button>
+    </div>
+    <p class="save-state" id="save-state" aria-live="polite">Example values loaded. Your edits are saved in this browser.</p>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="sev-verdict">Calculating…</strong>
+        <span id="sev-verdict-sub"></span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>Service</span><strong id="sev-service">–</strong><small id="sev-service-note">days counted</small></div>
+        <div class="stat"><span>Daily wage applied</span><strong id="sev-daily">–</strong><small id="sev-daily-note">average or ordinary</small></div>
+        <div class="stat"><span>Severance before tax</span><strong id="sev-pay">–</strong><small>30 days a year</small></div>
+        <div class="stat"><span>Net after tax</span><strong id="sev-net">–</strong><small>what arrives</small></div>
+        <div class="stat"><span>Tax</span><strong id="sev-rate">–</strong><small id="sev-rate-note">severance income tax</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>How the figure is built <span class="caption-unit">(KRW)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody id="sev-body"></tbody>
+        </table>
+      </div>
+      <p class="fine" id="sev-tax-note"></p>
+    </div>
+
+    <div class="notes">
+      <h2>What the calculation assumes</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li>Service days counted from the first to the last day</li>
+            <li>Three-month average wage with 3/12 of the bonus and leave pay</li>
+            <li>The ordinary wage as a floor when it is higher</li>
+            <li>Severance income tax with the service-year deduction</li>
+            <li>10% local income tax</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Left out</h3>
+          <ul>
+            <li>Allowances the employer may not treat as wages</li>
+            <li>A company severance scheme paying more than the law</li>
+            <li>Interest in a DC or IRP retirement account</li>
+            <li>Any settlement agreed on leaving</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">If the employer pays into a retirement pension (DC or IRP) rather than a lump sum, the amount is the same annual accrual but the money sits in the account instead of arriving with the last payslip.</p>
+    </div>
+  </section>
+
+  <!-- ================================================= 2. Unused leave -->
+  <section class="panel" id="panel-leave" role="tabpanel" aria-labelledby="tab-leave" hidden>
+
+    <p class="lede panel-lede">Days you did not take are paid at the ordinary daily wage when the job ends — as long as the company has leave rules that do not make them lapse first.</p>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Your service</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="lv-start">Start date</label>
+            <input id="lv-start" type="date" value="2021-03-02">
+          </div>
+          <div class="field">
+            <label for="lv-ref">Reference date</label>
+            <input id="lv-ref" type="date" value="2026-12-14">
+          </div>
+        </div>
+        <div class="field">
+          <label for="lv-weekly">Contracted hours a week</label>
+          <input id="lv-weekly" type="number" inputmode="decimal" min="1" max="60" step="1" value="40">
+        </div>
+        <label class="check-line" for="lv-five">
+          <input id="lv-five" type="checkbox" checked>
+          <span>The workplace has five or more employees (Article 60 leave applies)</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>Days and pay</legend>
+        <div class="field">
+          <label for="lv-wage">Monthly ordinary wage <span class="unit">KRW</span></label>
+          <input id="lv-wage" type="number" inputmode="numeric" min="0" step="100000" value="3500000">
+          <p class="hint">The daily rate is the monthly wage ÷ monthly hours × 8.</p>
+        </div>
+        <div class="field">
+          <label for="lv-manual">Total days granted <span class="unit">leave blank to count them</span></label>
+          <input id="lv-manual" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="counted from the dates">
+          <p class="hint">Use this if your payslip states the days; otherwise leave it empty.</p>
+        </div>
+        <div class="field">
+          <label for="lv-used">Days already taken</label>
+          <input id="lv-used" type="number" inputmode="numeric" min="0" step="0.5" value="8">
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="lv-verdict">Calculating…</strong>
+        <span id="lv-verdict-sub"></span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>Days granted</span><strong id="lv-total">–</strong><small>by law for this service</small></div>
+        <div class="stat"><span>Days taken</span><strong id="lv-used-out">–</strong><small>you entered</small></div>
+        <div class="stat"><span>Days left</span><strong id="lv-left">–</strong><small>paid on leaving</small></div>
+        <div class="stat"><span>Ordinary daily wage</span><strong id="lv-daily">–</strong><small>per day</small></div>
+        <div class="stat"><span>Leave pay</span><strong id="lv-pay">–</strong><small>before tax</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>Days by year of service</caption>
+          <thead>
+            <tr><th scope="col">Period</th><th scope="col" class="num">Days</th><th scope="col">Basis</th></tr>
+          </thead>
+          <tbody id="lv-grants"></tbody>
+        </table>
+      </div>
+
+      <ul class="notes-list" id="lv-notes"></ul>
+    </div>
+
+    <div class="notes">
+      <p class="fine">Leave pay is ordinary wage, so it is taxed as salary like the last month's pay — unlike severance pay, which has its own tax. Days taken without pay, or leave that lapsed under a valid company rule, are not paid; the calculator cannot know either, so adjust the days you enter.</p>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2>How the numbers are worked out</h2>
+    <div class="formula-grid">
+      <div class="formula">
+        <h3>Daily average wage</h3>
+        <p class="formula-line">(3 months of wages + 3/12 bonus + 3/12 leave pay) ÷ days</p>
+        <p>The period ends on the last working day and runs back three months.</p>
+      </div>
+      <div class="formula">
+        <h3>Severance pay</h3>
+        <p class="formula-line">daily wage × 30 × service days ÷ 365</p>
+        <p>One month a year, counted to the day rather than to the month.</p>
+      </div>
+      <div class="formula">
+        <h3>Severance income tax</h3>
+        <p class="formula-line">converted salary ÷ 12 × service years</p>
+        <p>After the service-year deduction and the converted-salary deduction, at the basic rates.</p>
+      </div>
+      <div class="formula">
+        <h3>Leave pay</h3>
+        <p class="formula-line">unused days × (monthly wage ÷ 209 × 8)</p>
+        <p>209 hours is a 40-hour week with paid weekly rest; part-time hours scale down.</p>
+      </div>
+    </div>
+    <p class="fine">The 2026 minimum hourly wage is ₩10,320, a daily minimum of ₩82,560 for eight hours. Figures are estimates from what you enter; a dispute over the average wage is settled from the employer's payroll records.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Questions people ask</h2>
+    <details class="faq" open>
+      <summary>How is severance pay calculated in Korea?</summary>
+      <p>Daily average wage × 30 days × (service days ÷ 365). The daily average wage is the last three months of wages ÷ the days in those months, plus 3/12 of the annual bonus and 3/12 of annual leave pay; if it falls below the ordinary daily wage, the ordinary wage applies. From 2 March 2021 to 14 December 2026 at ₩3,500,000 a month that is about <b>₩23,277,920</b> before tax.</p>
+    </details>
+    <details class="faq">
+      <summary>Who qualifies?</summary>
+      <p>One year or more of continuous service and an average of 15+ contracted hours a week. Part-timers qualify on the same test, and a 365-day fixed-term contract counts as a year. Under a year there is no statutory severance, though the contract may promise something.</p>
+    </details>
+    <details class="faq">
+      <summary>How much tax is taken from severance?</summary>
+      <p>Severance has its own tax: the service-year deduction, then the income is converted to a yearly figure, a converted-salary deduction applies, basic rates run on that, and the tax is divided by 12 and multiplied by the service years. Local income tax adds 10%. On ₩23,277,920 for 5 years 9 months the tax is about <b>₩324,130</b>, leaving ₩22,953,790.</p>
+    </details>
+    <details class="faq">
+      <summary>Is unused annual leave paid when I leave?</summary>
+      <p>Yes, at the ordinary daily wage, unless a valid company rule makes leave lapse. Korean law gives 15 days after a year with 80%+ attendance, one more every two years from year three up to 25, and one day per full month in the first year up to 11. At ₩3,500,000 a month a day is ₩133,971, so 82 days come to about <b>₩10,985,622</b>.</p>
+    </details>
+    <details class="faq">
+      <summary>Does a bonus count towards severance?</summary>
+      <p>3/12 of the bonus paid over the last year enters the three-month wage total, and the same for annual leave pay. Regular allowances count in full for the months they were paid; overtime counts when it was regular and predictable. Enter the bonus separately in the field provided.</p>
+    </details>
+    <details class="faq">
+      <summary>Does the three-month period include the last day?</summary>
+      <p>Yes. Leaving on 14 December 2026 covers 14 September to 14 December — 92 days. Service days include the first and last day, so 1 January to 31 December is a full 365.</p>
+    </details>
+    <details class="faq">
+      <summary>What about a fixed-term contract?</summary>
+      <p>A contract of exactly 365 days counts as a year for severance, but since the 2021 rule change a worker employed for 365 days and then leaving accrues at most 11 monthly days, not a second year's 15. Enter the real contract dates and the calculator counts the days.</p>
+    </details>
+    <details class="faq">
+      <summary>Will I receive exactly this?</summary>
+      <p>It is an estimate from the figures you enter. The employer computes the average wage from payroll and may treat allowances differently; if the amount is disputed, the Labour Office or a labour attorney can check it. Where the company uses a retirement pension (DC or IRP), the money sits in that account rather than arriving with the last payslip.</p>
+    </details>
+    <details class="faq">
+      <summary>Is my data sent anywhere?</summary>
+      <p>No. The calculation runs in this page, numbers stay in this browser's localStorage, and nothing is uploaded.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>More from Zenith</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-salary/">
+        <span class="related-title">Take-home pay</span>
+        <span class="related-desc">What a Korean salary leaves after the four insurances and income tax.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-freelance/">
+        <span class="related-title">3.3% freelancer tax</span>
+        <span class="related-desc">Contract income after withholding, expenses and the May settlement.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-jeonse/">
+        <span class="related-title">Jeonse deposit safety</span>
+        <span class="related-desc">Whether a deposit is protected and what the guarantee costs.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/">
+        <span class="related-title">English tools</span>
+        <span class="related-desc">Every English calculator, live and planned.</span>
+        <span class="related-go">Open the hub →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>About this page</h2>
+    <ul>
+      <li>Rules: Labour Standards Act §§2, 60; Enforcement Decree §2; Guarantee of Workers' Retirement Benefits Act §8; Income Tax Act §§48, 55.</li>
+      <li>Method: straight arithmetic on the dates and amounts you enter, using the statutory average-wage and tax formulas.</li>
+      <li>Privacy: inputs stay in this browser. See the <a href="https://dkdleljh.github.io/privacy/">privacy policy</a> and <a href="https://dkdleljh.github.io/terms/">terms</a>.</li>
+      <li>Published: December 2026 · Zenith · <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a></li>
+    </ul>
+    <p class="fine">This is a calculator, not legal or tax advice. Where an employer and employee disagree, the Labour Relations Commission or a court decides on the facts.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span class="foot-note">Numbers are saved in this browser only. Results are estimates from the figures you enter.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261214"></script>
+<script src="assets/app.js?v=20261214"></script>
+</body>
+</html>

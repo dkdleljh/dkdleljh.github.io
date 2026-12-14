@@ -1,0 +1,438 @@
+---
+layout: null
+title: Compound Interest and FIRE Calculator
+permalink: /en/tools/compound-fire/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Compound Interest &amp; FIRE Calculator — When Saving Makes Work Optional (USD, EUR, GBP, KRW)</title>
+<meta name="description" content="Project monthly saving at a chosen return and inflation rate, see the FIRE number your spending implies, the balance you reach by your retirement age, and the age at which the pot covers your life. USD, EUR, GBP and KRW. Free, no sign-up.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/tools/compound-fire/">
+<link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/tools/compound-fire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compound Interest &amp; FIRE Calculator">
+<meta property="og:description" content="What monthly saving becomes, what spending implies as a target, and the age the pot covers your life.">
+<meta property="og:url" content="https://dkdleljh.github.io/en/tools/compound-fire/">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Compound interest and FIRE calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Interest &amp; FIRE Calculator">
+<meta name="twitter:description" content="Monthly saving, a return rate and inflation — projected to the year work becomes optional.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest and FIRE Calculator",
+  "url": "https://dkdleljh.github.io/en/tools/compound-fire/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "Projects monthly contributions at a chosen return and inflation rate, computes the FIRE number implied by annual spending and a safe withdrawal rate, and shows the age at which the portfolio covers that spending.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" },
+    { "@type": "ListItem", "position": 3, "name": "Compound Interest and FIRE Calculator", "item": "https://dkdleljh.github.io/en/tools/compound-fire/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a FIRE number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The portfolio size that lets you stop working: annual spending ÷ safe withdrawal rate. At $40,000 of spending and a 4% rate that is $1,000,000 — the 25× rule. It is expressed in today's money, so the target rises with inflation: at 3% a year it is about $2,287,928 by the time a 32-year-old reaches 60."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does monthly saving grow over 28 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$60,000 saved plus $2,000 a month at 7% a year reaches about $2,397,053 after 28 years. You put in $732,000 and growth adds $1,665,053 — the growth is more than twice the contributions. In today's money that is about $1,047,696, because 3% inflation erodes purchasing power."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator show both nominal and real figures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A nominal balance tells you the number in the account; the real figure tells you what it buys. With 3% inflation, $2,397,053 in 28 years is worth about $1,047,696 today. Comparing the nominal balance with today's target flatters the plan, so both columns sit side by side and the target is grown with inflation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What withdrawal rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4% is the common starting point — the Trinity study's figure for a 30-year retirement with a mixed portfolio — and it implies 25× your spending. A longer retirement, or one with no room to cut back, argues for 3–3.5%: at 3.5% the target for $40,000 becomes $1,142,857 and independence arrives about two and a half years later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does the return rate matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lot. The same plan reaches $1,668,708 at 5% and $3,491,364 at 9% by 60, and independence moves from about age 70.6 to 53.7. Two percentage points are the difference between a portfolio that barely keeps up and one that doubles. Treat 7% as a planning assumption, not a promise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Coast FIRE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The amount that, left alone, grows into your target by retirement without further contributions. On the example it is about $344,109 today: if you had that, you could stop saving and still arrive at the number by 60. Coast FIRE is not financial independence — it is permission to spend your income on other things."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does spending change the answer more than earning more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every $1,000 of annual spending adds $25,000 to the target at a 4% rate, and it compounds with inflation. Cutting spending works on both sides at once — a smaller target and more money to save — which is why the saving rate predicts FIRE age better than the return rate does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is left out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Taxes on withdrawals, pension income, buying a home, health costs that rise with age, market crashes in the years just before retirement, and any change in spending once work stops. A steady return is a planning device: real markets deliver the same average through very uneven years, and the sequence matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs in this page; the numbers stay in this browser's localStorage and nothing is uploaded."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/" title="Zenith Tools — English home">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">Compound growth · FIRE number · nothing leaves your browser</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Compound interest · FIRE</p>
+    <h1>What does saving every month turn into — and when does work become optional?</h1>
+    <p class="lede">One page answers both questions. The growth half projects what you already have and what you add each month at a return you choose. The FIRE half takes what you spend and asks how large a portfolio covers it. Put the two together and you get an age: the point where the money you own can pay for your life.</p>
+    <ul class="hero-facts">
+      <li>USD by default · also <b>€</b>, <b>£</b> and <b>₩</b></li>
+      <li>Inflation-adjusted figures</li>
+      <li>FIRE age and Coast FIRE</li>
+      <li>Nothing uploaded</li>
+    </ul>
+  </section>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <label class="inline-field" for="cf-currency">Currency
+        <select id="cf-currency">
+          <option value="USD" selected>USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="KRW">KRW ₩</option>
+        </select>
+      </label>
+      <span class="toolbar-note">Amounts are not converted when you change currency — type them in the currency you pick.</span>
+    </div>
+    <div class="presets" role="group" aria-label="Example scenarios">
+      <span class="presets-label">Try a scenario</span>
+      <button type="button" class="chip" data-preset="starter">Starting at 25</button>
+      <button type="button" class="chip" data-preset="midcareer">Mid career</button>
+      <button type="button" class="chip" data-preset="aggressive">Saving hard</button>
+      <button type="button" class="chip" data-preset="lean">Lean FIRE</button>
+    </div>
+    <p class="save-state" id="save-state" aria-live="polite">Example values loaded. Your edits are saved in this browser.</p>
+  </div>
+
+  <section class="panel" id="panel-main" role="tabpanel">
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>What you have and add</legend>
+        <div class="field">
+          <label for="cf-current">Already saved <span class="unit">invested today</span></label>
+          <input id="cf-current" type="number" inputmode="numeric" min="0" step="1000" value="60000">
+          <p class="hint">Pension, index funds, cash you will invest. Exclude the home you live in.</p>
+        </div>
+        <div class="field">
+          <label for="cf-monthly">Added each month</label>
+          <input id="cf-monthly" type="number" inputmode="numeric" min="0" step="100" value="2000">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-age">Your age</label>
+            <input id="cf-age" type="number" inputmode="numeric" min="15" max="90" step="1" value="32">
+          </div>
+          <div class="field">
+            <label for="cf-retire">Retirement age</label>
+            <input id="cf-retire" type="number" inputmode="numeric" min="30" max="95" step="1" value="60">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-return">Return % a year</label>
+            <input id="cf-return" type="number" inputmode="decimal" min="-5" max="20" step="0.1" value="7">
+          </div>
+          <div class="field">
+            <label for="cf-inflation">Inflation %</label>
+            <input id="cf-inflation" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="3">
+          </div>
+        </div>
+        <p class="hint">A global equity portfolio has returned roughly 7% a year before inflation over long periods; 3% is a common inflation assumption.</p>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>What your life costs</legend>
+        <div class="field">
+          <label for="cf-spending">Spending a year <span class="unit">today's money</span></label>
+          <input id="cf-spending" type="number" inputmode="numeric" min="0" step="1000" value="40000">
+          <p class="hint">What you would spend in a year without working — housing, food, travel, insurance.</p>
+        </div>
+        <div class="field">
+          <label for="cf-swr">Safe withdrawal rate %</label>
+          <input id="cf-swr" type="number" inputmode="decimal" min="1" max="12" step="0.1" value="4">
+          <p class="hint">4% is the usual 25× rule; 3.5% is safer for a long retirement.</p>
+        </div>
+        <div class="callout">
+          <h3>Target from these two numbers</h3>
+          <p id="fire-summary">–</p>
+          <p class="callout-sub">The target grows with inflation, so it is compared with the nominal balance at each age rather than with today's figure.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="btn-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="btn-reset">Reset to example</button>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="fire-verdict">Calculating…</strong>
+        <span id="fire-sub"></span>
+      </div>
+
+      <div class="meter-wrap">
+        <div class="meter" id="fire-meter" role="img" aria-label="Progress towards the FIRE number"></div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>FIRE number</span><strong id="fire-number">–</strong><small id="fire-number-note">today's money</small></div>
+        <div class="stat"><span>At retirement</span><strong id="fire-balance">–</strong><small id="fire-balance-note">nominal</small></div>
+        <div class="stat"><span>Safe income</span><strong id="fire-safe">–</strong><small id="fire-safe-note">in today's money</small></div>
+        <div class="stat"><span>Independent at</span><strong id="fire-age">–</strong><small id="fire-age-note">age</small></div>
+        <div class="stat"><span>Saved so far</span><strong id="fire-progress">–</strong><small id="fire-progress-note">of the target</small></div>
+      </div>
+
+      <div class="callout">
+        <h3>Coast FIRE</h3>
+        <p id="fire-coast">–</p>
+        <p class="callout-sub">The amount that would grow into the target on its own by your retirement age, with no further saving.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>The path, every five years</caption>
+          <thead>
+            <tr><th scope="col">Age</th><th scope="col">Balance</th><th scope="col">In today's money</th><th scope="col">Paid in</th><th scope="col">Of target</th></tr>
+          </thead>
+          <tbody id="fire-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>If the return turns out different</caption>
+          <thead>
+            <tr><th scope="col">Return</th><th scope="col">At retirement</th><th scope="col">Today's money</th><th scope="col">Safe income</th></tr>
+          </thead>
+          <tbody id="fire-sens-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>What this assumes — and what it leaves out</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Assumed</h3>
+          <ul>
+            <li>A steady return, compounded monthly</li>
+            <li>Contributions added at the end of each month</li>
+            <li>Inflation applied evenly to the target</li>
+            <li>Spending stays the same in real terms</li>
+            <li>Withdrawals at the rate you choose</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Left out</h3>
+          <ul>
+            <li>Tax on contributions and withdrawals</li>
+            <li>State or company pension income</li>
+            <li>Buying a home and paying it off</li>
+            <li>Market falls just before retirement</li>
+            <li>Health costs that rise with age</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">The point of the number is not a promise but a direction: the difference between saving 10% and 30% of income is measured in decades, and it shows up here long before it shows up in a bank account.</p>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2>How the math works</h2>
+    <div class="formula-grid">
+      <div class="formula">
+        <h3>Balance</h3>
+        <p class="formula-line">P(1+i)ⁿ + m·((1+i)ⁿ − 1)/i</p>
+        <p>Principal grown, plus each contribution grown from the month it was made.</p>
+      </div>
+      <div class="formula">
+        <h3>FIRE number</h3>
+        <p class="formula-line">annual spending ÷ withdrawal rate</p>
+        <p>At 4% it is 25× spending; at 3.5%, 28.6×.</p>
+      </div>
+      <div class="formula">
+        <h3>Real value</h3>
+        <p class="formula-line">balance ÷ (1 + inflation)ᵗ</p>
+        <p>What the balance would buy in today's prices.</p>
+      </div>
+      <div class="formula">
+        <h3>Years to independence</h3>
+        <p class="formula-line">first month where balance ≥ target × (1 + inflation)ᵗ</p>
+        <p>Both sides move, so the search runs month by month.</p>
+      </div>
+    </div>
+    <p class="fine">Compounding is monthly at (1 + annual return)^(1/12) − 1, so a 7% annual return is 0.565% a month, not 7/12. The FIRE age comes from the first month the balance overtakes the inflating target.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Questions people ask</h2>
+    <details class="faq" open>
+      <summary>What is a FIRE number?</summary>
+      <p>The portfolio that lets you stop working: annual spending ÷ withdrawal rate. At $40,000 of spending and 4%, that is <b>$1,000,000</b> — the 25× rule. The target rises with inflation: at 3% it is about $2,287,928 by the time a 32-year-old reaches 60.</p>
+    </details>
+    <details class="faq">
+      <summary>How does monthly saving grow over 28 years?</summary>
+      <p>$60,000 saved plus $2,000 a month at 7% reaches about <b>$2,397,053</b> after 28 years. You paid in $732,000 and growth added $1,665,053 — more than twice what you saved. In today's money that is about $1,047,696.</p>
+    </details>
+    <details class="faq">
+      <summary>Why show nominal and real figures?</summary>
+      <p>The nominal balance is the number in the account; the real figure is what it buys. With 3% inflation, $2,397,053 in 28 years is worth about $1,047,696 today. Comparing a nominal balance with today's target flatters any plan, so the target is grown with inflation too.</p>
+    </details>
+    <details class="faq">
+      <summary>What withdrawal rate should I use?</summary>
+      <p>4% is the usual starting point (the Trinity study's figure for a 30-year retirement with a mixed portfolio), implying 25× spending. A longer retirement argues for 3–3.5%: at 3.5% the target for $40,000 is $1,142,857 and independence arrives about two and a half years later.</p>
+    </details>
+    <details class="faq">
+      <summary>How much does the return rate matter?</summary>
+      <p>A lot. The same plan reaches <b>$1,668,708</b> at 5% and <b>$3,491,364</b> at 9% by 60, with independence moving from about 70.6 to 53.7. Two percentage points separate a portfolio that barely keeps up from one that doubles. Treat 7% as an assumption, not a promise.</p>
+    </details>
+    <details class="faq">
+      <summary>What is Coast FIRE?</summary>
+      <p>The amount that would grow into your target by retirement with no further contributions — about <b>$344,109</b> in the example. Coast FIRE is not independence; it is permission to stop saving and spend your income on something else, provided you leave that pot alone.</p>
+    </details>
+    <details class="faq">
+      <summary>Does spending matter more than earning more?</summary>
+      <p>Every $1,000 of annual spending adds $25,000 to the target at 4%, and the target compounds with inflation. Cutting spending works on both sides — a smaller target and more money to save — which is why the saving rate predicts the FIRE age better than the return rate does.</p>
+    </details>
+    <details class="faq">
+      <summary>What is left out?</summary>
+      <p>Taxes on withdrawals, pension income, buying a home, health costs that rise with age, and market falls in the years just before retirement. A steady return is a planning device: real markets deliver the same average through very uneven years, and the order of those years matters.</p>
+    </details>
+    <details class="faq">
+      <summary>Is my data stored anywhere?</summary>
+      <p>No. The calculation runs in this page, the numbers stay in this browser's localStorage, and nothing is uploaded.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>More from Zenith</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/cost-per-use/">
+        <span class="related-title">Cost per use</span>
+        <span class="related-desc">What a purchase or subscription really costs each time you use it.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/loan-refinance/">
+        <span class="related-title">Refinance break-even</span>
+        <span class="related-desc">When a lower rate repays the closing costs and penalty.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-salary/">
+        <span class="related-title">Korea take-home pay</span>
+        <span class="related-desc">What a Korean salary leaves to save in the first place.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/">
+        <span class="related-title">English tools</span>
+        <span class="related-desc">Every English calculator, live and planned.</span>
+        <span class="related-go">Open the hub →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>About this page</h2>
+    <ul>
+      <li>Method: monthly compounding at (1 + annual return)^(1/12) − 1, contributions at month end, target inflated at the rate you enter.</li>
+      <li>Withdrawal: the rate you choose, applied to the balance at retirement for the monthly income figure.</li>
+      <li>Privacy: inputs stay in this browser. See the <a href="https://dkdleljh.github.io/privacy/">privacy policy</a> and <a href="https://dkdleljh.github.io/terms/">terms</a>.</li>
+      <li>Published: December 2026 · Zenith · <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a></li>
+    </ul>
+    <p class="fine">This is a calculator, not financial advice. Expected returns are assumptions; no investment is guaranteed, and a plan built on one average rate should be checked against worse ones.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span class="foot-note">Numbers are saved in this browser only. Results are estimates from the figures you enter.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261214"></script>
+<script src="assets/app.js?v=20261214"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+---
+layout: null
+title: Korea 3.3% Freelancer Tax Calculator
+permalink: /en/tools/en-freelance/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Korea 3.3% Freelancer Tax Calculator — Withholding, Expenses and the May Refund</title>
+<meta name="description" content="What a Korean freelance or teaching contract really pays: the 3.3% withheld on every invoice, the expense rate for your work, national pension and health insurance as a sole trader, and the refund or extra payment in May. Free, no sign-up.">
+<link rel="canonical" href="https://dkdleljh.github.io/en/tools/en-freelance/">
+<link rel="alternate" hreflang="ko" href="https://dkdleljh.github.io/tools/freelance-tax-calc/">
+<link rel="alternate" hreflang="en" href="https://dkdleljh.github.io/en/tools/en-freelance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea 3.3% Freelancer Tax Calculator">
+<meta property="og:description" content="Each invoice after 3.3%, the expense rate for your work, and what the May filing gives back or takes.">
+<meta property="og:url" content="https://dkdleljh.github.io/en/tools/en-freelance/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea 3.3% freelancer tax calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea 3.3% Freelancer Tax Calculator">
+<meta name="twitter:description" content="Withholding per invoice, business income, insurance and the May settlement in one page.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Korea 3.3% Freelancer Tax Calculator",
+  "url": "https://dkdleljh.github.io/en/tools/en-freelance/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "description": "Calculates Korean 3.3% business income withholding, the expense rate by occupation, comprehensive income tax, regional pension and health insurance, and the refund or extra payment due in the May filing.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "English tools", "item": "https://dkdleljh.github.io/en/" },
+    { "@type": "ListItem", "position": 3, "name": "Korea 3.3% Freelancer Tax Calculator", "item": "https://dkdleljh.github.io/en/tools/en-freelance/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the 3.3% that disappears from every invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is business income withholding: 3% income tax and 0.3% local income tax, taken by the client when they pay a freelancer who does not issue a tax invoice. A ₩3,000,000 invoice pays ₩2,901,000. It is not a final tax — it is a prepayment that is credited against your income tax when you file in May."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I get the 3.3% back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often part of it. The withholding is 3.3% of revenue, but income tax is charged on profit after the expense rate: a software freelancer with ₩48,000,000 of income has business income of about ₩18,224,000 and a final tax of roughly ₩1,010,924, against ₩1,584,000 withheld — a refund of about ₩573,076. Low earners with dependants usually get more back; high earners with little expense often have to pay extra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are expenses treated for a freelancer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your income is under ₩75,000,000 and you were not required to keep books, you can use the simplified expense rate for your occupation: a fixed percentage of revenue counts as expenses. Software freelancers get 64.4% up to ₩40,000,000 of revenue and 50.2% above it; writers 58.7% and 42.2%; academy instructors 61.7% and 46.4%. With books, actual expenses are used instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What insurance does a freelancer pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a regional subscriber you pay the whole national pension yourself — 9.5% of the standard monthly income, with a floor of ₩410,000 and a ceiling of ₩6,590,000 — plus health insurance at 7.19% of monthly income with long-term care on top. On ₩18,224,000 of business income that is about ₩144,210 of pension and ₩123,530 of health a month, which is more than an employee pays for the same pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When and how do I file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Between 1 and 31 May each year for the previous year's income, through Hometax. The withholding credits, the expense rate, dependants and pension contributions are entered there; the difference between the final tax and what was withheld is paid or refunded. Missing the window means a penalty, so file even when the result is a refund."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a foreigner be a freelancer in Korea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the visa. A D-10 or F-series visa usually allows freelance work, while a D-2 student visa and an E-2 teaching visa restrict outside work — E-2 in particular ties you to the approved employer and needs permission for outside lectures. Being paid by a Korean company as a freelancer also creates a tax record, so keep the visa conditions in mind before invoicing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator ask for actual cash expenses as well?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The expense rate is a tax estimate, not money you spent. Software at ₩2,000,000 a year and a co-working desk at ₩3,000,000 are cash out of the ₩6,000,000 you type, while the simplified rate may deduct far more on paper. The cash figure is what decides how much actually stays with you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is freelance income better than a salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the same gross, usually not: the employer pays half the insurances for an employee and adds severance accrual of one month a year, while a freelancer pays both halves and gets no severance. At ₩48,000,000 the employee side comes out ahead unless the freelance rate is meaningfully higher. The comparison line under the yearly result shows the gap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my income data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculation runs in this page and the numbers stay in this browser's localStorage. Nothing is uploaded and there is no account."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/en/" title="Zenith Tools — English home">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">3.3% withholding · expense rates · May refund</span>
+    <a class="lang-switch" href="https://dkdleljh.github.io/tools/freelance-tax-calc/" hreflang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Korea · Freelance · 3.3%</p>
+    <h1>What does a Korean freelance contract really pay?</h1>
+    <p class="lede">Every invoice to a Korean client loses 3.3% before it reaches you, and the year ends with a filing that can refund part of it or ask for more. This page shows both: the money on a single invoice, and the yearly picture with the expense rate for your work, the pension and health contributions you pay alone, and the refund or extra payment in May.</p>
+    <ul class="hero-facts">
+      <li>3.3% per invoice</li>
+      <li>Expense rate by occupation</li>
+      <li>Refund or extra in May</li>
+      <li>Nothing uploaded</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Calculator view">
+    <button class="tab js-tab" role="tab" id="tab-invoice" aria-controls="panel-invoice" data-tab="invoice" aria-selected="true">One invoice</button>
+    <button class="tab js-tab" role="tab" id="tab-year" aria-controls="panel-year" data-tab="year" aria-selected="false" tabindex="-1">The whole year</button>
+  </div>
+
+  <!-- ================================================== 1. Invoice -->
+  <section class="panel" id="panel-invoice" role="tabpanel" aria-labelledby="tab-invoice">
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>The invoice</legend>
+        <div class="field">
+          <label for="fr-invoice">Amount on the invoice <span class="unit">KRW</span></label>
+          <input id="fr-invoice" type="number" inputmode="numeric" min="0" step="100000" value="3000000">
+          <p class="hint">Before withholding. Clients withhold 3.3% when they pay a freelancer.</p>
+        </div>
+      </fieldset>
+      <fieldset class="card">
+        <legend><span class="dot"></span>Working backwards</legend>
+        <div class="field">
+          <label for="fr-net-amount">Amount you want to receive <span class="unit">KRW</span></label>
+          <input id="fr-net-amount" type="number" inputmode="numeric" min="0" step="100000" value="2500000">
+        </div>
+        <p class="callout-sub" id="fr-net-result">–</p>
+        <p class="fine" id="fr-net-note"></p>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="btn-copy">Copy result</button>
+      <button type="button" class="btn-ghost" id="btn-reset">Reset to example</button>
+    </div>
+    <p class="save-state" id="save-state" aria-live="polite">Example values loaded. Your edits are saved in this browser.</p>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="fr-invoice-verdict">–</strong>
+        <span id="fr-invoice-sub"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>One invoice <span class="caption-unit">(KRW)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody id="fr-invoice-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="mini-table">
+          <caption>Withholding at other invoice sizes</caption>
+          <thead>
+            <tr><th scope="col">Invoice</th><th scope="col">3.3% withheld</th><th scope="col">You receive</th></tr>
+          </thead>
+          <tbody id="fr-scale-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p class="fine">A client withholds only when it pays a business income earner without a tax invoice. A VAT-registered business issuing invoices collects VAT instead and is outside the 3.3% system. Either way, what was withheld is a prepayment, not the final bill.</p>
+    </div>
+  </section>
+
+  <!-- ================================================== 2. The year -->
+  <section class="panel" id="panel-year" role="tabpanel" aria-labelledby="tab-year" hidden>
+
+    <p class="lede panel-lede">The yearly picture: revenue, the expenses the tax office allows for your kind of work, the pension and health contributions you pay on your own, and what the May filing gives back.</p>
+
+    <div class="cards2">
+      <fieldset class="card">
+        <legend><span class="dot"></span>Income and work</legend>
+        <div class="field">
+          <label for="fr-income">Contract income for the year <span class="unit">KRW</span></label>
+          <input id="fr-income" type="number" inputmode="numeric" min="0" step="1000000" value="48000000">
+        </div>
+        <div class="field">
+          <label for="fr-preset">Kind of work</label>
+          <select id="fr-preset">
+            <option value="940909">Computer programmer</option>
+            <option value="940926" selected>Software freelancer</option>
+            <option value="940306">Solo media creator</option>
+            <option value="940100">Writer</option>
+            <option value="940903">Academy instructor</option>
+            <option value="940600">Consulting and advisory fees</option>
+            <option value="940925">After-school instructor</option>
+            <option value="940927">Tourist guide</option>
+            <option value="940918">Courier rider</option>
+          </select>
+          <p class="hint" id="fre-rates"></p>
+        </div>
+        <div class="field">
+          <label for="fr-mode">Expenses</label>
+          <select id="fr-mode">
+            <option value="simple" selected>Simplified expense rate</option>
+            <option value="standard">Standard expense rate</option>
+            <option value="actual">Actual expenses (with books)</option>
+          </select>
+        </div>
+        <div class="field mode-standard" hidden>
+          <label for="fr-main">Main expenses with receipts <span class="unit">KRW</span></label>
+          <input id="fr-main" type="number" inputmode="numeric" min="0" step="100000" value="0">
+          <p class="hint">Purchases, rent, wages — costs that have a receipt. These are added to the standard rate.</p>
+        </div>
+        <div class="field mode-actual" hidden>
+          <label for="fr-actual">Actual expenses for the year <span class="unit">KRW</span></label>
+          <input id="fr-actual" type="number" inputmode="numeric" min="0" step="100000" value="12000000">
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="dot"></span>Household and cash</legend>
+        <div class="field">
+          <label for="fr-cash">Cash you really spent on work <span class="unit">KRW a year</span></label>
+          <input id="fr-cash" type="number" inputmode="numeric" min="0" step="100000" value="6000000">
+          <p class="hint">Software, equipment, desk rent, travel. The tax expense rate is not money you paid.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fr-deps">Dependants</label>
+            <input id="fr-deps" type="number" inputmode="numeric" min="1" max="11" step="1" value="1">
+          </div>
+          <div class="field">
+            <label for="fr-kids">Children 9+</label>
+            <input id="fr-kids" type="number" inputmode="numeric" min="0" max="5" step="1" value="0">
+          </div>
+        </div>
+        <p class="hint">Each dependant deducts ₩1,500,000; each child gives a credit of ₩250,000 or more.</p>
+      </fieldset>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="verdict">
+        <strong id="fre-verdict">Calculating…</strong>
+        <span id="fre-sub"></span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span>Business income</span><strong id="fre-business">–</strong><small id="fre-business-note">after expenses</small></div>
+        <div class="stat"><span>Final tax</span><strong id="fre-tax">–</strong><small id="fre-tax-note">income + local</small></div>
+        <div class="stat"><span>3.3% withheld</span><strong id="fre-withheld">–</strong><small>through the year</small></div>
+        <div class="stat"><span>May refund</span><strong id="fre-refund">–</strong><small id="fre-refund-note">or extra payment</small></div>
+        <div class="stat"><span>Cash for the year</span><strong id="fre-net">–</strong><small id="fre-net-note">after everything</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="breakdown">
+          <caption>From revenue to cash in hand <span class="caption-unit">(KRW a year)</span></caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Amount</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody id="fre-body"></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <h3>Freelance against employment on the same gross</h3>
+        <p id="fre-compare">–</p>
+        <p class="callout-sub">The employee figure includes the employer's half of the insurances and severance accrual, which a freelancer carries alone.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>What this ignores</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li>3.3% withheld over the year</li>
+            <li>The simplified or standard expense rate for your work</li>
+            <li>Personal and pension deductions, credits</li>
+            <li>Regional pension and health contributions</li>
+            <li>Cash expenses as you entered them</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Left out</h3>
+          <ul>
+            <li>VAT registration and filing</li>
+            <li>The Yellow Umbrella deduction and retirement products</li>
+            <li>Property-based health insurance points</li>
+            <li>Local income tax returns and penalties</li>
+            <li>Income from other jobs or rent</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Two or more clients, or a single client that behaves like an employer, can change how the tax office sees the relationship. Nothing here replaces a tax accountant's reading of your own facts.</p>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2>How the numbers are worked out</h2>
+    <div class="formula-grid">
+      <div class="formula">
+        <h3>Withholding</h3>
+        <p class="formula-line">invoice × 3% + local 0.3%</p>
+        <p>Credited against the final tax, not kept.</p>
+      </div>
+      <div class="formula">
+        <h3>Business income</h3>
+        <p class="formula-line">revenue − (revenue × expense rate)</p>
+        <p>The rate depends on the occupation and, for the simplified rate, the size of revenue.</p>
+      </div>
+      <div class="formula">
+        <h3>Final tax</h3>
+        <p class="formula-line">(business income − deductions) × rate − credits, + 10% local</p>
+        <p>Then minus what was withheld: the difference is the May refund or bill.</p>
+      </div>
+      <div class="formula">
+        <h3>Regional insurance</h3>
+        <p class="formula-line">pension 9.5% of the standard income, health 7.19% + long-term care</p>
+        <p>Paid in full by the freelancer, monthly.</p>
+      </div>
+    </div>
+    <p class="fine">The expense rates used here are the personal-service rates published for 2025 income (National Tax Service notice 2026-14), carried into the 2026 filing. The simplified rate needs revenue under ₩75,000,000 and no bookkeeping obligation.</p>
+  </section>
+
+  <section class="faq-section">
+    <h2>Questions people ask</h2>
+    <details class="faq" open>
+      <summary>What is the 3.3% taken from every invoice?</summary>
+      <p>Business income withholding: 3% income tax plus 0.3% local income tax, taken by the client when paying a freelancer without a tax invoice. A ₩3,000,000 invoice pays <b>₩2,901,000</b>. It is a prepayment, not the final tax.</p>
+    </details>
+    <details class="faq">
+      <summary>Do I get it back?</summary>
+      <p>Often part of it. The withholding is 3.3% of revenue, but tax is charged on profit after the expense rate. A software freelancer with ₩48,000,000 of revenue has about ₩18,224,000 of business income and a final tax of roughly <b>₩1,010,924</b> against ₩1,584,000 withheld — a refund of about <b>₩573,076</b>. Low earners with dependants get more; high earners with few expenses sometimes pay extra.</p>
+    </details>
+    <details class="faq">
+      <summary>How are expenses treated?</summary>
+      <p>Under ₩75,000,000 of revenue and with no bookkeeping obligation, the simplified rate applies: a fixed share of revenue counts as expenses — 64.4% up to ₩40,000,000 and 50.2% above for software freelancers, 58.7%/42.2% for writers, 61.7%/46.4% for academy instructors. With books, actual expenses apply instead.</p>
+    </details>
+    <details class="faq">
+      <summary>What insurance does a freelancer pay?</summary>
+      <p>As a regional subscriber, the whole national pension — 9.5% of the standard monthly income between ₩410,000 and ₩6,590,000 — plus health at 7.19% of monthly income with long-term care. On ₩18,224,000 of business income that is about <b>₩144,210</b> of pension and <b>₩123,530</b> of health a month: more than an employee pays on the same pay, because the employer's half is gone.</p>
+    </details>
+    <details class="faq">
+      <summary>When do I file?</summary>
+      <p>1–31 May for the previous year, on Hometax. Withholding credits, the expense rate, dependants and pension payments go in there, and the difference is paid or refunded. File even when you expect a refund; missing the window brings a penalty.</p>
+    </details>
+    <details class="faq">
+      <summary>Can a foreigner freelance in Korea?</summary>
+      <p>It depends on the visa. F-series and D-10 visas usually allow it; a D-2 student visa restricts it, and an E-2 teaching visa ties you to the approved employer and needs permission for outside work. Invoicing also creates a tax record, so check the visa conditions first.</p>
+    </details>
+    <details class="faq">
+      <summary>Why ask for cash expenses too?</summary>
+      <p>Because the expense rate is a tax estimate, not money spent. Software at ₩2,000,000 and a desk at ₩3,000,000 are real cash out of the ₩6,000,000 you enter, while the simplified rate may deduct much more on paper. Cash is what decides how much stays with you.</p>
+    </details>
+    <details class="faq">
+      <summary>Is freelancing better than a salary?</summary>
+      <p>On the same gross, usually not: the employer pays half the insurances and adds a month's severance a year, while the freelancer pays both halves and gets no severance. At ₩48,000,000 the employee side comes out ahead unless the freelance rate is meaningfully higher — the comparison under the yearly result shows the gap.</p>
+    </details>
+    <details class="faq">
+      <summary>Is my income data sent anywhere?</summary>
+      <p>No. Everything runs in this page and the numbers stay in this browser's localStorage.</p>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>More from Zenith</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-salary/">
+        <span class="related-title">Take-home pay</span>
+        <span class="related-desc">What a salary leaves after the four insurances and income tax.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-severance/">
+        <span class="related-title">Severance &amp; leave pay</span>
+        <span class="related-desc">What a job owes you when it ends, and the tax on it.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/tools/en-jeonse/">
+        <span class="related-title">Jeonse deposit safety</span>
+        <span class="related-desc">Whether a deposit is protected and what the guarantee costs.</span>
+        <span class="related-go">Open the calculator →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/en/">
+        <span class="related-title">English tools</span>
+        <span class="related-desc">Every English calculator, live and planned.</span>
+        <span class="related-go">Open the hub →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>About this page</h2>
+    <ul>
+      <li>Rules: Income Tax Act §§47, 55, 59, 59-2, 59-4, 86-2, 127, 129; Enforcement Decree §143; National Tax Service expense-rate notice 2026-14.</li>
+      <li>Method: withholding is 3.3% of the invoice; the yearly tax follows the personal-service expense rate, deductions and credits, then subtracts what was withheld.</li>
+      <li>Privacy: inputs stay in this browser. See the <a href="https://dkdleljh.github.io/privacy/">privacy policy</a> and <a href="https://dkdleljh.github.io/terms/">terms</a>.</li>
+      <li>Published: December 2026 · Zenith · <a href="mailto:dev.zenith.official@gmail.com">dev.zenith.official@gmail.com</a></li>
+    </ul>
+    <p class="fine">This is a calculator, not tax advice. Expense rates and insurance rules change each year, and individual facts — other income, visa status, bookkeeping duty — can move the result.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/en/">English tools</a> · <a href="https://dkdleljh.github.io/">한국어</a> · <a href="https://dkdleljh.github.io/privacy/">Privacy</a> · <a href="https://dkdleljh.github.io/terms/">Terms</a> · <a href="mailto:dev.zenith.official@gmail.com">Contact</a></span>
+    <span class="foot-note">Numbers are saved in this browser only. Results are estimates from the figures you enter.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261214"></script>
+<script src="assets/app.js?v=20261214"></script>
+</body>
+</html>
