@@ -20,6 +20,16 @@
 
   function money(value) { return C.formatMoney(value, state.currency, { max: 0 }); }
 
+  // Tables get compact figures ($2.40M) so five-figure columns fit a phone; the
+  // stat cards above carry the exact numbers.
+  function compact(value) {
+    var symbol = (C.CURRENCIES[state.currency] || C.CURRENCIES.USD).symbol;
+    var v = C.num(value);
+    if (Math.abs(v) >= 1000000) { return symbol + (v / 1000000).toFixed(2) + 'M'; }
+    if (Math.abs(v) >= 10000) { return symbol + Math.round(v / 1000) + 'k'; }
+    return symbol + Math.round(v).toLocaleString('en-US');
+  }
+
   /* ------------------------------------------------------------ storage */
 
   function load() {
@@ -131,9 +141,8 @@
       var target = r.fireToday * Math.pow(1 + r.inflation / 100, row.year);
       var share = target > 0 ? row.balance / target : 0;
       return '<tr><td>' + row.age + '</td>'
-        + '<td>' + money(row.balance) + '</td>'
-        + '<td>' + money(row.real) + '</td>'
-        + '<td>' + money(row.contributed) + '</td>'
+        + '<td>' + compact(row.balance) + '</td>'
+        + '<td>' + compact(row.real) + '</td>'
         + '<td>' + C.formatNumber(share * 100, 0) + '%</td></tr>';
     }).join(''));
 
@@ -147,9 +156,9 @@
       var current = Math.abs(s.rate - r.returnRate) < 0.01;
       return '<tr' + (current ? ' class="is-total"' : '') + '>'
         + '<td>' + C.formatNumber(s.rate, 1) + '%</td>'
-        + '<td>' + money(s.balance) + '</td>'
-        + '<td>' + money(s.real) + '</td>'
-        + '<td>' + money(s.safeMonthly) + '/mo</td></tr>';
+        + '<td>' + compact(s.balance) + '</td>'
+        + '<td>' + compact(s.real) + '</td>'
+        + '<td>' + compact(s.safeMonthly) + '</td></tr>';
     }).join(''));
 
     setText('fire-summary',
