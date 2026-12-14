@@ -179,7 +179,7 @@ permalink: /en/tools/en-freelance/
         <legend><span class="dot"></span>The invoice</legend>
         <div class="field">
           <label for="fr-invoice">Amount on the invoice <span class="unit">KRW</span></label>
-          <input id="fr-invoice" type="number" inputmode="numeric" min="0" step="100000" value="3000000">
+          <input id="fr-invoice" type="text" inputmode="numeric" autocomplete="off" min="0" step="100000" value="3000000">
           <p class="hint">Before withholding. Clients withhold 3.3% when they pay a freelancer.</p>
         </div>
       </fieldset>
@@ -187,7 +187,7 @@ permalink: /en/tools/en-freelance/
         <legend><span class="dot"></span>Working backwards</legend>
         <div class="field">
           <label for="fr-net-amount">Amount you want to receive <span class="unit">KRW</span></label>
-          <input id="fr-net-amount" type="number" inputmode="numeric" min="0" step="100000" value="2500000">
+          <input id="fr-net-amount" type="text" inputmode="numeric" autocomplete="off" min="0" step="100000" value="2500000">
         </div>
         <p class="callout-sub" id="fr-net-result">–</p>
         <p class="fine" id="fr-net-note"></p>
@@ -242,7 +242,7 @@ permalink: /en/tools/en-freelance/
         <legend><span class="dot"></span>Income and work</legend>
         <div class="field">
           <label for="fr-income">Contract income for the year <span class="unit">KRW</span></label>
-          <input id="fr-income" type="number" inputmode="numeric" min="0" step="1000000" value="48000000">
+          <input id="fr-income" type="text" inputmode="numeric" autocomplete="off" min="0" step="1000000" value="48000000">
         </div>
         <div class="field">
           <label for="fr-preset">Kind of work</label>
@@ -269,12 +269,12 @@ permalink: /en/tools/en-freelance/
         </div>
         <div class="field mode-standard" hidden>
           <label for="fr-main">Main expenses with receipts <span class="unit">KRW</span></label>
-          <input id="fr-main" type="number" inputmode="numeric" min="0" step="100000" value="0">
+          <input id="fr-main" type="text" inputmode="numeric" autocomplete="off" min="0" step="100000" value="0">
           <p class="hint">Purchases, rent, wages — costs that have a receipt. These are added to the standard rate.</p>
         </div>
         <div class="field mode-actual" hidden>
           <label for="fr-actual">Actual expenses for the year <span class="unit">KRW</span></label>
-          <input id="fr-actual" type="number" inputmode="numeric" min="0" step="100000" value="12000000">
+          <input id="fr-actual" type="text" inputmode="numeric" autocomplete="off" min="0" step="100000" value="12000000">
         </div>
       </fieldset>
 
@@ -282,7 +282,7 @@ permalink: /en/tools/en-freelance/
         <legend><span class="dot"></span>Household and cash</legend>
         <div class="field">
           <label for="fr-cash">Cash you really spent on work <span class="unit">KRW a year</span></label>
-          <input id="fr-cash" type="number" inputmode="numeric" min="0" step="100000" value="6000000">
+          <input id="fr-cash" type="text" inputmode="numeric" autocomplete="off" min="0" step="100000" value="6000000">
           <p class="hint">Software, equipment, desk rent, travel. The tax expense rate is not money you paid.</p>
         </div>
         <div class="field-row">
