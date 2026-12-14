@@ -779,7 +779,7 @@ table.breakdown {
 @media (max-width: 640px) {
   .head-meta { display: none; }
   .hero { padding-top: 26px; }
-  .breakdown td.note, .breakdown th:nth-child(3) { display: none; }
+  /* Four numeric columns fit the phone width here, so nothing is dropped. */
   .stat strong { font-size: 19px; }
 }
 

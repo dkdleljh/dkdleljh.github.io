@@ -779,7 +779,10 @@ table.breakdown {
 @media (max-width: 640px) {
   .head-meta { display: none; }
   .hero { padding-top: 26px; }
-  .breakdown td.note, .breakdown th:nth-child(3) { display: none; }
+  /* Phones drop the third 'note' column of a Line|Amount|Note table —
+     header and cells together, so the remaining columns stay aligned. */
+  .breakdown td.note, .breakdown td.muted, .breakdown th:nth-child(3),
+  .mini-table td.muted, .mini-table th:nth-child(3) { display: none; }
   .stat strong { font-size: 19px; }
 }
 
