@@ -35,6 +35,7 @@ image: /assets/img/og-card.png
 {% endfor %}
 ## 함께 보면 좋은 곳
 
+- [전세 실전 키트](/kit/jeonse-safety/) — 계산기로 확인한 조건을 계약서·잔금일까지 점검하는 24p PDF·노션 체크리스트·대출 비교 시트 (출시 준비 중, 알림 신청 가능)
 - [연봉 실수령액 (토스 미니앱)](https://tossminiapp.com/d/salary-net-pay) — 앱인토스 미니앱. 토스 앱에서 설치 없이 4대보험·세금을 빼고 월 실수령액을 계산합니다.
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스 미니앱. 이용권·구독료가 본전을 넘었는지 회당 단가로 계산합니다.
 - [English tools](/en/) — 영문권 방문자용 허브. 회당 단가·본전 시점을 계산하는 Cost-Per-Use Calculator부터 시작합니다.
