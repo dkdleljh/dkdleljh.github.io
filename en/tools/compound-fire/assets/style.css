@@ -843,3 +843,10 @@ table.breakdown {
   transition: width 0.3s ease;
 }
 .meter-wrap::after { content: ""; display: block; }
+
+/* Narrow phones: trim the table padding a little so four numeric columns fit
+   inside the card instead of scrolling sideways. */
+@media (max-width: 480px) {
+  .breakdown th, .breakdown td, .mini-table th, .mini-table td { padding: 8px 6px; }
+  .breakdown caption, .mini-table caption { font-size: 12px; }
+}

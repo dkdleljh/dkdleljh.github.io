@@ -826,3 +826,10 @@ table.breakdown {
 .field .checkbox-field { display: flex; gap: 10px; align-items: flex-start; }
 .field .checkbox-field input { margin-top: 4px; width: 16px; height: 16px; }
 .split-note { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); padding-top: 6px; flex-wrap: wrap; }
+
+/* Narrow phones: trim the table padding a little so four numeric columns fit
+   inside the card instead of scrolling sideways. */
+@media (max-width: 480px) {
+  .breakdown th, .breakdown td, .mini-table th, .mini-table td { padding: 8px 6px; }
+  .breakdown caption, .mini-table caption { font-size: 12px; }
+}

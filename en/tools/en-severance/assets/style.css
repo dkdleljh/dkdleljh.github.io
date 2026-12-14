@@ -830,3 +830,10 @@ table.breakdown {
 .notes-list { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--text); display: grid; gap: 6px; }
 .notes-list b { color: var(--ink); }
 .mini-table caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding: 0 0 8px; }
+
+/* Narrow phones: trim the table padding a little so four numeric columns fit
+   inside the card instead of scrolling sideways. */
+@media (max-width: 480px) {
+  .breakdown th, .breakdown td, .mini-table th, .mini-table td { padding: 8px 6px; }
+  .breakdown caption, .mini-table caption { font-size: 12px; }
+}
