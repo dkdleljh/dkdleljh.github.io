@@ -164,6 +164,13 @@ p { margin: 0; }
 .hero h1 {
   font-size: clamp(1.55rem, 4.4vw, 2.5rem);
   font-weight: 800;
+  /* 한글은 기본값(word-break: normal)에서 글자 단위로 끊겨
+     '돌려받을까'의 '까'만 다음 줄로 떨어지는 일이 생긴다.
+     keep-all 로 단어(어절) 사이에서만 줄을 바꾸고,
+     좁은 화면에서 한 어절이 한 줄보다 길 때만 overflow-wrap 으로 예외 처리한다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .lede {
