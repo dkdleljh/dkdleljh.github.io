@@ -16,7 +16,7 @@
   function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
   function readNum(id) { var el = $(id); return el ? C.num(el.value) : 0; }
   function won(n) { return C.formatKRW(n); }
-  function pct(v, d) { return C.formatPercent(v * 100, typeof d === 'number' ? d : 1); }
+  function pct(v, d) { return C.formatPercent(v, typeof d === 'number' ? d : 1); }
 
   var DEFAULTS = {
     region: 'capital',
@@ -131,7 +131,7 @@
     if (r.eligible) {
       setText('hug-verdict', 'HUG would guarantee this deposit for ' + won(r.fee));
       setText('hug-sub', 'The deposit plus any senior debt is ' + ratioText
-        + ' of the house value, at a premium rate of ' + C.formatPercent(r.rate, 3)
+        + ' of the house value, at a premium rate of ' + C.formatPercent(r.rate / 100, 3)
         + ' a year over ' + r.months + ' months — about ' + won(r.monthlyFee) + ' a month.');
     } else {
       setText('hug-verdict', 'HUG would not guarantee this deposit as entered');
@@ -141,7 +141,7 @@
     setText('hug-ratio', ratioText);
     setText('hug-ratio-note', 'of 90% of the price');
     setText('hug-limit', won(r.limit));
-    setText('hug-rate', r.rate === null ? '–' : C.formatPercent(r.rate, 3));
+    setText('hug-rate', r.rate === null ? '–' : C.formatPercent(r.rate / 100, 3));
     setText('hug-rate-note', r.surcharge ? 'includes the 10% senior-debt surcharge' : 'a year');
     setText('hug-fee', won(r.fee));
     setText('hug-monthly', won(r.monthlyFee));
@@ -154,7 +154,7 @@
       ['Converted deposit', won(r.convertedDeposit), 'what HUG insures'],
       ['Debt ratio', ratioText, 'senior debt + deposit ÷ house value'],
       ['Guarantee limit', won(r.limit), 'house value − senior debt'],
-      ['Premium rate', r.rate === null ? '–' : C.formatPercent(r.rate, 3), 'a year, from the HUG table'],
+      ['Premium rate', r.rate === null ? '–' : C.formatPercent(r.rate / 100, 3), 'a year, from the HUG table'],
       ['Premium', won(r.fee), 'for ' + r.months + ' months' + (r.surcharge ? ', +10% surcharge' : '')],
       ['Premium a month', won(r.monthlyFee), 'spread over the lease']
     ];
@@ -260,7 +260,7 @@
       'House price: ' + won(state.price),
       'Deposit: ' + won(state.deposit) + (state.rent > 0 ? ' + ' + won(state.rent) + ' a month' : ''),
       'Debt ratio: ' + (r.debtRatio === null ? '–' : pct(r.debtRatio)),
-      'HUG premium rate: ' + (r.rate === null ? '–' : C.formatPercent(r.rate, 3)),
+      'HUG premium rate: ' + (r.rate === null ? '–' : C.formatPercent(r.rate / 100, 3)),
       'HUG premium: ' + won(r.fee) + ' for ' + r.months + ' months',
       'Eligible: ' + (r.eligible ? 'yes' : 'no — ' + r.problems.join(' ')),
       'dkdleljh.github.io/en/tools/en-jeonse/'

@@ -290,9 +290,11 @@
     return '₩' + m.toFixed(digits) + 'M';
   }
 
+  /** 0.152 → "15.2%": the value is a fraction, not a number of percent. */
   function formatPercent(v, digits) {
     var d = typeof digits === 'number' ? digits : 2;
-    return (Math.round(num(v) * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d) + '%';
+    var scaled = num(v) * 100;
+    return (Math.round(scaled * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d) + '%';
   }
 
   var api = {

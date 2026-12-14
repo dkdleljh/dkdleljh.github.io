@@ -157,7 +157,7 @@
     }
 
     setText('fre-business', won(full.businessIncome));
-    setText('fre-business-note', plan.label + ', ' + C.formatPercent(plan.effectiveRate * 100, 1) + ' of income');
+    setText('fre-business-note', plan.label + ', ' + C.formatPercent(plan.effectiveRate, 1) + ' of income');
     setText('fre-tax', won(full.tax.totalTax));
     setText('fre-tax-note', 'income + local tax after credits');
     setText('fre-withheld', won(full.withheld.total));
@@ -172,7 +172,7 @@
       ['Business income', won(full.businessIncome), 'income − expenses'],
       ['Basic deduction', '−' + won(full.tax.basicDeduction), state.deps + ' person(s) × ₩1,500,000'],
       ['National Pension deduction', '−' + won(full.tax.pensionDeduction), 'regional pension paid'],
-      ['Tax base', won(full.tax.taxBase), 'at ' + C.formatPercent(full.tax.bracket.rate * 100, 0)],
+      ['Tax base', won(full.tax.taxBase), 'at ' + C.formatPercent(full.tax.bracket.rate, 0)],
       ['Income tax', won(full.tax.determined), 'after credits'],
       ['Local income tax', won(full.tax.localTax), '10% of the income tax'],
       ['<b>Final tax for the year</b>', '<b>' + won(full.tax.totalTax) + '</b>', 'settled in May'],

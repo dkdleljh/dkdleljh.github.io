@@ -26,7 +26,7 @@
 
   function money(n) { return C.formatKRW(n); }
   function signed(n) { return (n < 0 ? '−' : '+') + money(Math.abs(n)); }
-  function pct(v) { return C.formatPercent(v * 100, 1); }
+  function pct(v) { return C.formatPercent(v, 1); }
 
   var DEFAULTS = {
     salary: 50000000,

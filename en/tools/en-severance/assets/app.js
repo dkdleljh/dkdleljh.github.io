@@ -118,7 +118,7 @@
     setText('sev-daily-note', r.usedOrdinary ? 'ordinary wage is higher' : 'three-month average');
     setText('sev-pay', won(r.pay));
     setText('sev-net', won(r.tax.net));
-    setText('sev-rate', C.formatPercent(r.tax.effectiveRate * 100, 1));
+    setText('sev-rate', C.formatPercent(r.tax.effectiveRate, 1));
     setText('sev-rate-note', won(r.tax.totalTax) + ' of tax');
 
     var rows = [
