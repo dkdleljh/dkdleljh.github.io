@@ -144,7 +144,7 @@
 
     var rows = [
       ['Gross monthly pay', r.monthlyGross, 'annual salary ÷ 12'],
-      ['Non-taxable meal allowance', -r.meal, r.mealOverLimit ? 'capped at ₩200,000' : '₩200,000 limit'],
+      ['Non-taxable meal allowance', -r.mealAllowance, r.mealOverLimit ? 'capped at ₩200,000' : '₩200,000 limit'],
       ['Taxable monthly pay', r.taxableMonthly, 'what insurances are charged on'],
       ['National Pension', -r.premiums.pension, '4.75% of ' + money(r.premiums.pensionBase)],
       ['Health insurance', -r.premiums.health, '3.595% of taxable pay'],
