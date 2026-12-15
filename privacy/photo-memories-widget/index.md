@@ -98,7 +98,7 @@ Private app photos, captions and settings are removed. Export a backup first if 
 
 ### I bought the app before it became free. What happens to me?
 
-Thank you for supporting the app early. Everything you already made stays exactly as it is, and the frames and widgets you were using keep working. If you would like a year of Pro on us, email dev.zenith.official@gmail.com from the Google account you bought the app with, and we will send you a Google Play promo code. Mentioning the purchase is enough; no receipt photo is needed.
+Thank you for supporting the app early. Everything you already made stays exactly as it is, and the frames and widgets you were using keep working — what you paid for is not taken away. If you would like three months of Pro on us, email dev.zenith.official@gmail.com from the Google account you bought the app with and we will send you a Google Play promo code for 90 days of Pro. Mentioning the purchase is enough; no receipt photo is needed.
 
 ### How do I cancel Pro?
 
@@ -114,6 +114,6 @@ Photo Memories Widget은 Dev.Zenith가 제공하는 안드로이드 앱입니다
 
 Pro는 Google Play를 통해 결제되는 선택형 연 구독입니다. 해지 전까지 매년 자동 갱신되며, Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제에서 언제든 해지할 수 있습니다. 해지해도 사진·컬렉션·문구·위젯은 삭제되지 않고 무료 기능은 그대로 동작합니다. 환불은 Google Play 환불 정책에 따릅니다.
 
-**기존 유료 구매자 안내.** 앱이 유료($0.99)였을 때 구매하셨다면 이미 만든 위젯과 사용 중인 프레임은 그대로 유지됩니다. 원하시면 Pro 1년 이용 프로모션 코드를 보내드립니다 — 구매에 사용한 Google 계정에서 dev.zenith.official@gmail.com으로 문의해 주세요.
+**기존 유료 구매자 안내.** 앱이 유료($0.99)였을 때 구매하셨다면 이미 만든 위젯과 사용 중인 프레임은 그대로 유지되고, 구매한 기능이 잠기지 않습니다. 추가로 Pro 3개월(90일) 무료 프로모션 코드를 보내드립니다 — 구매에 사용한 Google 계정에서 dev.zenith.official@gmail.com으로 문의해 주세요.
 
 문의 메일을 보내면 회신을 위해 이메일 주소와 직접 보내신 내용을 처리합니다. 불필요한 개인 사진이나 백업 파일은 보내지 않아도 됩니다. 개인정보 문의 및 지원: dev.zenith.official@gmail.com. 데이터 처리, 보관·삭제와 외부 서비스에 관한 전체 설명은 위의 영문 개인정보처리방침에서 확인할 수 있습니다.
