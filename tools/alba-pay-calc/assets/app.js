@@ -138,7 +138,7 @@
     var status = $('hw-min-status');
     if (status) {
       status.textContent = check.compliant ? '최저임금 이상' : '최저임금 미달';
-      status.className = 'verdict ' + (check.compliant ? 'tag-good' : 'tag-bad');
+      status.className = 'tag ' + (check.compliant ? 'tag-good' : 'tag-bad');
     }
     var detail = [];
     detail.push('2026년 최저임금은 시급 <b>' + won(check.legalHourly) + '</b>입니다' +

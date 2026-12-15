@@ -1195,3 +1195,8 @@ table.breakdown tr.is-breakpoint td {
 @media (max-width: 560px) {
   #panel-premium .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 최저임금 판정 배지 */
+.tag-good { color: var(--good); background: rgba(4, 120, 87, 0.12); }
+.tag-bad { color: var(--bad); background: rgba(185, 28, 28, 0.12); }
+.status-line { margin: 6px 0 8px; }
