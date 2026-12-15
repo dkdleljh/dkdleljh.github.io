@@ -40,13 +40,12 @@
     function tag() { queue.push(arguments); }
     tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     tag('js', new Date());
-    tag('config', id, {send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
+    tag('config', id, {send_page_view:true, allow_google_signals:false, allow_ad_personalization_signals:false,
       cookie_domain:location.hostname,cookie_prefix:'zenith',cookie_expires:15552000,cookie_update:false,
       page_referrer:'', page_title:path, page_location:location.origin + path});
     const send = name => {
       if (allowed === true) tag('event', name, {send_to:id,page_location:location.origin + path,page_title:path,page_referrer:''});
     };
-    send('page_view');
     if (path.includes('/tools/') && path !== '/tools/') {
       const once = e => {
         if (!e.isTrusted || !e.target.matches('input,select,textarea')) return;
