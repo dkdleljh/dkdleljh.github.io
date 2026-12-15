@@ -1189,3 +1189,9 @@ table.breakdown tr.is-breakpoint td {
   vertical-align: 2px;
 }
 .mode-block[hidden] { display: none !important; }
+
+/* 가산수당은 항목이 6개라 3열로 놓아 금액이 줄바꿈되지 않게 한다 */
+#panel-premium .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  #panel-premium .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
