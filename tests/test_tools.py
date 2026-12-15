@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = ['jeonse-calc', 'salary-calc', 'cheongyak-calc', 'loan-refinance-calc',
-         'isa-pension-calc', 'severance-calc', 'freelance-tax-calc']
+         'isa-pension-calc', 'severance-calc', 'freelance-tax-calc', 'alba-pay-calc']
 
 
 class PageParser(HTMLParser):
