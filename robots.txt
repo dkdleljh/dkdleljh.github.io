@@ -11,3 +11,4 @@ Disallow: /wedding/
 
 Sitemap: https://dkdleljh.github.io/sitemap.xml
 Sitemap: https://dkdleljh.github.io/sitemap-tools.xml
+Sitemap: https://dkdleljh.github.io/sitemap.txt

@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /sitemap.txt
+sitemap: false
+---
+{%- for page in site.html_pages -%}{%- if page.sitemap != false -%}{{ page.url | absolute_url }}
+{% endif -%}{%- endfor -%}{%- for post in site.posts -%}{{ post.url | absolute_url }}
+{% endfor -%}
