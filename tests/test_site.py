@@ -11,7 +11,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 TOOLS = ['jeonse-calc', 'salary-calc', 'cheongyak-calc', 'loan-refinance-calc',
          'isa-pension-calc', 'severance-calc', 'freelance-tax-calc', 'alba-pay-calc',
-         'nhis-dependent-calc']
+         'nhis-dependent-calc', 'rider-pass-calc']
 OFFICIAL_EMAIL = 'dev.zenith.official@gmail.com'
 
 

@@ -1,12 +1,12 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 17종)
+title: 앱 개인정보처리방침 (Android 계산기 18종)
 permalink: /privacy/apps/
-description: Zenith가 Google Play에 출시한 Android 계산기 17종(국문 10종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version: /privacy/apps/en/
+description: Zenith가 Google Play에 출시한 Android 계산기 18종(국문 11종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version: /privacy/apps/en/
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 16일 (건강보험 피부양자 계산기 추가)
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 17일 (라이더 패스 계산기 추가)
 
 이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
@@ -22,6 +22,7 @@ image: /assets/img/og-card.png
 | 3.3% 프리랜서 세금 계산기 | `com.devbyzenith.freelancetax` |
 | 알바 급여 계산기 (주휴수당·최저임금) | `com.devbyzenith.albapay` |
 | 건강보험 피부양자 계산기 | `com.devbyzenith.nhisdependent` |
+| 라이더 패스 계산기 (도보 손익·키워드 패스·지연 소명) | `com.devbyzenith.riderpass` |
 
 영문 앱 7종은 같은 계산 내용을 영어로 제공하는 별도 앱이며, 아래 방침이 똑같이 적용됩니다.
 
@@ -35,12 +36,12 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-열일곱 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열일곱 앱 모두에 적용됩니다.
+열여덟 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열여덟 앱 모두에 적용됩니다.
 
 ## 1. 앱이 직접 수집하지 않는 정보
 
 - 앱은 **회원가입·로그인이 없고, 이름·전화번호·주민등록번호·주소·계좌번호 같은 개인정보를 요구하거나 서버로 전송하지 않습니다.**
-- 계산기에 입력한 값(연봉, 전세보증금, 월세, 청약 통장 기간·부양가족 수, 대출 잔액·금리, 연금저축·IRP·ISA 납입액과 총급여, 입사일·퇴사일·최근 3개월 임금·상여금·연차 사용일수, 프리랜서 계약금액·경비율·부양가족 수 등)은 **이용자 기기 안에서만** 계산에 사용됩니다. 운영자의 서버로 보내지 않으며 운영자가 보관하지 않습니다.
+- 계산기에 입력한 값(연봉, 전세보증금, 월세, 청약 통장 기간·부양가족 수, 대출 잔액·금리, 연금저축·IRP·ISA 납입액과 총급여, 입사일·퇴사일·최근 3개월 임금·상여금·연차 사용일수, 프리랜서 계약금액·경비율·부양가족 수, 배달료·주행 거리·단지 유형·도보 시간·키워드·지연 소명 기록 등)은 **이용자 기기 안에서만** 계산에 사용됩니다. 운영자의 서버로 보내지 않으며 운영자가 보관하지 않습니다.
 - 입력값은 앱 안(기기 저장소)에만 남고, 앱을 삭제하면 함께 사라집니다.
 - 본전 계산기의 영수증 사진 기능을 쓰면 사진은 **기기 안에서만** 문자 인식에 사용되고 외부로 전송되지 않습니다.
 

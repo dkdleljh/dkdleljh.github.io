@@ -1,0 +1,545 @@
+---
+layout: null
+title: 라이더 패스 — 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기
+permalink: /tools/rider-pass-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>라이더 패스 — 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기</title>
+<meta name="description" content="배달 라이더용 계산기. 배달료·주행 거리·단지 유형(바로 앞·지하·지상 도보 제한)으로 건당 실질 시급과 손익분기 배달료를 계산해 수락·패스를 판정하고, 기피 아파트 키워드 패스 기준과 통제 단지 지연 소명 문구를 자동으로 만들어 줍니다.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/rider-pass-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="라이더 패스 — 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기">
+<meta property="og:description" content="도보·승강기 시간까지 넣은 실질 시급과 손익분기 배달료, 기피 단지 키워드 패스 기준, 통제 단지 지연 소명 문구를 한 화면에서.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/rider-pass-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 라이더 패스: 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="라이더 패스 — 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기">
+<meta name="twitter:description" content="배달료와 단지 유형으로 건당 실질 시급·손익분기 배달료를 계산하고, 기피 아파트 키워드 패스 기준과 지연 면책 소명 문구를 만들어 줍니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261217-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 22l5-12 3 6 3-3 5 9' stroke='%23fbbf24' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "라이더 패스 — 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기",
+  "url": "https://dkdleljh.github.io/tools/rider-pass-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "배달 라이더가 배달료·주행 거리·단지 유형(바로 앞·지하·지상 도보 제한)·도보 왕복·승강기 대기 시간으로 건당 실질 시급과 손익분기 배달료를 계산하고, 기피 아파트 키워드 패스 기준과 통제 단지 지연 면책 소명 문구를 만들 수 있는 무료 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "라이더 패스 계산기", "item": "https://dkdleljh.github.io/tools/rider-pass-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "실질 시급은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배달료에서 유류비(주행 거리 ÷ 연비 × 유가)와 소모품·정비비(주행 거리 × 1km당 정비비)를 뺀 건당 순수익을, 주행 시간·도보 왕복·승강기 대기·픽업·인계 시간을 합친 총 소요 시간으로 나눠 시간당 금액으로 환산합니다. 배달료가 같아도 도보·승강기 시간이 긴 단지일수록 실질 시급이 떨어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "바로 앞·지하·지상 도보 제한 단지 유형은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "바로 앞은 도보·승강기 시간이 0분, 지하는 지하주차장 진입과 승강기 이동·대기를 도보 4분·승강기 3분, 지상 도보 제한은 차량 진입 통제로 정문에서 걸어야 해 도보 7분·승강기 2분을 기본값으로 둡니다. 유형을 바꾸면 기본 시간이 채워지고 화면에서 실제 시간으로 고칠 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "키워드 패스 기준의 예외 최소 금액은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "등록한 키워드가 콜의 단지명·주소에 포함되면 기본은 패스입니다. 키워드마다 예외 최소 금액을 정하면 배달료가 그 금액 이상일 때만 통과시키고, 0원으로 두면 금액과 관계없이 항상 패스합니다. 여러 키워드가 겹치면 모든 키워드의 예외 금액을 넘어야 통과합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 배달료는 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "건당 비용(유류비 + 소모품·정비비)에 목표 시급 × 총 소요 시간(시간)을 더한 금액입니다. 이 금액 이상을 받아야 목표 시급에 닿습니다. 화면의 손익분기 배달료와 현재 배달료의 차이로 얼마가 부족한지 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지연 소명 문구는 실제 이의신청에 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단지 도착·도보 출발·전달 완료 시각을 원터치로 기록하면 도보 대기 시간과 도보 이동·전달 시간, 총 체류 시간을 계산해 플랫폼의 지연 면책·이의신청 입력란에 붙여넣을 수 있는 소명 문구를 만듭니다. 실제 시간과 맞는지 확인한 뒤 제출하세요. 면책 인정 기준과 양식은 플랫폼마다 다르므로 해당 플랫폼의 최신 공지를 함께 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 키워드와 기록은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "키워드 패스 기준과 지연 소명 기록은 서버가 아니라 지금 쓰는 브라우저의 localStorage에만 저장됩니다. 같은 기기·같은 브라우저에서 다시 열면 그대로 남아 있고, 브라우저 데이터를 지우면 함께 사라집니다."
+      }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=2"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">라이더 패스 · 입력값은 브라우저 안에서만 계산·저장됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">배달 라이더 · 도보 손익 · 키워드 패스 · 지연 소명</p>
+    <h1>이 콜, 받으면 시간당 얼마 남을까</h1>
+    <p class="lede">배달료와 단지 유형만 넣으면 <b>도보·승강기 시간까지 넣은 실질 시급</b>과 <b>손익분기 배달료</b>를 계산해 수락·패스를 판정합니다. 기피 아파트 <b>키워드 패스 기준</b>을 저장해 두고 콜 조건을 테스트하고, 통제 단지에서 걸린 시간은 <b>지연 면책 소명 문구</b>로 바로 복사하세요.</p>
+    <ul class="hero-facts">
+      <li>건당 순수익 = 배달료 − <b>유류비</b> − <b>소모품·정비</b></li>
+      <li>총 소요 = 주행 + <b>도보 왕복</b> + <b>승강기 대기</b> + 픽업·인계</li>
+      <li>기피 키워드 + <b>예외 최소 금액</b> — 이 금액 이상이면 통과</li>
+    </ul>
+    <p class="app-link">최저임금·시급 비교는 <a href="https://dkdleljh.github.io/tools/alba-pay-calc/"><b>주휴수당·알바 급여 계산기</b></a>, 연 단위 수입 비교는 <a href="https://dkdleljh.github.io/tools/salary-calc/"><b>연봉 실수령액 계산기</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="라이더 패스 도구 선택">
+    <button class="tab" role="tab" id="tab-profit" aria-controls="panel-profit" aria-selected="true">실질 시급·도보 손익</button>
+    <button class="tab" role="tab" id="tab-keywords" aria-controls="panel-keywords" aria-selected="false" tabindex="-1">키워드 패스 기준</button>
+    <button class="tab" role="tab" id="tab-delay" aria-controls="panel-delay" aria-selected="false" tabindex="-1">지연 소명</button>
+  </div>
+
+  <!-- ============================================ 1. 실질 시급·도보 손익 -->
+  <section class="panel" id="panel-profit" role="tabpanel" aria-labelledby="tab-profit">
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>콜 정보</legend>
+        <div class="field">
+          <label for="pf-fee">배달료 <span class="unit">원</span></label>
+          <input id="pf-fee" type="text" inputmode="numeric" autocomplete="off" value="4,500" data-money>
+          <p class="hint">앱에 표시된 이번 건 배달료(원).</p>
+        </div>
+        <div class="field">
+          <label for="pf-distance">주행 거리 <span class="unit">km</span></label>
+          <input id="pf-distance" type="text" inputmode="decimal" autocomplete="off" value="3">
+          <p class="hint">픽업지에서 배달지까지 실제 주행 거리.</p>
+        </div>
+        <div class="field">
+          <label for="pf-speed">평균 주행 속도 <span class="unit">km/h</span></label>
+          <input id="pf-speed" type="text" inputmode="decimal" autocomplete="off" value="20">
+          <p class="hint">신호 대기·단속을 포함한 시내 평균 속도.</p>
+        </div>
+        <div class="field">
+          <label for="pf-apt">단지 유형</label>
+          <select id="pf-apt">
+            <option value="door">바로 앞 (도보 없음)</option>
+            <option value="underground">지하 (지하주차장·승강기)</option>
+            <option value="ground" selected>지상 도보 제한 (차량 진입 통제)</option>
+          </select>
+          <p class="hint">유형을 바꾸면 아래 도보·승강기 시간이 그 유형의 기본값으로 채워집니다. 실제 시간으로 고쳐도 됩니다.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>단지·도보와 비용</legend>
+        <div class="field">
+          <label for="pf-walk">도보 왕복 시간 <span class="unit">분</span></label>
+          <input id="pf-walk" type="text" inputmode="decimal" autocomplete="off" value="7">
+        </div>
+        <div class="field">
+          <label for="pf-elev">승강기 대기 시간 <span class="unit">분</span></label>
+          <input id="pf-elev" type="text" inputmode="decimal" autocomplete="off" value="2">
+        </div>
+        <div class="field">
+          <label for="pf-handle">픽업·인계 기본 시간 <span class="unit">분</span></label>
+          <input id="pf-handle" type="text" inputmode="decimal" autocomplete="off" value="4">
+          <p class="hint">가게에서 음식 받기·고객에게 건네기까지의 기본 처리 시간.</p>
+        </div>
+        <div class="field">
+          <label for="pf-fuel-price">유가 <span class="unit">원/L</span></label>
+          <input id="pf-fuel-price" type="text" inputmode="numeric" autocomplete="off" value="1,650" data-money>
+        </div>
+        <div class="field">
+          <label for="pf-efficiency">연비 <span class="unit">km/L</span></label>
+          <input id="pf-efficiency" type="text" inputmode="decimal" autocomplete="off" value="35">
+        </div>
+        <div class="field">
+          <label for="pf-consumable">소모품·정비 <span class="unit">원/km</span></label>
+          <input id="pf-consumable" type="text" inputmode="numeric" autocomplete="off" value="50" data-money>
+          <p class="hint">엔진오일·타이어·브레이크·보험 등 정비비를 주행거리로 나눈 값.</p>
+        </div>
+        <div class="field">
+          <label for="pf-target">목표 시급 <span class="unit">원/시간</span></label>
+          <input id="pf-target" type="text" inputmode="numeric" autocomplete="off" value="15,000" data-money>
+          <p class="hint">2026년 최저임금은 10,320원입니다. 이 금액 이상이면 '수락', 85% 이상이면 '조건부', 그 아래면 '패스 추천'입니다.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="callout">
+      <h3>수락·패스 판정</h3>
+      <p class="status-line"><span id="pf-verdict" class="tag">–</span> <span id="pf-verdict-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+      <p id="pf-note" class="fine">–</p>
+    </div>
+
+    <div class="card card-gross">
+      <h2 class="field-label">건당 손익</h2>
+      <div class="stat-grid">
+        <div class="stat"><span>총 소요 시간</span><strong id="pf-total-min">–</strong><small>주행+도보+승강기+픽업</small></div>
+        <div class="stat"><span>건당 순수익</span><strong id="pf-net">–</strong><small>배달료 − 유류·소모품</small></div>
+        <div class="stat"><span>실질 시급</span><strong id="pf-hourly">–</strong><small>순수익 ÷ 총 소요</small></div>
+        <div class="stat"><span>손익분기 배달료</span><strong id="pf-break-even">–</strong><small>목표 시급에 닿는 배달료</small></div>
+        <div class="stat"><span>건당 비용</span><strong id="pf-cost">–</strong><small>유류비 + 소모품·정비</small></div>
+        <div class="stat"><span>주행 시간</span><strong id="pf-drive-min">–</strong><small>거리 ÷ 평균 속도</small></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="breakdown">
+        <caption>계산 내역 <span class="caption-unit">(단위: 원)</span></caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">값</th></tr>
+        </thead>
+        <tbody id="pf-breakdown"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates apt-table">
+        <caption>단지 유형별 실질 시급 비교 (같은 배달료·거리, 유형별 기본 도보·승강기 시간)</caption>
+        <thead>
+          <tr><th scope="col">단지 유형</th><th scope="col">도보·승강기</th><th scope="col">총 소요</th><th scope="col">순수익</th><th scope="col">실질 시급</th><th scope="col">판정</th></tr>
+        </thead>
+        <tbody id="pf-apt-table"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>도보 손익 계산의 가정</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>시간에 넣는 것</h3>
+          <ul>
+            <li>주행 시간 = 주행 거리 ÷ 평균 주행 속도 × 60분</li>
+            <li>도보 왕복 + 승강기 대기 + 픽업·인계 기본 시간</li>
+            <li>단지 유형 기본값 — 바로 앞 0분 / 지하 도보 4·승강기 3분 / 지상 도보 제한 도보 7·승강기 2분</li>
+            <li>대기·주차 시간이 더 걸렸다면 실제 시간으로 고치세요</li>
+          </ul>
+        </div>
+        <div>
+          <h3>비용에서 빼는 것</h3>
+          <ul>
+            <li>유류비 = 주행 거리 ÷ 연비 × 유가</li>
+            <li>소모품·정비 = 주행 거리 × 1km당 정비비</li>
+            <li>플랫폼 수수료·보험·세금은 별도로 빼지 않습니다</li>
+            <li>실제 정산액이 다르면 배달료를 정산액 기준으로 넣으세요</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">기본값(유가 1,650원/L, 연비 35km/L, 소모품·정비 50원/km, 목표 시급 15,000원)은 예시입니다. 실제 유가와 내 바이크 연비·정비 내역으로 바꿔 사용하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2. 키워드 패스 기준 -->
+  <section class="panel" id="panel-keywords" role="tabpanel" aria-labelledby="tab-keywords" hidden>
+
+    <div class="cards2">
+      <div class="card card-jeonse">
+        <h2 class="field-label">기피 키워드 등록 <span class="summary-hint">기기에만 저장 · <span id="kw-count">0</span>개</span></h2>
+        <div class="field">
+          <label for="kw-word">기피 아파트·조건 키워드</label>
+          <input id="kw-word" type="text" inputmode="text" autocomplete="off" placeholder="예: 청담르엘, 지하, 도보">
+          <p class="hint">대소문자와 띄어쓰기는 무시하고 부분 일치로 찾습니다. ‘청담 르엘’도 ‘청담르엘’로 등록됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="kw-min">예외 최소 금액 <span class="unit">원</span></label>
+          <input id="kw-min" type="text" inputmode="numeric" autocomplete="off" value="8,000" data-money>
+          <p class="hint">키워드가 있어도 이 금액 이상이면 패스하지 않고 통과시킵니다. 0원이면 예외 없이 항상 패스합니다.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="kw-add">기준 추가</button>
+          <button type="button" class="btn-ghost" id="kw-clear">전체 삭제</button>
+        </div>
+        <p id="kw-msg" class="fine" role="status"></p>
+        <ul class="kw-items" id="kw-list"></ul>
+        <p class="fine">입력한 키워드는 이 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다.</p>
+      </div>
+
+      <div class="card card-wolse">
+        <h2 class="field-label">콜 조건 테스트</h2>
+        <div class="field">
+          <label for="sim-text">단지명·주소 (콜에 뜬 그대로)</label>
+          <input id="sim-text" type="text" inputmode="text" autocomplete="off" value="청담르엘 101동">
+          <p class="hint">콜 화면의 단지명·주소 문구를 그대로 붙여넣어 보세요.</p>
+        </div>
+        <div class="field">
+          <label for="sim-fee">배달료 <span class="unit">원</span></label>
+          <input id="sim-fee" type="text" inputmode="numeric" autocomplete="off" value="5,000" data-money>
+        </div>
+        <div class="callout">
+          <h3>테스트 판정</h3>
+          <p class="status-line"><span id="sim-verdict" class="tag">–</span></p>
+          <p id="sim-detail">단지명과 배달료를 넣으면 등록된 키워드와 비교합니다.</p>
+          <p id="sim-threshold" class="fine"></p>
+          <div id="sim-hits" class="chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>키워드 패스 기준 사용법</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>규칙</h3>
+          <ul>
+            <li>키워드가 하나라도 포함되면 기본은 <b>패스</b>입니다.</li>
+            <li>키워드마다 <b>예외 최소 금액</b>을 정하면 그 금액 이상일 때만 통과합니다.</li>
+            <li>여러 키워드가 겹치면 모든 키워드의 예외 금액을 넘어야 통과합니다.</li>
+            <li>예외 최소 금액 0원인 키워드는 금액과 관계없이 항상 패스입니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>예시</h3>
+          <ul>
+            <li><b>청담르엘</b> · 예외 8,000원 → 7,000원 콜은 패스, 8,000원 콜은 통과</li>
+            <li><b>지하</b> · 예외 7,000원 → 지하 단지 콜도 7,000원 이상이면 통과</li>
+            <li>목록에 없는 단지는 배달료와 관계없이 통과로 표시됩니다</li>
+            <li>예시 항목은 지우고 내 생활권 단지로 바꿔 쓰세요</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">패스 기준은 참고용입니다. 실제 거절·패스는 플랫폼의 거절 사유 정책과 배달원 평가에 영향을 줄 수 있으니, 과도하게 넓은 키워드는 피하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 3. 통제 단지 지연 소명 -->
+  <section class="panel" id="panel-delay" role="tabpanel" aria-labelledby="tab-delay" hidden>
+
+    <div class="cards2">
+      <div class="card card-jeonse">
+        <h2 class="field-label">통제 단지 기록</h2>
+        <div class="field">
+          <label for="dl-name">단지명</label>
+          <input id="dl-name" type="text" autocomplete="off" value="청담르엘 101동">
+        </div>
+        <div class="field">
+          <label for="dl-date">날짜</label>
+          <input id="dl-date" type="date">
+        </div>
+        <div class="time-grid">
+          <div class="field">
+            <label for="dl-arrive">단지 도착</label>
+            <div class="time-row">
+              <input id="dl-arrive" type="time" value="14:03">
+              <button type="button" class="btn-ghost time-now" id="dl-btn-arrive">지금</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dl-walk">도보 출발</label>
+            <div class="time-row">
+              <input id="dl-walk" type="time" value="14:05">
+              <button type="button" class="btn-ghost time-now" id="dl-btn-walk">지금</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dl-deliver">전달 완료</label>
+            <div class="time-row">
+              <input id="dl-deliver" type="time" value="14:12">
+              <button type="button" class="btn-ghost time-now" id="dl-btn-deliver">지금</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">현장에서 도착·도보 출발·전달 완료 때마다 <b>지금</b> 버튼을 한 번 누르세요. 시각은 나중에 고칠 수 있습니다.</p>
+        <div class="field">
+          <label for="dl-order">주문·콜 번호 <span class="unit">선택</span></label>
+          <input id="dl-order" type="text" autocomplete="off" placeholder="예: 주문번호 끝 4자리">
+        </div>
+        <div class="field">
+          <label for="dl-reason">현장 상황 <span class="unit">선택</span></label>
+          <input id="dl-reason" type="text" autocomplete="off" value="차량 출입 통제로 정문에서 도보 이동">
+          <p class="hint">경비실 확인, 지하주차장 통제, 승강기 대기 등 실제 상황을 적으세요.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-ghost" id="dl-reset">기록 지우기</button>
+        </div>
+      </div>
+
+      <div class="card card-wolse">
+        <h2 class="field-label">소명 문구</h2>
+        <p class="status-line"><span id="dl-verdict" class="tag">–</span></p>
+        <div class="stat-grid stat-grid-3">
+          <div class="stat"><span>도착 → 도보 출발</span><strong id="dl-wait">–</strong><small>대기 시간</small></div>
+          <div class="stat"><span>도보 출발 → 전달</span><strong id="dl-final">–</strong><small>도보·승강기·인계</small></div>
+          <div class="stat"><span>단지 체류 합계</span><strong id="dl-total">–</strong><small>도착 → 전달</small></div>
+        </div>
+        <p id="dl-warn" class="fine">–</p>
+        <label class="sr-only" for="dl-text">자동 생성된 지연 소명 문구</label>
+        <textarea id="dl-text" class="dl-text" rows="14" readonly aria-readonly="true"></textarea>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="dl-copy">소명 문구 복사</button>
+          <span id="dl-copy-status" class="fine" role="status"></span>
+        </div>
+        <p class="fine">입력한 기록은 이 브라우저에만 저장되며 서버로 보내지 않습니다. 문구는 플랫폼의 '지연 면책·이의신청' 입력란에 붙여넣고, 실제 기록과 다르면 고쳐 쓰세요.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>지연 소명 문구에 들어가는 것</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>기록 순서</h3>
+          <ul>
+            <li>단지 도착 — 정문·지하주차장 입구 등 차량에서 내린 시각</li>
+            <li>도보 출발 — 경비실 확인·대기 후 실제로 걷기 시작한 시각</li>
+            <li>전달 완료 — 고객에게 건넨 시각</li>
+            <li>시각을 원터치로 남기면 대기·도보·체류 시간이 자동으로 계산됩니다</li>
+          </ul>
+        </div>
+        <div>
+          <h3>이의신청에 쓸 때</h3>
+          <ul>
+            <li>플랫폼 앱의 주문 상세 → 지연 면책·이의신청에서 사유를 선택하고 문구를 붙여넣습니다</li>
+            <li>통제 단지·방문객 확인·도보 이동은 대표적인 소명 사유입니다</li>
+            <li>주문번호와 실제 시각이 맞는지 제출 전에 확인하세요</li>
+            <li>지연 기준·인정 사유는 플랫폼마다 다르니 최신 공지를 함께 확인하세요</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">이 문구는 라이더가 기록한 시각을 정리해 주는 보조 도구입니다. 면책 인정 여부와 지연 보상 기준은 각 플랫폼 정책에 따릅니다.</p>
+    </div>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">실질 시급이 목표보다 낮다면 기준부터 바꿔 보세요</h2>
+    <p class="ns-lead">단지 유형과 도보·승강기 시간을 실제와 맞추면 콜마다 받을지 말지가 분명해집니다. 기피 키워드와 예외 최소 금액은 두 번째 탭에서 저장해 두고, 통제 단지에서는 세 번째 탭으로 체류 시간을 남기세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/alba-pay-calc/">
+        <span class="ns-badge">다음 도구</span>
+        <span class="ns-title">주휴수당·알바 급여 계산기</span>
+        <span class="ns-desc">2026년 최저임금 시급 10,320원과 내 실질 시급을 같은 기준으로 비교해 보세요.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="ns-badge">시급 비교</span>
+        <span class="ns-title">연봉 실수령액 계산기</span>
+        <span class="ns-desc">같은 목표 시급을 연봉·월 실수령액으로 환산해 다른 일과 비교할 수 있습니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/alba-pay-calc/">
+        <span class="related-title">주휴수당·알바 급여 계산기</span>
+        <span class="related-desc">2026년 최저임금 10,320원과 주휴수당, 4대보험을 반영한 알바 월 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 계산기</span>
+        <span class="related-desc">2026년 요율로 4대보험과 소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/freelance-tax-calc/">
+        <span class="related-title">3.3% 원천징수 계산기</span>
+        <span class="related-desc">사업소득으로 처리된 급여의 실수령과 5월 종합소득세를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/nhis-dependent-calc/">
+        <span class="related-title">건강보험 피부양자 계산기</span>
+        <span class="related-desc">피부양자 자격 요건과 지역가입자 월 건보료, 임의계속가입 보험료를 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="related-title">퇴직금·연차수당 계산기</span>
+        <span class="related-desc">최근 3개월 임금으로 퇴직금과 퇴직소득세를 반영한 세후 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+        <span class="related-title">전세 vs 월세 계산기</span>
+        <span class="related-desc">전세대출 이자·보증료와 기회비용을 넣어 전세와 월세를 같은 기준으로 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">앱인토스 미니앱 — 이용권·구독료와 물건값이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">시급·부업·생활비처럼 매달 새는 돈을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <ul>
+      <li>고용노동부·최저임금위원회 — 2026년 적용 최저임금 시급 10,320원(고용노동부 고시 제2025-47호): <a href="https://www.minimumwage.go.kr/" rel="noopener nofollow" target="_blank">minimumwage.go.kr</a></li>
+      <li>한국석유공사 오피넷 — 전국 주유소 휘발유 평균 가격(유가 기본값을 실제 값으로 바꿀 때 확인): <a href="https://www.opinet.co.kr/" rel="noopener nofollow" target="_blank">opinet.co.kr</a></li>
+      <li>단지 유형별 기본 시간(바로 앞 0분 / 지하 도보 4·승강기 3분 / 지상 도보 제한 도보 7·승강기 2분)과 비용 기본값(유가 1,650원/L, 연비 35km/L, 소모품·정비 50원/km), 목표 시급 15,000원은 이 계산기의 예시 가정이며 화면에서 바꿀 수 있습니다.</li>
+      <li>지연 면책·이의신청 양식과 인정 기준은 배달 플랫폼마다 다르므로 각 플랫폼의 최신 공지를 확인하세요.</li>
+    </ul>
+    <p class="fine">배달 라이더 수입에 관한 공식 통계가 없어, 계산은 라이더가 입력한 배달료와 실제 소요 시간을 그대로 반영합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산·저장됩니다. 계산 결과는 참고용이며 실제 정산·면책 결과는 플랫폼 기준에 따릅니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">계산 결과는 참고용입니다. 실제 수입·지연 면책은 플랫폼 정산과 심사 기준에 따라 달라질 수 있습니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js?v=20261217-1"></script>
+<script src="assets/app.js?v=20261217-1"></script>
+</body>
+</html>

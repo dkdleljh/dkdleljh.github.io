@@ -155,3 +155,18 @@
   icon: "🏥"
   updated: "2026-12-17"
   status: live
+
+- order: 10
+  id: rider-pass-calc
+  name: "라이더 패스 — 도보 손익 · 키워드 패스 기준 · 지연 소명 계산기"
+  short_name: "라이더 패스"
+  url: "/tools/rider-pass-calc/"
+  summary: "배달료와 단지 유형(바로 앞·지하·지상 도보 제한)으로 실질 시급·손익분기 배달료를 계산하고, 키워드 패스 기준과 지연 소명 문구를 만듭니다."
+  badges:
+    - "도보·승강기 포함 실질 시급"
+    - "수락·패스 판정"
+    - "키워드 예외 금액"
+    - "지연 소명 문구 복사"
+  icon: "🛵"
+  updated: "2026-12-17"
+  status: live
