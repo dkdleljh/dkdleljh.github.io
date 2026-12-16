@@ -1218,7 +1218,8 @@ table.breakdown tr.is-breakpoint td {
     padding: 10px 12px;
     border-bottom: 1px solid var(--line);
   }
-  #el-checks thead { display: none; }
+  .check-table { table-layout: auto; }
+  .check-table thead { display: none; }
   #el-checks th[scope="row"] {
     display: block;
     padding: 0;
