@@ -18,6 +18,17 @@
   function n0(v) { return Math.round(v).toLocaleString('ko-KR'); }
   function won(v) { return n0(v) + '원'; }
   function man(v) { return n0(Math.round(v / 10000)) + '만원'; }
+  // 1억원 이상은 억 단위로 끊어 읽기 쉽게 표시한다(10,000만원 → 1억원).
+  function money(v) {
+    var n = Math.round(v);
+    var eok = Math.floor(n / 100000000);
+    var rest = Math.round((n % 100000000) / 10000);
+    var out = '';
+    if (eok) out += n0(eok) + '억';
+    if (rest) out += (out ? ' ' : '') + n0(rest) + '만';
+    if (!out) out = '0';
+    return out + '원';
+  }
   function pct2(v) { return (Math.round(v * 10000) / 100).toFixed(2) + '%'; }
 
   function esc(s) {
@@ -249,7 +260,7 @@
 
     setHTML('rg-table', PROPERTY_SAMPLES.map(function (base) {
       var p = C.propertyScore({ taxBase: base });
-      return '<tr><th scope="row">' + man(base) + '</th><td>' + man(p.base) + '</td>' +
+      return '<tr><th scope="row">' + money(base) + '</th><td>' + money(p.base) + '</td>' +
         '<td>' + (p.grade ? p.grade + '등급 · ' + n0(p.score) + '점' : '–') + '</td>' +
         '<td>' + won(p.premium) + '</td></tr>';
     }).join(''));
@@ -257,7 +268,7 @@
     setHTML('rg-income-table', INCOME_SAMPLES.map(function (annual) {
       var inc = C.incomeMonthly({ business: annual });
       var ltci = Math.round(inc.premium * C.BASIS.ltciOfHealth);
-      return '<tr><th scope="row">' + (annual ? man(annual) : '소득 없음') + '</th>' +
+      return '<tr><th scope="row">' + (annual ? money(annual) : '소득 없음') + '</th>' +
         '<td>' + won(inc.monthly) + '</td>' +
         '<td>' + won(inc.premium) + '</td>' +
         '<td>' + won(inc.premium + ltci) + '</td></tr>';
