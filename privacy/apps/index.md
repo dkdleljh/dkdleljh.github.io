@@ -1,12 +1,12 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 16종)
+title: 앱 개인정보처리방침 (Android 계산기 17종)
 permalink: /privacy/apps/
-description: Zenith가 Google Play에 출시한 Android 계산기 16종(국문 9종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version: /privacy/apps/en/
+description: Zenith가 Google Play에 출시한 Android 계산기 17종(국문 10종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version: /privacy/apps/en/
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 15일 (알바 급여 계산기 추가)
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 16일 (건강보험 피부양자 계산기 추가)
 
 이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
@@ -21,6 +21,7 @@ image: /assets/img/og-card.png
 | 퇴직금·연차수당 계산기 | `com.devbyzenith.severancecalc` |
 | 3.3% 프리랜서 세금 계산기 | `com.devbyzenith.freelancetax` |
 | 알바 급여 계산기 (주휴수당·최저임금) | `com.devbyzenith.albapay` |
+| 건강보험 피부양자 계산기 | `com.devbyzenith.nhisdependent` |
 
 영문 앱 7종은 같은 계산 내용을 영어로 제공하는 별도 앱이며, 아래 방침이 똑같이 적용됩니다.
 
@@ -34,7 +35,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-열여섯 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열여섯 앱 모두에 적용됩니다.
+열일곱 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열일곱 앱 모두에 적용됩니다.
 
 ## 1. 앱이 직접 수집하지 않는 정보
 
