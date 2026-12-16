@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const id = 'G-2SZ4JS6KW4';
-  const publicPaths = new Set(["/","/projects/","/links/","/tools/","/about/","/privacy/","/terms/","/en/","/en/tools/cost-per-use/","/en/tools/loan-refinance/","/en/tools/en-salary/","/en/tools/en-jeonse/","/en/tools/en-severance/","/en/tools/en-freelance/","/en/tools/compound-fire/","/tools/jeonse-calc/","/tools/salary-calc/","/tools/cheongyak-calc/","/tools/loan-refinance-calc/","/tools/isa-pension-calc/","/tools/severance-calc/","/tools/freelance-tax-calc/","/tools/alba-pay-calc/"]);
+  const publicPaths = new Set(["/","/projects/","/links/","/tools/","/about/","/privacy/","/terms/","/en/","/en/tools/cost-per-use/","/en/tools/loan-refinance/","/en/tools/en-salary/","/en/tools/en-jeonse/","/en/tools/en-severance/","/en/tools/en-freelance/","/en/tools/compound-fire/","/tools/jeonse-calc/","/tools/salary-calc/","/tools/cheongyak-calc/","/tools/loan-refinance-calc/","/tools/isa-pension-calc/","/tools/severance-calc/","/tools/freelance-tax-calc/","/tools/alba-pay-calc/","/tools/nhis-dependent-calc/"]);
   const path = location.pathname.replace(/\/index\.html$/, '/');
   if (location.hostname !== 'dkdleljh.github.io' || !publicPaths.has(path) ||
       document.querySelector('[data-zenith-privacy],meta[name="robots"][content*="noindex" i]')) return;
