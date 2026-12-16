@@ -16,6 +16,10 @@
  *    에서 1억원과 주택금융부채 공제 인정액을 뺀 금액을 60등급 표(시행령 별표 4)로 환산
  *  - 피부양자: 「국민건강보험법 시행규칙」 별표 1(부양요건)·별표 1의2(소득·재산요건)
  *  - 임의계속가입: 「국민건강보험법」 제110조, 시행령 제77조, 시행규칙 제62조·제63조
+ *  - 임의계속가입자 보험료: 최근 12개월 평균 보수월액 × 7.19%에서 50%를 경감한 뒤
+ *    보수 외 소득월액보험료를 더한다(「보험료 경감고시」 제9조, 보건복지부고시 제2025-221호,
+ *    2026.1.1. 시행). 장기요양보험료는 경감이 끝난 건강보험료에 13.14%를 곱해 산정한다
+ *    (「국민건강보험법」 제73조, 경감 적용 후 건강보험료 기준 — 공단 상담실무 기준).
  */
 (function (root, factory) {
   var api = factory();
@@ -55,6 +59,7 @@
     },
     arbitraryMonths: 36,             // 임의계속가입 최대 36개월
     arbitraryApplyMonths: 2,         // 최초 지역보험료 납부기한부터 2개월 이내 신청
+    arbitraryDiscountRate: 0.5,      // 임의계속가입자 보수월액보험료 50% 경감(「보험료 경감고시」 제9조)
     arbitraryCareerDays: 365,        // 퇴직 전 18개월 중 통산 1년(365일)
     arbitraryCareerWindow: 18
   };
@@ -336,32 +341,42 @@
   /* --------------------------------------------------- 임의계속가입 */
 
   /**
-   * 임의계속가입 보험료. 퇴직 월을 포함해 보수월액보험료가 산정된 최근 12개월
-   * 보수월액 평균 × 7.19%(전액 본인 부담) + 보수 외 소득월액보험료.
+   * 임의계속가입 보험료.
+   * 건강보험료 = (최근 12개월 평균 보수월액 × 7.19% × 50%) + 보수 외 소득월액보험료.
+   * 50% 경감은 「보험료 경감고시」 제9조에 따라 임의계속가입자에게 자동 적용되고,
+   * 경감은 보수월액분에만 붙는다(보수 외 소득월액보험료는 경감 대상이 아니다).
+   * 노인장기요양보험료는 경감이 끝난 건강보험료 × 13.14%로 함께 낮아진다.
    */
   function arbitraryPremium(input) {
     var a = input || {};
     var avgPay = Math.max(0, num(a.avgPay));
     var extra = Math.max(0, num(a.extraMonthlyIncome));
 
-    var payPremium = round(avgPay * BASIS.healthRate);
+    var payPremiumFull = round(avgPay * BASIS.healthRate);
+    var payPremium = round(payPremiumFull * BASIS.arbitraryDiscountRate);
+    var discount = payPremiumFull - payPremium;
     var extraPremium = round(extra * BASIS.healthRate);
     var health = clamp(payPremium + extraPremium, BASIS.minPremium, BASIS.maxWorkplacePremium);
     var ltci = round(health * BASIS.ltciOfHealth);
 
+    // 직장 재직 중 본인이 부담하던 금액(보수월액보험료의 절반 + 그 장기요양보험료)
     var employeeOnly = round(avgPay * BASIS.healthRate / 2);
     var employeeOnlyLtci = round(employeeOnly * BASIS.ltciOfHealth);
 
     return {
       avgPay: avgPay,
       extraMonthlyIncome: extra,
-      payPremium: payPremium,
+      payPremiumFull: payPremiumFull,   // 경감 전 보수월액보험료
+      payPremium: payPremium,           // 50% 경감 후 보수월액보험료
+      discountRate: BASIS.arbitraryDiscountRate,
+      discount: discount,               // 경감액(월)
+      discountMonths: BASIS.arbitraryMonths,
+      discountTotal: discount * BASIS.arbitraryMonths,
       extraPremium: extraPremium,
       health: health,
       ltci: ltci,
       total: health + ltci,
       capped: payPremium + extraPremium > BASIS.maxWorkplacePremium,
-      // 직장 재직 중 본인이 부담하던 금액(절반)
       employeeShare: employeeOnly + employeeOnlyLtci,
       employerShare: (health - employeeOnly) + (ltci - employeeOnlyLtci),
       months: BASIS.arbitraryMonths

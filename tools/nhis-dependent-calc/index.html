@@ -98,7 +98,7 @@ permalink: /tools/nhis-dependent-calc/
       "name": "임의계속가입이 항상 유리한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아닙니다. 임의계속가입 보험료는 퇴직 월을 포함해 보수월액보험료가 산정된 최근 12개월 보수월액 평균 × 7.19%로, 직장에 다닐 때 본인이 부담하던 절반의 두 배입니다. 소득과 재산이 적어 지역보험료가 이보다 낮으면 지역가입자가 유리합니다. 제도 취지 자체가 지역보험료보다 임의계속 보험료가 적을 때 경제적 부담을 덜어 주는 데 있으므로, 두 금액을 비교한 뒤 신청해야 합니다. 가입 기간은 퇴직 다음 날부터 최대 36개월이고, 최초로 고지받은 지역보험료 납부기한부터 2개월이 지나면 신청할 수 없습니다."
+        "text": "아닙니다. 임의계속가입 보험료는 퇴직 월을 포함해 보수월액보험료가 산정된 최근 12개월 보수월액 평균 × 7.19%에서 50%를 경감한 금액(「보험료 경감고시」 제9조, 자동 적용)에 보수 외 소득월액보험료를 더해 정합니다. 경감 덕분에 직장에 다닐 때 본인이 부담하던 금액과 비슷한 수준이 되지만, 소득과 재산이 적어 지역보험료가 이보다 낮으면 지역가입자가 유리합니다. 제도 취지 자체가 지역보험료보다 임의계속 보험료가 적을 때 경제적 부담을 덜어 주는 데 있으므로, 두 금액을 비교한 뒤 신청해야 합니다. 가입 기간은 퇴직 다음 날부터 최대 36개월이고, 최초로 고지받은 지역보험료 납부기한부터 2개월이 지나면 신청할 수 없습니다."
       }
     },
     {
@@ -141,7 +141,7 @@ permalink: /tools/nhis-dependent-calc/
     <ul class="hero-facts">
       <li>소득 <b>연 2,000만원 이하</b> · 재산 <b>과세표준 5.4억원 이하</b></li>
       <li>지역가입자 <b>소득월액×7.19% + 재산점수×211.5원</b></li>
-      <li>임의계속가입 <b>최대 36개월</b> · 퇴직 전 보수월액 기준</li>
+      <li>임의계속가입 <b>최대 36개월</b> · 보수월액보험료 <b>50% 경감</b></li>
     </ul>
     <p class="app-link">직장인 4대보험료는 <a href="https://dkdleljh.github.io/tools/salary-calc/"><b>연봉 실수령액 계산기</b></a>, 3.3%로 처리됐다면 <a href="https://dkdleljh.github.io/tools/freelance-tax-calc/"><b>프리랜서 세금 계산기</b></a>, 퇴직 정산은 <a href="https://dkdleljh.github.io/tools/severance-calc/"><b>퇴직금·연차수당 계산기</b></a>에서 이어서 확인하세요.</p>
   </section>
@@ -420,13 +420,14 @@ permalink: /tools/nhis-dependent-calc/
       <div class="card card-wolse">
         <h2 class="field-label">어느 쪽이 싼가</h2>
         <div class="stat-grid stat-grid-2">
-          <div class="stat"><span>임의계속가입</span><strong id="cp-arb-total">–</strong><small>건보 + 장기요양</small></div>
+          <div class="stat"><span>임의계속가입</span><strong id="cp-arb-total">–</strong><small>50% 경감 반영 (건보 + 장기요양)</small></div>
           <div class="stat"><span>지역가입자</span><strong id="cp-reg-total">–</strong><small>② 탭 소득·재산 기준</small></div>
           <div class="stat"><span>월 차액</span><strong id="cp-diff">–</strong><small>지역 − 임의계속</small></div>
           <div class="stat"><span>36개월 누적</span><strong id="cp-cumulative">–</strong><small>차액 × 36개월</small></div>
         </div>
         <p class="status-line"><span id="cp-verdict" class="tag">–</span></p>
         <p class="summary-hint" id="cp-note">값을 입력하면 비교 결과가 표시됩니다.</p>
+        <p class="summary-hint fine" id="cp-breakdown">보수월액을 입력하면 50% 경감 내역이 표시됩니다.</p>
       </div>
     </div>
 
@@ -443,28 +444,32 @@ permalink: /tools/nhis-dependent-calc/
     <div class="callout">
       <h3>임의계속가입 판단 기준</h3>
       <p id="cp-window">신청 기한과 자격 요건을 확인합니다.</p>
-      <p class="fine">임의계속가입 보험료는 직장에 다닐 때 본인이 부담하던 금액의 두 배입니다. 회사가 부담하던 절반까지 본인이 내는 구조라, 지역보험료가 그보다 낮으면 신청할 이유가 없습니다.</p>
+      <p class="fine">임의계속가입 보험료에는 「보험료 경감고시」 제9조에 따른 <b>보수월액보험료 50% 경감</b>이 자동으로 들어갑니다(보건복지부고시 제2025-221호, 2026.1.1. 시행). 그래서 임의계속 보험료는 직장에 다닐 때 본인이 부담하던 금액(보수월액보험료의 절반)과 비슷한 수준이 되고, 보수 외 소득이 있으면 그만큼만 더해집니다. 50%는 보수 외 소득월액보험료에는 적용되지 않으며, 장기요양보험료는 경감 후 건강보험료에 13.14%를 곱해 함께 낮아집니다.</p>
     </div>
 
     <div class="notes">
       <h2>임의계속가입 제도 요약</h2>
       <div class="notes-grid">
         <div>
-          <h3>자격과 기간</h3>
+          <h3>자격과 신청</h3>
           <ul>
             <li>퇴직 전 18개월 중 직장가입자 기간 통산 1년(365일) 이상</li>
             <li>퇴직 다음 날부터 최대 36개월</li>
-            <li>개인사업장 대표자였던 기간은 제외</li>
-            <li>직장가입자와 동일하게 피부양자 등재 가능</li>
-          </ul>
-        </div>
-        <div>
-          <h3>신청과 유지</h3>
-          <ul>
             <li>최초 지역보험료 납부기한부터 2개월 이내 신청</li>
             <li>최초 임의계속 보험료를 2개월 안에 내지 않으면 소급 상실</li>
             <li>지사 방문·팩스·우편·1577-1000·홈페이지·The건강보험 앱</li>
-            <li>소득·재산이 줄어 지역보험료가 더 싸지면 탈퇴 신청</li>
+            <li>개인사업장 대표자였던 기간은 제외</li>
+          </ul>
+        </div>
+        <div>
+          <h3>보험료와 경감</h3>
+          <ul>
+            <li>최근 12개월 평균 보수월액 × 7.19%에서 <b>50% 경감</b>(고시 제9조)</li>
+            <li>경감은 보수월액분에만 적용, 보수 외 소득월액보험료는 전액</li>
+            <li>장기요양보험료는 <b>경감 후</b> 건강보험료 × 13.14%</li>
+            <li>별도 신청 없이 자동 반영(경감 후 2,000원 미만이면 2,000원)</li>
+            <li>지역보험료가 더 싸지면 탈퇴 신청</li>
+            <li>직장가입자와 동일하게 피부양자 등재 가능</li>
           </ul>
         </div>
       </div>
@@ -552,7 +557,8 @@ permalink: /tools/nhis-dependent-calc/
       <li>국민건강보험공단 — 피부양자 자격의 인정기준 중 소득·재산요건(시행규칙 별표 1의2): <a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
       <li>국민건강보험공단 — 피부양자 취득안내(부양요건·형제자매 1.8억원): <a href="https://www.nhis.or.kr/nhis/policy/wbhada07300m01.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
       <li>국민건강보험공단 — 지역가입자 부과체계와 재산등급별 점수(시행령 별표 4): <a href="https://www.nhis.or.kr/nhis/policy/wbhada07910p01.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
-      <li>국민건강보험공단 — 임의계속가입자 가입안내(법 제110조, 최대 36개월·신청 2개월): <a href="https://www.nhis.or.kr/nhis/policy/wbhada05500m01.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
+      <li>국가법령정보센터 — 「보험료 경감고시」 제9조(임의계속가입자 보수월액보험료 50% 경감)·제2조②(경감 후 2,000원 미만은 2,000원), 보건복지부고시 제2025-221호, 2026.1.1. 시행: <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000270516" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국민건강보험공단 — 임의계속가입자 가입안내(법 제110조, 최대 36개월·신청 2개월·평균 보수월액×보험료율×50% 경감): <a href="https://www.nhis.or.kr/nhis/policy/wbhada05100m01.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
       <li>국가법령정보센터 — 「국민건강보험법 시행규칙」 제44조(소득 산정방법·근로·연금 50%, 이자·배당 1천만원): <a href="https://www.law.go.kr/법령/국민건강보험법시행규칙" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
     </ul>
     <p class="fine">법령·요율은 2026년 12월에 확인했습니다. 요율은 매년 8월경 다음 해 금액이 결정되므로 새해에는 이 페이지의 기준값도 바뀝니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다. 계산 결과는 참고용이며, 실제 자격과 고지액은 국민건강보험공단의 확인을 받으세요.</p>
@@ -573,7 +579,7 @@ permalink: /tools/nhis-dependent-calc/
 </div>
 -->
 
-<script src="assets/calc.js?v=20261216-3"></script>
-<script src="assets/app.js?v=20261216-3"></script>
+<script src="assets/calc.js?v=20261217-1"></script>
+<script src="assets/app.js?v=20261217-1"></script>
 </body>
 </html>

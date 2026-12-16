@@ -290,12 +290,20 @@
     setText('cp-diff', (r.monthlyDiff > 0 ? '+' : '') + won(r.monthlyDiff));
     setText('cp-cumulative', (r.cumulative > 0 ? '+' : '') + won(r.cumulative));
 
+    // 임의계속가입자 보수월액보험료 50% 경감(「보험료 경감고시」 제9조) 계산 내역
+    setHTML('cp-breakdown',
+      '보수월액 ' + won(r.arbitrary.avgPay) + ' × 7.19% = ' + won(r.arbitrary.payPremiumFull) +
+      ' → <b>50% 경감 −' + won(r.arbitrary.discount) + '</b>' +
+      (r.arbitrary.extraPremium > 0 ? ' + 보수 외 소득분 ' + won(r.arbitrary.extraPremium) : '') +
+      ' = 건강보험료 ' + won(r.arbitrary.health) + ' · 장기요양보험료 ' + won(r.arbitrary.ltci) +
+      ' → <b>월 ' + won(r.arbitrary.total) + '</b> (경감은 자동 적용, 별도 신청 없음)');
+
     if (r.better === 'arbitrary') {
       setTag('cp-verdict', '임의계속가입이 월 ' + won(r.absDiff) + ' 유리', 'good');
-      setText('cp-note', '지역보험료가 더 비싸므로 임의계속가입을 신청하면 36개월 동안 약 ' + won(r.absDiff * 36) + '을 아낄 수 있습니다.');
+      setText('cp-note', '지역보험료가 더 비싸므로 임의계속가입을 신청하면 36개월 동안 약 ' + won(r.absDiff * 36) + '을 아낄 수 있습니다. 임의계속 보험료에는 50% 경감이 이미 반영되어 있습니다.');
     } else if (r.better === 'regional') {
       setTag('cp-verdict', '지역가입자가 월 ' + won(r.absDiff) + ' 유리', 'bad');
-      setText('cp-note', '임의계속 보험료가 지역보험료보다 비쌉니다. 이 경우 임의계속가입을 신청할 이유가 없습니다.');
+      setText('cp-note', '50% 경감을 반영해도 임의계속 보험료가 지역보험료보다 비쌉니다. 이 경우 임의계속가입을 신청할 이유가 없습니다.');
     } else {
       setTag('cp-verdict', '두 금액이 같습니다', '');
       setText('cp-note', '두 금액이 같아 어느 쪽을 골라도 부담은 같습니다. 피부양자 등재가 가능한 임의계속가입이 편할 수 있습니다.');
@@ -313,7 +321,15 @@
     }).join(''));
 
     var lines = [];
-    lines.push('임의계속가입 보험료는 평균 보수월액 ' + won(r.arbitrary.avgPay) + ' × 7.19%로 계산했습니다. 직장에 다닐 때 본인 부담은 약 ' + won(r.arbitrary.employeeShare) + '(절반)이었습니다.');
+    lines.push('임의계속가입 건강보험료는 평균 보수월액 ' + won(r.arbitrary.avgPay) + ' × 7.19% = ' +
+      won(r.arbitrary.payPremiumFull) + '에서 「보험료 경감고시」 제9조의 50%(−' + won(r.arbitrary.discount) +
+      ')를 뺀 뒤, 보수 외 소득분을 더해 계산했습니다.');
+    if (r.arbitrary.total === r.arbitrary.employeeShare) {
+      lines.push('경감 덕분에 재직 중 본인 부담(' + won(r.arbitrary.employeeShare) + ')과 같은 수준입니다.');
+    } else {
+      lines.push('직장에 다닐 때 본인 부담은 약 ' + won(r.arbitrary.employeeShare) + '(보수월액분 절반)이었습니다.');
+    }
+    lines.push('50% 경감으로 매달 ' + won(r.arbitrary.discount) + ', 36개월이면 약 ' + won(r.arbitrary.discountTotal) + '을 덜 냅니다.');
     if (!r.careerOk) {
       lines.push('퇴직 전 18개월 중 직장가입자 기간이 통산 1년(365일) 미만이면 임의계속가입을 신청할 수 없습니다.');
     }
