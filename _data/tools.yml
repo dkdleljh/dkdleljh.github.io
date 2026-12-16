@@ -144,12 +144,14 @@
   name: "건강보험 피부양자 자격 · 지역가입자 건보료 계산기"
   short_name: "피부양자·건보료"
   url: "/tools/nhis-dependent-calc/"
+  toss_url: "https://tossminiapp.com/d/nhis-dependent-calc"
   summary: "2026년 기준으로 건강보험 피부양자 자격(소득 2,000만원·재산 5.4억원)을 항목별로 진단하고, 탈락 시 지역가입자 월 건보료와 임의계속가입 보험료를 같은 기준으로 비교합니다."
   badges:
+    - "토스 미니앱 출시"
     - "피부양자 5개 요건 진단"
     - "2026년 요율 7.19%"
     - "재산점수 211.5원"
     - "임의계속가입 36개월 비교"
   icon: "🏥"
-  updated: "2026-12-16"
+  updated: "2026-12-17"
   status: live
