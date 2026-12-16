@@ -313,18 +313,6 @@
       lines.push('자격 요건과 신청 기한을 모두 충족합니다.');
     }
     setText('cp-window', lines.join(' '));
-
-    renderNextStep(r);
-  }
-
-  function renderNextStep(r) {
-    var el = $('ns-title');
-    if (!el) return;
-    if (r.better === 'regional') {
-      el.textContent = '임의계속 대신 지역가입자를 고르는 편이 낫습니다';
-    } else if (r.better === 'arbitrary') {
-      el.textContent = '퇴직 후 2개월, 임의계속가입 신청 기한을 놓치지 마세요';
-    }
   }
 
   /* ------------------------------------------------------------- 초기화 */

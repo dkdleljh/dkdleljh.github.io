@@ -252,7 +252,7 @@
           '미혼이면서 ' + (ageOk ? (age < 30 ? '30세 미만' : '65세 이상') : (disabled ? '장애인' : '국가유공·보훈 상이자')) + ' 요건을 충족합니다.');
     } else {
       add('relation', '부양요건 — 가족관계', true,
-        RELATION_LABELS[relation] + '은(는) 부양요건 대상입니다. ');
+        RELATION_LABELS[relation] + ' — 부양요건 대상 가족입니다.');
     }
 
     // 2) 소득요건
