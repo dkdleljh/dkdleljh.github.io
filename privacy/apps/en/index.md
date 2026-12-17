@@ -20,7 +20,7 @@ This privacy policy applies to the following Android apps (the "apps") published
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-The seven apps work the same way and handle the same information, so the sections below apply to all of them. The Korean-language apps are covered by the same policy, listed at [/privacy/apps/](/privacy/apps/).
+The seven apps work the same way and handle the same information, so the sections below apply to all of them. The Korean-language apps are covered by the same policy, listed at [/privacy/apps/](/privacy/apps/), with one exception: **라이더 패스 계산기 (`com.devbyzenith.riderpass`) is a paid (US$4.99), ad-free app** — it includes no advertising SDK, requests no ad-related permissions, and collects or shares no data, so section 2 does not apply to it.
 
 ## 1. Information the apps do not collect
 
