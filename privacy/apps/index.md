@@ -1,8 +1,8 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 18종)
+title: 앱 개인정보처리방침 (Android 계산기 19종)
 permalink: /privacy/apps/
-description: "Zenith가 Google Play에 출시한 Android 계산기 18종(국문 11종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
+description: "Zenith가 Google Play에 출시한 Android 계산기 19종(국문 12종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
 image: /assets/img/og-card.png
 ---
 
@@ -23,6 +23,7 @@ image: /assets/img/og-card.png
 | 알바 급여 계산기 (주휴수당·최저임금) | `com.devbyzenith.albapay` |
 | 건강보험 피부양자 계산기 | `com.devbyzenith.nhisdependent` |
 | 라이더 패스 계산기 (도보 손익·키워드 패스·지연 소명) | `com.devbyzenith.riderpass` |
+| 실업급여 계산기 (구직급여·소정급여일수·조기재취업수당) | `com.devbyzenith.unemployment` |
 
 영문 앱 7종은 같은 계산 내용을 영어로 제공하는 별도 앱이며, 아래 방침이 똑같이 적용됩니다.
 
@@ -36,7 +37,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-열여덟 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열여덟 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내).
+열아홉 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열아홉 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내).
 
 > **유료·무광고 앱 — 라이더 패스 계산기 (`com.devbyzenith.riderpass`)**
 >
