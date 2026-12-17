@@ -172,3 +172,18 @@
   icon: "🛵"
   updated: "2026-12-17"
   status: live
+
+- order: 11
+  id: unemployment-calc
+  name: "실업급여 · 구직급여 모의계산기"
+  short_name: "실업급여"
+  url: "/tools/unemployment-calc/"
+  summary: "이직 전 3개월 평균임금으로 2026년 구직급여 1일액(상한 68,100원·하한 66,048원)과 소정급여일수(120~270일), 총 수급액, 조기재취업수당을 계산합니다."
+  badges:
+    - "2026년 상한 68,100원"
+    - "소정급여일수 120~270일"
+    - "수급자격 자가진단"
+    - "조기재취업수당"
+  icon: "🧾"
+  updated: "2026-12-17"
+  status: live

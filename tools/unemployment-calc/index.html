@@ -1,0 +1,605 @@
+---
+layout: null
+title: 실업급여 계산기 — 2026 구직급여 1일액·소정급여일수·조기재취업수당
+permalink: /tools/unemployment-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>실업급여 계산기 — 2026 구직급여 1일액·소정급여일수·조기재취업수당</title>
+<meta name="description" content="2026년 기준 실업급여(구직급여) 모의계산. 이직 전 3개월 평균임금으로 1일 구직급여(상한 68,100원·하한 66,048원)를 계산하고, 나이와 고용보험 가입기간에 따른 소정급여일수(120~270일)와 총 수급액, 조기재취업수당까지 한 화면에서 확인합니다.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/unemployment-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실업급여 계산기 — 2026 구직급여 1일액·소정급여일수·조기재취업수당">
+<meta property="og:description" content="평균임금 60%·상한 68,100원·하한 66,048원으로 1일 구직급여를 계산하고, 가입기간·나이별 소정급여일수와 총액, 조기재취업수당을 함께 확인하세요.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/unemployment-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 실업급여·구직급여 모의계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실업급여 계산기 — 2026 구직급여 1일액·소정급여일수·조기재취업수당">
+<meta name="twitter:description" content="2026년 상한 68,100원·하한 66,048원. 이직 전 3개월 평균임금으로 1일 구직급여와 소정급여일수, 총 수급액을 계산합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261217-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 22l5-12 3 6 3-3 5 9' stroke='%23fbbf24' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "실업급여 계산기 — 2026 구직급여 1일액·소정급여일수·조기재취업수당",
+  "url": "https://dkdleljh.github.io/tools/unemployment-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "이직 전 3개월 평균임금으로 2026년 구직급여 1일액(상한 68,100원·하한 66,048원)을 계산하고, 나이와 고용보험 가입기간에 따른 소정급여일수(120~270일), 총 예상 수급액, 조기재취업수당을 계산하는 무료 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "실업급여 계산기", "item": "https://dkdleljh.github.io/tools/unemployment-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 실업급여는 하루 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직 전 3개월 1일 평균임금의 60%를 받고, 2026년 1월 1일 이후 이직자는 1일 상한 68,100원(기초일액 상한 113,500원), 하한 66,048원(최저임금 10,320원 × 8시간 × 80%)이 적용됩니다. 상·하한 차이가 2,052원뿐이어서 대부분 하루 66,048~68,100원, 한 달(30일) 약 198만~204만원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소정급여일수는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직일 현재 나이와 고용보험 피보험기간으로 정합니다. 50세 미만은 1년 미만 120일·1~3년 150일·3~5년 180일·5~10년 210일·10년 이상 240일이고, 50세 이상 또는 장애인은 120·180·210·240·270일입니다(고용보험법 별표 1)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여를 받으려면 어떤 조건이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최종 이직일 이전 18개월(일용·단시간 근로자는 24개월) 중 피보험단위기간이 180일 이상이어야 하고, 계약만료·권고사직·정년·해고·폐업 같은 비자발적 사유로 그만둬야 하며, 근로 의사·능력과 재취업 활동이 있어야 합니다. 임금 체불·괴롭힘·통근 곤란 같은 정당한 사유가 있으면 자발적 퇴사도 인정될 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여는 언제부터 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수급자격을 인정받아도 실업 신고일부터 7일은 대기기간이라 급여가 나오지 않고, 그다음 날부터 실업인정일(보통 4주)마다 재취업 활동을 제출해야 지급됩니다. 수급기간은 이직일 다음 날부터 12개월이라 그 안에 소정급여일수를 다 받아야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조기재취업수당은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실업 신고일부터 14일이 지난 뒤, 소정급여일수를 1/2 이상 남기고 재취업해 12개월 이상 계속 고용(이직일 당시 65세 이상은 6개월)되면 남은 일수의 절반을 한 번에 받습니다. 금액은 구직급여일액 × 미지급일수 ÷ 2입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여에 세금이 떼지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구직급여는 소득세법상 비과세 소득이라 원천징수하지 않습니다. 다만 조기재취업수당을 받은 뒤 다시 취업해 소득이 생기면 그 소득은 과세 대상이므로, 연말정산·종합소득세는 별도로 확인해야 합니다."
+      }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=3"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">실업급여 · 구직급여 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">실업급여 · 구직급여 · 소정급여일수 · 조기재취업수당</p>
+    <h1>실업급여, 하루 얼마를 며칠 받을까</h1>
+    <p class="lede">이직 전 3개월 급여와 나이, 고용보험 가입기간만 넣으면 <b>1일 구직급여</b>와 <b>받을 수 있는 날수</b>, <b>총 예상 수급액</b>을 계산합니다. 2026년 이직자는 <b>1일 상한 68,100원</b>, <b>하한 66,048원</b>이 적용되고, 재취업이 빠르면 <b>조기재취업수당</b>까지 함께 계산합니다.</p>
+    <ul class="hero-facts">
+      <li>1일 구직급여 = 평균임금의 <b>60%</b> (상한 68,100원 · 하한 66,048원)</li>
+      <li>소정급여일수 <b>120~270일</b> — 나이 · 가입기간으로 결정</li>
+      <li>대기 <b>7일</b> · 수급기간은 이직일 다음 날부터 <b>12개월</b></li>
+    </ul>
+    <p class="app-link">최저임금·주휴수당은 <a href="https://dkdleljh.github.io/tools/alba-pay-calc/"><b>주휴수당·알바 급여 계산기</b></a>, 퇴직 정산은 <a href="https://dkdleljh.github.io/tools/severance-calc/"><b>퇴직금·연차수당 계산기</b></a>, 퇴직 후 건강보험은 <a href="https://dkdleljh.github.io/tools/nhis-dependent-calc/"><b>건강보험 피부양자 계산기</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="실업급여 계산기 선택">
+    <button class="tab" role="tab" id="tab-elig" aria-controls="panel-elig" aria-selected="true">수급자격 진단</button>
+    <button class="tab" role="tab" id="tab-benefit" aria-controls="panel-benefit" aria-selected="false" tabindex="-1">구직급여 계산</button>
+    <button class="tab" role="tab" id="tab-early" aria-controls="panel-early" aria-selected="false" tabindex="-1">조기재취업수당</button>
+  </div>
+
+  <!-- ============================================ 1. 수급자격 진단 -->
+  <section class="panel" id="panel-elig" role="tabpanel" aria-labelledby="tab-elig">
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>가입기간과 이직 사유</legend>
+        <div class="field">
+          <label for="el-days">피보험단위기간 <span class="unit">일</span></label>
+          <input id="el-days" type="text" inputmode="numeric" autocomplete="off" value="540">
+          <p class="hint">최종 이직일 이전 18개월 중 <b>보수를 받은 날</b>의 합계입니다. 주 5일 근무면 한 달에 약 22~26일씩 쌓여 1년이면 180일을 넘습니다.</p>
+        </div>
+        <div class="field">
+          <label for="el-reason">마지막 직장을 그만둔 사유</label>
+          <select id="el-reason">
+            <option value="contract" selected>계약기간 만료</option>
+            <option value="recommend">권고사직 · 경영상 해고</option>
+            <option value="retire">정년퇴직</option>
+            <option value="dismiss">해고 · 징계해고</option>
+            <option value="closure">사업장 폐업 · 도산</option>
+            <option value="relocate">사업장 이전 · 전근으로 통근 곤란</option>
+            <option value="unpaid">임금 체불(2개월 이상)</option>
+            <option value="below_min">최저임금 미달</option>
+            <option value="harassment">직장 내 괴롭힘 · 성희롱</option>
+            <option value="health">질병 · 부상으로 업무 곤란</option>
+            <option value="care">가족 간병</option>
+            <option value="move">주거 이전(통근 곤란)</option>
+            <option value="study">학업(야간 · 원거리)</option>
+            <option value="quit">단순 자발적 퇴사(전직 · 개인 사정)</option>
+          </select>
+          <p class="hint">사직서를 냈더라도 실제로는 권고사직이면 인정됩니다. 이직확인서의 사유 코드가 기준입니다.</p>
+        </div>
+        <div class="field">
+          <label for="el-hours">1일 소정근로시간 <span class="unit">시간</span></label>
+          <select id="el-hours">
+            <option value="8" selected>8시간 (전일제)</option>
+            <option value="7">7시간</option>
+            <option value="6">6시간</option>
+            <option value="5">5시간</option>
+            <option value="4">4시간 (반나절)</option>
+            <option value="3">3시간</option>
+            <option value="2">2시간</option>
+            <option value="1">1시간</option>
+          </select>
+          <p class="hint">단시간 근로자는 하한액이 이 시간에 비례해 줄어듭니다(8시간 기준 66,048원).</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>요건 확인</legend>
+        <div class="check">
+          <input id="el-willing" type="checkbox" checked>
+          <label for="el-willing">일할 의사와 능력이 있다</label>
+        </div>
+        <div class="check">
+          <input id="el-jobsearch" type="checkbox" checked>
+          <label for="el-jobsearch">재취업 활동을 하고 있다</label>
+        </div>
+        <div class="check">
+          <input id="el-daily-worker" type="checkbox">
+          <label for="el-daily-worker">일용·단시간 근로자다 (기준기간 24개월)</label>
+        </div>
+        <div class="check">
+          <input id="el-over65" type="checkbox">
+          <label for="el-over65">65세가 된 뒤에 새로 고용됐다</label>
+        </div>
+        <p class="hint">65세 이후 새로 고용되면 실업급여 적용 대상이 아닙니다. 65세 전부터 계속 다닌 경우는 그대로 적용됩니다.</p>
+        <p class="fine">실업 신고는 이직일 다음 날부터 12개월 안에 해야 하고, 신청은 가까운 고용센터나 고용24(work24.go.kr)에서 합니다.</p>
+      </fieldset>
+    </div>
+
+    <div class="callout">
+      <h3>진단 결과</h3>
+      <p class="status-line"><span id="el-verdict" class="tag">–</span> <span id="el-verdict-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+      <p id="el-note" class="fine">–</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates check-table">
+        <caption>요건별 판정 (「고용보험법」 제40조·제58조, 같은 법 시행규칙 제101조)</caption>
+        <thead>
+          <tr><th scope="col">요건</th><th scope="col">판정</th><th scope="col">근거</th></tr>
+        </thead>
+        <tbody id="el-checks"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>여기서 갈리는 세 가지</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>180일은 '근무일'이 아니다</h3>
+          <ul>
+            <li>피보험단위기간은 <b>보수를 받은 날</b>의 합계입니다</li>
+            <li>유급 주휴일·휴업수당 지급일도 포함됩니다</li>
+            <li>이전 직장은 마지막 이직일부터 3년 안에 그만둔 경우 합산됩니다</li>
+            <li>그 전에 실업급여를 받았다면 그 이전 기간은 빠집니다</li>
+          </ul>
+        </div>
+        <div>
+          <h3>사유가 자발적이면 소명</h3>
+          <ul>
+            <li>임금 체불 2개월 이상, 최저임금 미달은 인정될 수 있습니다</li>
+            <li>괴롭힘·성희롱은 신고·진정 자료가 필요합니다</li>
+            <li>이사·간병·질병은 통근 거리와 진단서로 소명합니다</li>
+            <li>전직을 위해 그만둔 경우는 원칙적으로 지급되지 않습니다</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">최종 판단은 고용센터의 수급자격 심사로 정해집니다. 이 화면은 입력한 값으로 요건을 정리해 주는 참고 도구입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2. 구직급여 계산 -->
+  <section class="panel" id="panel-benefit" role="tabpanel" aria-labelledby="tab-benefit" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>이직 전 임금</legend>
+        <div class="field">
+          <label for="bn-year">이직 시기</label>
+          <select id="bn-year">
+            <option value="2026" selected>2026년 1월 1일 이후 (상한 68,100원)</option>
+            <option value="2025">2025년 12월 31일 이전 (상한 66,000원)</option>
+          </select>
+          <p class="hint">상·하한은 이직일 기준으로 적용됩니다. 2026년 1월 1일부터 기초일액 상한이 11만원에서 11만 3,500원으로 올랐습니다.</p>
+        </div>
+        <div class="field">
+          <label for="bn-wage3m">이직 전 3개월 임금총액 <span class="unit">원</span></label>
+          <input id="bn-wage3m" type="text" inputmode="numeric" autocomplete="off" value="9,600,000" data-money>
+          <p class="hint">세전 기본급·수당·식대 등 <b>임금총액</b> 3개월분입니다. 퇴직월 급여는 일할 계산한 금액을 넣으세요.</p>
+        </div>
+        <div class="field">
+          <label for="bn-period">산정기간 총일수 <span class="unit">일</span></label>
+          <input id="bn-period" type="text" inputmode="numeric" autocomplete="off" value="92">
+          <p class="hint">퇴직일을 포함한 최근 3개월의 달력 일수입니다(89~92일). 12월 31일 퇴사면 10월 1일~12월 31일로 92일입니다.</p>
+        </div>
+        <div class="field">
+          <label for="bn-bonus">연간 상여금 총액 <span class="unit">원, 선택</span></label>
+          <input id="bn-bonus" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+          <p class="hint">1년분의 3/12(25%)을 3개월 임금총액에 더합니다. 정기상여가 없다면 0원.</p>
+        </div>
+        <div class="field">
+          <label for="bn-leave">연차수당 1년분 <span class="unit">원, 선택</span></label>
+          <input id="bn-leave" type="text" inputmode="numeric" autocomplete="off" value="0" data-money>
+          <p class="hint">퇴직 전 1년 사이에 지급된 연차수당도 같은 방식으로 반영됩니다.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>나이와 가입기간</legend>
+        <div class="field">
+          <label for="bn-age">이직일 현재 만 나이 <span class="unit">세</span></label>
+          <input id="bn-age" type="text" inputmode="numeric" autocomplete="off" value="35">
+          <p class="hint">50세 생일이 지났는지가 소정급여일수를 가릅니다. 장애인은 50세 이상으로 봅니다.</p>
+        </div>
+        <div class="field">
+          <label for="bn-years">고용보험 피보험기간 <span class="unit">년</span></label>
+          <input id="bn-years" type="text" inputmode="numeric" autocomplete="off" value="3">
+        </div>
+        <div class="field">
+          <label for="bn-months">추가 개월 <span class="unit">개월</span></label>
+          <input id="bn-months" type="text" inputmode="numeric" autocomplete="off" value="0">
+          <p class="hint">1년 이상 3년 미만인지, 3년을 넘겼는지에 따라 30일씩 달라집니다. 이전 직장 기간도 3년 안에 그만뒀다면 합산하세요.</p>
+        </div>
+        <div class="check">
+          <input id="bn-disabled" type="checkbox">
+          <label for="bn-disabled">장애인으로 등록되어 있다 (50세 이상과 같은 표 적용)</label>
+        </div>
+        <div class="field">
+          <label for="bn-hours">1일 소정근로시간 <span class="unit">시간</span></label>
+          <select id="bn-hours">
+            <option value="8" selected>8시간</option>
+            <option value="7">7시간</option>
+            <option value="6">6시간</option>
+            <option value="5">5시간</option>
+            <option value="4">4시간</option>
+            <option value="3">3시간</option>
+            <option value="2">2시간</option>
+            <option value="1">1시간</option>
+          </select>
+          <p class="hint">하한액만 이 시간에 비례합니다. 상한액은 시간과 무관합니다.</p>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card card-gross">
+      <h2 class="field-label">예상 구직급여 <span id="bn-applied" class="tag">–</span></h2>
+      <div class="stat-grid">
+        <div class="stat"><span>기초일액</span><strong id="bn-base">–</strong><small>1일 평균임금(상한 적용)</small></div>
+        <div class="stat"><span>평균임금 60%</span><strong id="bn-sixty">–</strong><small>하한·상한 적용 전</small></div>
+        <div class="stat"><span>1일 구직급여</span><strong id="bn-daily">–</strong><small>실제 지급 단가</small></div>
+        <div class="stat"><span>소정급여일수</span><strong id="bn-entitlement">–</strong><small>받을 수 있는 날수</small></div>
+        <div class="stat"><span>총 예상 수급액</span><strong id="bn-total">–</strong><small>1일 × 일수</small></div>
+        <div class="stat"><span>월 환산(30일)</span><strong id="bn-monthly">–</strong><small>생활비 계획용</small></div>
+      </div>
+      <p class="summary-hint" id="bn-note">값을 입력하면 계산 결과가 표시됩니다.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="breakdown">
+        <caption>계산 내역 <span class="caption-unit">(단위: 원)</span></caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">값</th></tr>
+        </thead>
+        <tbody id="bn-breakdown"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates apt-table">
+        <caption>소정급여일수 표 (「고용보험법」 별표 1) — 내 조건은 굵게 표시</caption>
+        <thead>
+          <tr><th scope="col">피보험기간</th><th scope="col">50세 미만</th><th scope="col">50세 이상·장애인</th></tr>
+        </thead>
+        <tbody id="bn-days-table"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates">
+        <caption>1일 소정근로시간별 하한액과 총액(2026년, 소정급여일수 기준)</caption>
+        <thead>
+          <tr><th scope="col">1일 소정근로</th><th scope="col">1일 하한액</th><th scope="col">총 예상액</th></tr>
+        </thead>
+        <tbody id="bn-floor-table"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates">
+        <caption>월급여별 1일 구직급여 (세전 월급, 3개월 92일 가정)</caption>
+        <thead>
+          <tr><th scope="col">월급여</th><th scope="col">1일 평균임금</th><th scope="col">60%</th><th scope="col">1일 구직급여</th><th scope="col">적용</th><th scope="col">월 환산</th></tr>
+        </thead>
+        <tbody id="bn-wage-table"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>금액이 거의 비슷한 이유</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>상한과 하한의 간격</h3>
+          <ul>
+            <li>2026년 하한 66,048원 = 최저임금 10,320원 × 8시간 × 80%</li>
+            <li>2026년 상한 68,100원 = 기초일액 113,500원 × 60%</li>
+            <li>차액이 2,052원뿐이라 월급이 어느 정도면 상한에 닿습니다</li>
+            <li>2025년 이전 이직자는 64,192원~66,000원입니다</li>
+          </ul>
+        </div>
+        <div>
+          <h3>임금에 들어가는 것</h3>
+          <ul>
+            <li>기본급·직책수당·연장근로수당 등 임금총액</li>
+            <li>정기상여금은 1년분의 3/12, 연차수당도 1년분의 3/12</li>
+            <li>비과세 식대도 임금이므로 포함됩니다</li>
+            <li>퇴직금·실비 변상금은 제외됩니다</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">구직급여는 소득세법상 비과세라 세금을 떼지 않습니다. 월 환산액은 30일 기준이고 실제 입금은 4주 단위 실업인정 주기에 맞춰 이뤄집니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 3. 조기재취업수당 -->
+  <section class="panel" id="panel-early" role="tabpanel" aria-labelledby="tab-early" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>수급 내역</legend>
+        <div class="field">
+          <label for="er-daily">1일 구직급여일액 <span class="unit">원</span></label>
+          <input id="er-daily" type="text" inputmode="numeric" autocomplete="off" value="66,048" data-money>
+          <p class="hint">수급자격 인정 때 안내받은 금액입니다. 모르면 ② 탭에서 계산한 값을 가져오세요.</p>
+        </div>
+        <div class="field">
+          <label for="er-entitlement">소정급여일수 <span class="unit">일</span></label>
+          <input id="er-entitlement" type="text" inputmode="numeric" autocomplete="off" value="150">
+        </div>
+        <div class="field">
+          <label for="er-paid">이미 받은 일수 <span class="unit">일</span></label>
+          <input id="er-paid" type="text" inputmode="numeric" autocomplete="off" value="45">
+          <p class="hint">실업인정을 받아 실제로 지급된 날수입니다. 남은 일수가 절반 이상이어야 수당 대상입니다.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="er-import">② 탭 계산값 가져오기</button>
+        </div>
+        <p class="fine" id="er-import-note">② 탭에서 계산하면 1일 구직급여와 소정급여일수를 그대로 채워 넣을 수 있습니다.</p>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>재취업 조건</legend>
+        <div class="field">
+          <label for="er-months">재취업 후 계속 고용 <span class="unit">개월</span></label>
+          <input id="er-months" type="text" inputmode="numeric" autocomplete="off" value="12">
+          <p class="hint">12개월 이상 계속 고용(사업 영위)돼야 지급됩니다. 이직일 당시 65세 이상은 6개월입니다.</p>
+        </div>
+        <div class="check">
+          <input id="er-over65" type="checkbox">
+          <label for="er-over65">이직일 당시 65세 이상이다</label>
+        </div>
+        <div class="check">
+          <input id="er-reported14" type="checkbox" checked>
+          <label for="er-reported14">실업 신고일부터 14일이 지난 뒤에 재취업했다</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="callout">
+      <h3>조기재취업수당 판정</h3>
+      <p class="status-line"><span id="er-verdict" class="tag">–</span> <span id="er-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+    </div>
+
+    <div class="card card-gross">
+      <h2 class="field-label">예상 수당</h2>
+      <div class="stat-grid">
+        <div class="stat"><span>조기재취업수당</span><strong id="er-amount">–</strong><small>일액 × 남은 일수 ÷ 2</small></div>
+        <div class="stat"><span>남은 일수</span><strong id="er-remaining">–</strong><small>소정급여일수 − 받은 일수</small></div>
+        <div class="stat"><span>남은 비율</span><strong id="er-ratio">–</strong><small>절반 이상이어야 함</small></div>
+        <div class="stat"><span>필요한 잔여</span><strong id="er-required">–</strong><small>소정급여일수의 1/2</small></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates">
+        <caption>재취업 시점별 조기재취업수당 (계속 고용 12개월·14일 경과 가정)</caption>
+        <thead>
+          <tr><th scope="col">받은 일수</th><th scope="col">남은 일수</th><th scope="col">남은 비율</th><th scope="col">수당</th><th scope="col">대상</th></tr>
+        </thead>
+        <tbody id="er-table"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>조기재취업수당에서 걸리는 곳</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>네 가지 조건</h3>
+          <ul>
+            <li>실업 신고일부터 <b>14일</b>이 지난 뒤 재취업</li>
+            <li>재취업 전날 기준 소정급여일수 <b>1/2 이상</b> 남김</li>
+            <li><b>12개월 이상</b> 계속 고용(65세 이상은 6개월)</li>
+            <li>재취업일 이전 2년 안에 이 수당을 받은 적 없음</li>
+          </ul>
+        </div>
+        <div>
+          <h3>지급되지 않는 재취업</h3>
+          <ul>
+            <li>마지막 직장(관련 사업주 포함)에 다시 들어간 경우</li>
+            <li>실업 신고 전에 채용을 약속한 사업주에게 고용된 경우</li>
+            <li>공무원으로 채용된 경우(가입대상 공무원 제외)</li>
+            <li>월 임금 574만원 이상인 경우</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">청구는 재취업한 날부터 12개월이 지난 뒤에 합니다(65세 이상은 바로 가능). 12개월을 채우기 전에 그만두면 수당을 받을 수 없으니, 재직증명서·임금명세서를 준비해 두세요.</p>
+    </div>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">이직 후 12개월이 수급기간입니다</h2>
+    <p class="ns-lead">퇴직하면 먼저 고용24에서 이직확인서 처리를 확인하고, 가까운 고용센터에 실업 신고를 하세요. 7일 대기 후 첫 실업인정이 시작되고, 재취업이 빠르면 남은 일수의 절반을 조기재취업수당으로 받습니다.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="ns-badge">다음 도구</span>
+        <span class="ns-title">퇴직금·연차수당 계산기</span>
+        <span class="ns-desc">퇴직금과 퇴직소득세, 미사용 연차수당을 같은 임금 기준으로 함께 계산하세요.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/nhis-dependent-calc/">
+        <span class="ns-badge">퇴직 후 고정지출</span>
+        <span class="ns-title">건강보험 피부양자 계산기</span>
+        <span class="ns-desc">직장가입자에서 빠질 때 지역보험료와 임의계속가입 중 어느 쪽이 싼지 확인하세요.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="related-title">퇴직금·연차수당 계산기</span>
+        <span class="related-desc">최근 3개월 임금으로 퇴직금과 퇴직소득세를 반영한 세후 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/alba-pay-calc/">
+        <span class="related-title">주휴수당·알바 급여 계산기</span>
+        <span class="related-desc">2026년 최저임금 10,320원과 주휴수당, 4대보험을 반영한 알바 월 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 계산기</span>
+        <span class="related-desc">2026년 요율로 4대보험과 소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/nhis-dependent-calc/">
+        <span class="related-title">건강보험 피부양자 계산기</span>
+        <span class="related-desc">피부양자 자격 요건과 지역가입자 월 건보료, 임의계속가입 보험료를 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/freelance-tax-calc/">
+        <span class="related-title">3.3% 원천징수 계산기</span>
+        <span class="related-desc">사업소득으로 처리된 급여의 실수령과 5월 종합소득세를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/zenith-severance-open" target="_blank" rel="noopener">
+        <span class="related-title">퇴직금·연차수당 (토스 미니앱)</span>
+        <span class="related-desc">토스 앱에서 설치 없이 퇴직금 세후 실수령액을 계산합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">앱인토스 미니앱 — 이용권·구독료와 물건값이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">퇴직·실업·생활비처럼 매달 새는 돈을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <ul>
+      <li>국가법령정보센터 — 「고용보험법」 제45조(기초일액)·제46조(구직급여일액 60%)·제50조 및 별표 1(소정급여일수): <a href="https://www.law.go.kr/" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>고용노동부 — 2026년 1월 1일 이후 이직자 기초일액 상한 113,500원·1일 상한 68,100원(2025.12.16. 국무회의 의결 시행령 개정): <a href="https://www.moel.go.kr/" rel="noopener nofollow" target="_blank">moel.go.kr</a></li>
+      <li>고용노동부 — 2026년 적용 최저임금 시급 10,320원(고시 제2025-47호) → 1일 하한액 66,048원(8시간 × 80%): <a href="https://www.minimumwage.go.kr/" rel="noopener nofollow" target="_blank">minimumwage.go.kr</a></li>
+      <li>고용노동부 — 「고용보험법」 제49조 대기기간 7일, 제48조 수급기간(이직일 다음 날부터 12개월), 제41조 피보험단위기간 180일: moel.go.kr</li>
+      <li>국가법령정보센터 — 「고용보험법」 제64조 및 시행령 제84조~제86조(조기재취업수당 14일·1/2 이상·12개월): law.go.kr</li>
+      <li>고용노동부 — 「고용보험 제도개편 방안」(2026.9.1.): 2027년 최저임금 10,700원 기준 하한액 68,480원 확정, 상한액을 하한액의 103%로 연동하는 시행령 개정안은 입법예고 단계: moel.go.kr</li>
+    </ul>
+    <p class="fine">법령·고시는 2026년 12월에 확인했습니다. 2027년 이후 이직자는 상한액(시행령 개정)·주 6일 지급 방식(법률 개정)이 확정되는 대로 금액이 달라지므로, 신청 전에 고용24 모의계산과 고용센터 안내를 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다. 계산 결과는 참고용입니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">계산 결과는 참고용입니다. 실제 수급자격과 금액은 고용센터 심사·이직확인서 내용에 따라 달라질 수 있습니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js?v=20261217-1"></script>
+<script src="assets/app.js?v=20261217-1"></script>
+</body>
+</html>
