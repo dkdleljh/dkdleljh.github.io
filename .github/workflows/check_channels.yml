@@ -1,0 +1,19 @@
+name: Check public Zenith channels
+on:
+  push:
+    branches: [seo/channel-check-20261217]
+    paths:
+      - tests/check_public_channels.py
+      - .github/workflows/check_channels.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify published sitemaps and linked blog landing pages
+        run: python3 -u tests/check_public_channels.py
