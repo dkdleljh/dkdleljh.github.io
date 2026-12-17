@@ -209,7 +209,7 @@
     if (reason.kind === 'no') {
       reasonDetail = reason.label + ' — 원칙적으로 지급 제한';
     } else if (commuteFail) {
-      reasonDetail = reason.label + ' — 통근이 왕복 ' + hoursLabel(commuteHours) + '로 ' + BASIS.commute.minRoundTripHours + '시간에 못 미쳐 정당한 사유로 보기 어렵습니다';
+      reasonDetail = reason.label + ' — 통근이 왕복 ' + hoursLabel(commuteHours) + '여서 ' + BASIS.commute.minRoundTripHours + '시간에 못 미쳐 정당한 사유로 보기 어렵습니다';
     } else if (commuteUnknown) {
       reasonDetail = reason.label + ' — 통근 왕복 소요시간을 넣어야 판정합니다(기준 ' + BASIS.commute.minRoundTripHours + '시간 이상)';
     } else if (reason.kind === 'exception') {
