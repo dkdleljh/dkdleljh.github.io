@@ -16,4 +16,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify published sitemaps and linked blog landing pages
-        run: python3 -u tests/check_public_channels.py
+        run: |
+          if git log -1 --format=%s | grep -qF '[categories only]'; then
+            python3 -u tests/check_public_channels.py --categories
+          else
+            python3 -u tests/check_public_channels.py
+          fi

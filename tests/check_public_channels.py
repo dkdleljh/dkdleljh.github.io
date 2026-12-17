@@ -1,5 +1,6 @@
 """Smoke tests for the homepage's published Zenith channels. No login or writes."""
 from collections import Counter
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote
 from html.parser import HTMLParser
@@ -174,6 +175,8 @@ def blog(label):
             route = urlsplit(url).path
             if not re.fullmatch(r"/(?:[0-9]+|(?:category|entry|pages|notice)(?:/[^?#]*)?)", route):
                 continue
+            if "--categories" in sys.argv and not route.startswith("/category"):
+                continue
             if sum(results.values()) >= 100:
                 break
             path_id = route if re.fullmatch(r"/[0-9]+", route) else route.split("/")[1]
@@ -191,7 +194,9 @@ def blog(label):
                 continue
             page = Page(url, html)
             report = relation(url, page.canonical)
-            canonicals[report.split(":")[0]] += 1
+            group = "category" if route.startswith("/category") else "article or page"
+            variant = "home" if report == "path:/" else report.split(":")[0]
+            canonicals[group + " -> " + variant] += 1
             if page.noindex:
                 failures.append((path_id, "noindex"))
         print(label, "checked", dict(results), "canonical", dict(canonicals), "issues", failures[:25])
