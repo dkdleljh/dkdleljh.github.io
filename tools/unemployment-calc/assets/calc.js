@@ -5,9 +5,15 @@
  * 테스트(Node/quickjs)에서는 module.exports로 같은 객체를 노출합니다.
  *
  * 계산 가정 (2026-12-17 기준, 고용보험법 제45조·제46조·제50조 및 별표 1)
- *  - 1) 수급자격: 최종 이직일 이전 18개월(일용·단시간 등은 24개월) 중
- *       피보험단위기간 180일 이상 + 비자발적 이직(또는 정당한 사유 있는 자발적 이직)
+ *  - 1) 수급자격: 최종 이직일 이전 18개월(기준기간 원칙) 중 피보험단위기간 180일 이상
+ *       + 비자발적 이직(또는 정당한 사유 있는 자발적 이직)
  *       + 근로 의사·능력 + 재취업 활동.
+ *       기준기간 24개월은 아무 일용·단시간 근로자에게나 적용되지 않는다. 이직 당시
+ *       1주 소정근로시간 15시간 미만·1주 소정근로일 2일 이하인 초단시간 근로자이면서
+ *       그 조건으로 일한 피보험단위기간이 90일 이상일 때만 24개월이다(법 제40조 제2항 제2호).
+ *       통근 곤란은 통상 교통수단 기준 사업장까지 왕복 3시간 이상일 때이고(시행규칙
+ *       별표 2 제6호), 사업장 이전·전근·배우자나 부양할 친족과의 동거를 위한 거소 이전처럼
+ *       피할 수 없는 사유여야 한다. 이전보다 늘어난 시간이나 단순 개인 이사는 기준이 아니다.
  *  - 2) 구직급여일액 = 기초일액 × 60%. 기초일액은 이직 전 3개월 임금총액을 그 기간의
  *       총일수로 나눈 1일 평균임금이고, 상한(2026년 이직 113,500원)과
  *       하한(이직일 최저임금 × 1일 소정근로시간 × 80%) 사이로 맞춘다.
@@ -57,8 +63,16 @@
     rate: 0.6,              // 기초일액 × 60%
     floorRate: 0.8,         // 최저임금 × 1일 소정근로시간 × 80%
     minInsuredDays: 180,    // 피보험단위기간 180일 이상
-    basePeriodMonths: 18,   // 기준기간(일반)
-    basePeriodMonthsDaily: 24, // 기준기간(일용·단시간 등)
+    basePeriodMonths: 18,   // 기준기간(원칙)
+    basePeriodMonthsUltra: 24, // 기준기간(초단시간 요건 충족 시, 법 제40조 제2항 제2호)
+    ultraShort: {           // 24개월 예외 요건
+      maxWeeklyHours: 15,   // 이직 당시 1주 소정근로시간 15시간 미만
+      maxWeeklyDays: 2,     // 이직 당시 1주 소정근로일 2일 이하
+      minInsuredDays: 90    // 그 조건으로 일한 피보험단위기간 90일 이상
+    },
+    commute: {
+      minRoundTripHours: 3  // 통상 교통수단 기준 왕복 3시간 이상
+    },
     benefitPeriodMonths: 12,   // 수급기간: 이직일 다음 날부터 12개월
     waitingDays: 7,            // 구직급여 대기기간
     maxHoursPerDay: 8,
@@ -76,7 +90,9 @@
     defaults: {
       insuredDays: 540,
       reason: 'contract',
-      dailyWorker: false,
+      ultraShort: false,
+      ultraDays: 0,
+      commuteHours: null,
       hoursPerDay: 8,
       wage3m: 9600000,
       periodDays: 92,
@@ -101,13 +117,13 @@
       { key: 'retire', label: '정년퇴직', kind: 'ok', note: '정년 도달에 따른 이직입니다.' },
       { key: 'dismiss', label: '해고·징계해고', kind: 'ok', note: '해고는 비자발적 이직입니다. 중대한 귀책이 아니면 인정됩니다.' },
       { key: 'closure', label: '사업장 폐업·도산', kind: 'ok', note: '폐업·도산·사업 양도로 일자리가 없어진 경우입니다.' },
-      { key: 'relocate', label: '사업장 이전·전근으로 통근 곤란', kind: 'ok', note: '통근이 왕복 3시간 이상 늘어난 경우 등이 인정됩니다.' },
+      { key: 'relocate', label: '사업장 이전·전근으로 통근 곤란', kind: 'exception', commute: true, note: '사업장이 옮겨지거나 지역을 달리하는 사업장으로 전근해 통상 교통수단 기준 왕복 3시간 이상 걸리게 된 경우입니다. 사업자등록증·전근발령장으로 소명합니다.' },
       { key: 'unpaid', label: '임금 체불(2개월 이상)', kind: 'exception', note: '2개월 이상 임금을 받지 못해 퇴사했다면 사유를 소명해 인정받을 수 있습니다.' },
       { key: 'below_min', label: '최저임금 미달', kind: 'exception', note: '최저임금에 못 미치는 임금 때문에 그만두면 정당한 사유로 인정될 수 있습니다.' },
       { key: 'harassment', label: '직장 내 괴롭힘·성희롱', kind: 'exception', note: '신고·진정 등 사실관계를 확인할 수 있는 자료가 필요합니다.' },
       { key: 'health', label: '질병·부상으로 업무 곤란', kind: 'exception', note: '진단서 등 업무 수행이 어렵다는 소명 자료가 필요합니다.' },
       { key: 'care', label: '가족 간병', kind: 'exception', note: '간병이 필요한 가족과의 관계·진단서 등으로 소명해야 합니다.' },
-      { key: 'move', label: '주거 이전(통근 곤란)', kind: 'exception', note: '이사로 통근이 왕복 3시간 이상이 된 경우 등이 인정됩니다.' },
+      { key: 'move', label: '배우자·부양 친족과의 동거를 위한 거소 이전', kind: 'exception', commute: true, note: '배우자나 부양할 친족과 동거하려고 이사해 왕복 3시간 이상이 된 경우입니다. 더 좋은 집으로 옮긴 단순 개인 이사는 인정되지 않습니다.' },
       { key: 'study', label: '학업(야간·원거리)', kind: 'exception', note: '학업 때문에 통근이 어려운 경우로, 인정 범위가 좁습니다.' },
       { key: 'quit', label: '단순 자발적 퇴사(전직·개인 사정)', kind: 'no', note: '더 좋은 직장으로 옮기려고 스스로 그만둔 경우는 원칙적으로 지급되지 않습니다.' }
     ],
@@ -141,6 +157,14 @@
 
   /* --------------------------------------------------- 1) 수급자격 진단 */
 
+  function hoursLabel(h) {
+    if (h === null || h === undefined || !isFinite(h) || h <= 0) return '0분';
+    var whole = Math.floor(h);
+    var mins = Math.round((h - whole) * 60);
+    if (!whole) return mins + '분';
+    return whole + '시간' + (mins ? ' ' + mins + '분' : '');
+  }
+
   function eligibility(input) {
     input = input || {};
     var d = BASIS.defaults;
@@ -148,23 +172,58 @@
     var insuredDays = Math.max(0, Math.round(num(pick(input.insuredDays, d.insuredDays))));
     var hoursPerDay = Math.min(BASIS.maxHoursPerDay, Math.max(1, num(pick(input.hoursPerDay, d.hoursPerDay))));
     var reason = reasonOf(pick(input.reason, d.reason));
-    var dailyWorker = input.dailyWorker === undefined ? d.dailyWorker : !!input.dailyWorker;
+    var ultraShort = input.ultraShort === undefined ? d.ultraShort : !!input.ultraShort;
+    var ultraDays = Math.max(0, Math.round(num(pick(input.ultraDays, d.ultraDays))));
     var willing = input.willing === undefined ? true : !!input.willing;
     var jobSearch = input.jobSearch === undefined ? true : !!input.jobSearch;
     var over65Hire = input.over65Hire === undefined ? false : !!input.over65Hire;
 
-    var basePeriodMonths = dailyWorker ? BASIS.basePeriodMonthsDaily : BASIS.basePeriodMonths;
+    // 기준기간: 원칙 18개월. 이직 당시 초단시간 근로자(1주 소정근로시간 15시간 미만·1주
+    // 소정근로일 2일 이하)이면서 그 조건으로 일한 피보험단위기간이 90일 이상일 때만 24개월이다
+    // (고용보험법 제40조 제2항 제2호). 일용·단시간이라는 이유만으로는 늘어나지 않는다.
+    var ultraQualified = ultraShort && ultraDays >= BASIS.ultraShort.minInsuredDays;
+    var basePeriodMonths = ultraQualified ? BASIS.basePeriodMonthsUltra : BASIS.basePeriodMonths;
+
+    // 통근 곤란: 통상 교통수단 기준 사업장까지 왕복 3시간 이상이어야 하고(시행규칙 별표 2
+    // 제6호), 그 사유가 사업장 이전·전근·배우자나 부양할 친족과의 동거를 위한 거소 이전 등
+    // 피할 수 없는 경우여야 한다. 이전보다 늘어난 시간은 기준이 아니다.
+    var rawCommute = input.commuteHours === undefined ? d.commuteHours : input.commuteHours;
+    var commuteHours = (rawCommute === null || rawCommute === undefined || rawCommute === '') ? null : num(rawCommute);
+    var commuteRequired = !!reason.commute;
+    var commuteUnknown = commuteRequired && commuteHours === null;
+    var commuteFail = commuteRequired && commuteHours !== null && commuteHours < BASIS.commute.minRoundTripHours;
+
     var daysOk = insuredDays >= BASIS.minInsuredDays;
-    var reasonOk = reason.kind === 'ok';
-    var reasonReview = reason.kind === 'exception';
+    var reasonOk = reason.kind === 'ok' && !commuteFail;
+    var reasonReview = reason.kind === 'exception' && !commuteFail;
     var ageOk = !over65Hire;
+
+    var insuredDetail = '최종 이직일 이전 ' + basePeriodMonths + '개월 중 ' + insuredDays + '일 (필요 ' + BASIS.minInsuredDays + '일)';
+    if (ultraShort) {
+      insuredDetail += ultraQualified
+        ? ' — 초단시간 요건(그 조건으로 ' + ultraDays + '일)을 채워 기준기간 24개월 적용'
+        : ' — 초단시간이어도 그 조건으로 일한 기간이 ' + ultraDays + '일로 ' + BASIS.ultraShort.minInsuredDays + '일 미만이라 기준기간은 18개월';
+    }
+
+    var reasonDetail;
+    if (reason.kind === 'no') {
+      reasonDetail = reason.label + ' — 원칙적으로 지급 제한';
+    } else if (commuteFail) {
+      reasonDetail = reason.label + ' — 통근이 왕복 ' + hoursLabel(commuteHours) + '로 ' + BASIS.commute.minRoundTripHours + '시간에 못 미쳐 정당한 사유로 보기 어렵습니다';
+    } else if (commuteUnknown) {
+      reasonDetail = reason.label + ' — 통근 왕복 소요시간을 넣어야 판정합니다(기준 ' + BASIS.commute.minRoundTripHours + '시간 이상)';
+    } else if (reason.kind === 'exception') {
+      reasonDetail = reason.label + ' — 소명하면 인정될 수 있는 정당한 사유';
+    } else {
+      reasonDetail = reason.label + ' — 지급 대상';
+    }
 
     var checks = [
       {
         key: 'insuredDays',
         label: '피보험단위기간 ' + BASIS.minInsuredDays + '일 이상',
         ok: daysOk,
-        detail: '최종 이직일 이전 ' + basePeriodMonths + '개월 중 ' + insuredDays + '일 (필요 ' + BASIS.minInsuredDays + '일)',
+        detail: insuredDetail,
         source: '고용보험법 제40조·제41조'
       },
       {
@@ -172,9 +231,25 @@
         label: '비자발적 이직(또는 정당한 사유)',
         ok: reasonOk,
         review: reasonReview,
-        detail: reason.label + (reason.kind === 'no' ? ' — 원칙적으로 지급 제외' : reasonReview ? ' — 소명하면 인정될 수 있음' : ' — 지급 대상'),
+        detail: reasonDetail,
         source: '고용보험법 제58조·시행규칙 제101조'
-      },
+      }
+    ];
+
+    if (commuteRequired) {
+      checks.push({
+        key: 'commute',
+        label: '통근 곤란 — 왕복 ' + BASIS.commute.minRoundTripHours + '시간 이상',
+        ok: !commuteUnknown && !commuteFail,
+        review: commuteUnknown,
+        detail: commuteUnknown
+          ? '통상 교통수단으로 사업장까지 왕복에 드는 시간을 넣어 주세요(기준 ' + BASIS.commute.minRoundTripHours + '시간 이상)'
+          : '통상 교통수단 기준 왕복 ' + hoursLabel(commuteHours) + (commuteFail ? ' — ' + BASIS.commute.minRoundTripHours + '시간 미만이면 통근 곤란으로 인정되지 않습니다' : ' — 기준을 넘었습니다'),
+        source: '고용보험법 시행규칙 별표 2 제6호'
+      });
+    }
+
+    checks.push(
       {
         key: 'willing',
         label: '근로 의사와 능력',
@@ -196,10 +271,10 @@
         detail: ageOk ? '해당 없음' : '65세가 된 뒤 새로 고용되면 실업급여 적용 대상이 아닙니다(65세 전부터 계속 근무는 제외)',
         source: '고용보험법 제10조'
       }
-    ];
+    );
 
-    var hardFail = !daysOk || !ageOk || !willing || !jobSearch || reason.kind === 'no';
-    var verdict = hardFail ? 'ineligible' : (reasonReview ? 'review' : 'eligible');
+    var hardFail = !daysOk || !ageOk || !willing || !jobSearch || reason.kind === 'no' || commuteFail;
+    var verdict = hardFail ? 'ineligible' : ((reasonReview || commuteUnknown) ? 'review' : 'eligible');
 
     var missedDays = Math.max(0, BASIS.minInsuredDays - insuredDays);
 
@@ -209,7 +284,15 @@
       insuredDays: insuredDays,
       basePeriodMonths: basePeriodMonths,
       hoursPerDay: hoursPerDay,
-      dailyWorker: dailyWorker,
+      ultraShort: ultraShort,
+      ultraDays: ultraDays,
+      ultraQualified: ultraQualified,
+      ultraMinDays: BASIS.ultraShort.minInsuredDays,
+      commuteRequired: commuteRequired,
+      commuteHours: commuteHours,
+      commuteUnknown: commuteUnknown,
+      commuteFail: commuteFail,
+      commuteMinHours: BASIS.commute.minRoundTripHours,
       reason: reason,
       missedDays: missedDays,
       minInsuredDays: BASIS.minInsuredDays,
@@ -443,6 +526,7 @@
     BASIS: BASIS,
     num: num,
     round: round,
+    hoursLabel: hoursLabel,
     yearRules: yearRules,
     reasonOf: reasonOf,
     eligibility: eligibility,

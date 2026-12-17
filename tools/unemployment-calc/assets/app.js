@@ -122,11 +122,22 @@
       insuredDays: numInput('el-days'),
       hoursPerDay: numInput('el-hours'),
       reason: val('el-reason'),
-      dailyWorker: checked('el-daily-worker'),
+      commuteHours: val('el-commute'),
+      ultraShort: checked('el-ultra-short'),
+      ultraDays: numInput('el-ultra-days'),
       willing: checked('el-willing'),
       jobSearch: checked('el-jobsearch'),
       over65Hire: checked('el-over65')
     };
+  }
+
+  var COMMUTE_REASONS = { relocate: true, move: true };
+
+  function syncEligibilityFields() {
+    var commuteWrap = $('el-commute-wrap');
+    if (commuteWrap) commuteWrap.hidden = !COMMUTE_REASONS[val('el-reason')];
+    var ultraWrap = $('el-ultra-days-wrap');
+    if (ultraWrap) ultraWrap.hidden = !checked('el-ultra-short');
   }
 
   function renderEligibility() {
@@ -137,6 +148,10 @@
     var detail;
     if (r.verdict === 'eligible') {
       detail = '세 요건을 모두 채웠습니다. 이직일 다음 날부터 12개월 안에 신청하고, ' + r.waitingDays + '일 대기 후 첫 실업인정을 받습니다.';
+    } else if (r.commuteFail) {
+      detail = '통근이 통상 교통수단 기준 왕복 ' + r.commuteMinHours + '시간에 못 미칩니다. 사업장 이전·전근이라도 왕복 ' + r.commuteMinHours + '시간 이상이어야 정당한 사유로 인정됩니다.';
+    } else if (r.commuteUnknown) {
+      detail = '통근 곤란은 통상 교통수단 기준 왕복 ' + r.commuteMinHours + '시간 이상일 때 인정됩니다. 왕복 소요시간을 넣어 주세요.';
     } else if (r.verdict === 'review') {
       detail = '이직 사유가 원칙적으로 자발적 퇴사입니다. 소명 자료를 갖추면 정당한 사유로 인정될 수 있어 고용센터 확인이 필요합니다.';
     } else if (!(r.insuredDays >= r.minInsuredDays)) {
@@ -146,9 +161,15 @@
     }
     setText('el-verdict-detail', detail);
 
-    setText('el-note', r.dailyWorker
-      ? '일용·단시간 근로자는 기준기간이 18개월이 아니라 24개월입니다. 근로내용 확인신고일을 기준으로 계산합니다.'
-      : '기준기간은 최종 이직일 이전 18개월입니다. 이전 직장은 마지막 이직일부터 3년 안에 그만둔 경우에만 합산됩니다.');
+    var note;
+    if (r.basePeriodMonths === 24) {
+      note = '기준기간은 이직일 이전 24개월입니다 — 초단시간(주 15시간 미만·주 2일 이하)으로 일한 기간이 ' + r.ultraDays + '일이라 요건을 채웠습니다. 이 24개월 안에서 피보험단위기간 180일을 따집니다.';
+    } else if (r.ultraShort) {
+      note = '초단시간 근로자라도 그 조건으로 일한 피보험단위기간이 ' + r.ultraMinDays + '일 이상이어야 기준기간이 24개월이 됩니다. 지금은 ' + r.ultraDays + '일이라 18개월을 적용합니다.';
+    } else {
+      note = '기준기간은 최종 이직일 이전 18개월입니다. 일용·단시간이라는 이유만으로 24개월이 되지 않고, 이직 당시 초단시간 요건을 채운 경우에만 24개월입니다.';
+    }
+    setText('el-note', note);
 
     setHTML('el-checks', r.checks.map(function (c) {
       var label, kind;
@@ -159,9 +180,11 @@
         '<td><span class="tag tag-' + kind + '">' + label + '</span></td>' +
         '<td class="check-detail">' + esc(c.detail) + '</td></tr>';
     }).join(''));
+
+    syncEligibilityFields();
   }
 
-  ['el-days', 'el-hours', 'el-reason', 'el-daily-worker', 'el-willing', 'el-jobsearch', 'el-over65'].forEach(function (id) {
+  ['el-days', 'el-hours', 'el-reason', 'el-commute', 'el-ultra-short', 'el-ultra-days', 'el-willing', 'el-jobsearch', 'el-over65'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener('input', renderEligibility);

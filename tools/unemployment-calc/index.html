@@ -28,7 +28,7 @@ permalink: /tools/unemployment-calc/
 <meta name="twitter:description" content="2026년 상한 68,100원·하한 66,048원. 이직 전 3개월 평균임금으로 1일 구직급여와 소정급여일수, 총 수급액을 계산합니다.">
 <meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261217-2">
+<link rel="stylesheet" href="assets/style.css?v=20261217-3">
 <link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 22l5-12 3 6 3-3 5 9' stroke='%23fbbf24' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -83,7 +83,7 @@ permalink: /tools/unemployment-calc/
       "name": "실업급여를 받으려면 어떤 조건이 필요한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "최종 이직일 이전 18개월(일용·단시간 근로자는 24개월) 중 피보험단위기간이 180일 이상이어야 하고, 계약만료·권고사직·정년·해고·폐업 같은 비자발적 사유로 그만둬야 하며, 근로 의사·능력과 재취업 활동이 있어야 합니다. 임금 체불·괴롭힘·통근 곤란 같은 정당한 사유가 있으면 자발적 퇴사도 인정될 수 있습니다."
+        "text": "최종 이직일 이전 18개월 중 피보험단위기간이 180일 이상이어야 하고, 계약만료·권고사직·정년·해고·폐업 같은 비자발적 사유로 그만둬야 하며, 근로 의사·능력과 재취업 활동이 있어야 합니다. 기준기간 24개월은 이직 당시 초단시간 근로자(1주 15시간 미만·주 2일 이하)이면서 그 조건으로 90일 이상 일한 경우에만 적용됩니다. 임금 체불·괴롭힘·통근 곤란(통상 교통수단 왕복 3시간 이상) 같은 정당한 사유가 있으면 자발적 퇴사도 인정될 수 있습니다."
       }
     },
     {
@@ -154,7 +154,7 @@ permalink: /tools/unemployment-calc/
         <div class="field">
           <label for="el-days">피보험단위기간 <span class="unit">일</span></label>
           <input id="el-days" type="text" inputmode="numeric" autocomplete="off" value="540">
-          <p class="hint">최종 이직일 이전 18개월 중 <b>보수를 받은 날</b>의 합계입니다. 주 5일 근무면 한 달에 약 22~26일씩 쌓여 1년이면 180일을 넘습니다.</p>
+          <p class="hint">최종 이직일 이전 <b>18개월</b>(이직 당시 초단시간 근로자로 그 조건 90일 이상 일했다면 24개월) 중 <b>보수를 받은 날</b>의 합계입니다. 주 5일 근무면 한 달에 약 22~26일씩 쌓여 1년이면 180일을 넘습니다.</p>
         </div>
         <div class="field">
           <label for="el-reason">마지막 직장을 그만둔 사유</label>
@@ -170,11 +170,22 @@ permalink: /tools/unemployment-calc/
             <option value="harassment">직장 내 괴롭힘 · 성희롱</option>
             <option value="health">질병 · 부상으로 업무 곤란</option>
             <option value="care">가족 간병</option>
-            <option value="move">주거 이전(통근 곤란)</option>
+            <option value="move">배우자 · 부양 친족과의 동거를 위한 거소 이전</option>
             <option value="study">학업(야간 · 원거리)</option>
             <option value="quit">단순 자발적 퇴사(전직 · 개인 사정)</option>
           </select>
           <p class="hint">사직서를 냈더라도 실제로는 권고사직이면 인정됩니다. 이직확인서의 사유 코드가 기준입니다.</p>
+        </div>
+        <div class="field" id="el-commute-wrap" hidden>
+          <label for="el-commute">통근 왕복 소요시간 <span class="unit">통상 교통수단</span></label>
+          <select id="el-commute">
+            <option value="" selected>선택하세요</option>
+            <option value="1">1시간 미만</option>
+            <option value="2">1시간 이상 2시간 미만</option>
+            <option value="2.5">2시간 이상 3시간 미만</option>
+            <option value="3">3시간 이상</option>
+          </select>
+          <p class="hint">기준은 <b>왕복 3시간 이상</b>입니다(시행규칙 별표 2 제6호). 이사 전보다 얼마나 늘었는지는 기준이 아니고, 사업장 이전·전근·배우자나 부양 친족과의 동거를 위한 거소 이전처럼 피할 수 없는 사유여야 합니다.</p>
         </div>
         <div class="field">
           <label for="el-hours">1일 소정근로시간 <span class="unit">시간</span></label>
@@ -203,8 +214,13 @@ permalink: /tools/unemployment-calc/
           <label for="el-jobsearch">재취업 활동을 하고 있다</label>
         </div>
         <div class="check">
-          <input id="el-daily-worker" type="checkbox">
-          <label for="el-daily-worker">일용·단시간 근로자다 (기준기간 24개월)</label>
+          <input id="el-ultra-short" type="checkbox">
+          <label for="el-ultra-short">이직 당시 초단시간 근로자다 (1주 소정근로시간 15시간 미만 + 1주 소정근로일 2일 이하)</label>
+        </div>
+        <div class="field" id="el-ultra-days-wrap" hidden>
+          <label for="el-ultra-days">그 조건으로 일한 피보험단위기간 <span class="unit">일</span></label>
+          <input id="el-ultra-days" type="text" inputmode="numeric" autocomplete="off" value="0">
+          <p class="hint">이직일 이전 24개월 중 초단시간 조건으로 일한 피보험단위기간이 <b>90일 이상</b>이어야 기준기간이 24개월이 됩니다. 90일 미만이면 18개월입니다(법 제40조 제2항 제2호).</p>
         </div>
         <div class="check">
           <input id="el-over65" type="checkbox">
@@ -248,7 +264,8 @@ permalink: /tools/unemployment-calc/
           <ul>
             <li>임금 체불 2개월 이상, 최저임금 미달은 인정될 수 있습니다</li>
             <li>괴롭힘·성희롱은 신고·진정 자료가 필요합니다</li>
-            <li>이사·간병·질병은 통근 거리와 진단서로 소명합니다</li>
+            <li>간병·질병은 가족관계·진단서로, 거소 이전은 주민등록등본·전입 이력으로 소명합니다</li>
+            <li>통근 곤란은 통상 교통수단 기준 <b>왕복 3시간 이상</b>이고, 사업장 이전·전근·가족과의 동거를 위한 거소 이전이어야 합니다. 단순 개인 이사는 인정되지 않습니다</li>
             <li>전직을 위해 그만둔 경우는 원칙적으로 지급되지 않습니다</li>
           </ul>
         </div>
@@ -580,6 +597,7 @@ permalink: /tools/unemployment-calc/
   <section class="sources">
     <h2>기준과 가정</h2>
     <ul>
+      <li>국가법령정보센터 — 「고용보험법」 제40조 제2항(기준기간 18개월, 초단시간 근로자 24개월)·제58조 및 시행규칙 제101조·[별표 2] 제6호(통근 곤란 왕복 3시간 이상): <a href="https://www.law.go.kr/" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
       <li>국가법령정보센터 — 「고용보험법」 제45조(기초일액)·제46조(구직급여일액 60%)·제50조 및 별표 1(소정급여일수): <a href="https://www.law.go.kr/" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
       <li>고용노동부 — 2026년 1월 1일 이후 이직자 기초일액 상한 113,500원·1일 상한 68,100원(2025.12.16. 국무회의 의결 시행령 개정): <a href="https://www.moel.go.kr/" rel="noopener nofollow" target="_blank">moel.go.kr</a></li>
       <li>고용노동부 — 2026년 적용 최저임금 시급 10,320원(고시 제2025-47호) → 1일 하한액 66,048원(8시간 × 80%): <a href="https://www.minimumwage.go.kr/" rel="noopener nofollow" target="_blank">minimumwage.go.kr</a></li>
@@ -605,7 +623,7 @@ permalink: /tools/unemployment-calc/
 </div>
 -->
 
-<script src="assets/calc.js?v=20261217-2"></script>
-<script src="assets/app.js?v=20261217-2"></script>
+<script src="assets/calc.js?v=20261217-3"></script>
+<script src="assets/app.js?v=20261217-3"></script>
 </body>
 </html>
