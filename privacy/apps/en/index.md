@@ -1,12 +1,12 @@
 ---
 layout: page
-title: App Privacy Policy (Android calculators, English apps)
+title: App Privacy Policy (Android calculators and the Rabbit Skater game)
 permalink: /privacy/apps/en/
-description: Privacy policy for the seven English Android calculators Zenith publishes on Google Play — what the apps collect (nothing), what the AdMob advertising SDK processes, retention, and your rights.
+description: Privacy policy for the Android apps Zenith publishes on Google Play — the English calculators, the Korean calculators, and the Rabbit Skater game (AdMob ads, Firebase analytics, Google Play purchases), retention, and your rights.
 image: /assets/img/og-card.png
 ---
 
-**Effective 14 December 2026** · Last updated 14 December 2026 · Korean version: [/privacy/apps/](/privacy/apps/)
+**Effective 14 December 2026** · Last updated 18 December 2026 (added the Rabbit Skater game) · Korean version: [/privacy/apps/](/privacy/apps/)
 
 This privacy policy applies to the following Android apps (the "apps") published by **Zenith** (the "operator") on Google Play.
 
@@ -20,7 +20,11 @@ This privacy policy applies to the following Android apps (the "apps") published
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-The seven apps work the same way and handle the same information, so the sections below apply to all of them. The Korean-language apps are covered by the same policy, listed at [/privacy/apps/](/privacy/apps/), with one exception: **라이더 패스 계산기 (`com.devbyzenith.riderpass`) is a paid (US$4.99), ad-free app** — it includes no advertising SDK, requests no ad-related permissions, and collects or shares no data, so section 2 does not apply to it.
+| App (game) | Package name |
+| --- | --- |
+| Rabbit Skater | `com.devbyzenith.rabbitskater` |
+
+The seven calculator apps work the same way and handle the same information, so sections 1–9 apply to all of them. **Rabbit Skater is a game with advertising, analytics and in-app purchases, described separately in section 10.** The Korean-language apps are covered by the same policy, listed at [/privacy/apps/](/privacy/apps/), with one exception: **라이더 패스 계산기 (`com.devbyzenith.riderpass`) is a paid (US$4.99), ad-free app** — it includes no advertising SDK, requests no ad-related permissions, and collects or shares no data, so section 2 does not apply to it.
 
 ## 1. Information the apps do not collect
 
@@ -76,3 +80,17 @@ If this policy changes, the revised version will be posted on this page with the
 - Operator: Zenith
 - Email: <dev.zenith.official@gmail.com>
 - Website: <https://dkdleljh.github.io/en/>
+
+## 10. The Rabbit Skater game (`com.devbyzenith.rabbitskater`)
+
+Rabbit Skater is an endless-runner game across five worlds. Unlike the calculators it contains **ads, usage analytics, crash reporting and an in-app purchase**.
+
+- **Game data kept on the device**: per-world distance and coin records, wallet coins, unlocked skins, daily mission progress, sound settings, and whether the ad-removal item was bought. There is no account or sign-in, and none of this is sent to the operator's servers. Uninstalling removes it (Android system backup may restore it through your backup provider if enabled).
+- **Advertising (Google AdMob)**: banners appear only on the home, world-select, pause and result screens, never over the play field. Interstitials appear only between runs (every third run, at least a minute apart) and rewarded ads only when you choose a reward. For delivery and measurement Google may process the information in section 2 (advertising ID, approximate region, ad interactions, device and app information). In the EEA, the UK and Switzerland Google's consent form appears before personalised ads and you can change that choice later.
+- **Analytics and crash reports (Firebase)**: Firebase Analytics records app events such as run start and end, world, distance, coins and shop, ad and purchase interactions; Firebase Crashlytics collects crash and error reports with device model, OS version and app version. They are used to fix crashes and improve the game, not to build an advertising profile. Retention follows the developer's Firebase project settings, up to 14 months.
+- **Purchases (Google Play Billing)**: the ad-removal item (one-time, ₩3,300) is processed by Google Play. The operator receives only the purchase result (product id, order id, purchase state) and never your card number. Restoring a purchase re-queries Play for your purchase history.
+- **Permissions**: `INTERNET` (ads and analytics), `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID`, `com.android.vending.BILLING` (in-app purchases) and the ad-services permissions (`ACCESS_ADSERVICES_*`). No location, contacts, camera or full storage access.
+- **If you buy ad removal**: banners and interstitials stop immediately and rewarded rewards are granted without watching an ad. Analytics and crash reporting keep working.
+- **Transfers abroad**: the advertising and analytics information above is processed by Google LLC (USA) and may be transferred abroad. Items, purposes and retention follow Google's policies.
+- **Children**: Rabbit Skater does not target children under 14 and does not use child-directed ad settings.
+

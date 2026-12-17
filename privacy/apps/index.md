@@ -1,12 +1,12 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 19종)
+title: 앱 개인정보처리방침 (Android 계산기 19종 · 게임 1종)
 permalink: /privacy/apps/
-description: "Zenith가 Google Play에 출시한 Android 계산기 19종(국문 12종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
+description: "Zenith가 Google Play에 출시한 Android 계산기 19종(국문 12종·영문 7종)과 게임 Rabbit Skater가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 17일 (라이더 패스 계산기 추가 · 유료·무광고 앱으로 광고 SDK 대상에서 분리)
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 18일 (게임 앱 Rabbit Skater 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설)
 
 이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
@@ -24,6 +24,7 @@ image: /assets/img/og-card.png
 | 건강보험 피부양자 계산기 | `com.devbyzenith.nhisdependent` |
 | 라이더 패스 계산기 (도보 손익·키워드 패스·지연 소명) | `com.devbyzenith.riderpass` |
 | 실업급여 계산기 (구직급여·소정급여일수·조기재취업수당) | `com.devbyzenith.unemployment` |
+| Rabbit Skater (러닝 게임 · 게임 앱) | `com.devbyzenith.rabbitskater` |
 
 영문 앱 7종은 같은 계산 내용을 영어로 제공하는 별도 앱이며, 아래 방침이 똑같이 적용됩니다.
 
@@ -37,7 +38,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-열아홉 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 내용은 열아홉 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내).
+계산기 열아홉 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 열아홉 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater는 계산기와 처리 내용이 달라 10항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
 
 > **유료·무광고 앱 — 라이더 패스 계산기 (`com.devbyzenith.riderpass`)**
 >
@@ -103,3 +104,16 @@ image: /assets/img/og-card.png
 - 운영자: Zenith
 - 이메일: <dev.zenith.official@gmail.com>
 - 웹사이트: <https://dkdleljh.github.io/>
+
+## 10. 게임 앱 안내 — Rabbit Skater (`com.devbyzenith.rabbitskater`)
+
+Rabbit Skater는 5개 월드를 달리는 러닝 게임이며, 계산기 앱과 달리 **광고·이용 분석·오류 수집·인앱 결제**가 포함됩니다.
+
+- **기기에 저장하는 게임 정보**: 월드별 거리·코인 기록, 보유 코인, 보유 스킨, 일일 미션 진행 상황, 소리 설정, 광고 제거 구매 여부. 계정·로그인이 없고, 이 값들은 운영자 서버로 전송되지 않습니다. 앱을 삭제하면 기기에서 사라집니다(Android 시스템 백업을 켠 경우 백업 제공자를 통해 복원될 수 있습니다).
+- **광고(Google AdMob)**: 배너는 홈·월드 선택·일시정지·결과 화면에만 표시하고 플레이 화면 위에는 표시하지 않습니다. 전면 광고는 판과 판 사이(3판마다, 1분 이상 간격)에만, 보상형 광고는 이용자가 보상을 선택했을 때만 표시합니다. 광고 게재·측정을 위해 2항의 정보(광고 ID, 대략적 지역, 광고 상호작용, 기기·앱 정보)가 Google에 처리될 수 있습니다. 유럽경제지역·영국·스위스에서는 맞춤 광고 전 Google 동의 화면이 먼저 표시되고, 이후에도 선택을 바꿀 수 있습니다.
+- **이용 분석과 오류 보고(Firebase)**: Firebase Analytics가 판 시작·종료, 월드, 거리, 코인, 상점·광고·결제 상호작용 같은 앱 이벤트를 기록하고, Firebase Crashlytics가 기기 모델·OS 버전·앱 버전과 함께 오류·크래시 보고를 수집합니다. 목적은 오류 수정과 게임 개선이며, 광고 프로필 생성에 사용하지 않습니다. 보관 기간은 개발자 Firebase 프로젝트 설정에 따르며 최대 14개월입니다.
+- **결제(Google Play Billing)**: 광고 제거 상품(1회성, ₩3,300)은 Google Play가 결제를 처리합니다. 운영자는 구매 결과(상품 ID·주문 번호·구매 상태)만 확인하고 카드 번호 등 결제 수단 정보는 받지 않습니다. 구매를 복원하면 Play에서 구매 내역을 다시 조회합니다.
+- **권한**: `INTERNET`(광고·분석), `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID`, `com.android.vending.BILLING`(인앱 결제), 광고 서비스(`ACCESS_ADSERVICES_*`). 위치·연락처·카메라·저장공간 전체 접근 권한은 요청하지 않습니다.
+- **광고 제거 구매자**: 배너·전면 광고가 즉시 중단되고, 보상형 보상은 광고 시청 없이 지급됩니다. 분석·오류 보고는 계속 동작합니다.
+- **국외 이전**: 위 광고·분석 정보는 Google LLC(미국)에 처리 위탁되며 국외로 이전될 수 있습니다. 이전 항목·목적·보유 기간은 Google의 정책을 따릅니다.
+- **아동**: Rabbit Skater는 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동 대상 광고 설정을 사용하지 않습니다.
