@@ -156,19 +156,6 @@
     "source_date": "2026-11-08"
   },
   {
-    "name": "rabbit-skater",
-    "url": "https://github.com/dkdleljh/rabbit-skater",
-    "development_date": "2026-03-29",
-    "first_commit_url": "https://github.com/dkdleljh/rabbit-skater/commit/56a1e3216eb521963b0d106b1b6ebc7537fe41a9",
-    "date_note": "배포 파일 보관소의 기록 시작일입니다. 게임 자체의 개발 시작일과 다를 수 있습니다.",
-    "description": "Rabbit Skater의 기존 Android 배포 파일을 보관하는 저장소입니다. APK 설치 파일, Google Play용 AAB, 설치 안내와 SHA-256 체크섬을 제공하는 배포 패키지 아카이브입니다.",
-    "language": "문서 / 자료",
-    "version": "v2026.10.10.1",
-    "release_url": "https://github.com/dkdleljh/rabbit-skater/releases/tag/v2026.10.10.1",
-    "release_date": "2026-10-10",
-    "source_date": "2026-10-10"
-  },
-  {
     "name": "rabbit-skater-v3",
     "url": "https://github.com/dkdleljh/rabbit-skater-v3",
     "development_date": "2026-03-29",
