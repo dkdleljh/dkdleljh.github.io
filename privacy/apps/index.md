@@ -2,7 +2,7 @@
 layout: page
 title: 앱 개인정보처리방침 (Android 계산기 18종)
 permalink: /privacy/apps/
-description: Zenith가 Google Play에 출시한 Android 계산기 18종(국문 11종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version: /privacy/apps/en/
+description: "Zenith가 Google Play에 출시한 Android 계산기 18종(국문 11종·영문 7종)이 수집하는 정보와 AdMob 광고 SDK의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. English version — /privacy/apps/en/"
 image: /assets/img/og-card.png
 ---
 
