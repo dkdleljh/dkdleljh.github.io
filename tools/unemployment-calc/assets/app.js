@@ -246,21 +246,25 @@
       var underCls = (!t.aged && t.currentBracket === ['lt1', 'lt3', 'lt5', 'lt10', 'gte10'][i]) ? ' class="is-current"' : '';
       var overCls = (t.aged && t.currentBracket === ['lt1', 'lt3', 'lt5', 'lt10', 'gte10'][i]) ? ' class="is-current"' : '';
       return '<tr><th scope="row">' + u.label + '</th>' +
-        '<td' + underCls + '>' + u.days + '일</td>' +
-        '<td' + overCls + '>' + o.days + '일</td></tr>';
+        '<td data-label="50세 미만"' + underCls + '>' + u.days + '일</td>' +
+        '<td data-label="50세 이상·장애인"' + overCls + '>' + o.days + '일</td></tr>';
     }).join(''));
 
     setHTML('bn-floor-table', C.floorTable(r.year).map(function (row) {
       var cls = row.hours === Math.min(8, Math.max(1, Math.round(r.hoursPerDay))) ? ' class="is-current"' : '';
-      return '<tr' + cls + '><th scope="row">' + row.hours + '시간</th><td>' + won(row.daily) + '</td>' +
-        '<td>' + won(row.daily * r.entitlementDays) + '</td></tr>';
+      return '<tr' + cls + '><th scope="row">' + row.hours + '시간</th>' +
+        '<td data-label="1일 하한액">' + won(row.daily) + '</td>' +
+        '<td data-label="총 예상액(' + r.entitlementDays + '일)">' + won(row.daily * r.entitlementDays) + '</td></tr>';
     }).join(''));
 
     setHTML('bn-wage-table', C.wageExamples(input).map(function (row) {
       var mark = row.applied === 'floor' ? '하한' : row.applied === 'cap' ? '상한' : '60%';
-      return '<tr><th scope="row">' + n0(row.monthlyWage) + '원</th><td>' + won(row.baseRaw) + '</td>' +
-        '<td>' + won(row.sixtyRaw) + '</td><td><b>' + won(row.daily) + '</b></td>' +
-        '<td>' + mark + '</td><td>' + won(row.monthly30) + '</td></tr>';
+      return '<tr><th scope="row">월급여 ' + n0(row.monthlyWage) + '원</th>' +
+        '<td data-label="1일 평균임금">' + won(row.baseRaw) + '</td>' +
+        '<td data-label="60%">' + won(row.sixtyRaw) + '</td>' +
+        '<td data-label="1일 구직급여"><b>' + won(row.daily) + '</b></td>' +
+        '<td data-label="적용">' + mark + '</td>' +
+        '<td data-label="월 환산">' + won(row.monthly30) + '</td></tr>';
     }).join(''));
 
     return r;
@@ -311,9 +315,11 @@
     setText('er-required', r.needRemaining + '일');
 
     setHTML('er-table', r.scenarios.map(function (s) {
-      return '<tr><th scope="row">' + s.paidDays + '일</th><td>' + s.remaining + '일</td>' +
-        '<td>' + pct(s.ratio) + '</td><td>' + won(s.amount) + '</td>' +
-        '<td>' + (s.eligible ? '<span class="tag tag-good">가능</span>' : '<span class="tag tag-bad">불가</span>') + '</td></tr>';
+      return '<tr><th scope="row">' + s.paidDays + '일 받음</th>' +
+        '<td data-label="남은 일수">' + s.remaining + '일</td>' +
+        '<td data-label="남은 비율">' + pct(s.ratio) + '</td>' +
+        '<td data-label="수당">' + won(s.amount) + '</td>' +
+        '<td data-label="대상">' + (s.eligible ? '<span class="tag tag-good">가능</span>' : '<span class="tag tag-bad">불가</span>') + '</td></tr>';
     }).join(''));
   }
 

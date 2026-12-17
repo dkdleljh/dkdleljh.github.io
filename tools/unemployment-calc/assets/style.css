@@ -1424,3 +1424,54 @@ table.breakdown tr.is-breakpoint td {
   .check-detail { font-size: 0.82rem; }
   #bn-wage-table td, #bn-floor-table td, #bn-days-table td { white-space: normal; }
 }
+
+/* 좁은 화면에서 열이 많은 표(5~6열)는 카드형으로 쌓는다.
+   thead를 숨기고, 행마다 첫 칸(받은 일수·월급여·시간)을 제목 줄로, 나머지는 라벨과 함께 2열로 둔다. */
+@media (max-width: 600px) {
+  .breakdown { table-layout: fixed; }
+  .breakdown th[scope="row"] { width: 56%; word-break: keep-all; }
+  .breakdown td { white-space: normal; }
+
+  .cards-table thead { display: none; }
+  .cards-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cards-table tbody tr:last-child { border-bottom: 0; }
+  .cards-table th[scope="row"] {
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-align: left;
+    white-space: normal;
+  }
+  .cards-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    font-size: 0.85rem;
+  }
+  .cards-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .rates caption, .breakdown caption { white-space: normal; }
+}
+
+/* table.rates의 가운데 정렬을 카드형 행에서만 왼쪽으로 되돌린다 */
+@media (max-width: 600px) {
+  table.rates.cards-table td,
+  table.rates.cards-table th[scope="row"],
+  table.rates.apt-table td { text-align: left; }
+}
