@@ -159,6 +159,27 @@ p { margin: 0; }
   padding: 5px 10px;
   border-radius: 999px;
   margin-bottom: 14px;
+  /* 한글은 기본 word-break에서 글자 단위로 끊겨 '조기재취업수당'의 '당'만
+     다음 줄로 떨어지는 일이 생긴다. 어절 단위로만 줄을 바꾸게 한다. */
+  word-break: keep-all;
+}
+
+/* 상단 칩이 좁은 화면에서도 한 줄에 들어오도록 자간·여백을 줄인다.
+   360~390px 실측: 기본 자간(.16em)이면 2줄로 갈라져 마지막 글자만 남았다. */
+@media (max-width: 430px) {
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.045em;
+    padding: 5px 9px;
+  }
+}
+
+@media (max-width: 350px) {
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    padding: 4px 8px;
+  }
 }
 
 .hero h1 {
