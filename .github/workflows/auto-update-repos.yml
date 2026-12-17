@@ -46,6 +46,8 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Validate generated sitemaps and robots.txt
+        run: python tests/validate_sitemaps.py _site
       - uses: actions/upload-pages-artifact@v4
       - name: Deploy
         id: deployment

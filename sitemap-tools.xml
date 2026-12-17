@@ -13,9 +13,11 @@ sitemap: false
 {%- endif %}
 {%- endfor %}
 {%- for post in site.posts %}
+{%- if post.sitemap != false %}
   <url>
     <loc>{{ post.url | absolute_url | xml_escape }}</loc>
     <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
   </url>
+{%- endif %}
 {%- endfor %}
 </urlset>

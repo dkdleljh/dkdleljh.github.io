@@ -41,6 +41,16 @@ defaults:
     values:
       image: /assets/img/og-card.png
 
+  # Keep ownership proofs available at their original URLs, outside the sitemap.
+  - scope:
+      path: "google4419534b2fb8a84b.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "naver83863da60ec206ab2ad6400d8a8f21de.html"
+    values:
+      sitemap: false
+
 exclude:
   - tests
   - RELEASE_NOTES.md
