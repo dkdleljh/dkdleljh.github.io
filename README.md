@@ -12,6 +12,19 @@ GitHub Pages와 Jekyll로 생활 계산기 도구 허브와 공개 프로젝트�
 - 프로젝트 상세 목록은 `/projects/` 한곳에서 관리하며 홈과 Links는 이 페이지로 안내합니다.
 - 날짜 표시: 한국 시간(Asia/Seoul)
 
+## 방문 분석과 색인 제출
+
+방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=4"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
+
+- Google Analytics 4 측정 ID `G-2SZ4JS6KW4` (속성 `By.Zenith` / 스트림 `Zenith · Web Calculators`)
+- Microsoft Clarity 프로젝트 ID `zusqxq99j2` (`Dev.Zenith Web`, GA4 속성 `By.Zenith`와 연결됨)
+- 둘 다 방문자가 **허용**을 고른 뒤에만 로드되며, GPC 신호가 켜져 있으면 꺼집니다. 입력값·결과·referrer는 전송하지 않고, 계산기에서 `calculator_interaction`·`calc_submit` 이벤트만 셉니다.
+- 개인 기록을 다루는 앱(`/tools/bonjeon-calculator/`)은 `publicPaths`에서 제외되어 있습니다. 함부로 추가하지 마세요.
+- 동작 검증: `node --test tests/analytics.test.cjs`
+
+IndexNow(빙·네이버·얀덱스 등) 색인 제출은 루트 `e0eebf0dec6f5cc6cf9911198698e120.txt` 키 파일과 `scripts/indexnow_submit.py`로 합니다.
+배포가 끝나 키 파일이 열리면 `python3 scripts/indexnow_submit.py`(sitemap 전체) 또는 `python3 scripts/indexnow_submit.py /tools/새앱/`(새 페이지만)를 실행하고 HTTP 200/202를 확인합니다.
+
 ## 도구(계산기) 추가 방법
 
 도구 페이지는 `tools/{id}/index.html`에 두고, 홈·`/tools/` 목록 카드는 `_data/tools.yml`을 읽어 자동으로 그려집니다.

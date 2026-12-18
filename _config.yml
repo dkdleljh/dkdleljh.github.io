@@ -53,6 +53,7 @@ defaults:
 
 exclude:
   - tests
+  - scripts
   - RELEASE_NOTES.md
   - VERSION
   - README.md

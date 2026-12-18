@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const id = 'G-2SZ4JS6KW4';
+  const clarityId = 'zusqxq99j2';
   const publicPaths = new Set(["/","/projects/","/links/","/tools/","/about/","/privacy/","/terms/","/en/","/en/tools/cost-per-use/","/en/tools/loan-refinance/","/en/tools/en-salary/","/en/tools/en-jeonse/","/en/tools/en-severance/","/en/tools/en-freelance/","/en/tools/compound-fire/","/tools/jeonse-calc/","/tools/salary-calc/","/tools/cheongyak-calc/","/tools/loan-refinance-calc/","/tools/isa-pension-calc/","/tools/severance-calc/","/tools/freelance-tax-calc/","/tools/alba-pay-calc/","/tools/nhis-dependent-calc/","/tools/rider-pass-calc/","/tools/unemployment-calc/","/kit/jeonse-safety/"]);
   const path = location.pathname.replace(/\/index\.html$/, '/');
   if (location.hostname !== 'dkdleljh.github.io' || !publicPaths.has(path) ||
@@ -31,6 +32,22 @@
     b.addEventListener('click', fn);
     container.append(b);
   };
+  const clarity = () => {
+    if (typeof window.clarity === 'function') {
+      try { window.clarity.apply(null, arguments); } catch (_) {}
+    }
+  };
+  function loadClarity() {
+    // Microsoft Clarity is loaded only with the same opt-in as GA4, so no session
+    // recording starts before the visitor allows it. Clarity masks input fields and
+    // numbers by default (balanced masking), and this site never adds unmasking.
+    if (window.clarity) return;
+    const queue = window.clarity = function () { (queue.q = queue.q || []).push(arguments); };
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.clarity.ms/tag/' + clarityId;
+    document.head.append(script);
+  }
   function start() {
     if (allowed !== true || started || navigator.globalPrivacyControl === true) return;
     started = true;
@@ -44,7 +61,9 @@
       cookie_domain:location.hostname,cookie_prefix:'zenith',cookie_expires:15552000,cookie_update:false,
       page_referrer:'', page_title:path, page_location:location.origin + path});
     const send = name => {
-      if (allowed === true) tag('event', name, {send_to:id,page_location:location.origin + path,page_title:path,page_referrer:''});
+      if (allowed !== true) return;
+      tag('event', name, {send_to:id,page_location:location.origin + path,page_title:path,page_referrer:''});
+      clarity('event', name);
     };
     if (path.includes('/tools/') && path !== '/tools/') {
       const once = e => {
@@ -53,7 +72,21 @@
         send('calculator_interaction');
       };
       document.addEventListener('change', once);
+      // '계산하기'·'결과 보기' 같은 계산 실행 버튼만 센다. 입력값과 결과는 읽지 않는다.
+      let lastSubmit = 0;
+      document.addEventListener('click', e => {
+        const node = e.target && e.target.closest && e.target.closest('button,[role="button"],input[type="submit"]');
+        if (!e.isTrusted || !node) return;
+        const label = ((node.textContent || '') + ' ' + (node.value || '')).replace(/\s+/g, ' ');
+        if (!/(계산|결과|calc|result|submit|calculate)/i.test(label)) return;
+        const now = Date.now();
+        if (now - lastSubmit < 3000) return;
+        lastSubmit = now;
+        send('calc_submit');
+      }, true);
     }
+    loadClarity();
+    clarity('consent', true);
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
@@ -66,9 +99,10 @@
     if (value === true) start();
     else {
       window['ga-disable-' + id] = true;
+      clarity('consent', false);
       for (const field of document.cookie.split(';')) {
         const k = field.trim().split('=')[0];
-        if (!/^zenith_+ga(?:_|$)/.test(k)) continue;
+        if (!/^zenith_+ga(?:_|$)/.test(k) && !/^(_clck|_clsk)$/.test(k)) continue;
         for (const suffix of ['', '; Domain='+location.hostname]) document.cookie = k+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+suffix;
       }
     }
@@ -82,7 +116,7 @@
   }
   function show(event) {
     container.replaceChildren();
-    const note = el('span', en ? 'Optional Google Analytics cookies measure visits and tool use for 180 days. We exclude form values and results. You can change this choice below at any time. ' : '방문 통계와 계산기 사용 여부를 Google Analytics로 측정할까요? 분석 쿠키는 180일간 유지되며 입력값과 결과는 제외합니다. 페이지 하단에서 변경할 수 있습니다. ');
+    const note = el('span', en ? 'Allow Google Analytics and Microsoft Clarity to measure visits and tool use? Form values, results and personal screens are masked. This choice is stored for 180 days (Clarity cookies can last up to 1 year). You can change it at any time below. ' : '방문 통계와 계산기 사용 여부를 Google Analytics와 Microsoft Clarity로 측정할까요? 입력값과 결과, 개인 화면 내용은 가려서 수집하며, 이 선택은 180일간 저장됩니다(Clarity 쿠키는 최대 1년). 아래에서 언제든 변경할 수 있습니다. ');
     const a = el('a', en ? 'Privacy' : '개인정보처리방침', 'text-decoration:underline;color:#304b99');
     a.href = '/privacy/';
     container.append(note, a);
