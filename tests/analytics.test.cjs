@@ -5,7 +5,7 @@ const CLARITY = 'https://www.clarity.ms/tag/zusqxq99j2'
 const GRANT = {ad_Storage:'denied', analytics_Storage:'granted'}
 const DENY = {ad_Storage:'denied', analytics_Storage:'denied'}
 const SENSITIVE = ['/tools/salary-calc/','/tools/nhis-dependent-calc/','/tools/severance-calc/',
-  '/tools/unemployment-calc/','/tools/freelance-tax-calc/','/en/tools/en-salary/',
+  '/tools/unemployment-calc/','/tools/freelance-tax-calc/','/tools/health-checkup-calc/','/en/tools/en-salary/',
   '/en/tools/en-severance/','/en/tools/en-freelance/']
 function boot(pathname, {allow, gpc, blocked, noindex}={}) {
  const scripts=[], controls={}, listeners={}, storage={}, cookieWrites=[], timers=[]

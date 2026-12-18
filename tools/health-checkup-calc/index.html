@@ -1,0 +1,509 @@
+---
+layout: null
+title: 2027 건강검진 대상자 판정기 — 일반검진·국가암검진 대상 확인
+permalink: /tools/health-checkup-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>2027 건강검진 대상자 판정기 — 일반검진·국가암검진 대상 확인</title>
+<meta name="description" content="출생연도와 성별, 가입자 유형만 넣으면 2027년(홀수년도 출생자 차례) 일반건강검진과 국가암검진 대상 여부를 바로 판정합니다. 6대 암검진 대상·검진 방법·주기·본인부담과 나이별 추가 검사 항목(폐기능검사·C형간염·골밀도 등)까지 2026년 공단 기준으로 확인하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/health-checkup-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 건강검진 대상자 판정기 — 일반검진·국가암검진 대상 확인">
+<meta property="og:description" content="2027년은 홀수년도 출생자 차례. 출생연도·성별·가입자 유형으로 일반건강검진과 6대 국가암검진 대상을 판정하고, 나이별 추가 검사 항목까지 확인하세요.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/health-checkup-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 2027 건강검진·국가암검진 대상자 판정기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 건강검진 대상자 판정기 — 일반검진·국가암검진 대상 확인">
+<meta name="twitter:description" content="2027년은 홀수년도 출생자 차례. 일반건강검진과 국가암검진(6대 암) 대상 여부, 검진 방법·주기·본인부담, 나이별 추가 검사 항목을 한 화면에서 확인합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261218-2">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 건강검진 대상자 판정기 — 일반검진·국가암검진 대상 확인",
+  "url": "https://dkdleljh.github.io/tools/health-checkup-calc/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "출생연도와 성별, 가입자 유형으로 2026·2027년 일반건강검진 대상 여부와 국가암검진(위암·대장암·간암·유방암·자궁경부암·폐암) 대상을 판정하고, 나이별 추가 검사 항목과 본인부담을 안내하는 무료 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "2027 건강검진 대상자 판정기", "item": "https://dkdleljh.github.io/tools/health-checkup-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 일반건강검진 대상은 누구인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년은 홀수 해라 홀수년도 출생자(1987년생 등)가 2년 주기 일반건강검진 대상입니다. 지역가입자 세대주와 직장가입자는 나이와 관계없이, 지역가입자 세대원·피부양자는 20세 이상이면 대상입니다. 비사무직(현장·생산직) 직장가입자는 출생연도와 관계없이 매년 받습니다. 검진 기간은 2027년 1월 1일부터 12월 31일까지입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 건강검진 대상은 누구이고, 놓쳤으면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년은 짝수 해라 짝수년도 출생자가 2년 주기 일반건강검진 대상입니다(직장가입자·지역가입자 세대주는 나이 무관, 세대원·피부양자는 20세 이상). 검진 기간은 2026년 12월 31일까지이며 연장되지 않습니다. 다만 지난해 받지 못한 사람은 국민건강보험공단(1577-1000)에 '전년도 미수검자 추가신청'을 해 올해 검진을 받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국가암검진은 나이와 성별에 따라 무엇을 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "위암은 40세 이상 남녀가 2년마다 위내시경(어려우면 위장조영검사), 대장암은 50세 이상 남녀가 매년 분변잠혈검사, 간암은 40세 이상 간암 고위험군이 6개월마다 간초음파와 혈청알파태아단백을 받습니다. 유방암은 40세 이상 여성이 2년마다 유방촬영술, 자궁경부암은 20세 이상 여성이 2년마다 자궁경부세포검사, 폐암은 54~74세 고위험군이 2년마다 저선량 흉부 CT를 받습니다. 위암·유방암·자궁경부암·폐암은 출생연도 홀짝에 맞춰 실시하고, 대장암과 간암은 출생연도와 무관합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "폐암 검진 대상(고위험군)은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만 54~74세 남녀로 30갑년(하루 평균 흡연량 갑 × 흡연 기간 년) 이상의 흡연력이 있는 현재 흡연자가 대상입니다. 국가폐암검진을 받은 뒤 금연한 사람은 금연 15년 이내(74세까지)까지 해당됩니다. 직전 2년 안의 국가건강검진·금연치료 사업 문진표로 흡연력이 확인돼야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년과 2027년에 새로 생기거나 바뀌는 검사는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년부터 일반건강검진에 폐기능검사(56세·66세)가 새로 들어왔고, 2025년부터 C형간염 검사(56세)와 여성 골밀도 검사(54·60·66세)가 시행 중입니다. 2027년부터는 흉부 방사선 검사 대상이 기존 20세 이상 전원에서 50세 이상으로 조정됩니다. 20~49세는 고위험 직업군 70개 직종에 한시적으로 지원됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국가암검진은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대장암과 자궁경부암은 전액 무료이고, 위암·간암·유방암·폐암은 건강보험료 상위 50%가 검진비의 10%를 부담합니다. 전년도 11월 보험료 하위 50%(2026년 기준 직장 127,500원·지역 60,000원 이하)와 의료급여수급권자는 무료입니다. 분변잠혈검사 없이 대장내시경을 받으면 전액 본인이 부담합니다."
+      }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=7"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">건강검진 · 국가암검진 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">2027 건강검진 · 국가암검진 · 출생연도 홀짝 · 검진 항목</p>
+    <h1>2027년, 내가 건강검진 대상일까?</h1>
+    <p class="lede">출생연도와 성별, 가입자 유형만 고르면 <b>2027년(홀수년도 출생자 차례)</b> 일반건강검진 대상인지, <b>6대 국가암검진</b> 중 무엇을 받아야 하는지, 이번 나이에 추가로 받는 검사 항목까지 바로 판정합니다. 2026년 대상도 함께 확인할 수 있습니다.</p>
+    <ul class="hero-facts">
+      <li>일반검진 — <b>짝수년도 출생자는 짝수년도</b>, <b>홀수년도 출생자는 홀수년도</b> (2년마다)</li>
+      <li>국가암검진 <b>6대 암</b> — 나이·성별·흡연력·고위험군 기준으로 판정</li>
+      <li>검진 기간 <b>1월 1일 ~ 12월 31일</b> (연장 없음)</li>
+    </ul>
+    <p class="app-link">퇴직 후 건강보험료는 <a href="https://dkdleljh.github.io/tools/nhis-dependent-calc/"><b>건강보험 피부양자 계산기</b></a>, 직장을 그만둔 뒤 받을 수 있는 급여는 <a href="https://dkdleljh.github.io/tools/unemployment-calc/"><b>실업급여 계산기</b></a>, 4대보험 공제는 <a href="https://dkdleljh.github.io/tools/salary-calc/"><b>연봉 실수령액 계산기</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <!-- 공통 프로필 -->
+  <fieldset class="card profile-card">
+    <legend><span class="dot"></span>내 정보 — 기준 연도 · 출생연도 · 성별</legend>
+    <div class="pf-grid">
+      <div class="field">
+        <label for="pf-year">기준 연도</label>
+        <select id="pf-year">
+          <option value="2027" selected>2027년 (홀수년도 출생자 차례)</option>
+          <option value="2026">2026년 (짝수년도 출생자 차례)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pf-birth">출생연도 <span class="unit">년</span></label>
+        <input id="pf-birth" type="text" inputmode="numeric" autocomplete="off" value="1987" maxlength="4">
+      </div>
+      <div class="field">
+        <label for="pf-sex">성별</label>
+        <select id="pf-sex">
+          <option value="male" selected>남성</option>
+          <option value="female">여성</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">검진 나이는 기준 연도 − 출생연도로 계산합니다(예: 1987년생 → 2027년 40세, 공단 안내표와 같은 '해당 연도 나이'). 입력값은 브라우저 안에서만 쓰이고 서버로 보내지 않습니다.</p>
+    <div class="check">
+      <input id="pf-missed" type="checkbox">
+      <label for="pf-missed">전년도에 건강검진 대상이었지만 받지 못했다 (전년도 미수검자 추가신청 안내)</label>
+    </div>
+  </fieldset>
+
+  <div class="tabs" role="tablist" aria-label="건강검진 판정 선택">
+    <button class="tab" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true">일반검진 대상</button>
+    <button class="tab" role="tab" id="tab-cancer" aria-controls="panel-cancer" aria-selected="false" tabindex="-1">국가암검진 대상</button>
+    <button class="tab" role="tab" id="tab-items" aria-controls="panel-items" aria-selected="false" tabindex="-1">나이별 검사 항목</button>
+  </div>
+
+  <!-- ============================================ 1. 일반검진 대상 -->
+  <section class="panel" id="panel-general" role="tabpanel" aria-labelledby="tab-general">
+
+    <fieldset class="card card-jeonse">
+      <legend><span class="dot"></span>가입자 유형</legend>
+      <div class="field">
+        <label for="gn-insured">건강보험 가입자 유형</label>
+        <select id="gn-insured">
+          <option value="office" selected>직장가입자 · 사무직 (2년마다)</option>
+          <option value="nonoffice">직장가입자 · 비사무직 · 현장·생산 (매년)</option>
+          <option value="regional_head">지역가입자 세대주 (2년마다)</option>
+          <option value="regional_member">지역가입자 세대원 (20세 이상, 2년마다)</option>
+          <option value="dependent">피부양자 (20세 이상, 2년마다)</option>
+          <option value="medical">의료급여수급권자 (20~64세 / 66세 이상 생애전환기검진)</option>
+        </select>
+        <p class="hint">사무직·비사무직 구분은 산업안전보건법 시행규칙상 '사무직에 종사하는 근로자' 기준입니다. 현장·생산직(비사무직)은 출생연도와 관계없이 매년 받습니다.</p>
+      </div>
+    </fieldset>
+
+    <div class="callout">
+      <h3>일반건강검진 판정 결과</h3>
+      <p class="status-line"><span id="gn-verdict" class="tag">–</span> <span id="gn-verdict-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+      <p id="gn-note" class="fine">–</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates check-table">
+        <caption>요건별 판정 (국민건강보험법 시행령 제25조 · 공단 일반건강검진 실시안내)</caption>
+        <thead>
+          <tr><th scope="col">요건</th><th scope="col">판정</th><th scope="col">근거</th></tr>
+        </thead>
+        <tbody id="gn-checks"></tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>이번 나이에 추가로 받는 검사 항목</h3>
+      <ul class="items" id="gn-items"></ul>
+      <p class="fine">공단 일반건강검진 '성·연령별 검사 항목' 기준입니다. 진찰·신체계측·혈액·요검사·구강검진 같은 공통 항목은 나이와 관계없이 받습니다.</p>
+    </div>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="gn-copy-text" class="dl-text" rows="5" readonly aria-label="결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="gn-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="gn-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>여기서 갈리는 세 가지</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>2년 주기는 출생연도로 정해진다</h3>
+          <ul>
+            <li><b>짝수년도 출생자 → 짝수년도</b>, <b>홀수년도 출생자 → 홀수년도</b></li>
+            <li>2026년은 짝수년도 출생자, 2027년은 홀수년도 출생자 차례</li>
+            <li>직장 사무직·지역가입자 세대주·세대원·피부양자가 이 주기를 따릅니다</li>
+            <li>비사무직 직장가입자는 출생연도와 관계없이 <b>매년</b> 대상입니다</li>
+          </ul>
+        </div>
+        <div>
+          <h3>나이 제한이 있는 유형</h3>
+          <ul>
+            <li>지역가입자 세대원·피부양자는 <b>20세 이상</b>부터</li>
+            <li>직장가입자·지역가입자 세대주는 <b>나이 제한 없음</b></li>
+            <li>의료급여수급권자는 <b>20~64세</b> 일반검진, <b>66세 이상</b> 생애전환기검진</li>
+            <li>나이는 생일과 무관한 '기준 연도 − 출생연도'입니다(만 나이와 1살 차이 날 수 있음)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">검진표는 공단이 전자문서(네이버·PASS·카카오톡)로 보내고, 미열람자는 주민등록 주소지로 우편 발송됩니다. 분실했다면 공단(1577-1000)이나 홈페이지·앱에서 '검진대상 확인서'를 다시 받을 수 있습니다. 직장가입자는 사업장으로도 대상 여부가 통보됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2. 국가암검진 대상 -->
+  <section class="panel" id="panel-cancer" role="tabpanel" aria-labelledby="tab-cancer" hidden>
+
+    <div class="cards2">
+      <fieldset class="card card-jeonse">
+        <legend><span class="dot"></span>흡연력 — 폐암 검진용</legend>
+        <div class="field">
+          <label for="ca-smoke">흡연 상태</label>
+          <select id="ca-smoke">
+            <option value="never" selected>비흡연</option>
+            <option value="current">현재 흡연</option>
+            <option value="quit">금연 (폐암 검진 후 금연 15년 이내)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ca-packs">하루 흡연량 <span class="unit">갑</span></label>
+          <input id="ca-packs" type="text" inputmode="decimal" autocomplete="off" value="1">
+        </div>
+        <div class="field">
+          <label for="ca-smoke-years">흡연 기간 <span class="unit">년</span></label>
+          <input id="ca-smoke-years" type="text" inputmode="numeric" autocomplete="off" value="0">
+        </div>
+        <p class="hint" id="ca-packyears">갑년 = 하루 흡연량(갑) × 흡연 기간(년). 폐암 검진은 30갑년 이상이 기준입니다.</p>
+        <div class="field" id="ca-quit-wrap" hidden>
+          <label for="ca-quit-years">금연한 지 <span class="unit">년</span></label>
+          <input id="ca-quit-years" type="text" inputmode="numeric" autocomplete="off" value="0">
+        </div>
+      </fieldset>
+
+      <fieldset class="card card-wolse">
+        <legend><span class="dot"></span>고위험군 · 유예</legend>
+        <div class="check">
+          <input id="ca-liver" type="checkbox">
+          <label for="ca-liver">간암 고위험군이다 (간경변증, B형 간염항원 양성, C형 간염항체 양성, 바이러스성 만성 간질환)</label>
+        </div>
+        <div class="check">
+          <input id="ca-colon" type="checkbox">
+          <label for="ca-colon">최근 5년 안에 대장내시경을 받았다 (대장암 검진 유예)</label>
+        </div>
+        <p class="hint">간암 고위험군은 해당 연도 전 2년간 보험급여 내역(질병분류코드) 또는 과거 일반검진의 B형 간염 표면항원·C형 간염 항체 양성으로 공단이 선정합니다.</p>
+        <p class="fine">폐암 검진은 직전 2년 안의 국가건강검진·금연치료 문진표로 흡연력(30갑년 이상)과 현재 흡연이 확인돼야 합니다.</p>
+      </fieldset>
+    </div>
+
+    <div class="callout">
+      <h3>국가암검진 판정 결과</h3>
+      <p class="status-line"><span id="ca-summary-tag" class="tag">–</span> <span id="ca-summary-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+      <p id="ca-note" class="fine">–</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cancer-table cards-table">
+        <caption>6대 암 검진 대상 판정 (공단 암검진 실시안내 · 2026-12 기준)</caption>
+        <thead>
+          <tr><th scope="col">암종</th><th scope="col">이번 해</th><th scope="col">판정 사유</th><th scope="col">검진 방법</th><th scope="col">주기</th><th scope="col">본인부담</th></tr>
+        </thead>
+        <tbody id="ca-table"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>6대 암, 대상과 주기가 다르다</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>대상 나이와 주기</h3>
+          <ul>
+            <li><b>위암</b> 40세 이상 남녀, 2년마다 — 위내시경(어려우면 위장조영검사)</li>
+            <li><b>대장암</b> 50세 이상 남녀, 1년마다 — 분변잠혈검사(양성 시 대장내시경)</li>
+            <li><b>간암</b> 40세 이상 고위험군, 6개월마다(상·하반기 1회)</li>
+            <li><b>유방암</b> 40세 이상 여성, 2년마다 — 유방촬영술</li>
+            <li><b>자궁경부암</b> 20세 이상 여성, 2년마다 — 자궁경부세포검사</li>
+            <li><b>폐암</b> 54~74세 고위험군, 2년마다 — 저선량 흉부 CT</li>
+          </ul>
+        </div>
+        <div>
+          <h3>고위험군 · 유예 · 2단계 검사</h3>
+          <ul>
+            <li>간암 고위험군: 간경변증, B형 간염항원 양성, C형 간염항체 양성, B형·C형 간염 바이러스에 의한 만성 간질환</li>
+            <li>폐암 고위험군: 30갑년 이상 흡연력이 있는 현재 흡연자(또는 국가폐암검진 후 금연 15년 이내, 74세까지)</li>
+            <li>해당 암으로 산정특례 중이면 그 암종 검진은 유예됩니다</li>
+            <li>위암·대장암 1단계 유소견의 2단계 검사는 <b>다음 해 1월 31일</b>까지</li>
+            <li>분변잠혈검사 없이 대장내시경만 받으면 검사비 전액 본인 부담</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ 3. 나이별 검사 항목 -->
+  <section class="panel" id="panel-items" role="tabpanel" aria-labelledby="tab-items" hidden>
+
+    <div class="callout">
+      <h3>이번 나이의 성·연령별 검사 항목</h3>
+      <p class="status-line"><b id="it-summary">값을 입력하면 표시됩니다.</b></p>
+      <ul class="items" id="it-now"></ul>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table items-table">
+        <caption>성·연령별 검사 항목 기준표 — 올해 내 해당 항목은 강조 표시</caption>
+        <thead>
+          <tr><th scope="col">검사 항목</th><th scope="col">대상 나이 · 주기</th><th scope="col">올해</th><th scope="col">안내</th></tr>
+        </thead>
+        <tbody id="it-table"></tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>공통 검사 항목 — 일반검진 대상자 모두</h3>
+      <ul class="items">
+        <li><b>진찰 및 상담</b> — 문진표 작성 후 의사 진찰</li>
+        <li><b>신체계측</b> — 신장·체중·허리둘레·비만도</li>
+        <li><b>시력·청력검사</b></li>
+        <li><b>혈압측정</b></li>
+        <li><b>흉부 방사선 검사</b> — 2026년까지 20세 이상 전원, <b>2027년부터 50세 이상</b>(20~49세는 고위험 직업군 70개 직종 한시 지원)</li>
+        <li><b>혈액검사</b> — 혈색소·공복혈당·AST·ALT·γ-GTP·혈청크레아티닌·e-GFR</li>
+        <li><b>요검사</b></li>
+        <li><b>구강검진</b> — 치아·잇몸 상태(40세는 치면세균막검사 포함)</li>
+      </ul>
+    </div>
+
+    <div class="notes">
+      <h2>2026년과 2027년, 달라지는 것</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>새로 생긴 검사</h3>
+          <ul>
+            <li><b>폐기능검사</b> — 2026년 신설, 56세·66세(만성폐쇄성폐질환 조기 발견)</li>
+            <li><b>C형간염 검사</b> — 2025년 도입, 56세 생애 1회</li>
+            <li><b>골밀도 검사</b> — 여성 54·60·66세(2025년 60세 추가)</li>
+            <li><b>우울증·조기정신증 검사</b> — 20~34세 2년마다</li>
+          </ul>
+        </div>
+        <div>
+          <h3>2027년부터 바뀌는 것</h3>
+          <ul>
+            <li><b>흉부 방사선 검사</b> 대상이 20세 이상 전원 → <b>50세 이상</b>으로 조정</li>
+            <li>20~49세는 고위험 직업군(결핵 검사 의무 직종·감염병 취약 사업장·호흡기 유해인자 취급 등 70개 직종)에 한시 지원</li>
+            <li>근거: 보건복지부 2025년 제3차 국가건강검진위원회(2025.12.31. 발표), 1년 준비 거쳐 2027년 시행</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">일반검진 비용은 본인부담이 없습니다. 검진 기간은 매년 1월 1일 ~ 12월 31일이며 연장되지 않으므로 연말에 몰리기 전에 예약하세요. 검진 전날 저녁 9시 이후 금식이 원칙입니다.</p>
+    </div>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">내 대상은 공단에서 한 번 더 확인하세요</h2>
+    <p class="ns-lead">이 화면은 출생연도와 가입자 유형으로 대상 기준을 정리한 참고 도구입니다. 개인별 실제 대상과 검진 항목은 국민건강보험공단 홈페이지·모바일 앱의 ‘건강검진 대상 조회’나 고객센터(1577-1000)에서 확인하고, 가까운 검진기관에 미리 예약하세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/nhis-dependent-calc/">
+        <span class="ns-badge">건강보험 이어서</span>
+        <span class="ns-title">건강보험 피부양자 계산기</span>
+        <span class="ns-desc">직장가입자에서 빠질 때 지역보험료와 임의계속가입 중 어느 쪽이 싼지 확인하세요.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/unemployment-calc/">
+        <span class="ns-badge">퇴직 후 급여</span>
+        <span class="ns-title">실업급여 계산기</span>
+        <span class="ns-desc">이직 전 3개월 평균임금으로 구직급여 1일액과 소정급여일수, 총 수급액을 계산하세요.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/nhis-dependent-calc/">
+        <span class="related-title">건강보험 피부양자 계산기</span>
+        <span class="related-desc">피부양자 자격 요건과 지역가입자 월 건보료, 임의계속가입 보험료를 비교합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/unemployment-calc/">
+        <span class="related-title">실업급여 계산기</span>
+        <span class="related-desc">이직 전 3개월 평균임금으로 2026년 구직급여 1일액과 소정급여일수, 총 수급액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 계산기</span>
+        <span class="related-desc">2026년 요율로 4대보험과 소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/alba-pay-calc/">
+        <span class="related-title">주휴수당·알바 급여 계산기</span>
+        <span class="related-desc">2026년 최저임금 10,320원과 주휴수당, 4대보험을 반영한 알바 월 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="related-title">퇴직금·연차수당 계산기</span>
+        <span class="related-desc">최근 3개월 임금으로 퇴직금과 퇴직소득세를 반영한 세후 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/freelance-tax-calc/">
+        <span class="related-title">3.3% 원천징수 계산기</span>
+        <span class="related-desc">사업소득으로 처리된 급여의 실수령과 5월 종합소득세를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/nhis-dependent-calc" target="_blank" rel="noopener">
+        <span class="related-title">건강보험 피부양자 (토스 미니앱)</span>
+        <span class="related-desc">토스 앱에서 설치 없이 피부양자 자격과 지역가입자 건보료를 확인합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/unemployment-calc" target="_blank" rel="noopener">
+        <span class="related-title">실업급여 계산기 (토스 미니앱)</span>
+        <span class="related-desc">토스 앱에서 설치 없이 구직급여 1일액과 소정급여일수, 조기재취업수당을 계산합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">앱인토스 미니앱 — 이용권·구독료와 물건값이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">토스에서 열기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">건강보험·검진·생활비처럼 매달 새는 돈을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <ul>
+      <li>국민건강보험공단 — 일반건강검진 실시안내(대상자·성·연령별 검사 항목·검진 기간): <a href="https://www.nhis.or.kr/nhis/healthin/retrieveMyHealthCareInfo.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
+      <li>국민건강보험공단 — 암검진 실시안내(6대 암 대상·주기·방법·비용부담·고위험군): <a href="https://www.nhis.or.kr/nhis/healthin/wbhaca04600m01.do" rel="noopener nofollow" target="_blank">nhis.or.kr</a></li>
+      <li>보건복지부 — 「건강검진 실시기준」(보건복지부고시 제2026-6호, 2026.1.7. 시행): <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000272270" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국민건강보험법 시행령 제25조 — 일반건강검진 2년마다 1회, 비사무직 직장가입자는 1년에 1회: law.go.kr</li>
+      <li>질병관리청 국가암지식정보센터 — 국가암검진 검진주기 및 검진방법: <a href="https://cancer.go.kr/lay1/S1T553C555/contents.do" rel="noopener nofollow" target="_blank">cancer.go.kr</a></li>
+      <li>보건복지부 — 2025년 제3차 국가건강검진위원회(2025.12.31.) 흉부 방사선 검사 대상 2027년부터 50세 이상 조정: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737700" rel="noopener nofollow" target="_blank">korea.kr</a></li>
+      <li>보건복지부 — 국가암검진사업 암종별 검진 대상·주기: <a href="https://mohw.go.kr/menu.es?mid=a10706050300" rel="noopener nofollow" target="_blank">mohw.go.kr</a></li>
+    </ul>
+    <p class="fine">기준은 2026년 12월에 확인했습니다. 2027년 사업안내는 매년 초 공단이 확정해 발표하므로, 검진 전에 공단(1577-1000)이나 ‘건강검진 대상 조회’에서 개인별 대상을 한 번 더 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다. 계산 결과는 참고용이며 진단·치료를 대신하지 않습니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">계산 결과는 참고용입니다. 실제 검진 대상과 항목은 국민건강보험공단의 대상자 조회로 확정됩니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js?v=20261218-1"></script>
+<script src="assets/app.js?v=20261218-1"></script>
+</body>
+</html>

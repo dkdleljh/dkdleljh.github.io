@@ -189,3 +189,18 @@
   icon: "🧾"
   updated: "2026-12-17"
   status: live
+
+- order: 12
+  id: health-checkup-calc
+  name: "2027 건강검진 · 국가암검진 대상자 판정기"
+  short_name: "건강검진 대상"
+  url: "/tools/health-checkup-calc/"
+  summary: "출생연도와 가입자 유형으로 2027년 일반건강검진과 6대 국가암검진 대상 여부, 검진 방법·주기·본인부담, 나이별 추가 검사 항목을 판정합니다."
+  badges:
+    - "2027 홀수년생 차례"
+    - "6대 암검진 대상 판정"
+    - "폐암 30갑년 고위험군"
+    - "나이별 추가 검사 항목"
+  icon: "🩺"
+  updated: "2026-12-18"
+  status: live
