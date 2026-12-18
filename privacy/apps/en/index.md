@@ -1,12 +1,12 @@
 ---
 layout: page
-title: App Privacy Policy (Android calculators and the Rabbit Skater game)
+title: App Privacy Policy (Android calculators, Rabbit Skater and Bastion Core)
 permalink: /privacy/apps/en/
-description: Privacy policy for the Android apps Zenith publishes on Google Play — the English calculators, the Korean calculators, and the Rabbit Skater game (AdMob ads, Firebase analytics, Google Play purchases), retention, and your rights.
+description: Privacy policy for the Android apps Zenith publishes on Google Play — the English and Korean calculators, and the Rabbit Skater and Bastion Core games (AdMob ads, Firebase analytics, Google Play purchases), retention, and your rights.
 image: /assets/img/og-card.png
 ---
 
-**Effective 14 December 2026** · Last updated 18 December 2026 (added the Rabbit Skater game; Play Games, cloud save, remote config and attendance sections) · Korean version: [/privacy/apps/](/privacy/apps/)
+**Effective 14 December 2026** · Last updated 18 December 2026 (added the Rabbit Skater and Bastion Core games; Play Games, cloud save, remote config and attendance sections) · Korean version: [/privacy/apps/](/privacy/apps/)
 
 This privacy policy applies to the following Android apps (the "apps") published by **Zenith** (the "operator") on Google Play.
 
@@ -23,8 +23,9 @@ This privacy policy applies to the following Android apps (the "apps") published
 | App (game) | Package name |
 | --- | --- |
 | Rabbit Skater | `com.devbyzenith.rabbitskater` |
+| Bastion Core: Idle Tower | `com.devbyzenith.bastioncore` |
 
-The seven calculator apps work the same way and handle the same information, so sections 1–9 apply to all of them. **Rabbit Skater is a game with advertising, analytics and in-app purchases, described separately in section 10.** The Korean-language apps are covered by the same policy, listed at [/privacy/apps/](/privacy/apps/), with one exception: **라이더 패스 계산기 (`com.devbyzenith.riderpass`) is a paid (US$4.99), ad-free app** — it includes no advertising SDK, requests no ad-related permissions, and collects or shares no data, so section 2 does not apply to it.
+The seven calculator apps work the same way and handle the same information, so sections 1–9 apply to all of them. **Rabbit Skater and Bastion Core are games with advertising, analytics and in-app purchases, described separately in sections 10 and 11.** The Korean-language apps are covered by the same policy, listed at [/privacy/apps/](/privacy/apps/), with one exception: **라이더 패스 계산기 (`com.devbyzenith.riderpass`) is a paid (US$4.99), ad-free app** — it includes no advertising SDK, requests no ad-related permissions, and collects or shares no data, so section 2 does not apply to it.
 
 ## 1. Information the apps do not collect
 
@@ -96,4 +97,19 @@ Rabbit Skater is an endless-runner game across six worlds (including the Snowfie
 - **If you buy ad removal**: banners and interstitials stop immediately and rewarded rewards are granted without watching an ad. Analytics and crash reporting keep working.
 - **Transfers abroad**: the advertising and analytics information above is processed by Google LLC (USA) and may be transferred abroad. Items, purposes and retention follow Google's policies.
 - **Children**: Rabbit Skater does not target children under 14 and does not use child-directed ad settings.
+
+## 11. The Bastion Core game (`com.devbyzenith.bastioncore`)
+
+Bastion Core: Idle Tower is an idle roguelite tower-defense game in which a central core turret fires automatically in 360°. Unlike the calculators it contains **ads, usage analytics, crash reporting, in-app purchases and optional game services**.
+
+- **Game data kept on the device**: best wave, core shards, supply coins, permanent upgrade levels, owned and equipped modules, reboot count, achievements, sound and vibration settings, whether the ad-removal/speed item or the starter pack was bought, and the last-seen time. There is no account or sign-in, and none of this is sent to the operator's servers. Uninstalling removes it (Android system backup may restore it through your backup provider if enabled).
+- **Advertising (Google AdMob)**: one banner on the hub screen and three rewarded ads (offline reward 2x, wave settlement 2x, revive once) that appear only when you choose them. For delivery and measurement Google may process the information in section 2 (advertising ID, approximate region, ad interactions, device and app information). In the EEA, the UK and Switzerland Google's consent form appears before personalised ads.
+- **Analytics and crash reports (Firebase)**: Firebase Analytics records app events such as run start, wave settlement, core reboot, upgrade and module purchases, ads, purchases and achievements; Firebase Crashlytics collects crash and error reports with device model, OS version and app version. They are used to fix crashes and improve the game, not to build an advertising profile. Retention follows the developer's Firebase project settings, up to 14 months.
+- **Purchases (Google Play Billing)**: ad removal + speed unlock (`bastion_adfree_speed`, one-time), starter pack (`bastion_starter_pack`, one-time) and shard pack (`bastion_shard_pack`, consumable) are processed by Google Play. The operator receives only the purchase result (product id, order id, purchase state) and never your card number. Restoring a purchase re-queries Play for your purchase history.
+- **Google Play Games (optional)**: the game may try to sign you in to Google Play Games at launch. When connected, four achievements (clear wave 10 and 25, first core reboot, boss slayer) and your weekly best-wave leaderboard score are recorded to Google Play Games under your Google account's game profile (player ID and game display name). Game save data stays on the device; Google Play Games cloud save is not used. If you stay signed out or offline the game and all your records still work on the device.
+- **Remote configuration (Firebase Remote Config)**: the app fetches operational values such as the weekend event switch and multiplier, hub notices in Korean and English, and the shard-rate multiplier. App version and device/installation identifiers are sent to Firebase for this; no name, email or other directly identifying information is sent. If the values cannot be fetched the app uses its built-in defaults.
+- **Permissions**: `INTERNET` (ads and analytics), `com.google.android.gms.permission.AD_ID`, `com.android.vending.BILLING` (in-app purchases), `VIBRATE`, and `ACCESS_NETWORK_STATE` plus the ad-services permissions (`ACCESS_ADSERVICES_*`) merged by the advertising SDK. No location, contacts, camera or full storage access.
+- **If you buy ad removal**: no banner is shown and rewarded rewards are granted without watching an ad. Analytics and crash reporting keep working.
+- **Transfers abroad**: the advertising and analytics information above is processed by Google LLC (USA) and may be transferred abroad. Items, purposes and retention follow Google's policies.
+- **Children**: Bastion Core does not target children under 14 and does not use child-directed ad settings.
 

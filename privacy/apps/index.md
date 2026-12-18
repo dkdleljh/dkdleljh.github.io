@@ -1,12 +1,12 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 19종 · 게임 1종)
+title: 앱 개인정보처리방침 (Android 계산기 19종 · 게임 2종)
 permalink: /privacy/apps/
-description: "Zenith가 Google Play에 출시한 Android 계산기 19종(국문 12종·영문 7종)과 게임 Rabbit Skater가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
+description: "Zenith가 Google Play에 출시한 Android 계산기 19종(국문 12종·영문 7종)과 게임 Rabbit Skater·바스티온 코어(Bastion Core)가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 18일 (게임 앱 Rabbit Skater 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설 · Play Games·클라우드 저장·원격 설정·7일 출석 항목 추가)
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 18일 (게임 앱 Rabbit Skater·Bastion Core 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설 · Play Games·클라우드 저장·원격 설정·7일 출석 항목 추가)
 
 이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
@@ -25,6 +25,7 @@ image: /assets/img/og-card.png
 | 라이더 패스 계산기 (도보 손익·키워드 패스·지연 소명) | `com.devbyzenith.riderpass` |
 | 실업급여 계산기 (구직급여·소정급여일수·조기재취업수당) | `com.devbyzenith.unemployment` |
 | Rabbit Skater (러닝 게임 · 게임 앱) | `com.devbyzenith.rabbitskater` |
+| 바스티온 코어 (Bastion Core: Idle Tower · 방치형 타워 디펜스 게임) | `com.devbyzenith.bastioncore` |
 
 영문 앱 7종은 같은 계산 내용을 영어로 제공하는 별도 앱이며, 아래 방침이 똑같이 적용됩니다.
 
@@ -38,7 +39,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-계산기 열아홉 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 열아홉 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater는 계산기와 처리 내용이 달라 10항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
+계산기 열아홉 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 열아홉 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
 
 > **유료·무광고 앱 — 라이더 패스 계산기 (`com.devbyzenith.riderpass`)**
 >
@@ -120,3 +121,18 @@ Rabbit Skater는 6개 월드(설원 포함)를 달리는 러닝 게임이며, �
 - **광고 제거 구매자**: 배너·전면 광고가 즉시 중단되고, 보상형 보상은 광고 시청 없이 지급됩니다. 분석·오류 보고는 계속 동작합니다.
 - **국외 이전**: 위 광고·분석 정보는 Google LLC(미국)에 처리 위탁되며 국외로 이전될 수 있습니다. 이전 항목·목적·보유 기간은 Google의 정책을 따릅니다.
 - **아동**: Rabbit Skater는 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동 대상 광고 설정을 사용하지 않습니다.
+
+## 11. 게임 앱 안내 — 바스티온 코어 (`com.devbyzenith.bastioncore`)
+
+바스티온 코어(Bastion Core: Idle Tower)는 중앙 코어 타워가 360° 자동 사격하는 방치형 로그라이트 타워 디펜스 게임이며, 계산기 앱과 달리 **광고·이용 분석·오류 수집·인앱 결제·게임 서비스 연동**이 포함됩니다.
+
+- **기기에 저장하는 게임 정보**: 최고 웨이브, 코어 샤드, 보급 코인, 영구 강화 레벨, 보유·장착 모듈, 재부팅 횟수, 업적, 소리·진동 설정, 광고 제거·배속 해금·스타터팩 구매 여부, 마지막 접속 시각. 계정·로그인이 없고, 이 값들은 운영자 서버로 전송되지 않습니다. 앱을 삭제하면 기기에서 사라집니다(Android 시스템 백업을 켠 경우 백업 제공자를 통해 복원될 수 있습니다).
+- **광고(Google AdMob)**: 허브 화면 배너 1곳과, 이용자가 직접 선택할 때만 표시되는 보상형 광고 3곳(오프라인 보상 2배, 웨이브 정산 2배, 부활 1회)이 있습니다. 광고 게재·측정을 위해 2항의 정보(광고 ID, 대략적 지역, 광고 상호작용, 기기·앱 정보)가 Google에 처리될 수 있습니다. 유럽경제지역·영국·스위스에서는 맞춤 광고 전 Google 동의 화면이 먼저 표시됩니다.
+- **이용 분석과 오류 보고(Firebase)**: Firebase Analytics가 런 시작·정산·재부팅·강화 구매·광고·결제·업적 같은 앱 이벤트를 기록하고, Firebase Crashlytics가 기기 모델·OS 버전·앱 버전과 함께 오류·크래시 보고를 수집합니다. 목적은 오류 수정과 게임 개선이며, 광고 프로필 생성에 사용하지 않습니다. 보관 기간은 개발자 Firebase 프로젝트 설정에 따르며 최대 14개월입니다.
+- **결제(Google Play Billing)**: 광고 제거·배속 해금(`bastion_adfree_speed`, 1회성), 스타터팩(`bastion_starter_pack`, 1회성), 샤드팩(`bastion_shard_pack`, 소모성)을 Google Play가 결제합니다. 운영자는 구매 결과(상품 ID·주문 번호·구매 상태)만 확인하고 카드 번호 등 결제 수단 정보는 받지 않습니다. 구매를 복원하면 Play에서 구매 내역을 다시 조회합니다.
+- **Google Play Games(선택)**: 게임 실행 시 Google Play Games 연결을 시도할 수 있습니다. 연결하면 Google 계정의 게임 프로필(플레이어 ID·게임 표시 이름)로 업적 4종(웨이브 10·25 클리어, 첫 코어 재부팅, 보스 처치)과 주간 최고 웨이브 리더보드 점수가 Google Play Games 서비스에 기록됩니다. 게임 저장 데이터는 기기에만 저장되며 Google Play Games 클라우드 저장은 사용하지 않습니다. 연결하지 않거나 오프라인이어도 게임과 모든 기록은 기기에서 그대로 동작합니다.
+- **원격 설정(Firebase Remote Config)**: 주말 2배 이벤트 사용 여부와 배율, 허브 공지 문구(한국어·영어), 샤드 획득 배율 같은 운영 값을 받아옵니다. 이 과정에서 앱 버전과 기기·설치 식별 정보가 Firebase로 전송되며 이름·이메일 같은 개인을 식별하는 정보는 보내지 않습니다. 네트워크가 없거나 값을 받지 못하면 앱에 내장된 기본값으로 동작합니다.
+- **권한**: `INTERNET`(광고·분석), `com.google.android.gms.permission.AD_ID`, `com.android.vending.BILLING`(인앱 결제), `VIBRATE`(진동), 광고 SDK가 병합하는 `ACCESS_NETWORK_STATE`·광고 서비스(`ACCESS_ADSERVICES_*`). 위치·연락처·카메라·저장공간 전체 접근 권한은 요청하지 않습니다.
+- **광고 제거 구매자**: 배너가 표시되지 않고, 보상형 보상은 광고 시청 없이 지급됩니다. 분석·오류 보고는 계속 동작합니다.
+- **국외 이전**: 위 광고·분석 정보는 Google LLC(미국)에 처리 위탁되며 국외로 이전될 수 있습니다. 이전 항목·목적·보유 기간은 Google의 정책을 따릅니다.
+- **아동**: 바스티온 코어는 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동 대상 광고 설정을 사용하지 않습니다.
