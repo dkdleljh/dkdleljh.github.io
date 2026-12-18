@@ -14,13 +14,15 @@ GitHub Pages와 Jekyll로 생활 계산기 도구 허브와 공개 프로젝트�
 
 ## 방문 분석과 색인 제출
 
-방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=5"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
+방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=6"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
 
 - Google Analytics 4 측정 ID `G-2SZ4JS6KW4` (속성 `By.Zenith` / 스트림 `Zenith · Web Calculators`)
 - Microsoft Clarity 프로젝트 ID `zusqxq99j2` (`Dev.Zenith Web`, GA4 속성 `By.Zenith`와 연결됨)
 - 둘 다 방문자가 **허용**을 고른 뒤에만 로드되며, GPC 신호가 켜져 있으면 꺼집니다. 입력값·결과·referrer는 전송하지 않고, 계산기에서 `calculator_interaction`(첫 입력), `calc_submit`(계산·진단을 실행하는 버튼·탭), `calc_result_copy`(결과 복사 버튼) 이벤트만 셉니다.
+- Microsoft Clarity에는 Microsoft **Consent V2**(`clarity('consentv2', { ad_Storage, analytics_Storage })`)로 동의를 전달합니다. 허용 시 `ad_Storage: 'denied'`, `analytics_Storage: 'granted'`; 철회 시 둘 다 `'denied'`로 보내고 GA·Clarity 쿠키를 지웁니다. 같은 화면에서 다시 허용하면 GA4(`ga-disable` 해제)와 Clarity(`consentv2` 허용 재전송) 수집·이벤트가 재개됩니다.
+- 급여·건강보험·퇴직금·실업급여·프리랜서 세금 계산기(국문·영문)는 `noClarityPaths`로 Clarity 스크립트를 아예 불러오지 않고 GA4 집계 이벤트만 보냅니다.
 - 개인 기록을 다루는 앱(`/tools/bonjeon-calculator/`)은 `publicPaths`에서 제외되어 있습니다. 함부로 추가하지 마세요.
-- 동작 검증: `node --test tests/analytics.test.cjs`
+- 동작 검증: `python3 -m unittest discover -s tests`(`tests/test_analytics.py`, quickjs가 없으면 node 테스트로 대체) · `node --test tests/analytics.test.cjs`
 
 IndexNow(빙·네이버·얀덱스 등) 색인 제출은 루트 `e0eebf0dec6f5cc6cf9911198698e120.txt` 키 파일과 `scripts/indexnow_submit.py`로 합니다.
 배포가 끝나 키 파일이 열리면 `python3 scripts/indexnow_submit.py`(sitemap 전체) 또는 `python3 scripts/indexnow_submit.py /tools/새앱/`(새 페이지만)를 실행하고 HTTP 200/202를 확인합니다.

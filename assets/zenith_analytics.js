@@ -4,10 +4,13 @@
   const id = 'G-2SZ4JS6KW4';
   const clarityId = 'zusqxq99j2';
   const publicPaths = new Set(["/","/projects/","/links/","/tools/","/about/","/privacy/","/terms/","/en/","/en/tools/cost-per-use/","/en/tools/loan-refinance/","/en/tools/en-salary/","/en/tools/en-jeonse/","/en/tools/en-severance/","/en/tools/en-freelance/","/en/tools/compound-fire/","/tools/jeonse-calc/","/tools/salary-calc/","/tools/cheongyak-calc/","/tools/loan-refinance-calc/","/tools/isa-pension-calc/","/tools/severance-calc/","/tools/freelance-tax-calc/","/tools/alba-pay-calc/","/tools/nhis-dependent-calc/","/tools/rider-pass-calc/","/tools/unemployment-calc/","/kit/jeonse-safety/"]);
+  // 급여·건강보험·세무 등 민감한 계산기: Clarity 화면 녹화를 불러오지 않고 GA4 집계 이벤트만 보냅니다.
+  const noClarityPaths = new Set(["/tools/salary-calc/","/tools/nhis-dependent-calc/","/tools/severance-calc/","/tools/unemployment-calc/","/tools/freelance-tax-calc/","/en/tools/en-salary/","/en/tools/en-severance/","/en/tools/en-freelance/"]);
   const path = location.pathname.replace(/\/index\.html$/, '/');
   if (location.hostname !== 'dkdleljh.github.io' || !publicPaths.has(path) ||
       document.querySelector('[data-zenith-privacy],meta[name="robots"][content*="noindex" i]')) return;
   const en = path.startsWith('/en/');
+  const useClarity = !noClarityPaths.has(path);
   const key = 'zenith_measurement_v1';
   const read = () => {
     try {
@@ -16,7 +19,7 @@
     } catch (_) {}
     return null;
   };
-  let allowed = read(), started = false;
+  let allowed = read(), gaStarted = false, clarityLoaded = false, clarityRevoked = false, clarityGranted = null;
   const el = (tag, text, style) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
@@ -32,26 +35,55 @@
     b.addEventListener('click', fn);
     container.append(b);
   };
-  const clarity = () => {
+  const clarity = (...args) => {
     if (typeof window.clarity === 'function') {
-      try { window.clarity.apply(null, arguments); } catch (_) {}
+      try { window.clarity(...args); } catch (_) {}
     }
   };
+  const clarityConsent = granted => ({ ad_Storage: 'denied', analytics_Storage: granted ? 'granted' : 'denied' });
+  function signalClarity(granted) {
+    clarity('consentv2', clarityConsent(granted));
+    clarityGranted = granted;
+  }
   function loadClarity() {
     // Microsoft Clarity is loaded only with the same opt-in as GA4, so no session
     // recording starts before the visitor allows it. Clarity masks input fields and
     // numbers by default (balanced masking), and this site never adds unmasking.
-    if (window.clarity) return;
+    // Sensitive calculators never call this function (useClarity === false).
+    if (clarityLoaded || window.clarity) return;
+    clarityLoaded = true;
     const queue = window.clarity = function () { (queue.q = queue.q || []).push(arguments); };
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.clarity.ms/tag/' + clarityId;
     document.head.append(script);
   }
-  function start() {
-    if (allowed !== true || started || navigator.globalPrivacyControl === true) return;
-    started = true;
+  function startClarity() {
+    if (!useClarity || navigator.globalPrivacyControl === true) return;
+    loadClarity();
+    // Consent V2: the site uses analytics only (no advertising storage).
+    if (clarityGranted !== true) signalClarity(true);
+    if (clarityRevoked) {
+      clarityRevoked = false;
+      // If consent is granted again within ~250 ms of a withdrawal, Clarity may
+      // still be restarting in no-consent mode; repeat the grant afterwards so
+      // collection resumes on the same page as well.
+      setTimeout(() => {
+        if (allowed === true && useClarity && navigator.globalPrivacyControl !== true) signalClarity(true);
+      }, 350);
+    }
+  }
+  function stopClarity() {
+    if (!useClarity || (!clarityLoaded && typeof window.clarity !== 'function')) return;
+    clarityRevoked = true;
+    // Consent V2 withdrawal: stop tracking and let Clarity remove its cookies.
+    if (clarityGranted !== false) signalClarity(false);
+  }
+  function startGa() {
+    if (navigator.globalPrivacyControl === true) return;
     window['ga-disable-' + id] = false;
+    if (gaStarted) return;
+    gaStarted = true;
     // Separate this queue from advertising scripts on the page.
     const queue = window.zenithAnalytics = window.zenithAnalytics || [];
     function tag() { queue.push(arguments); }
@@ -63,7 +95,7 @@
     const send = name => {
       if (allowed !== true) return;
       tag('event', name, {send_to:id,page_location:location.origin + path,page_title:path,page_referrer:''});
-      clarity('event', name);
+      if (useClarity) clarity('event', name);
     };
     if (path.includes('/tools/') && path !== '/tools/') {
       const once = e => {
@@ -90,26 +122,29 @@
         }
       }, true);
     }
-    loadClarity();
-    clarity('consent', true);
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id + '&l=zenithAnalytics';
     document.head.append(script);
   }
+  function clearAnalyticsCookies() {
+    for (const field of document.cookie.split(';')) {
+      const k = field.trim().split('=')[0];
+      if (!/^zenith_+ga(?:_|$)/.test(k) && !/^(_clck|_clsk)$/.test(k)) continue;
+      for (const suffix of ['', '; Domain='+location.hostname]) document.cookie = k+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+suffix;
+    }
+  }
   function set(value, persist = true) {
-    allowed = value;
-    if (persist) try { localStorage.setItem(key, JSON.stringify({allow:value, until: Date.now()+15552000000})); } catch (_) {}
-    if (value === true) start();
-    else {
+    allowed = value === true;
+    if (persist) try { localStorage.setItem(key, JSON.stringify({allow:allowed, until: Date.now()+15552000000})); } catch (_) {}
+    if (allowed) {
+      startGa();
+      startClarity();
+    } else {
       window['ga-disable-' + id] = true;
-      clarity('consent', false);
-      for (const field of document.cookie.split(';')) {
-        const k = field.trim().split('=')[0];
-        if (!/^zenith_+ga(?:_|$)/.test(k) && !/^(_clck|_clsk)$/.test(k)) continue;
-        for (const suffix of ['', '; Domain='+location.hostname]) document.cookie = k+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+suffix;
-      }
+      stopClarity();
+      clearAnalyticsCookies();
     }
     compact();
   }
@@ -121,7 +156,12 @@
   }
   function show(event) {
     container.replaceChildren();
-    const note = el('span', en ? 'Allow Google Analytics and Microsoft Clarity to measure visits and tool use? Form values, results and personal screens are masked. This choice is stored for 180 days (Clarity cookies can last up to 1 year). You can change it at any time below. ' : '방문 통계와 계산기 사용 여부를 Google Analytics와 Microsoft Clarity로 측정할까요? 입력값과 결과, 개인 화면 내용은 가려서 수집하며, 이 선택은 180일간 저장됩니다(Clarity 쿠키는 최대 1년). 아래에서 언제든 변경할 수 있습니다. ');
+    const noteText = useClarity
+      ? (en ? 'Allow Google Analytics and Microsoft Clarity to measure visits and tool use? Form values, results and personal screens are masked. This choice is stored for 180 days (Clarity cookies can last up to 1 year). You can change it at any time below. '
+            : '방문 통계와 계산기 사용 여부를 Google Analytics와 Microsoft Clarity로 측정할까요? 입력값과 결과, 개인 화면 내용은 가려서 수집하며, 이 선택은 180일간 저장됩니다(Clarity 쿠키는 최대 1년). 아래에서 언제든 변경할 수 있습니다. ')
+      : (en ? 'Allow Google Analytics to measure visits and calculator use? This pay, severance or tax calculator never loads Microsoft Clarity session recording. Form values and results are not collected. This choice is stored for 180 days. You can change it at any time below. '
+            : '방문 통계와 계산기 사용 여부를 Google Analytics로 측정할까요? 이 페이지는 급여·건강보험·세무 계산기로 화면 녹화(Microsoft Clarity)를 불러오지 않습니다. 입력값과 결과는 수집하지 않으며, 이 선택은 180일간 저장됩니다. 아래에서 언제든 변경할 수 있습니다. ');
+    const note = el('span', noteText);
     const a = el('a', en ? 'Privacy' : '개인정보처리방침', 'text-decoration:underline;color:#304b99');
     a.href = '/privacy/';
     container.append(note, a);

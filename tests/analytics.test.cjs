@@ -1,60 +1,125 @@
 const test = require('node:test'), assert = require('node:assert/strict'), vm = require('node:vm')
 const source = require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/zenith_analytics.js'),'utf8')
+const GTAG = 'https://www.googletagmanager.com/gtag/js?id=G-2SZ4JS6KW4&l=zenithAnalytics'
+const CLARITY = 'https://www.clarity.ms/tag/zusqxq99j2'
+const GRANT = {ad_Storage:'denied', analytics_Storage:'granted'}
+const DENY = {ad_Storage:'denied', analytics_Storage:'denied'}
+const SENSITIVE = ['/tools/salary-calc/','/tools/nhis-dependent-calc/','/tools/severance-calc/',
+  '/tools/unemployment-calc/','/tools/freelance-tax-calc/','/en/tools/en-salary/',
+  '/en/tools/en-severance/','/en/tools/en-freelance/']
 function boot(pathname, {allow, gpc, blocked, noindex}={}) {
- const scripts=[], controls={}, listeners={}, storage={}
- const make=()=>({style:{},scrollIntoView(){},append(){},prepend(){},setAttribute(){},replaceChildren(){},addEventListener(k,f){controls[this.textContent]=f}})
- const document={body:make(),head:{append(x){scripts.push(x)}},cookie:'zenith_ga=one; _clck=two; other=three',createElement:make,querySelector:()=>noindex,addEventListener(k,f){listeners[k]=f},removeEventListener(k){delete listeners[k]}}
- const window={addEventListener(k,f){listeners[k]=f}}
+ const scripts=[], controls={}, listeners={}, storage={}, cookieWrites=[], timers=[]
+ const make=tag=>({tag, style:{}, scrollIntoView(){}, append(){}, prepend(){}, setAttribute(){}, replaceChildren(){},
+   addEventListener(k,f){ if(tag==='button') controls[this.textContent]=f }})
+ const document={body:make('body'),head:{append(x){scripts.push(x)}},createElement:make,querySelector:()=>noindex,
+   addEventListener(k,f){listeners[k]=f},removeEventListener(k){delete listeners[k]}}
+ Object.defineProperty(document,'cookie',{get:()=>'zenith_ga=one; zenith_ga_G-2SZ4JS6KW4=two; _clck=three; _clsk=four; other=five',
+   set:v=>cookieWrites.push(v)})
+ const window={addEventListener(k,f){listeners['window:'+k]=f}}
  const location={hostname:'dkdleljh.github.io',origin:'https://dkdleljh.github.io',pathname,search:'?salary=SECRET',hash:'#SECRET'}
  const localStorage={setItem(k,v){if(blocked)throw Error();storage[k]=v},getItem(k){if(blocked)throw Error();return storage[k]}}
- if(allow !== undefined)storage.zenith_measurement_v1=JSON.stringify({allow,until:Date.now()+60000})
- vm.runInNewContext(source,{document,location,window,localStorage,navigator:{globalPrivacyControl:gpc}})
+ const nav={globalPrivacyControl:gpc}
+ if(allow !== undefined) storage.zenith_measurement_v1=JSON.stringify({allow,until:Date.now()+60000})
+ vm.runInNewContext(source,{document,location,window,localStorage,navigator:nav,
+   setTimeout(fn){timers.push(fn);return timers.length}})
  const srcs=()=>scripts.map(s=>s.src).filter(Boolean)
- return {scripts,srcs,controls,listeners,window,document,storage}
+ const norm=x=>JSON.parse(JSON.stringify(x))
+ const q=()=>norm(Array.from(window.zenithAnalytics||[]).map(a=>Array.from(a)))
+ const cq=()=>norm(Array.isArray(window.clarity&&window.clarity.q)?window.clarity.q.map(a=>Array.from(a)):[])
+ const click=label=>{ const n={textContent:label,value:'',closest(){return n}}; listeners.click({isTrusted:true,target:n}) }
+ const change=()=>listeners.change({isTrusted:true,target:{matches:()=>true}})
+ const tick=ms=>timers.splice(0).forEach(fn=>fn()) // not used for time
+ return {scripts,srcs,controls,listeners,window,document,storage,cookieWrites,timers,q,cq,click,change,location}
 }
-test('requires opt-in, never receives field contents, sends one interaction',()=>{
- const a=boot('/tools/salary-calc/')
+function runTimers(a){ a.timers.splice(0).forEach(fn=>fn()) }
+function labels(path){ return path.startsWith('/en/')
+  ? {allow:'Allow',decline:'Decline',on:'Analytics settings · On',off:'Analytics settings · Off'}
+  : {allow:'허용',decline:'거부',on:'방문 분석 설정 · 허용',off:'방문 분석 설정 · 꺼짐'} }
+
+test('general page: Consent V2 allow, event, revoke and regrant on the same page',()=>{
+ const a=boot('/tools/jeonse-calc/')
  assert.equal(a.scripts.length,0)
  a.controls['허용']()
- a.controls['허용']()
- assert.equal(a.scripts.length,2)
- assert.equal(a.srcs().filter(s=>s.includes('googletagmanager.com/gtag/js?id=G-2SZ4JS6KW4')).length,1)
- assert.equal(a.srcs().filter(s=>s==='https://www.clarity.ms/tag/zusqxq99j2').length,1)
- const q=JSON.stringify(a.window.zenithAnalytics)
- assert.equal(q.includes('SECRET'),false)
- const configs=a.window.zenithAnalytics.filter(args=>args[0]==='config')
+ assert.deepEqual(a.srcs().sort(),[GTAG,CLARITY].sort())
+ assert.deepEqual(a.cq(),[['consentv2',GRANT]])
+ assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],false)
+ assert.equal(JSON.stringify(a.q()).includes('SECRET'),false)
+ assert.equal(a.cq().some(c=>JSON.stringify(c).includes('SECRET')),false)
+ const configs=a.q().filter(args=>args[0]==='config')
  assert.equal(configs.length,1)
  assert.equal(configs[0][2].send_page_view,true)
- assert.equal(configs[0][2].page_location,'https://dkdleljh.github.io/tools/salary-calc/')
- assert.equal(configs[0][2].page_title,'/tools/salary-calc/')
+ assert.equal(configs[0][2].page_location,'https://dkdleljh.github.io/tools/jeonse-calc/')
+ assert.equal(configs[0][2].page_title,'/tools/jeonse-calc/')
  assert.equal(configs[0][2].page_referrer,'')
- assert.equal(a.window.zenithAnalytics.some(args=>args[0]==='event'&&args[1]==='page_view'),false)
- assert.equal(q.match(/calculator_interaction/g).length,1)
- assert.ok(!a.listeners.change)
+ a.click('계산하기')
+ assert.deepEqual(a.q().filter(args=>args[0]==='event').map(args=>args[1]),['calc_submit'])
+ assert.deepEqual(a.cq().at(-1),['event','calc_submit'])
+ // 철회
+ a.controls['방문 분석 설정 · 허용']()
  a.controls['거부']()
- assert.ok(a.window['ga-disable-G-2SZ4JS6KW4'])
- assert.ok(a.document.cookie.includes('Max-Age=0'))
- assert.ok(a.document.cookie.includes('_clck')===false||a.document.cookie.includes('_clck=;'))
-})
-test('counts calculator submits only, without reading values',()=>{
- const a=boot('/tools/jeonse-calc/')
- assert.equal(a.listeners.click,undefined)
+ assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],true)
+ assert.deepEqual(a.cq().at(-1),['consentv2',DENY])
+ const writes=a.cookieWrites.join('\n')
+ assert.ok(writes.includes('zenith_ga=; Max-Age=0'))
+ assert.ok(writes.includes('_clck=; Max-Age=0'))
+ assert.ok(writes.includes('_clsk=; Max-Age=0'))
+ assert.ok(!writes.includes('other='))
+ const nq=a.q().length, nc=a.cq().length
+ a.click('계산하기'); a.change()
+ assert.equal(a.q().length,nq); assert.equal(a.cq().length,nc)
+ // 같은 화면에서 다시 허용
+ a.controls['방문 분석 설정 · 꺼짐']()
  a.controls['허용']()
- const click=(label,trusted=true)=>a.listeners.click({isTrusted:trusted,target:{closest:()=>({textContent:label,value:''})}})
- click('광고 더 보기')
- click('계산하기')
- click('계산하기')
- click('결과 복사')
- assert.equal(a.window.zenithAnalytics.filter(args=>args[1]==='calc_submit').length,1)
- assert.equal(a.window.zenithAnalytics.filter(args=>args[1]==='calc_result_copy').length,1)
- assert.equal(JSON.stringify(a.window.zenithAnalytics).includes('SECRET'),false)
- const b=boot('/')
- b.controls['허용']()
- assert.equal(b.listeners.click,undefined)
+ assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],false)
+ assert.deepEqual(a.cq().at(-1),['consentv2',GRANT])
+ assert.deepEqual(a.srcs().sort(),[GTAG,CLARITY].sort())
+ assert.equal(a.q().filter(args=>args[0]==='config').length,1)
+ assert.equal(a.q().filter(args=>args[0]==='consent').length,1)
+ assert.equal(a.timers.length,1)
+ runTimers(a)
+ assert.ok(a.cq().filter(c=>c[0]==='consentv2'&&c[1].analytics_Storage==='granted').length>=2)
+ a.click('결과 복사')
+ assert.deepEqual(a.q().filter(args=>args[0]==='event').map(args=>args[1]),['calc_submit','calc_result_copy'])
+ assert.deepEqual(a.cq().at(-1),['event','calc_result_copy'])
 })
-test('stored preferences, privacy signal, storage failure, and protected routes',()=>{
- for(const options of [{allow:false},{allow:true,gpc:true},{blocked:true},{allow:true,noindex:true}])
+
+test('sensitive calculators never load Clarity and send GA4 events only',()=>{
+ for(const path of SENSITIVE){
+  const a=boot(path), l=labels(path)
+  assert.equal(a.scripts.length,0)
+  a.controls[l.allow]()
+  assert.deepEqual(a.srcs(),[GTAG])
+  assert.equal(a.window.clarity,undefined)
+  assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],false)
+  a.click('계산하기')
+  assert.deepEqual(a.q().filter(args=>args[0]==='event').map(args=>args[1]),['calc_submit'])
+  // 철회 → 다시 허용해도 Clarity는 로드되지 않는다.
+  a.controls[l.on](); a.controls[l.decline]()
+  assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],true)
+  a.controls[l.off](); a.controls[l.allow]()
+  assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],false)
+  assert.deepEqual(a.srcs(),[GTAG])
+  assert.equal(a.window.clarity,undefined)
+ }
+})
+
+test('initially declined, GPC, storage failure, noindex and protected routes stay shut',()=>{
+ for(const options of [{allow:false},{allow:true,gpc:true},{gpc:true},{blocked:true},{allow:true,noindex:true}])
    assert.equal(boot('/',options).scripts.length,0)
  assert.equal(boot('/private/',{allow:true}).scripts.length,0)
- assert.equal(boot('/en/index.html',{allow:true}).scripts.length,2)
+ assert.equal(boot('/tools/bonjeon-calculator/',{allow:true}).scripts.length,0)
+ const en=boot('/en/index.html',{allow:true})
+ assert.deepEqual(en.srcs().sort(),[GTAG,CLARITY].sort())
+ assert.deepEqual(en.cq(),[['consentv2',GRANT]])
+ assert.deepEqual(boot('/en/tools/en-salary/',{allow:true}).srcs(),[GTAG])
+})
+
+test('declining before any allow never loads Clarity and clears cookies',()=>{
+ const a=boot('/tools/jeonse-calc/')
+ a.controls['거부']()
+ assert.equal(a.scripts.length,0)
+ assert.equal(a.window['ga-disable-G-2SZ4JS6KW4'],true)
+ const writes=a.cookieWrites.join('\n')
+ assert.ok(writes.includes('_clck=; Max-Age=0'))
+ assert.ok(writes.includes('zenith_ga=; Max-Age=0'))
 })
