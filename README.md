@@ -14,11 +14,11 @@ GitHub Pages와 Jekyll로 생활 계산기 도구 허브와 공개 프로젝트�
 
 ## 방문 분석과 색인 제출
 
-방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=4"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
+방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=5"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
 
 - Google Analytics 4 측정 ID `G-2SZ4JS6KW4` (속성 `By.Zenith` / 스트림 `Zenith · Web Calculators`)
 - Microsoft Clarity 프로젝트 ID `zusqxq99j2` (`Dev.Zenith Web`, GA4 속성 `By.Zenith`와 연결됨)
-- 둘 다 방문자가 **허용**을 고른 뒤에만 로드되며, GPC 신호가 켜져 있으면 꺼집니다. 입력값·결과·referrer는 전송하지 않고, 계산기에서 `calculator_interaction`·`calc_submit` 이벤트만 셉니다.
+- 둘 다 방문자가 **허용**을 고른 뒤에만 로드되며, GPC 신호가 켜져 있으면 꺼집니다. 입력값·결과·referrer는 전송하지 않고, 계산기에서 `calculator_interaction`(첫 입력), `calc_submit`(계산·진단 버튼), `calc_result_copy`(결과 복사 버튼) 이벤트만 셉니다.
 - 개인 기록을 다루는 앱(`/tools/bonjeon-calculator/`)은 `publicPaths`에서 제외되어 있습니다. 함부로 추가하지 마세요.
 - 동작 검증: `node --test tests/analytics.test.cjs`
 

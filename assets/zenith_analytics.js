@@ -72,17 +72,22 @@
         send('calculator_interaction');
       };
       document.addEventListener('change', once);
-      // '계산하기'·'결과 보기' 같은 계산 실행 버튼만 센다. 입력값과 결과는 읽지 않는다.
-      let lastSubmit = 0;
+      // 계산을 실행하거나 결과를 쓰는 버튼만 센다. 입력값과 결과는 읽지 않는다.
+      let lastSubmit = 0, lastCopy = 0;
       document.addEventListener('click', e => {
         const node = e.target && e.target.closest && e.target.closest('button,[role="button"],input[type="submit"]');
         if (!e.isTrusted || !node) return;
         const label = ((node.textContent || '') + ' ' + (node.value || '')).replace(/\s+/g, ' ');
-        if (!/(계산|결과|calc|result|submit|calculate)/i.test(label)) return;
         const now = Date.now();
-        if (now - lastSubmit < 3000) return;
-        lastSubmit = now;
-        send('calc_submit');
+        if (/(복사|다운로드|공유|저장|copy|download|share|save)/i.test(label)) {
+          if (now - lastCopy < 3000) return;
+          lastCopy = now;
+          send('calc_result_copy');
+        } else if (/(계산|진단|calc|result|submit|calculate)/i.test(label)) {
+          if (now - lastSubmit < 3000) return;
+          lastSubmit = now;
+          send('calc_submit');
+        }
       }, true);
     }
     loadClarity();
