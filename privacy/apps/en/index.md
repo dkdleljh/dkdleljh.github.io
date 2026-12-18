@@ -6,7 +6,7 @@ description: Privacy policy for the Android apps Zenith publishes on Google Play
 image: /assets/img/og-card.png
 ---
 
-**Effective 14 December 2026** · Last updated 18 December 2026 (added the Rabbit Skater game) · Korean version: [/privacy/apps/](/privacy/apps/)
+**Effective 14 December 2026** · Last updated 18 December 2026 (added the Rabbit Skater game; Play Games, cloud save, remote config and attendance sections) · Korean version: [/privacy/apps/](/privacy/apps/)
 
 This privacy policy applies to the following Android apps (the "apps") published by **Zenith** (the "operator") on Google Play.
 
@@ -83,12 +83,15 @@ If this policy changes, the revised version will be posted on this page with the
 
 ## 10. The Rabbit Skater game (`com.devbyzenith.rabbitskater`)
 
-Rabbit Skater is an endless-runner game across five worlds. Unlike the calculators it contains **ads, usage analytics, crash reporting and an in-app purchase**.
+Rabbit Skater is an endless-runner game across six worlds (including the Snowfield). Unlike the calculators it contains **ads, usage analytics, crash reporting, an in-app purchase and optional game services**.
 
 - **Game data kept on the device**: per-world distance and coin records, wallet coins, unlocked skins, daily mission progress, sound settings, and whether the ad-removal item was bought. There is no account or sign-in, and none of this is sent to the operator's servers. Uninstalling removes it (Android system backup may restore it through your backup provider if enabled).
 - **Advertising (Google AdMob)**: banners appear only on the home, world-select, pause and result screens, never over the play field. Interstitials appear only between runs (every third run, at least a minute apart) and rewarded ads only when you choose a reward. For delivery and measurement Google may process the information in section 2 (advertising ID, approximate region, ad interactions, device and app information). In the EEA, the UK and Switzerland Google's consent form appears before personalised ads and you can change that choice later.
 - **Analytics and crash reports (Firebase)**: Firebase Analytics records app events such as run start and end, world, distance, coins and shop, ad and purchase interactions; Firebase Crashlytics collects crash and error reports with device model, OS version and app version. They are used to fix crashes and improve the game, not to build an advertising profile. Retention follows the developer's Firebase project settings, up to 14 months.
 - **Purchases (Google Play Billing)**: the ad-removal item (one-time, ₩3,300) is processed by Google Play. The operator receives only the purchase result (product id, order id, purchase state) and never your card number. Restoring a purchase re-queries Play for your purchase history.
+- **Google Play Games (optional)**: the home screen may try to sign you in to Google Play Games automatically. When connected, achievements (12), best-distance leaderboard scores (weekly and all-time) are recorded to Google Play Games under your Google account's game profile (player ID and game display name), and your game save data (wallet coins, per-world records, lifetime statistics, unlocks) is stored in **Google Play Games Saved Games** so it can be restored on another device. Google processes this information. If you stay signed out or offline the game and all your records still work on the device. You can delete the cloud save or disconnect in the Google Play Games app or your Google Account settings.
+- **Remote configuration (Firebase Remote Config)**: the app fetches operational values such as the event coin multiplier, notice banner, maintenance mode and message, and whether the revive and attendance features are shown. App version and device/installation identifiers are sent to Firebase for this; no name, email or other directly identifying information is sent. If the values cannot be fetched the app uses its built-in defaults.
+- **7-day attendance roulette**: one reward can be claimed per day, and one missed day can be recovered per day with a rewarded ad (instant for ad-removal owners). Attendance progress (last claim date, slot, recovery record) is stored **only on the device**.
 - **Permissions**: `INTERNET` (ads and analytics), `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID`, `com.android.vending.BILLING` (in-app purchases) and the ad-services permissions (`ACCESS_ADSERVICES_*`). No location, contacts, camera or full storage access.
 - **If you buy ad removal**: banners and interstitials stop immediately and rewarded rewards are granted without watching an ad. Analytics and crash reporting keep working.
 - **Transfers abroad**: the advertising and analytics information above is processed by Google LLC (USA) and may be transferred abroad. Items, purposes and retention follow Google's policies.
