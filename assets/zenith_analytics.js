@@ -170,6 +170,39 @@
     document.body.prepend(container);
     if(event) container.scrollIntoView({block:"nearest"});
   }
+  function installClarityGuard() {
+    // Consent withdrawal must stop Clarity traffic on the same page. Clarity's
+    // no-consent mode restarts with limited tracking and can still send /collect
+    // requests, so while consent is off this page drops Clarity upload requests
+    // themselves. Other hosts are untouched and re-granting lifts the guard.
+    const isClarity = url => {
+      const m = String(url).match(/^(?:https?:)?\/\/([^\/?#]+)/i);
+      return !!m && /(^|\.)clarity\.ms$/i.test(m[1].split(':')[0]);
+    };
+    const blocked = url => allowed !== true && isClarity(url);
+    const XHR = window.XMLHttpRequest;
+    if (XHR && XHR.prototype) {
+      const open = XHR.prototype.open, send = XHR.prototype.send;
+      XHR.prototype.open = function (method, url) {
+        this.__zenithClarityBlock = blocked(url);
+        return open.apply(this, arguments);
+      };
+      XHR.prototype.send = function () {
+        if (this.__zenithClarityBlock) return;
+        return send.apply(this, arguments);
+      };
+    }
+    if (navigator.sendBeacon) {
+      const beacon = navigator.sendBeacon.bind(navigator);
+      try {
+        navigator.sendBeacon = function (url, data) {
+          if (blocked(url)) return true;
+          return beacon(url, data);
+        };
+      } catch (_) {}
+    }
+  }
+  installClarityGuard();
   window.addEventListener('storage', e => { if (!e.key || e.key === key) set(read(),false); });
   if (allowed === null && navigator.globalPrivacyControl !== true) show();
   else set(allowed,false);

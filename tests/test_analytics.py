@@ -7,6 +7,7 @@
 - privacy.md와 페이지 스크립트 버전도 함께 점검한다.
 """
 import json
+import re
 import shutil
 import subprocess
 import unittest
@@ -50,6 +51,8 @@ var __storage = {};
 var __timers = [];
 var __blocked = false;
 var __noindex = false;
+var __xhrLog = [];
+var __beaconLog = [];
 var __now = 1700000000000;
 Date.now = function () { return __now; };
 
@@ -100,13 +103,20 @@ Object.defineProperty(document, 'cookie', {
   set: function (v) { __cookieWrites.push(v); }
 });
 var window = {
-  addEventListener: function (k, f) { __listeners['window:' + k] = f; }
+  addEventListener: function (k, f) { __listeners['window:' + k] = f; },
+  XMLHttpRequest: __XHR
 };
 var location = {
   hostname: 'dkdleljh.github.io', origin: 'https://dkdleljh.github.io',
   pathname: '/', search: '?salary=SECRET', hash: '#SECRET'
 };
-var navigator = { globalPrivacyControl: false };
+function __XHR() { this.method = ''; this.url = ''; }
+__XHR.prototype.open = function (method, url) { this.method = method; this.url = String(url); __xhrLog.push({op: 'open', url: String(url)}); };
+__XHR.prototype.send = function () { __xhrLog.push({op: 'send', url: this.url}); };
+var navigator = {
+  globalPrivacyControl: false,
+  sendBeacon: function (url) { __beaconLog.push(String(url)); return true; }
+};
 var localStorage = {
   getItem: function (k) {
     if (__blocked) throw new Error('blocked');
@@ -151,6 +161,8 @@ function __state() {
     clarityFn: typeof window.clarity === 'function',
     gaDisabled: window['ga-disable-G-2SZ4JS6KW4'],
     cookieWrites: __cookieWrites.slice(),
+    xhrLog: __xhrLog.slice(),
+    beaconLog: __beaconLog.slice(),
     timers: __timers.length
   };
 }
@@ -178,6 +190,17 @@ class Session:
 
     def run_timers(self):
         self.ctx.eval('__runTimers()')
+
+    def xhr(self, url):
+        self.ctx.eval('(function () { var x = new window.XMLHttpRequest(); x.open("POST", %s); x.send("payload"); })()'
+                      % json.dumps(url))
+
+    def beacon(self, url):
+        self.ctx.eval('navigator.sendBeacon(%s, "payload")' % json.dumps(url))
+
+
+def sent_xhr(state):
+    return [e['url'] for e in state['xhrLog'] if e['op'] == 'send']
 
 
 def boot(path, allow=None, gpc=False, blocked=False, noindex=False,
@@ -386,6 +409,42 @@ class GeneralPageTests(unittest.TestCase):
         self.assertEqual(after, [])
         self.assertIs(st['gaDisabled'], True)
 
+    def test_withdrawal_blocks_clarity_traffic_and_regrant_resumes(self):
+        s = boot('/tools/jeonse-calc/')
+        s.click('허용')
+        s.xhr('https://q.clarity.ms/collect')
+        s.xhr('https://l.clarity.ms/collect')
+        s.xhr('https://www.google-analytics.com/g/collect')
+        s.beacon('https://q.clarity.ms/collect')
+        s.beacon('https://www.google-analytics.com/g/collect')
+        st = s.state()
+        self.assertEqual(sent_xhr(st), [
+            'https://q.clarity.ms/collect', 'https://l.clarity.ms/collect',
+            'https://www.google-analytics.com/g/collect'])
+        self.assertEqual(st['beaconLog'], [
+            'https://q.clarity.ms/collect', 'https://www.google-analytics.com/g/collect'])
+
+        # 철회 중에는 clarity.ms 요청만 차단되고, 같은 페이지의 다른 요청은 그대로 나간다.
+        s.click('방문 분석 설정 · 허용')
+        s.click('거부')
+        s.xhr('https://q.clarity.ms/collect')
+        s.xhr('https://b.clarity.ms/collect')
+        s.xhr('https://www.google-analytics.com/g/collect')
+        s.beacon('https://q.clarity.ms/collect')
+        s.beacon('https://www.google-analytics.com/g/collect')
+        st = s.state()
+        self.assertEqual(sent_xhr(st)[3:], ['https://www.google-analytics.com/g/collect'])
+        self.assertEqual(st['beaconLog'][2:], ['https://www.google-analytics.com/g/collect'])
+
+        # 다시 허용하면 차단이 풀리고 Clarity 요청이 다시 나간다.
+        s.click('방문 분석 설정 · 꺼짐')
+        s.click('허용')
+        s.xhr('https://q.clarity.ms/collect')
+        s.beacon('https://l.clarity.ms/collect')
+        st = s.state()
+        self.assertEqual(sent_xhr(st)[-1], 'https://q.clarity.ms/collect')
+        self.assertEqual(st['beaconLog'][-1], 'https://l.clarity.ms/collect')
+
     def test_stored_allow_loads_both_and_consent_v2_grant(self):
         st = boot('/', allow=True).state()
         self.assertEqual(sorted(st['scripts']), sorted([GTAG, CLARITY_TAG]))
@@ -461,14 +520,15 @@ class PolicyAndCacheTests(unittest.TestCase):
         self.assertIn("analytics_Storage: 'denied'", PRIVACY)
         self.assertIn("ad_Storage: 'denied'", PRIVACY)
 
-    def test_pages_reference_current_script_version(self):
+    def test_pages_reference_one_current_script_version(self):
         pages = [p for p in REPO.rglob('*.html') if 'zenith_analytics.js' in p.read_text(encoding='utf-8')]
         self.assertGreater(len(pages), 10)
+        versions = set()
         for page in pages:
-            text = page.read_text(encoding='utf-8')
-            self.assertNotIn('zenith_analytics.js?v=5', text, str(page))
-            self.assertIn('zenith_analytics.js?v=6', text, str(page))
-        self.assertIn('zenith_analytics.js?v=6', (REPO / 'README.md').read_text(encoding='utf-8'))
+            versions.update(re.findall(r'zenith_analytics\.js\?v=(\d+)', page.read_text(encoding='utf-8')))
+        versions.update(re.findall(r'zenith_analytics\.js\?v=(\d+)', (REPO / 'README.md').read_text(encoding='utf-8')))
+        self.assertEqual(len(versions), 1, versions)
+        self.assertGreaterEqual(int(next(iter(versions))), 7)
 
 
 if __name__ == '__main__':

@@ -15,10 +15,14 @@ function boot(pathname, {allow, gpc, blocked, noindex}={}) {
    addEventListener(k,f){listeners[k]=f},removeEventListener(k){delete listeners[k]}}
  Object.defineProperty(document,'cookie',{get:()=>'zenith_ga=one; zenith_ga_G-2SZ4JS6KW4=two; _clck=three; _clsk=four; other=five',
    set:v=>cookieWrites.push(v)})
- const window={addEventListener(k,f){listeners['window:'+k]=f}}
+ const xhrLog=[], beaconLog=[]
+ function XHR(){ this.url='' }
+ XHR.prototype.open=function(m,u){ this.url=String(u) }
+ XHR.prototype.send=function(){ xhrLog.push(this.url) }
+ const window={addEventListener(k,f){listeners['window:'+k]=f},XMLHttpRequest:XHR}
  const location={hostname:'dkdleljh.github.io',origin:'https://dkdleljh.github.io',pathname,search:'?salary=SECRET',hash:'#SECRET'}
  const localStorage={setItem(k,v){if(blocked)throw Error();storage[k]=v},getItem(k){if(blocked)throw Error();return storage[k]}}
- const nav={globalPrivacyControl:gpc}
+ const nav={globalPrivacyControl:gpc,sendBeacon(u){beaconLog.push(String(u));return true}}
  if(allow !== undefined) storage.zenith_measurement_v1=JSON.stringify({allow,until:Date.now()+60000})
  vm.runInNewContext(source,{document,location,window,localStorage,navigator:nav,
    setTimeout(fn){timers.push(fn);return timers.length}})
@@ -29,7 +33,9 @@ function boot(pathname, {allow, gpc, blocked, noindex}={}) {
  const click=label=>{ const n={textContent:label,value:'',closest(){return n}}; listeners.click({isTrusted:true,target:n}) }
  const change=()=>listeners.change({isTrusted:true,target:{matches:()=>true}})
  const tick=ms=>timers.splice(0).forEach(fn=>fn()) // not used for time
- return {scripts,srcs,controls,listeners,window,document,storage,cookieWrites,timers,q,cq,click,change,location}
+ const xhr=url=>{const x=new window.XMLHttpRequest();x.open('POST',url);x.send('payload')}
+ const beacon=url=>nav.sendBeacon(url,'payload')
+ return {scripts,srcs,controls,listeners,window,document,storage,cookieWrites,timers,q,cq,click,change,location,xhr,beacon,xhrLog,beaconLog}
 }
 function runTimers(a){ a.timers.splice(0).forEach(fn=>fn()) }
 function labels(path){ return path.startsWith('/en/')
@@ -112,6 +118,21 @@ test('initially declined, GPC, storage failure, noindex and protected routes sta
  assert.deepEqual(en.srcs().sort(),[GTAG,CLARITY].sort())
  assert.deepEqual(en.cq(),[['consentv2',GRANT]])
  assert.deepEqual(boot('/en/tools/en-salary/',{allow:true}).srcs(),[GTAG])
+})
+
+test('withdrawal blocks Clarity traffic and regrant resumes it',()=>{
+ const a=boot('/tools/jeonse-calc/')
+ a.controls['허용']()
+ a.xhr('https://q.clarity.ms/collect'); a.xhr('https://www.google-analytics.com/g/collect')
+ a.controls['방문 분석 설정 · 허용'](); a.controls['거부']()
+ a.xhr('https://q.clarity.ms/collect'); a.xhr('https://l.clarity.ms/collect'); a.xhr('https://www.google-analytics.com/g/collect')
+ a.beacon('https://q.clarity.ms/collect'); a.beacon('https://www.google-analytics.com/g/collect')
+ assert.deepEqual(a.xhrLog,['https://q.clarity.ms/collect','https://www.google-analytics.com/g/collect','https://www.google-analytics.com/g/collect'])
+ assert.deepEqual(a.beaconLog,['https://www.google-analytics.com/g/collect'])
+ a.controls['방문 분석 설정 · 꺼짐'](); a.controls['허용']()
+ a.xhr('https://q.clarity.ms/collect'); a.beacon('https://l.clarity.ms/collect')
+ assert.equal(a.xhrLog.at(-1),'https://q.clarity.ms/collect')
+ assert.equal(a.beaconLog.at(-1),'https://l.clarity.ms/collect')
 })
 
 test('declining before any allow never loads Clarity and clears cookies',()=>{
