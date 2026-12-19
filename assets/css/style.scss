@@ -152,6 +152,64 @@ a:hover { color: var(--accent); }
 .channel-kind { font-size: 0.74rem; font-weight: 600; color: var(--accent2); }
 .channel-desc { font-size: 0.84rem; line-height: 1.55; color: #475569; }
 
+/* ---------- 토스 미니앱 바로 열기 (도구 허브) ---------- */
+.toss-cta-hub {
+  margin: 18px 0 8px;
+  padding: 14px 16px;
+  border: 1px solid #c9dfff;
+  border-radius: 14px;
+  background: #f2f7ff;
+}
+.toss-cta-hub-head {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.toss-cta-hub-chip {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #3182f6;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.toss-cta-hub-lead {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  color: #475569;
+}
+.toss-cta-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+.toss-cta-hub-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #3182f6;
+  color: #ffffff !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+.toss-cta-hub-btn span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+.toss-cta-hub-btn:hover {
+  background: #1b64da;
+}
+
 /* ---------- 푸터 약관 링크 ---------- */
 .footer-legal {
   margin-top: 18px;
@@ -179,6 +237,9 @@ a:hover { color: var(--accent); }
   .channel-card { background: rgba(30,41,59,0.6); border-color: rgba(148,163,184,0.2); }
   .channel-card:hover { background: #1e293b; }
   .grid-note { color: #94a3b8; }
+  .toss-cta-hub { background: #0f1d33; border-color: #1f3a63; }
+  .toss-cta-hub-head { color: #e2e8f0; }
+  .toss-cta-hub-lead { color: #cbd5e1; }
   .footer-legal { border-top-color: rgba(148,163,184,0.2); }
   .footer-legal .footer-copy { color: #94a3b8; }
 }

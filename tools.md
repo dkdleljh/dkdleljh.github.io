@@ -8,6 +8,21 @@ image: /assets/img/og-card.png
 
 생활 속 숫자를 바로 계산하는 무료 도구입니다. 회원가입과 설치가 필요 없고, 계산에 입력한 값은 서버로 전송되지 않으며 브라우저 안에서만 처리됩니다. 결과는 공개된 요율표·규정을 적용한 참고용 시뮬레이션이므로, 계약이나 신청 전에는 관계 기관의 최신 공고를 함께 확인하세요.
 
+<div class="toss-cta-hub" aria-label="토스 앱에서 바로 열기">
+<p class="toss-cta-hub-head"><span class="toss-cta-hub-chip">앱인토스 미니앱 8종</span>토스 앱에서 바로 열기</p>
+<p class="toss-cta-hub-lead">토스 앱을 쓰신다면 설치 없이 같은 계산을 미니앱으로 바로 할 수 있습니다.</p>
+<div class="toss-cta-hub-grid">
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/salary-net-pay" target="_blank" rel="noopener">연봉 실수령액<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/zenith-severance-open" target="_blank" rel="noopener">퇴직금·연차수당<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/freelance-tax-calc" target="_blank" rel="noopener">3.3% 프리랜서 세금<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/zenith-alba-pay" target="_blank" rel="noopener">주휴수당·알바 급여<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/nhis-dependent-calc" target="_blank" rel="noopener">건강보험 피부양자<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/rider-pass-calc" target="_blank" rel="noopener">라이더 패스<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/unemployment-calc" target="_blank" rel="noopener">실업급여<span>열기 →</span></a>
+</div>
+</div>
+
 <div class="tool-grid">
 {%- for tool in site.data.tools %}
 <a class="tool-card" href="{{ tool.url | relative_url }}">
