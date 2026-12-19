@@ -1,0 +1,620 @@
+---
+layout: null
+title: KICA 정보통신기술자·감리원 등급 계산기 — 등급·승급 시점 판정 (2026)
+permalink: /tools/kica-grade-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>KICA 정보통신기술자·감리원 등급 계산기 — 등급·승급 시점 판정 (2026)</title>
+<meta name="description" content="기사·산업기사·기술사 또는 학사·석사·박사 학위와 공사업무 경력(취득 전 경력 50% 환산)을 넣으면 정보통신기술자·정보통신감리원 등급(초급·중급·고급·특급)과 다음 등급까지 남은 기간·예상 도달일을 2024년 개정 시행령 별표 6·별표 2 기준으로 판정합니다. 특급 인정교육 시간·비용과 인정되는 자격 종목, 신고 수수료까지 확인하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/kica-grade-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KICA 정보통신기술자·감리원 등급 계산기 — 등급·승급 시점 판정">
+<meta property="og:description" content="기사 취득 후 8년이면 특급 기술자, 9년이면 특급 감리원. 취득 전 경력 50% 환산까지 반영해 내 등급과 승급 시점을 바로 판정합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/kica-grade-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — KICA 정보통신기술자·감리원 등급 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KICA 정보통신기술자·감리원 등급 계산기 — 등급·승급 시점 판정">
+<meta name="twitter:description" content="자격 취득일과 공사업무 경력 시작일만 넣으면 정보통신기술자·감리원 등급과 승급 시점, 특급 인정교육까지 한 화면에서 확인합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261219-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 21l4.5-5 3.5 3 6-8' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KICA 정보통신기술자·감리원 등급 계산기",
+  "url": "https://dkdleljh.github.io/tools/kica-grade-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "자격 취득일과 공사업무 경력 시작일로 정보통신기술자(시행령 별표 6)와 정보통신감리원(별표 2) 등급을 판정하고, 취득 전 경력 50% 환산과 승급까지 남은 기간·예상 도달일을 계산하는 무료 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "정보통신기술자·감리원 등급 계산기", "item": "https://dkdleljh.github.io/tools/kica-grade-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정보통신기술자·감리원 등급 기준은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정보통신기술자는 정보통신공사업법 시행령 별표 6, 정보통신감리원은 별표 2에 따라 기술자격·학력·공사업무 경력으로 초급·중급·고급·특급 등급을 정합니다. 2024년 4월 30일 개정 시행령부터 기술사가 아니어도 기사 취득 후 8년(기술자)·9년(감리원)의 공사업무 경력이 있으면 특급을 인정받을 수 있게 됐습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기사 자격으로 특급 기술자·특급 감리원이 되려면 몇 년이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기사 자격을 취득한 후 공사업무를 8년 이상 수행하면 특급 기술자, 9년 이상이면 특급 감리원 요건에 해당합니다. 기능장은 각각 5년·6년, 산업기사는 11년·12년이 필요하고 기능사는 특급 요건이 없습니다. 특급은 경력 요건과 별도로 특급기술자·특급감리원 인정교육(36시간, 270,000원) 이수 후 등급 변경 신고가 필요하므로 협회에 대상 여부를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자격 취득 전 경력이나 학위 취득 전 경력도 인정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인정되는 공사업무 경력이라면 자격 취득 전 경력과 학위 취득(졸업) 전 경력은 인정 기간의 50%로 환산해 인정합니다. 예를 들어 기사 취득 전에 4년을 일했다면 2년으로 계산합니다. 이 계산기는 취득일과 공사업무 경력 시작일을 기준으로 취득 전 구간을 자동으로 50% 환산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "학력·경력자와 경력자는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "학력·경력자는 통신·전자·정보처리기술 관련 학과를 졸업했거나 관련 분야 직업능력개발훈련을 이수한 사람으로 특급까지 인정 기준이 있습니다. 경력자는 관련 학과 외 학과를 졸업한 사람으로 학사 이상 취득 후 9년(중급) 등 기준이 있으나 중급이 상한이어서 고급·특급으로 올라가려면 기사 이상 자격을 취득해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공사업무로 인정되는 경력의 범위는 어디까지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정보통신공사 관련 분야의 계획·설계·시공·시험·공사감독·감리·유지관리·유지보수·관리·안전관리·안전진단·성능점검·기술관리·시공관리·현장대리인·검사·교육·연구 업무와 통신·전자·전산 관련 병과의 군복무가 인정됩니다. 공사업자·용역업자·전기통신사업자, 통신·전산 직렬 공무원, 공기업·준정부기관(한국전력공사 포함), 금융기관, 방송사업자 등 소속으로 수행한 경력이 인정 대상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "등급은 경력만 채우면 자동으로 올라가나요? 수수료는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 경력을 채워도 한국정보통신공사협회(career.kica.or.kr)에 경력신고 또는 등급변경·경력추가 인정을 신청해 심사를 받아야 등급이 바뀝니다. 수수료는 신규 100,000원, 등급변경 10,000원, 경력추가 5,000원이며, 경력신고(등록) 70,000원·경력관리 20,000원/년·수첩발급 10,000원이 별도로 안내됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "특급 인정교육은 몇 시간이고 비용은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ICT폴리텍대학의 특급기술자 과정과 특급감리원 과정은 각각 온라인 20시간과 비대면 실시간 화상 16시간(2일), 합계 36시간이며 교육비는 270,000원입니다. 학력·경력자 고급 과정은 36시간 220,000원, 중급·초급·기능계 과정은 40시간 270,000원, 경력자 과정은 57시간 380,000원, 등급변경자 과정은 22시간 150,000원입니다."
+      }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=7"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">정보통신기술자 · 감리원 · 2024 개정 시행령 별표 6·2 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">KICA 정보통신기술자 · 감리원 · 등급 · 승급 시점</p>
+    <h1>정보통신기술자·감리원, 내 등급은 어디까지일까?</h1>
+    <p class="lede">자격(또는 학위) 취득일과 공사업무 경력 시작일만 넣으면 <b>정보통신기술자</b>와 <b>정보통신감리원</b> 등급을 바로 판정하고, <b>다음 등급까지 남은 기간과 예상 도달일</b>을 계산합니다. 자격 취득 전 경력은 <b>50% 환산</b> 규정을 자동으로 반영하고, 특급에 필요한 <b>인정교육(36시간·27만 원)</b>까지 알려 드립니다.</p>
+    <ul class="hero-facts">
+      <li>기사 자격 <b>8년</b> → 특급 기술자 · <b>9년</b> → 특급 감리원 (2024.4.30. 개정 시행령)</li>
+      <li>취득 전 경력 <b>50% 환산</b> · 학위 취득 전 경력도 동일</li>
+      <li>등급은 <b>자동 승급이 아니다</b> — 협회 경력신고·등급변경 신청 필요</li>
+    </ul>
+    <p class="app-link">승급·이직 후 실수령액은 <a href="https://dkdleljh.github.io/tools/salary-calc/"><b>연봉 실수령액 계산기</b></a>, 그만둘 때 정산은 <a href="https://dkdleljh.github.io/tools/severance-calc/"><b>퇴직금·연차수당 계산기</b></a>, 퇴직 후 급여는 <a href="https://dkdleljh.github.io/tools/unemployment-calc/"><b>실업급여 계산기</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <aside class="toss-cta" aria-label="토스 미니앱 바로 열기">
+    <span class="toss-cta-chip">앱인토스 미니앱</span>
+    <p class="toss-cta-text"><b>연봉 실수령액</b> — 토스 앱에서 설치 없이 4대보험·소득세를 뺀 월 실수령액과 연봉 인상 효과를 계산합니다.</p>
+    <a class="toss-cta-btn" href="https://tossminiapp.com/d/salary-net-pay" target="_blank" rel="noopener">토스 앱에서 바로 열기 →</a>
+  </aside>
+
+  <!-- 공통 프로필 -->
+  <fieldset class="card profile-card">
+    <legend><span class="dot"></span>내 정보 — 자격·학력 구분 · 취득일 · 공사업무 경력</legend>
+    <div class="pf-grid is-4">
+      <div class="field">
+        <label for="pf-track">인정 구분</label>
+        <select id="pf-track">
+          <option value="tech" selected>기술자격자 (국가기술자격)</option>
+          <option value="academic">학력·경력자 (관련 학과)</option>
+          <option value="experienced">경력자 (관련 외 학과)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pf-credential">자격 · 학력</label>
+        <select id="pf-credential">
+          <option value="techsa">기술사</option>
+          <option value="boss">기능장 (통신설비·전자기기)</option>
+          <option value="engineer" selected>기사</option>
+          <option value="industrial">산업기사</option>
+          <option value="craftsman">기능사</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pf-acquire">취득일 (졸업일) <span class="unit">YYYY-MM-DD</span></label>
+        <input id="pf-acquire" type="date" autocomplete="off" value="2019-01-01">
+      </div>
+      <div class="field">
+        <label for="pf-career">공사업무 경력 시작일</label>
+        <input id="pf-career" type="date" autocomplete="off" value="2017-01-01">
+      </div>
+    </div>
+    <p class="hint" id="pf-hint">기술자 등급표(시행령 별표 6)와 감리원 등급표(별표 2)에 같은 기준으로 판정합니다. 입력값은 브라우저 안에서만 쓰이고 서버로 보내지 않습니다.</p>
+    <p class="hint">예시 값이 채워져 있습니다. 실제 자격증·졸업증명서의 취득일과 첫 공사업무 시작일로 바꿔 계산하세요. 경력 시작일이 취득일보다 앞서면 그 구간은 50%만 인정합니다.</p>
+  </fieldset>
+
+  <div class="tabs" role="tablist" aria-label="등급 판정 선택">
+    <button class="tab" role="tab" id="tab-tech" aria-controls="panel-tech" aria-selected="true">기술자 등급 판정</button>
+    <button class="tab" role="tab" id="tab-supervisor" aria-controls="panel-supervisor" aria-selected="false" tabindex="-1">감리원 등급 판정</button>
+    <button class="tab" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" tabindex="-1">등급 기준표 · 인정교육</button>
+  </div>
+
+  <!-- ============================================ 1. 기술자 등급 판정 -->
+  <section class="panel" id="panel-tech" role="tabpanel" aria-labelledby="tab-tech">
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>현재 등급</strong>
+        <span class="tag" id="tg-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="tg-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+      <p class="next-line" id="tg-next">–</p>
+      <p class="next-date" id="tg-next-date"></p>
+      <p class="edu-note" id="tg-education"></p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span>취득 전 경력 (50% 환산)</span>
+        <strong id="tg-pre">–</strong>
+        <small>취득 전 공사업무 경력은 인정 기간의 50%</small>
+      </div>
+      <div class="stat">
+        <span>취득 후 경력</span>
+        <strong id="tg-post">–</strong>
+        <small>취득일부터 오늘까지</small>
+      </div>
+      <div class="stat">
+        <span>인정 경력 합계</span>
+        <strong id="tg-total">–</strong>
+        <small id="tg-rule">–</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>정보통신기술자 등급 요건 판정 (정보통신공사업법 시행령 별표 6 · 취득 후 공사업무 경력)</caption>
+        <thead>
+          <tr><th scope="col">등급</th><th scope="col">요건</th><th scope="col">판정</th><th scope="col">도달일</th></tr>
+        </thead>
+        <tbody id="tg-table"></tbody>
+      </table>
+    </div>
+    <p class="fine" id="tg-note">–</p>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="tg-copy-text" class="dl-text" rows="7" readonly aria-label="정보통신기술자 등급 판정 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="tg-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="tg-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>기술자 등급에서 갈리는 세 가지</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>취득 전 경력은 50%만</h3>
+          <ul>
+            <li>자격 취득 전 공사업무 경력은 인정 기간의 <b>50%</b>로 환산</li>
+            <li>학력·경력자·경력자는 <b>졸업(학위 취득) 전 경력</b>도 50%</li>
+            <li>경력 시작일이 취득일보다 앞서면 이 계산기가 자동으로 환산</li>
+            <li>영업·관리·총무처럼 공사와 연결되지 않는 직무는 제외</li>
+          </ul>
+        </div>
+        <div>
+          <h3>표에 없는 등급</h3>
+          <ul>
+            <li><b>기능사</b>는 기술계 특급 요건 없음 — 기사 이상 취득이 빠름</li>
+            <li><b>고등학교 졸업</b>은 중급이 상한</li>
+            <li><b>경력자</b>(관련 외 학과)는 중급이 상한 — 고급·특급은 자격 취득 후</li>
+            <li><b>박사</b>는 취득만으로 고급, <b>석사·학사</b>는 취득만으로 초급</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">등급을 채워도 협회(career.kica.or.kr)에 경력신고·등급변경 신청을 해 심사를 받아야 경력수첩·감리원 자격증에 반영됩니다. 이 계산기는 시행령 별표와 협회 안내 기준을 적용한 참고용 계산이며, 최종 등급은 협회 심사 결과로 정해집니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2. 감리원 등급 판정 -->
+  <section class="panel" id="panel-supervisor" role="tabpanel" aria-labelledby="tab-supervisor" hidden>
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>현재 등급</strong>
+        <span class="tag" id="sv-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="sv-detail">값을 입력하면 판정이 표시됩니다.</span></p>
+      <p class="next-line" id="sv-next">–</p>
+      <p class="next-date" id="sv-next-date"></p>
+      <p class="edu-note" id="sv-education"></p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span>취득 전 경력 (50% 환산)</span>
+        <strong id="sv-pre">–</strong>
+        <small>취득 전 공사업무 경력은 인정 기간의 50%</small>
+      </div>
+      <div class="stat">
+        <span>취득 후 경력</span>
+        <strong id="sv-post">–</strong>
+        <small>취득일부터 오늘까지</small>
+      </div>
+      <div class="stat">
+        <span>인정 경력 합계</span>
+        <strong id="sv-total">–</strong>
+        <small id="sv-rule">–</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>정보통신감리원 등급 요건 판정 (정보통신공사업법 시행령 별표 2 · 취득 후 공사업무 경력)</caption>
+        <thead>
+          <tr><th scope="col">등급</th><th scope="col">요건</th><th scope="col">판정</th><th scope="col">도달일</th></tr>
+        </thead>
+        <tbody id="sv-table"></tbody>
+      </table>
+    </div>
+    <p class="fine" id="sv-note">–</p>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="sv-copy-text" class="dl-text" rows="7" readonly aria-label="정보통신감리원 등급 판정 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="sv-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="sv-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>감리원 등급은 기술자보다 1년씩 더 깐깐하다</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>기사 기준 기술자 vs 감리원</h3>
+          <ul>
+            <li>중급 — 기술자 <b>2년</b> · 감리원 <b>3년</b></li>
+            <li>고급 — 기술자 <b>5년</b> · 감리원 <b>6년</b></li>
+            <li>특급 — 기술자 <b>8년</b> · 감리원 <b>9년</b></li>
+            <li>등급표가 달라 <b>기술자와 감리원을 각각 신고</b>해야 함</li>
+          </ul>
+        </div>
+        <div>
+          <h3>현장 배치 기준</h3>
+          <ul>
+            <li>총공사금액 <b>100억 원 이상</b> — 특급감리원 중 기술사 자격자</li>
+            <li><b>70억~100억 원</b> — 특급감리원</li>
+            <li><b>30억~70억 원</b> — 고급감리원 이상</li>
+            <li><b>5억~30억 원</b> — 중급감리원 이상 · <b>5억 원 미만</b> — 초급감리원 이상</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">감리원은 별도 시험이 없습니다. 시행령 별표 2의 기준으로 등급을 인정받고 협회에 감리원 신고를 해야 자격증이 발급됩니다. 특급감리원은 특급 인정교육(36시간, 270,000원) 이수 후 등급 변경 신고가 필요하며, 대상 여부는 협회에 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 3. 등급 기준표 · 인정교육 -->
+  <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+
+    <div class="guide">
+      <h2>정보통신기술자 등급 기준 (시행령 별표 6)</h2>
+      <p class="fine">표의 숫자는 모두 <b>취득(졸업) 후 공사업무를 수행한 기간</b>입니다. 「취득」은 경력 없이 그 등급에 해당한다는 뜻이고, 「—」는 기준이 없다는 뜻입니다.</p>
+
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>기술자격자 — 자격 취득 후 공사업무 경력</caption>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col">기술사</th><th scope="col">기능장</th><th scope="col">기사</th><th scope="col">산업기사</th><th scope="col">기능사</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">특급</th><td data-label="기술사" class="years-cell">취득</td><td data-label="기능장" class="years-cell">5년</td><td data-label="기사" class="years-cell">8년</td><td data-label="산업기사" class="years-cell">11년</td><td data-label="기능사" class="years-none">—</td></tr>
+            <tr><th scope="row">고급</th><td data-label="기술사" class="years-none">—</td><td data-label="기능장" class="years-cell">3년</td><td data-label="기사" class="years-cell">5년</td><td data-label="산업기사" class="years-cell">8년</td><td data-label="기능사" class="years-cell">13년</td></tr>
+            <tr><th scope="row">중급</th><td data-label="기술사" class="years-none">—</td><td data-label="기능장" class="years-cell">취득</td><td data-label="기사" class="years-cell">2년</td><td data-label="산업기사" class="years-cell">5년</td><td data-label="기능사" class="years-cell">10년</td></tr>
+            <tr><th scope="row">초급</th><td data-label="기술사" class="years-none">—</td><td data-label="기능장" class="years-none">—</td><td data-label="기사" class="years-cell">취득</td><td data-label="산업기사" class="years-cell">취득</td><td data-label="기능사" class="years-cell">4년</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>학력·경력자 (통신·전자·정보처리 관련 학과) — 졸업·학위 취득 후 공사업무 경력</caption>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col">박사</th><th scope="col">석사</th><th scope="col">학사</th><th scope="col">전문대 3년제</th><th scope="col">전문대 2년제</th><th scope="col">고졸</th><th scope="col">훈련 1년+</th><th scope="col">훈련 2년+</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">특급</th><td data-label="박사" class="years-cell">3년</td><td data-label="석사" class="years-cell">9년</td><td data-label="학사" class="years-cell">12년</td><td data-label="전문대 3년제" class="years-cell">14년</td><td data-label="전문대 2년제" class="years-cell">15년</td><td data-label="고졸" class="years-none">—</td><td data-label="훈련 1년+" class="years-none">—</td><td data-label="훈련 2년+" class="years-none">—</td></tr>
+            <tr><th scope="row">고급</th><td data-label="박사" class="years-cell">취득</td><td data-label="석사" class="years-cell">6년</td><td data-label="학사" class="years-cell">9년</td><td data-label="전문대 3년제" class="years-cell">11년</td><td data-label="전문대 2년제" class="years-cell">12년</td><td data-label="고졸" class="years-none">—</td><td data-label="훈련 1년+" class="years-none">—</td><td data-label="훈련 2년+" class="years-none">—</td></tr>
+            <tr><th scope="row">중급</th><td data-label="박사" class="years-none">—</td><td data-label="석사" class="years-cell">3년</td><td data-label="학사" class="years-cell">6년</td><td data-label="전문대 3년제" class="years-cell">8년</td><td data-label="전문대 2년제" class="years-cell">9년</td><td data-label="고졸" class="years-cell">12년</td><td data-label="훈련 1년+" class="years-cell">12년</td><td data-label="훈련 2년+" class="years-cell">9년</td></tr>
+            <tr><th scope="row">초급</th><td data-label="박사" class="years-none">—</td><td data-label="석사" class="years-cell">취득</td><td data-label="학사" class="years-cell">취득</td><td data-label="전문대 3년제" class="years-cell">1년</td><td data-label="전문대 2년제" class="years-cell">2년</td><td data-label="고졸" class="years-cell">4년</td><td data-label="훈련 1년+" class="years-cell">4년</td><td data-label="훈련 2년+" class="years-cell">2년</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">훈련 1년+·2년+는 「국민 평생 직업능력 개발법」에 따른 직업능력개발훈련시설에서 관련 분야 과정을 1년 이상(또는 2년 이상) 이수한 경우입니다. 박사는 취득만으로 고급, 석사·학사는 취득만으로 초급 요건에 해당합니다.</p>
+
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>경력자 (관련 학과 외 졸업) — 학위 취득 후 공사업무 경력 · 고급·특급 기준 없음</caption>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col">학사 이상</th><th scope="col">전문대 3년제</th><th scope="col">전문대 2년제</th><th scope="col">고졸</th><th scope="col">학력 무관</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">중급</th><td data-label="학사 이상" class="years-cell">9년</td><td data-label="전문대 3년제" class="years-cell">10년</td><td data-label="전문대 2년제" class="years-cell">12년</td><td data-label="고졸" class="years-cell">15년</td><td data-label="학력 무관" class="years-cell">20년</td></tr>
+            <tr><th scope="row">초급</th><td data-label="학사 이상" class="years-cell">3년</td><td data-label="전문대 3년제" class="years-cell">4년</td><td data-label="전문대 2년제" class="years-cell">5년</td><td data-label="고졸" class="years-cell">7년</td><td data-label="학력 무관" class="years-cell">10년</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>정보통신감리원 등급 기준 (시행령 별표 2)</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>감리원 — 기술자격자 (자격 취득 후 공사업무 경력)</caption>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col">기술사</th><th scope="col">기능장</th><th scope="col">기사</th><th scope="col">산업기사</th><th scope="col">기능사</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">특급</th><td data-label="기술사" class="years-cell">취득</td><td data-label="기능장" class="years-cell">6년</td><td data-label="기사" class="years-cell">9년</td><td data-label="산업기사" class="years-cell">12년</td><td data-label="기능사" class="years-none">—</td></tr>
+            <tr><th scope="row">고급</th><td data-label="기술사" class="years-none">—</td><td data-label="기능장" class="years-cell">4년</td><td data-label="기사" class="years-cell">6년</td><td data-label="산업기사" class="years-cell">9년</td><td data-label="기능사" class="years-cell">14년</td></tr>
+            <tr><th scope="row">중급</th><td data-label="기술사" class="years-none">—</td><td data-label="기능장" class="years-cell">1년</td><td data-label="기사" class="years-cell">3년</td><td data-label="산업기사" class="years-cell">6년</td><td data-label="기능사" class="years-cell">12년</td></tr>
+            <tr><th scope="row">초급</th><td data-label="기술사" class="years-none">—</td><td data-label="기능장" class="years-none">—</td><td data-label="기사" class="years-cell">취득</td><td data-label="산업기사" class="years-cell">취득</td><td data-label="기능사" class="years-cell">6년</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>감리원 — 학력·경력자 (관련 학과, 졸업·학위 취득 후 공사업무 경력)</caption>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col">박사</th><th scope="col">석사</th><th scope="col">학사</th><th scope="col">전문대 3년제</th><th scope="col">전문대 2년제</th><th scope="col">고졸</th><th scope="col">훈련 1년+</th><th scope="col">훈련 2년+</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">특급</th><td data-label="박사" class="years-cell">4년</td><td data-label="석사" class="years-cell">10년</td><td data-label="학사" class="years-cell">13년</td><td data-label="전문대 3년제" class="years-cell">15년</td><td data-label="전문대 2년제" class="years-cell">16년</td><td data-label="고졸" class="years-none">—</td><td data-label="훈련 1년+" class="years-none">—</td><td data-label="훈련 2년+" class="years-none">—</td></tr>
+            <tr><th scope="row">고급</th><td data-label="박사" class="years-cell">1년</td><td data-label="석사" class="years-cell">7년</td><td data-label="학사" class="years-cell">10년</td><td data-label="전문대 3년제" class="years-cell">12년</td><td data-label="전문대 2년제" class="years-cell">13년</td><td data-label="고졸" class="years-none">—</td><td data-label="훈련 1년+" class="years-none">—</td><td data-label="훈련 2년+" class="years-none">—</td></tr>
+            <tr><th scope="row">중급</th><td data-label="박사" class="years-none">—</td><td data-label="석사" class="years-cell">3년</td><td data-label="학사" class="years-cell">6년</td><td data-label="전문대 3년제" class="years-cell">8년</td><td data-label="전문대 2년제" class="years-cell">9년</td><td data-label="고졸" class="years-cell">12년</td><td data-label="훈련 1년+" class="years-cell">12년</td><td data-label="훈련 2년+" class="years-cell">9년</td></tr>
+            <tr><th scope="row">초급</th><td data-label="박사" class="years-cell">1년</td><td data-label="석사" class="years-cell">1년</td><td data-label="학사" class="years-cell">1년</td><td data-label="전문대 3년제" class="years-cell">2년</td><td data-label="전문대 2년제" class="years-cell">3년</td><td data-label="고졸" class="years-cell">6년</td><td data-label="훈련 1년+" class="years-cell">6년</td><td data-label="훈련 2년+" class="years-cell">3년</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">감리원 경력자(관련 외 학과) 기준은 기술자와 같습니다 — 학사 이상 9년·전문대 3년제 10년·전문대 2년제 12년·고졸 15년·학력 무관 20년이면 중급, 초급은 각 3년·4년·5년·7년·10년입니다.</p>
+    </div>
+
+    <div class="guide">
+      <h2>인정교육 실시기준 (ICT폴리텍대학 · KICA 안내)</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>정보통신기술자·감리원 인정교육 — 온라인 + 비대면 실시간 화상교육</caption>
+          <thead>
+            <tr><th scope="col">과정</th><th scope="col">대상</th><th scope="col">온라인</th><th scope="col">화상</th><th scope="col">합계</th><th scope="col">교육비</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">학·경력자 — 특급기술자</th><td data-label="대상">학력·경력자</td><td data-label="온라인">20시간</td><td data-label="화상">16시간(2일)</td><td data-label="합계" class="years-cell">36시간</td><td data-label="교육비" class="years-cell">270,000원</td></tr>
+            <tr><th scope="row">학·경력자 — 고급기술자</th><td data-label="대상">학력·경력자</td><td data-label="온라인">24시간</td><td data-label="화상">12시간(2일)</td><td data-label="합계" class="years-cell">36시간</td><td data-label="교육비" class="years-cell">220,000원</td></tr>
+            <tr><th scope="row">학·경력자 — 중급·초급·기능계</th><td data-label="대상">학력·경력자</td><td data-label="온라인">27시간</td><td data-label="화상">13시간(2일)</td><td data-label="합계" class="years-cell">40시간</td><td data-label="교육비" class="years-cell">270,000원</td></tr>
+            <tr><th scope="row">경력자 — 중급 이하</th><td data-label="대상">경력자</td><td data-label="온라인">35시간</td><td data-label="화상">22시간(3일)</td><td data-label="합계" class="years-cell">57시간</td><td data-label="교육비" class="years-cell">380,000원</td></tr>
+            <tr><th scope="row">등급변경자 — 초급→중급·중급→고급</th><td data-label="대상">등급변경자</td><td data-label="온라인">14시간</td><td data-label="화상">8시간(1일)</td><td data-label="합계" class="years-cell">22시간</td><td data-label="교육비" class="years-cell">150,000원</td></tr>
+            <tr><th scope="row">감리원 — 특급</th><td data-label="대상">감리원</td><td data-label="온라인">20시간</td><td data-label="화상">16시간(2일)</td><td data-label="합계" class="years-cell">36시간</td><td data-label="교육비" class="years-cell">270,000원</td></tr>
+            <tr><th scope="row">감리원 — 고급</th><td data-label="대상">감리원</td><td data-label="온라인">17시간</td><td data-label="화상">16시간(2일)</td><td data-label="합계" class="years-cell">33시간</td><td data-label="교육비" class="years-cell">220,000원</td></tr>
+            <tr><th scope="row">감리원 — 중급 이하</th><td data-label="대상">감리원</td><td data-label="온라인">17시간</td><td data-label="화상">23시간(3일)</td><td data-label="합계" class="years-cell">40시간</td><td data-label="교육비" class="years-cell">270,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">특급기술자·특급감리원은 경력 요건과 별도로 인정교육을 이수한 뒤 등급 변경을 신고해야 합니다. 교육 대상(기술자격자·등급변경·경력추가·재발급 제외 등)과 일정은 KICA·ICT폴리텍대학 공지에서 확인하세요.</p>
+    </div>
+
+    <div class="guide">
+      <h2>경력신고 수수료 (KICA 안내)</h2>
+      <div class="table-wrap">
+        <table class="ref">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">금액</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">신규</th><td>100,000원</td><td>경력신고(등록) 70,000원 + 경력관리 20,000원/년 + 경력수첩 10,000원</td></tr>
+            <tr><th scope="row">등급변경</th><td>10,000원</td><td>등급이 바뀌는 경력 추가 신고</td></tr>
+            <tr><th scope="row">경력추가</th><td>5,000원</td><td>등급 변경이 있으면 95,000원, 없으면 90,000원(경력신고·경력관리·수첩 별도 정산)</td></tr>
+            <tr><th scope="row">기재사항변경 · 전자형 변경</th><td>무료</td><td>단순 사진 변경은 기재사항변경 참고</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">수수료·제출 서류는 협회 안내에 따라 달라질 수 있습니다. 접수처는 각 시·도회이며 자세한 내용은 career.kica.or.kr에서 확인하세요.</p>
+    </div>
+
+    <div class="guide">
+      <h2>인정되는 국가기술자격 종목 (별표 6·2 비고)</h2>
+      <ul class="items">
+        <li><b>기술사</b> — 정보통신, 산업계측제어, 전자응용, 정보관리, 컴퓨터시스템응용, 토목구조, 토목시공, 철도신호</li>
+        <li><b>기능장</b> — 통신설비, 전자기기(전자)</li>
+        <li><b>기사</b> — 정보통신, 전파전자통신, 무선설비, 방송통신, 전자, 전자계산기, 반도체설계, 정보처리, 전자계산기조직응용, 토목, 철도신호, 정보보안, 빅데이터분석, 임베디드, 로봇소프트웨어개발, 로봇하드웨어개발, 로봇기구개발, 광학, 광학기기, 의공</li>
+        <li><b>산업기사</b> — 정보통신, 전파전자통신, 무선설비, 통신선로, 사무자동화, 방송통신, 전자, 전자계산기제어, 반도체설계, 정보처리, 토목, 철도신호, 정보보안, 광학기기, 의공</li>
+        <li><b>기능사</b> — 통신기기, 통신선로, 정보기기운용, 전파전자통신, 무선설비, 방송통신, 전자기기, 전자계산기, 전자캐드, 정보처리, 철도전기신호, 광학, 의료전자</li>
+      </ul>
+      <p class="fine">목록에 없는 국가기술자격은 「기술자격자」로 인정되지 않습니다. 토목 관련 자격자는 정보통신공사의 선로설비 분야 업무만 공사업무 경력으로 인정됩니다. 정보처리기능사는 2026년 1월 1일부터 프로그래밍기능사로 명칭이 바뀌었으니, 새 명칭으로 취득했다면 협회에 인정 여부를 확인하세요.</p>
+    </div>
+
+    <div class="guide">
+      <h2>공사업무로 인정되는 경력과 인정기관</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>인정되는 업무</h3>
+          <ul>
+            <li>공사계획 · 설계 · 시공 · 시험</li>
+            <li>공사감독 · 감리 · 검사 · 안전관리 · 안전진단</li>
+            <li>유지관리 · 유지보수·관리 · 성능점검</li>
+            <li>기술관리 · 시공관리 · 현장대리인</li>
+            <li>교육 · 연구 업무</li>
+            <li>통신 · 전자 · 전산 관련 병과 또는 주특기 군복무</li>
+          </ul>
+        </div>
+        <div>
+          <h3>경력이 인정되는 기관</h3>
+          <ul>
+            <li>정보통신공사업자 · 용역업자 · 전기통신사업자</li>
+            <li>통신·전산 직렬 공무원, 군인</li>
+            <li>공기업 · 준정부기관 · 기타공공기관(한국전력공사 포함), 지방공기업</li>
+            <li>금융기관 · 방송사업자 · 자가통신설비 신고자</li>
+            <li>정보통신 관련 교육기관 · 협회 · 연구원 등</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">자격·학위 취득 전 경력은 환산 경력의 50%만 인정됩니다. 어떤 업무를 했는지가 경력확인서에 드러나야 하므로, 회사별 경력확인서·재직증명서·자격증·졸업증명서를 미리 준비해 두면 심사가 빨라집니다.</p>
+    </div>
+
+    <section class="notes" aria-label="자주 묻는 질문">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>기사 자격으로 특급 기술자·특급 감리원이 되려면 몇 년이 필요한가요?</summary>
+        <p>기사 자격을 취득한 후 공사업무를 <b>8년 이상</b> 수행하면 특급 기술자, <b>9년 이상</b>이면 특급 감리원 요건에 해당합니다. 다만 특급은 경력 요건과 별도로 <b>특급 인정교육(36시간, 270,000원)</b> 이수 후 등급 변경 신고가 필요하므로 협회에 대상 여부를 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>자격 취득 전 경력도 인정되나요?</summary>
+        <p>인정되는 공사업무 경력이라면 자격 취득 전 경력과 학위 취득(졸업) 전 경력은 <b>인정 기간의 50%</b>로 환산해 인정합니다. 기사 취득 전에 4년을 일했다면 2년으로 계산됩니다. 이 계산기는 취득일과 경력 시작일 사이의 기간을 자동으로 50% 환산합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>학력·경력자와 경력자는 어떻게 다른가요?</summary>
+        <p><b>학력·경력자</b>는 통신·전자·정보처리기술 관련 학과를 졸업했거나 관련 분야 직업능력개발훈련을 이수한 사람으로 특급까지 기준이 있습니다. <b>경력자</b>는 관련 학과 외 학과를 졸업한 사람으로 학사 이상 취득 후 9년(중급) 등 기준이 있지만 <b>중급이 상한</b>이라, 고급·특급으로 올라가려면 기사 이상 자격을 취득해야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>등급은 경력만 채우면 자동으로 올라가나요?</summary>
+        <p>아니요. 한국정보통신공사협회(career.kica.or.kr)에 <b>경력신고 또는 등급변경·경력추가 인정</b>을 신청해 심사받아야 등급이 바뀝니다. 수수료는 신규 100,000원, 등급변경 10,000원, 경력추가 5,000원입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>감리원 등급 기준은 기술자와 어떻게 다른가요?</summary>
+        <p>기사 기준으로 중급 3년·고급 6년·특급 9년으로 기술자(2년·5년·8년)보다 1년씩 깁니다. 등급표가 별표 2(감리원)와 별표 6(기술자)으로 나뉘어 있어 <b>기술자 신고와 감리원 신고를 각각</b> 해야 합니다. 경력확인서는 한 장으로 함께 심사됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>이 계산 결과로 바로 신고할 수 있나요?</summary>
+        <p>계산 결과는 시행령 별표와 협회 경력인정방법을 적용한 <b>참고용</b>입니다. 최종 등급은 협회 심사에서 정해지므로, 신고 전에 career.kica.or.kr의 최신 공고와 본인 경력 인정 결과를 함께 확인하세요.</p>
+      </details>
+    </section>
+
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">등급을 확인했다면, 승급·이직 후 급여도 계산해 보세요</h2>
+    <p class="ns-lead">등급이 오르면 직무·연봉 협상에서 증빙으로 쓰입니다. 특급을 준비하는 동안 36시간 인정교육 일정과 회사 경력확인서 직인 발급을 미리 잡아 두면 신고가 빨라집니다.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="ns-badge">이어서 계산</span>
+        <span class="ns-title">승급 후 연봉 실수령액</span>
+        <span class="ns-desc">연봉 인상·이직 후 4대보험과 소득세를 뺀 월 실수령액과 인상분이 어디로 가는지 계산해 보세요.</span>
+        <span class="ns-go">연봉 실수령액 계산기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="ns-badge">이직 준비</span>
+        <span class="ns-title">퇴직금·연차수당 정산</span>
+        <span class="ns-desc">경력직 이직 전 퇴직금과 미사용 연차수당, 이직 전후 총보상을 비교해 보세요.</span>
+        <span class="ns-go">퇴직금·연차수당 계산기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 · 4대보험 계산기</span>
+        <span class="related-desc">2026년 요율로 4대보험·소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/unemployment-calc/">
+        <span class="related-title">실업급여 · 구직급여 모의계산기</span>
+        <span class="related-desc">이직 전 3개월 평균임금으로 1일 구직급여·소정급여일수·조기재취업수당을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="related-title">퇴직금·연차수당 계산기</span>
+        <span class="related-desc">평균임금·통상임금 하한과 퇴직소득세를 반영한 세후 퇴직금과 연차수당을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <ul>
+      <li>정보통신공사업법 시행령 [별표 6] 정보통신기술자의 자격 · [별표 2] 감리원의 자격 (개정 2024. 4. 30.): <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=170793741" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>한국정보통신공사협회 — 정보통신기술자 등급별 인정기준·경력인정방법·수수료: <a href="https://career.kica.or.kr/intro/tech/" rel="noopener nofollow" target="_blank">career.kica.or.kr</a></li>
+      <li>한국정보통신공사협회 — 감리원·정보통신기술자 인정교육 실시기준: <a href="https://career.kica.or.kr/intro/techEdu/" rel="noopener nofollow" target="_blank">career.kica.or.kr</a></li>
+      <li>한국정보통신공사협회 — 정보통신공사업법 시행령 개정(2024.11.1. 시행) 등급 인정체계 개선 안내(2024-12-26)</li>
+      <li>과학기술정보통신부 고시 — 「정보통신기술자의 전공학과의 범위 및 경력인정방법」</li>
+    </ul>
+    <p class="fine">기준은 2026년 12월에 확인했습니다. 2024년 4월 30일 개정 시행령(2024년 11월 1일 시행)의 별표 6·별표 2를 그대로 옮겼으며, 1년 미만 경력·월 단위 계산은 기념일(취득일 + N년)로 판정합니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다. 계산 결과는 참고용이며 최종 등급·교육 대상은 KICA 심사와 공지로 확정됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">계산 결과는 참고용입니다. 최종 등급은 한국정보통신공사협회(KICA)의 경력 심사로 확정됩니다.</span>
+  </div>
+</footer>
+
+<!-- 광고 자리 (AdSense 승인 후 주석 해제)
+<div class="ad-slot" aria-hidden="true">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9544791777233942" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+
+<script src="assets/calc.js?v=20261219-1"></script>
+<script src="assets/app.js?v=20261219-1"></script>
+</body>
+</html>

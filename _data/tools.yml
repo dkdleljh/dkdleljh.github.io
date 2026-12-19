@@ -206,3 +206,18 @@
   icon: "🩺"
   updated: "2026-12-18"
   status: live
+
+- order: 13
+  id: kica-grade-calc
+  name: "KICA 정보통신기술자 · 감리원 등급·승급 계산기"
+  short_name: "정보통신기술자 등급"
+  url: "/tools/kica-grade-calc/"
+  summary: "자격·학위 취득일과 공사업무 경력으로 정보통신기술자(별표 6)와 감리원(별표 2) 등급을 판정하고, 취득 전 경력 50% 환산과 다음 등급까지 남은 기간·예상 도달일, 특급 인정교육을 계산합니다."
+  badges:
+    - "기술자·감리원 등급 판정"
+    - "취득 전 경력 50% 환산"
+    - "승급 예상 도달일"
+    - "특급 인정교육 36시간"
+  icon: "🎓"
+  updated: "2026-12-19"
+  status: live
