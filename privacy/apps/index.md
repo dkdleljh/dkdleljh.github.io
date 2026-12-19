@@ -1,12 +1,12 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 20종 · 게임 2종)
+title: 앱 개인정보처리방침 (Android 계산기 21종 · 게임 2종)
 permalink: /privacy/apps/
-description: "Zenith가 Google Play에 출시한 Android 계산기 20종(국문 13종·영문 7종)과 게임 Rabbit Skater·바스티온 코어(Bastion Core)가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
+description: "Zenith가 Google Play에 출시한 Android 계산기 21종(국문 14종·영문 7종)과 게임 Rabbit Skater·바스티온 코어(Bastion Core)가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 18일 (건강검진 대상자 계산기 추가 · 게임 앱 Rabbit Skater·Bastion Core 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설 · Play Games·클라우드 저장·원격 설정·7일 출석 항목 추가 · Rabbit Skater 1.7.0 점수 카드 공유·초대 링크·시즌 스킨 번들 결제·다른 앱 홍보 배너 항목 추가)
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 19일 (KICA 정보통신기술자·감리원 등급 계산기 추가 · 12월 18일 건강검진 대상자 계산기 추가 · 게임 앱 Rabbit Skater·Bastion Core 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설 · Play Games·클라우드 저장·원격 설정·7일 출석 항목 추가 · Rabbit Skater 1.7.0 점수 카드 공유·초대 링크·시즌 스킨 번들 결제·다른 앱 홍보 배너 항목 추가)
 이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
 | 앱 이름 | 패키지 이름 |
@@ -24,6 +24,7 @@ image: /assets/img/og-card.png
 | 라이더 패스 계산기 (도보 손익·키워드 패스·지연 소명) | `com.devbyzenith.riderpass` |
 | 실업급여 계산기 (구직급여·소정급여일수·조기재취업수당) | `com.devbyzenith.unemployment` |
 | 건강검진 대상자 계산기 (2027 일반검진·국가암검진 대상 판정) | `com.devbyzenith.healthcheckup` |
+| KICA 정보통신기술자·감리원 등급 계산기 (등급·승급 시점 판정) | `com.devbyzenith.kicagrade` |
 | Rabbit Skater (러닝 게임 · 게임 앱) | `com.devbyzenith.rabbitskater` |
 | 바스티온 코어 (Bastion Core: Idle Tower · 방치형 타워 디펜스 게임) | `com.devbyzenith.bastioncore` |
 
@@ -39,7 +40,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-계산기 스무 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 스무 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
+계산기 스물한 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 스물한 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
 
 > **유료·무광고 앱 — 라이더 패스 계산기 (`com.devbyzenith.riderpass`)**
 >
@@ -52,9 +53,9 @@ image: /assets/img/og-card.png
 - 입력값은 앱 안(기기 저장소)에만 남고, 앱을 삭제하면 함께 사라집니다.
 - 본전 계산기의 영수증 사진 기능을 쓰면 사진은 **기기 안에서만** 문자 인식에 사용되고 외부로 전송되지 않습니다.
 
-## 2. 광고 SDK가 처리하는 정보 (Google AdMob) — 무료 앱 18종
+## 2. 광고 SDK가 처리하는 정보 (Google AdMob) — 무료 앱 19종
 
-무료로 배포되는 18개 앱은 화면 하단에 Google AdMob 배너 광고를 표시하며, 이를 위해 Google Mobile Ads SDK가 포함되어 있습니다. 이 SDK는 광고 게재를 위해 다음 정보를 처리할 수 있습니다.
+무료로 배포되는 19개 앱은 화면 하단에 Google AdMob 배너 광고를 표시하며, 이를 위해 Google Mobile Ads SDK가 포함되어 있습니다. 이 SDK는 광고 게재를 위해 다음 정보를 처리할 수 있습니다.
 
 - **기기 또는 기타 식별자**: 광고 ID(AD_ID), 앱 세트 ID 등 기기 식별자
 - **대략적인 위치**: IP 주소를 바탕으로 추정한 대략적인 지역(정확한 위치 권한은 요청하지 않습니다)
@@ -69,9 +70,9 @@ image: /assets/img/og-card.png
 
 ## 3. 앱이 요청하는 권한
 
-- `INTERNET`: 무료 앱 18종은 광고를 불러오는 데 사용합니다. 라이더 패스 계산기는 앱에 포함된 화면 파일을 표시하는 데만 쓰이며, 서버로 보내는 정보가 없습니다.
-- `ACCESS_NETWORK_STATE`: 광고 로딩 상태를 확인하기 위해 사용합니다(무료 앱 18종).
-- `com.google.android.gms.permission.AD_ID`: 광고 ID에 접근하기 위해 사용합니다(무료 앱 18종).
+- `INTERNET`: 무료 앱 19종은 광고를 불러오는 데 사용합니다. 라이더 패스 계산기는 앱에 포함된 화면 파일을 표시하는 데만 쓰이며, 서버로 보내는 정보가 없습니다.
+- `ACCESS_NETWORK_STATE`: 광고 로딩 상태를 확인하기 위해 사용합니다(무료 앱 19종).
+- `com.google.android.gms.permission.AD_ID`: 광고 ID에 접근하기 위해 사용합니다(무료 앱 19종).
 - **라이더 패스 계산기는 위 광고 관련 권한(`ACCESS_NETWORK_STATE`·`AD_ID`·`ACCESS_ADSERVICES_*`)을 요청하지 않습니다.**
 - 계산기 자체는 인터넷 없이도 동작합니다.
 
@@ -79,13 +80,13 @@ image: /assets/img/og-card.png
 
 ## 4. 제3자 제공과 국외 처리
 
-운영자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 무료 앱 18종의 광고 게재를 위해 위 2항의 정보가 Google LLC(미국)에 처리 위탁되며, 국외로 이전될 수 있습니다. 이전 항목·목적·보유 기간은 Google의 정책을 따릅니다. **라이더 패스 계산기는 어떤 정보도 외부로 전송하지 않으므로 국외 이전이 없습니다.**
+운영자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 무료 앱 19종의 광고 게재를 위해 위 2항의 정보가 Google LLC(미국)에 처리 위탁되며, 국외로 이전될 수 있습니다. 이전 항목·목적·보유 기간은 Google의 정책을 따릅니다. **라이더 패스 계산기는 어떤 정보도 외부로 전송하지 않으므로 국외 이전이 없습니다.**
 
 ## 5. 보관 기간과 파기
 
 - 앱이 직접 보관하는 개인정보는 없습니다.
 - 기기에 저장된 입력값은 이용자가 앱에서 삭제하거나 앱을 삭제하면 즉시 사라집니다.
-- 광고 SDK가 처리하는 정보의 보관 기간은 Google의 정책을 따릅니다(무료 앱 18종). 라이더 패스 계산기는 광고 SDK가 없어 해당 정보를 처리하지 않습니다.
+- 광고 SDK가 처리하는 정보의 보관 기간은 Google의 정책을 따릅니다(무료 앱 19종). 라이더 패스 계산기는 광고 SDK가 없어 해당 정보를 처리하지 않습니다.
 - 문의 메일을 보낸 경우, 보낸 사람의 이메일 주소와 메일 내용은 문의 응대가 끝난 뒤 지체 없이 파기합니다(최대 1년).
 
 ## 6. 만 14세 미만 아동
@@ -94,7 +95,7 @@ image: /assets/img/og-card.png
 
 ## 7. 이용자의 권리
 
-이용자는 언제든지 기기 설정에서 광고 ID를 재설정·삭제하거나 맞춤 광고를 끌 수 있고(무료 앱 18종), 앱을 삭제하여 기기에 저장된 값을 모두 지울 수 있습니다. 유료 앱인 라이더 패스 계산기는 광고 ID를 사용하지 않습니다. 개인정보 처리에 관한 문의·열람·삭제 요청은 아래 연락처로 보내 주시면 지체 없이 처리합니다.
+이용자는 언제든지 기기 설정에서 광고 ID를 재설정·삭제하거나 맞춤 광고를 끌 수 있고(무료 앱 19종), 앱을 삭제하여 기기에 저장된 값을 모두 지울 수 있습니다. 유료 앱인 라이더 패스 계산기는 광고 ID를 사용하지 않습니다. 개인정보 처리에 관한 문의·열람·삭제 요청은 아래 연락처로 보내 주시면 지체 없이 처리합니다.
 
 ## 8. 방침의 변경
 
