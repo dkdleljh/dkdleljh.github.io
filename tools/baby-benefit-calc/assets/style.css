@@ -796,6 +796,35 @@ table.ref td { font-size: 0.82rem; }
   .eyebrow { letter-spacing: 0.04em; font-size: 0.68rem; }
 }
 
+/* --------------------------------------- 정부 기관 미대표 안내 · 공식 출처 */
+
+.policy-notice {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.62;
+}
+.policy-notice strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+.policy-notice p { margin: 0; }
+.policy-notice b { color: var(--ink); }
+.policy-notice a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
+.sources h3 { font-size: 0.86rem; margin: 14px 0 6px; color: var(--muted); }
+.official-links { padding-left: 18px; margin: 0; }
+.official-links li { font-size: 0.8rem; color: var(--muted); margin: 6px 0; line-height: 1.6; word-break: break-all; }
+.official-links a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
 /* ------------------------------------------------------------- 인쇄 */
 
 @media print {

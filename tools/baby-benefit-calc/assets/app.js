@@ -52,6 +52,7 @@
       birthOrder: val('pf-order') || 'first',
       multiple: val('pf-multiple') || '1',
       daycareStart: val('pf-daycare'),
+      classType: val('pf-class') || 'auto',
       region: val('pf-region') || 'metro',
       remote: val('pf-remote') || 'no'
     };
@@ -61,10 +62,21 @@
     var parts = [];
     parts.push(r.orderName);
     parts.push(r.multipleName + (r.multiple > 1 ? ' ' + r.multiple + '명' : ' 1명'));
-    parts.push(r.daycareName);
+    parts.push(r.daycareName + (r.daycare !== null && r.classType !== 'auto' ? ' · ' + r.className : ''));
     parts.push(r.regionName.replace(/ \(.*$/, '') + ' (아동수당 월 ' + fmt(r.childAllowanceMonthly) + '원)');
     if (r.remote) parts.push('분만취약지');
     return parts.join(' · ');
+  }
+
+  // 어린이집 반 편성에 따른 설명용 금액(0~11개월)
+  function classAmounts(r) {
+    var upper = r.classType === 'age1';
+    return {
+      label: upper ? '0세 1세반 상위 편성' : '0세반',
+      fee: upper ? 515000 : 584000,
+      cash: upper ? 485000 : 416000,
+      extra: upper ? ' (0세반 차액 41.6만원 + 상위 편성 추가 6.9만원, 추가분은 보육료를 결제한 달의 다음 달 지급)' : ''
+    };
   }
 
   /* ------------------------------------------------------------ 탭 전환 */
@@ -122,8 +134,8 @@
     lines.push('· 첫만남이용권: ' + won(r.firstMeeting));
     lines.push('· 임신·출산 진료비: ' + won(r.pregnancy));
     lines.push('· 부모급여: 현금 ' + won(r.parentCash) + (r.parentVoucher > 0 ? ' + 보육료 바우처 ' + won(r.parentVoucher) : ''));
-    lines.push('· 아동수당: ' + won(r.childAllowance) + ' (월 ' + won(r.childAllowanceMonthly) + ' × 156개월)');
-    lines.push('· 가정양육수당: ' + won(r.homeCare));
+    lines.push('· 아동수당: ' + won(r.childAllowance) + ' (월 ' + won(r.childAllowanceMonthly) + ' × 156개월, 2026년생 기준 0~155개월)');
+    lines.push('· 가정양육수당: ' + won(r.homeCare) + ' (24~85개월 기준)');
     lines.push('· 기준: 아동수당법·시행령(2026.12.), 보건복지부 2026년 부모급여·보육료 안내. 참고용입니다.');
     return lines.join('\n');
   }
@@ -140,11 +152,15 @@
       note = '가정양육 기준입니다. 첫만남이용권 ' + won(r.firstMeeting) + '은 국민행복카드 포인트(출생일부터 2년), ' +
         '임신·출산 진료비 ' + won(r.pregnancy) + '은 진료비 전용 바우처로 지급됩니다.';
     } else if (r.daycare < 12) {
-      note = '0세반 어린이집 입소 기준: 영유아보육료 ' + won(r.parentVoucher) + ' 바우처 + 부모급여 차액 현금 ' + won(r.parentCash) +
-        '. 1세(12~23개월)는 보육료 바우처만 지원되고 차액 현금은 없습니다.';
+      var c0 = classAmounts(r);
+      note = c0.label + ' 어린이집 입소 기준: 영유아보육료 ' + won(r.parentVoucher) + ' 바우처 + 부모급여 차액 현금 ' + won(r.parentCash) +
+        c0.extra + '. 1세(12~23개월)는 보육료 바우처만 지원되고 차액 현금은 없습니다.';
     } else if (r.daycare < 24) {
-      note = '어린이집 입소 기준: 0~11개월은 부모급여 현금, 12~23개월은 영유아보육료 바우처 ' + won(r.parentVoucher) +
-        '로 바뀌며 차액 현금은 없습니다. 어린이집 이용 중에는 가정양육수당이 나오지 않습니다.';
+      var c12 = (r.classType === 'age0')
+        ? '0세반(보육료 58.4만원)'
+        : '1세반(보육료 51.5만원)';
+      note = '어린이집 ' + r.daycare + '개월 입소 기준: 0~11개월은 부모급여 현금, 12~23개월은 ' + c12 +
+        ' 바우처로 바뀌며 차액 현금은 없습니다. 어린이집 이용 중에는 가정양육수당이 나오지 않습니다.';
     } else {
       note = '어린이집 입소 전까지는 부모급여·가정양육수당을 받고, 입소한 달부터는 가정양육수당이 중단됩니다. ' +
         '24개월 이후 어린이집 보육료(2세반 등)는 이 계산기의 합계에 넣지 않았습니다.';
@@ -182,7 +198,7 @@
     lines.push('· 24~85개월: 월 ' + won(tl.m24.grand) + ' (아동수당' + (tl.m24.homeCare > 0 ? ' + 가정양육수당' : '') + ')');
     lines.push('· 86~155개월: 월 ' + won(tl.months[100].grand) + ' (아동수당)');
     lines.push('· 0~155개월 합계: ' + won(r.grandTotal) + ' (현금 ' + won(r.cashTotal) + ' + 바우처·포인트 ' + won(r.voucherTotal) + ')');
-    lines.push('· 아동수당은 2017년 이후 출생아 기준 13세 생일이 속한 달의 전달까지 지급됩니다. 참고용입니다.');
+    lines.push('· 아동수당은 2017년 이후 출생아 기준 13세 생일이 속한 달의 전달까지(2026년생 0~155개월) 지급됩니다. 참고용입니다.');
     return lines.join('\n');
   }
 
@@ -198,7 +214,8 @@
     if (r.daycare === null) {
       note = '0~23개월은 부모급여(0세 월 100만원·1세 월 50만원), 24~85개월은 가정양육수당(월 10만원), 아동수당은 0~155개월 내내 월 ' + won(r.childAllowanceMonthly) + '입니다.';
     } else {
-      note = '어린이집 ' + r.daycare + '개월 입소 기준입니다. 입소한 달부터 부모급여는 보육료 바우처(차액 현금)로 바뀌고 24개월 이후 가정양육수당은 나오지 않습니다.';
+      note = '어린이집 ' + r.daycare + '개월 입소 기준입니다. 입소한 달부터 부모급여는 보육료 바우처(차액 현금)로 바뀌고 24개월 이후 가정양육수당은 나오지 않습니다.' +
+        (r.classType === 'auto' ? '' : ' 반 편성은 ' + r.className + ' 기준입니다.');
     }
     setText('tl-note', note);
 
@@ -245,7 +262,7 @@
     lines.push('· 어린이집 ' + (s.startMonth === null ? '미이용' : s.startMonth + '개월 입소') + ': 총 ' + won(s.grandTotal) +
       ' (현금 ' + won(s.cashTotal) + ' + 바우처·포인트 ' + won(s.voucherTotal) + ')');
     lines.push('· 차이: ' + signedWon(cp.diff) + ' (현금 ' + signedWon(cp.diffCash) + ', 바우처 ' + signedWon(cp.diffVoucher) + ')');
-    lines.push('· 0세 0세반: 보육료 58.4만원 + 부모급여 차액 41.6만원 / 1세: 보육료 51.5만원, 차액 없음');
+    lines.push('· 0세 0세반: 보육료 58.4만원 + 부모급여 차액 41.6만원 / 0세 1세반 상위 편성: 51.5만원 + 48.5만원 / 1세: 보육료 51.5만원(0세반 58.4만원), 차액 없음');
     lines.push('· 기준: 2026년 영유아보육료 단가(아이사랑 공지), 아동수당법. 참고용입니다.');
     return lines.join('\n');
   }
@@ -264,11 +281,15 @@
     if (s.startMonth === null) {
       note = '위 입력의 어린이집 입소 월령이 비어 있어 가정양육 기준으로 비교했습니다. 어린이집 입소 월령을 넣으면 그 시점 기준으로 바뀝니다.';
     } else if (s.startMonth === 0) {
-      note = '출생 직후 0세반 입소 기준: 보육료 58.4만원(바우처) + 차액 41.6만원(현금)으로 부모급여 100만원이 나뉘어 지급됩니다. 1세반(12~23개월)은 보육료 51.5만원만 나오고 차액 현금은 없습니다.';
+      var c0 = classAmounts(r);
+      note = '출생 직후 ' + c0.label + ' 입소 기준: 보육료 ' + manwon(c0.fee) + '(바우처) + 차액 ' + manwon(c0.cash) + '(현금)으로 부모급여 100만원이 나뉘어 지급됩니다.' + c0.extra +
+        '. 1세(12~23개월)는 보육료 바우처만 나오고 차액 현금은 없습니다.';
     } else if (s.startMonth < 12) {
-      note = s.startMonth + '개월 입소 기준: 입소 전까지 부모급여 현금 100만원, 입소한 달부터 보육료 58.4만원 + 차액 41.6만원이 나옵니다.';
+      var c1 = classAmounts(r);
+      note = s.startMonth + '개월 입소 기준: 입소 전까지 부모급여 현금 100만원, 입소한 달부터 보육료 ' + manwon(c1.fee) + ' + 차액 ' + manwon(c1.cash) + '이 나옵니다.' + c1.extra;
     } else if (s.startMonth < 24) {
-      note = s.startMonth + '개월 입소 기준: 입소 전까지 부모급여 현금(1세 월 50만원), 입소한 달부터는 보육료 51.5만원 바우처로 바뀌고 차액 현금은 없습니다.';
+      var c12 = (r.classType === 'age0') ? '0세반(보육료 58.4만원)' : '1세반(보육료 51.5만원)';
+      note = s.startMonth + '개월 입소 기준: 입소 전까지 부모급여 현금(1세 월 50만원), 입소한 달부터는 ' + c12 + ' 바우처로 바뀌고 차액 현금은 없습니다.';
     } else {
       note = s.startMonth + '개월 입소 기준: 그 전까지 가정양육수당(월 10만원)을 받고, 입소한 달부터 가정양육수당이 중단됩니다. 24개월 이후 어린이집 보육료는 별도 바우처로 지원됩니다.';
     }
@@ -344,7 +365,7 @@
 
   /* ---------------------------------------------------------- 이벤트 연결 */
 
-  var FIELDS = ['pf-order', 'pf-multiple', 'pf-daycare', 'pf-region', 'pf-remote'];
+  var FIELDS = ['pf-order', 'pf-multiple', 'pf-daycare', 'pf-class', 'pf-region', 'pf-remote'];
 
   FIELDS.forEach(function (id) {
     var el = $(id);

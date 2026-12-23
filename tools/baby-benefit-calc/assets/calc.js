@@ -1,24 +1,37 @@
 /* =========================================================================
    부모급여 · 첫만남이용권 · 아동수당 통합 계산기 — 계산 엔진 (순수 함수)
    근거(2026년 12월 현행):
-   - 아동수당법 [시행 2026. 9. 10.] 제4조·제10조:
-     아동수당 만 9세 미만 월 10만원(2026년) → 2030년 13세 미만까지 매년 1세 상향.
-     2017년 이후 출생아는 13세 생일이 속한 달의 전달까지 지급(부칙 제2조).
-     지역 추가: 수도권 10만 · 비수도권 10.5만 · 인구감소 우대 11만 · 특별 12만
-     (인구감소지역에서 지역사랑상품권으로 받으면 +1만원 → 최대 13만원).
-   - 아동수당법 시행령 [시행 2026. 12. 3.] 제10조의3(첫만남이용권):
-     첫째 출생아 200만원, 둘째 이후 출생아 300만원. 출생일부터 2년 사용.
+   - 아동수당법 [시행 2026. 9. 10.] [법률 제21777호]:
+     제4조제1항: 아동수당 13세 미만 월 10만원.
+       부칙(법률 제21489호, 2026. 3. 20.) 제2조: 2026년 9세·2027년 10세·2028년 11세·
+       2029년 12세, 2030년부터 13세 미만(2026년생 기준 0~155개월 = 156개월).
+     제4조제5항·제10조제4항: 부모급여 — 2세 미만 아동에게 매월 추가 지급하고 현금 또는
+       보육서비스 이용권(영유아보육료)으로 지급(시행령 제2조제1항·제10조의2).
+     제4조제6항·제7항: 아동수당 지역 추가지원(비수도권·인구감소지역 월 2만원 범위,
+       인구감소지역에서 지역사랑상품권 지급 시 월 1만원 추가).
+     제10조제1항·제2항: 신청한 달부터 13세 생일이 도래하는 달의 전달까지 지급,
+       출생일 포함 60일 이내 신청 시 출생일이 속하는 달부터 소급.
+     제10조의2: 첫만남이용권(2026. 6. 9. 신설).
+   - 아동수당법 시행령 [시행 2026. 12. 3.] [대통령령 제36878호]:
+     제2조제1항: 1세 미만 월 100만원, 1세 이상 2세 미만 월 50만원.
+     제2조제2항: 인구감소지역 월 1만원(보건복지부장관이 고시하는 특별지역 월 2만원),
+       비수도권 월 5천원.
+     제10조의3(첫만남이용권): 첫째 200만원, 둘째 이후 300만원, 출생일부터 2년.
      다태아는 출생순위대로 각각 지급(첫 출산 쌍둥이 = 200만 + 300만 = 500만원).
-   - 아동수당법 제4조⑤·제10조⑤(부모급여): 2세 미만(0~23개월) 0세 월 100만원,
-     1세 월 50만원. 어린이집 이용 시 영유아보육료 바우처를 뺀 차액을 현금 지급:
-     0세(0~11개월) 0세반 보육료 58.4만원 → 차액 41.6만원,
-     1세(12~23개월) 1세반 보육료 51.5만원 → 차액 없음.
-     0세가 1세반에 상위 편성되면 보육료 51.5만원 → 차액 48.5만원(41.6+6.9).
-   - 임신·출산 진료비(국민건강보험법 제50조, 국민행복카드): 단태아 100만원,
-     다태아 140만원 기본 + 태아당 100만원이 되도록 추가(쌍둥이 200만·세쌍둥이 300만).
-     분만취약지 거주 임산부 +20만원.
+   - 2026년 영유아보육료 단가(아이사랑 공지, 2026년 1월 이용분부터):
+     0세반 58.4만원 · 1세반 51.5만원 · 2세반 42.6만원.
+     어린이집 이용 시 부모급여 차액(2026년 2월 지급분부터):
+     0~11개월 0세반 41.6만원 · 1세반 상위 편성 48.5만원(차이 6.9만원은 보육료를 결제한
+     달의 다음 달에 추가 지급), 12~23개월은 반(0세반 58.4만원·1세반 51.5만원)과
+     관계없이 차액 없음. 어린이집 반은 월령이 아니라 출생연도로 편성되므로
+     (2026년 0세반=2025년생, 1세반=2024년생) 반 편성(classType)을 따로 입력받는다.
+   - 임신·출산 진료비: 국민건강보험법 제50조·시행령 제23조·「임신·출산 진료비 지급 등에
+     관한 기준」(보건복지부고시 제2026-85호).
+     단태아 100만원, 다태아 140만원 기본 + 60만원 추가 + 셋째 이상 태아당 100만원
+     → 쌍둥이 200만원 · 세쌍둥이 300만원. 분만취약지(주민등록 30일 이상) +20만원.
+     분만예정일·출산일부터 2년.
    - 가정양육수당: 어린이집·유치원·종일제 아이돌봄 미이용 24~86개월 미만
-     (초등학교 취학년도 2월까지) 월 10만원. (농어촌·장애아동 차등은 안내만.)
+     (24~85개월, 초등학교 취학년도 2월까지) 월 10만원. (농어촌·장애아동 차등은 안내만.)
    ========================================================================= */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -33,27 +46,34 @@
 
   var BASIS = {
     year: 2026,
-    // 부모급여(현금) — 0세(0~11개월) 100만원, 1세(12~23개월) 50만원
+    // 부모급여(현금) — 0세(0~11개월) 100만원, 1세(12~23개월) 50만원 (시행령 제2조①)
     parentBenefit: [1000000, 500000],
     parentBenefitMonths: 24,
-    // 2026년 영유아보육료 단가(기본보육)
-    daycareFee: { age0: 584000, age1: 515000 },
+    // 2026년 영유아보육료 단가(기본보육, 2026년 1월 이용분부터)
+    daycareFee: { age0: 584000, age1: 515000, age2: 426000 },
     // 어린이집 이용 시 부모급여 차액(현금) — 0세반 41.6만, 0세 1세반 상위편성 48.5만, 1세 0원
     daycareCash: { age0: 416000, age0Upper: 485000, age1: 0 },
-    // 첫만남이용권
+    // 첫만남이용권 (시행령 제10조의3)
     firstMeeting: { first: 2000000, later: 3000000, useYears: 2 },
-    // 아동수당
+    // 아동수당 (법 제4조, 시행령 제2조 — 2026년 지역 추가지원)
     childAllowance: {
       base: 100000,
       maxMonth: 155, // 0~155개월 = 156개월(13세 생일이 속한 달의 전달까지)
       months: 156,
-      regionAdd: { metro: 0, nonmetro: 5000, priority: 10000, special: 20000, specialVoucher: 30000 }
+      regionAdd: {
+        metro: 0,             // 수도권 10만원
+        nonmetro: 5000,       // 비수도권 10.5만원
+        priority: 10000,      // 인구감소지역 우대 11만원
+        priorityVoucher: 20000, // 인구감소지역 우대 + 지역사랑상품권 12만원
+        special: 20000,       // 인구감소지역 특별 12만원
+        specialVoucher: 30000 // 인구감소지역 특별 + 지역사랑상품권 13만원
+      }
     },
-    // 임신·출산 진료비(국민행복카드)
+    // 임신·출산 진료비(국민행복카드) — 국민건강보험법 제50조·시행령 제23조·고시 제2026-85호
     birthVoucher: { single: 1000000, multipleBase: 1400000, perFetus: 1000000, remoteAdd: 200000 },
-    // 가정양육수당
+    // 가정양육수당 (24~86개월 미만 = 24~85개월)
     homeCare: { fromMonth: 24, toMonth: 85, monthly: 100000 },
-    // 아동수당 연령 상향(2026년 9세 → 2030년 13세 미만)
+    // 아동수당 연령 상향(2026년 9세 → 2030년 13세 미만, 법 부칙 제2조)
     ageLimitByYear: { 2026: 9, 2027: 10, 2028: 11, 2029: 12, 2030: 13 }
   };
 
@@ -61,22 +81,32 @@
     metro: '수도권 (월 100,000원)',
     nonmetro: '비수도권 (월 105,000원)',
     priority: '인구감소지역 우대 (월 110,000원)',
+    priorityVoucher: '인구감소지역 우대 + 지역사랑상품권 (월 120,000원)',
     special: '인구감소지역 특별 (월 120,000원)',
     specialVoucher: '인구감소지역 특별 + 지역사랑상품권 (월 130,000원)'
   };
 
+  // 어린이집 반 편성 — auto: 0~11개월 0세반·12~23개월 1세반 / age0: 줄곧 0세반 / age1: 줄곧 1세반
+  var CLASS_TYPES = ['auto', 'age0', 'age1'];
+  var CLASS_NAMES = {
+    auto: '월령 기준 반 편성 (0~11개월 0세반 · 12~23개월 1세반)',
+    age0: '0세반 (12~23개월도 0세반)',
+    age1: '1세반 (0~11개월은 상위 편성)'
+  };
+
   /* --------------------------------------------------------------- 숫자 */
 
-  function num(v) {
-    if (typeof v === 'number') return isFinite(v) ? v : 0;
-    var s = String(v === null || v === undefined ? '' : v).replace(/[,\s원]/g, '');
-    if (s === '') return 0;
+  function toNumber(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : NaN;
+    if (v === null || v === undefined) return NaN;
+    var s = String(v).replace(/[,\s원개월]/g, '');
+    if (s === '') return NaN;
     var n = Number(s);
-    return isFinite(n) ? n : 0;
+    return isFinite(n) ? n : NaN;
   }
 
   function clampInt(v, lo, hi) {
-    var n = Math.round(num(v));
+    var n = Math.round(toNumber(v));
     if (!isFinite(n)) n = lo;
     return Math.max(lo, Math.min(hi, n));
   }
@@ -90,12 +120,13 @@
     var dRaw = input.daycareStart;
     var daycare = null;
     if (dRaw !== null && dRaw !== undefined && String(dRaw).trim() !== '') {
-      var dNum = Math.round(num(dRaw));
+      var dNum = Math.round(toNumber(dRaw));
       if (isFinite(dNum)) daycare = Math.max(0, Math.min(86, dNum));
     }
     var region = Object.prototype.hasOwnProperty.call(BASIS.childAllowance.regionAdd, input.region) ? input.region : 'metro';
+    var classType = CLASS_TYPES.indexOf(input.classType) >= 0 ? input.classType : 'auto';
     var remote = input.remote === 'yes' || input.remote === true;
-    return { order: order, multiple: multiple, daycare: daycare, region: region, remote: remote };
+    return { order: order, multiple: multiple, daycare: daycare, classType: classType, region: region, remote: remote };
   }
 
   function orderName(order) { return order === 'later' ? '둘째 이상' : '첫째'; }
@@ -103,6 +134,7 @@
     return multiple === 3 ? '세쌍둥이 이상' : (multiple === 2 ? '쌍둥이' : '단태아');
   }
   function regionName(region) { return REGION_NAMES[region] || REGION_NAMES.metro; }
+  function className(classType) { return CLASS_NAMES[classType] || CLASS_NAMES.auto; }
   function daycareName(daycare) {
     return daycare === null ? '가정양육 (어린이집 미이용)' : '어린이집 ' + daycare + '개월 입소';
   }
@@ -115,18 +147,28 @@
     return BASIS.childAllowance.base + add;
   }
 
+  // 그 달의 어린이집 반(0세반=age0, 1세반=age1)
+  function classForMonth(month, n) {
+    if (n.classType === 'age0' || n.classType === 'age1') return n.classType;
+    return month < 12 ? 'age0' : 'age1';
+  }
+
   function monthAmount(month, n) {
     var inDaycare = n.daycare !== null && month >= n.daycare;
     var parentCash = 0, parentVoucher = 0, homeCare = 0, childAllowance = 0;
 
-    if (month < 12) {
-      parentCash = inDaycare ? BASIS.daycareCash.age0 : BASIS.parentBenefit[0];
-    } else if (month < 24) {
-      parentCash = inDaycare ? BASIS.daycareCash.age1 : BASIS.parentBenefit[1];
-    }
-
-    if (inDaycare && month < 24) {
-      parentVoucher = month < 12 ? BASIS.daycareFee.age0 : BASIS.daycareFee.age1;
+    if (month < BASIS.parentBenefitMonths) {
+      var base = month < 12 ? BASIS.parentBenefit[0] : BASIS.parentBenefit[1];
+      if (inDaycare) {
+        var cls = classForMonth(month, n);
+        parentVoucher = cls === 'age0' ? BASIS.daycareFee.age0 : BASIS.daycareFee.age1;
+        parentCash = month < 12
+          ? (cls === 'age0' ? BASIS.daycareCash.age0 : BASIS.daycareCash.age0Upper)
+          : BASIS.daycareCash.age1;
+        if (parentCash > base) parentCash = base;
+      } else {
+        parentCash = base;
+      }
     }
 
     if (month >= BASIS.homeCare.fromMonth && month <= BASIS.homeCare.toMonth && !inDaycare) {
@@ -207,6 +249,8 @@
       multipleName: multipleName(mult),
       daycare: n.daycare,
       daycareName: daycareName(n.daycare),
+      classType: n.classType,
+      className: className(n.classType),
       region: n.region,
       regionName: regionName(n.region),
       remote: n.remote,
@@ -360,8 +404,13 @@
 
   return {
     BASIS: BASIS,
+    REGION_NAMES: REGION_NAMES,
+    CLASS_TYPES: CLASS_TYPES,
+    CLASS_NAMES: CLASS_NAMES,
+    toNumber: toNumber,
     normalize: normalize,
     childAllowanceMonthly: childAllowanceMonthly,
+    classForMonth: classForMonth,
     monthAmount: monthAmount,
     firstMeetingForChild: firstMeetingForChild,
     firstMeetingTotal: firstMeetingTotal,
@@ -373,6 +422,7 @@
     orderName: orderName,
     multipleName: multipleName,
     regionName: regionName,
+    className: className,
     daycareName: daycareName
   };
 });
