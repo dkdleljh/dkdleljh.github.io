@@ -75,7 +75,7 @@ permalink: /tools/car-tax-calc/
       "name": "자동차세 1월 연납은 얼마나 할인되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "연납 공제 이자율은 5%이고 납부기한 다음 날부터 12월 31일까지 남은 기간만큼 일할로 계산합니다. 1월 16~31일에 연납하면 연세액의 약 4.58%(평년 334/365×5%), 3월은 약 3.77%, 6월은 2기분 세액의 5%(연세액의 약 2.52%), 9월은 2기분 세액의 약 1.25%를 공제합니다. 1,999cc 신차(연 519,740원)를 1월에 연납하면 23,780원을 아낀 495,960원을 냅니다."
+        "text": "연납 공제 이자율은 5%이고 납부기한 다음 날부터 12월 31일까지 남은 기간만큼 일할로 계산합니다. 1월 16~31일에 연납하면 연세액의 약 4.58%(평년 334/365×5%), 3월은 약 3.77%, 6월은 제2기분 세액의 5%, 9월은 제2기분 세액의 2.5%를 공제합니다. 1,999cc 신차(연 519,740원)를 1월에 연납하면 23,780원을 아낀 495,960원을 냅니다."
       }
     },
     {
@@ -123,7 +123,7 @@ permalink: /tools/car-tax-calc/
       "name": "자동차세 연납은 어떻게 신청하고 언제까지 내야 하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "위택스, 스마트위택스, 서울시 이택스 또는 관할 시·군·구청에서 신청합니다. 1월 연납은 1월 16일부터 31일까지이고, 2027년 1월 31일은 일요일이라 2월 1일 월요일까지로 연장됩니다. 3월은 3월 16~31일, 6월은 6월 16~30일, 9월은 9월 16~30일입니다. 6월·9월 연납은 제2기분 세액만 공제되고 1기분은 별도로 납부하며, 연납 후 차량을 팔거나 폐차해도 이미 낸 세금은 환급되지 않는 것이 원칙입니다."
+        "text": "위택스, 서울시 이택스 또는 관할 시·군·구청에서 신청합니다. 통상 1월, 3월, 6월, 9월의 16일부터 말일까지이며 실제 접수 기간과 대상은 해당 연도 지자체 공지를 확인하세요. 6월과 9월에는 제2기분만 공제되며 제1기분은 별도로 납부합니다. 연납 후 양도하거나 폐차하면 이전·말소 등록 후 남은 기간의 세금을 환급받을 수 있습니다. 양도인의 동의로 양수인이 연납 세액을 승계한 경우는 제외됩니다."
       }
     }
   ]
@@ -147,6 +147,7 @@ permalink: /tools/car-tax-calc/
     <p class="eyebrow">자동차세 · 1월 연납 할인 · 전기차 세금 · 취득세</p>
     <h1>1월에 미리 내면 자동차세, 얼마나 아낄까?</h1>
     <p class="lede">배기량과 최초등록만 넣으면 <b>2026·2027년 자동차세</b>(1,000cc 이하 80원 · 1,600cc 이하 140원 · 초과 200원 + 지방교육세 30%), <b>차령 경감</b>(3년차 5% ~ 12년 이상 50%), <b>1월·3월·6월·9월 연납 공제</b>를 한 화면에서 계산합니다. <b>전기차 연 13만원</b>과 10년 보유 총액 비교, <b>신차·중고차 취득세</b>(7% · 경차 4% · 전기차 140만원 감면)까지 함께 확인하세요.</p>
+    <p class="fine">Dev.Zenith의 비공식 계산기입니다. 정부 기관을 대표하지 않으며 세금 신고나 납부를 대행하지 않습니다. <a href="#tax-sources">공식 출처와 계산 기준 보기</a></p>
     <ul class="hero-facts">
       <li>비영업용 승용차 자동차세 <b>1,000cc 이하 80원 · 1,600cc 이하 140원 · 초과 200원</b> + 지방교육세 30%</li>
       <li>차령 경감 <b>3년차 5% → 12년 이상 50%</b> · 12년 초과는 12년으로 계산</li>
@@ -208,7 +209,7 @@ permalink: /tools/car-tax-calc/
 
   <div class="tabs" role="tablist" aria-label="계산기 선택">
     <button class="tab" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true">자동차세·연납 할인</button>
-    <button class="tab" role="tab" id="tab-ten" aria-controls="panel-ten" aria-selected="false" tabindex="-1">10년 보유 총액 비교</button>
+    <button class="tab" role="tab" id="tab-ten" aria-controls="panel-ten" aria-selected="false" tabindex="-1">보유 기간별 총액 비교</button>
     <button class="tab" role="tab" id="tab-acq" aria-controls="panel-acq" aria-selected="false" tabindex="-1">신차·중고차 취득세</button>
   </div>
 
@@ -296,7 +297,7 @@ permalink: /tools/car-tax-calc/
             <tr><th scope="col">차령</th><th scope="col">1~2년</th><th scope="col">3년</th><th scope="col">5년</th><th scope="col">8년</th><th scope="col">10년</th><th scope="col">12년 이상</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">경감률</th><td data-label="3년">0%</td><td data-label="5년">5%</td><td data-label="8년">15%</td><td data-label="10년">30%</td><td data-label="12년">40%</td><td data-label="12년 이상">50%</td></tr>
+            <tr><th scope="row">경감률</th><td data-label="1~2년">0%</td><td data-label="3년">5%</td><td data-label="5년">15%</td><td data-label="8년">30%</td><td data-label="10년">40%</td><td data-label="12년 이상">50%</td></tr>
           </tbody>
         </table>
       </div>
@@ -309,8 +310,8 @@ permalink: /tools/car-tax-calc/
           <tbody>
             <tr><th scope="row">1월 16~31일</th><td data-label="공제 대상">연세액</td><td data-label="계산식">연세액 × 334/365 × 5%</td><td data-label="실질 할인율" class="years-cell">약 4.58%</td></tr>
             <tr><th scope="row">3월 16~31일</th><td data-label="공제 대상">연세액</td><td data-label="계산식">연세액 × 275/365 × 5%</td><td data-label="실질 할인율" class="years-cell">약 3.77%</td></tr>
-            <tr><th scope="row">6월 16~30일</th><td data-label="공제 대상">제2기분 세액</td><td data-label="계산식">제2기분 세액 × 5%</td><td data-label="실질 할인율" class="years-cell">약 2.52%</td></tr>
-            <tr><th scope="row">9월 16~30일</th><td data-label="공제 대상">제2기분 세액</td><td data-label="계산식">제2기분 세액 × 92/184 × 5%</td><td data-label="실질 할인율" class="years-cell">약 1.25%</td></tr>
+            <tr><th scope="row">6월 16~30일</th><td data-label="공제 대상">제2기분 세액</td><td data-label="계산식">제2기분 세액 × 5%</td><td data-label="실질 할인율" class="years-cell">제2기분의 5%</td></tr>
+            <tr><th scope="row">9월 16~30일</th><td data-label="공제 대상">제2기분 세액</td><td data-label="계산식">제2기분 세액 × 92/184 × 5%</td><td data-label="실질 할인율" class="years-cell">제2기분의 2.5%</td></tr>
           </tbody>
         </table>
       </div>
@@ -318,10 +319,10 @@ permalink: /tools/car-tax-calc/
         <div>
           <h3>연납 신청 전에 확인할 것</h3>
           <ul>
-            <li><b>1월 연납은 1월 16~31일</b> — 2027년 1월 31일은 일요일이라 <b>2월 1일(월)까지</b> 연장됩니다.</li>
+            <li>표는 통상적인 신고 기간을 기준으로 합니다. 공휴일이나 지자체 공지에 따라 실제 접수 기간은 달라질 수 있습니다.</li>
             <li>위택스·스마트위택스, 서울시 차량은 서울 이택스, 그 밖에는 관할 시·군·구청에서 신청합니다.</li>
             <li><b>6월·9월 연납은 제2기분만 공제</b>되고 1기분(6월)은 별도로 납부해야 합니다.</li>
-            <li>연납 후 차량을 팔거나 폐차해도 이미 낸 세금은 <b>환급되지 않는 것이 원칙</b>입니다.</li>
+            <li>연납 후 양도하거나 폐차하면 이전·말소 등록 후 남은 기간의 세금을 환급받을 수 있습니다. 양도인의 동의로 양수인이 연납 세액을 승계한 경우는 제외됩니다.</li>
             <li>차령이 12년을 넘으면 12년(50% 경감)으로 계산합니다.</li>
           </ul>
         </div>
@@ -363,7 +364,7 @@ permalink: /tools/car-tax-calc/
 
     <div class="verdict">
       <div class="grade-line">
-        <strong>배기량·차령별 10년 보유 총액 비교</strong>
+        <strong>배기량·차령별 보유 총액 비교</strong>
         <span class="tag" id="tn-verdict">–</span>
       </div>
       <p class="status-line"><span class="detail" id="tn-detail">값을 입력하면 계산됩니다.</span></p>
@@ -411,7 +412,7 @@ permalink: /tools/car-tax-calc/
 
     <div class="callout">
       <h3>결과 요약 복사</h3>
-      <textarea id="tn-copy-text" class="dl-text" rows="7" readonly aria-label="10년 보유 총액 비교 결과 요약"></textarea>
+      <textarea id="tn-copy-text" class="dl-text" rows="7" readonly aria-label="보유 기간별 총액 비교 결과 요약"></textarea>
       <div class="copy-row">
         <button type="button" id="tn-copy" class="btn-primary">결과 복사</button>
         <span class="copy-status" id="tn-copy-status"></span>
@@ -419,7 +420,7 @@ permalink: /tools/car-tax-calc/
     </div>
 
     <div class="notes">
-      <h2>10년 보유 비교, 이렇게 계산했습니다</h2>
+      <h2>보유 기간별 비교, 이렇게 계산했습니다</h2>
       <div class="notes-grid">
         <div>
           <h3>계산 가정</h3>
@@ -427,7 +428,7 @@ permalink: /tools/car-tax-calc/
             <li>신차(차령 1년차)부터 <b>매년 연속 보유</b>, 기산일 1~6월로 가정</li>
             <li>내연차·하이브리드: 배기량 × cc당 세율 → 차령 3년차부터 <b>매년 5%p 경감</b>(12년 이상 50%)</li>
             <li>전기·수소차: 정액 <b>자동차세 10만원 + 지방교육세 3만원 = 연 130,000원</b>, 차령 경감 없음</li>
-            <li>1월 연납: 매년 연세액 × <b>334/365 × 5%</b> 공제 후 지방교육세 30% 재계산</li>
+            <li>1월 연납: 매년 연세액 × <b>남은 일수 비율(평년 334/365, 윤년 335/366) × 5%</b> 공제 후 지방교육세 30% 재계산</li>
           </ul>
         </div>
         <div>
@@ -590,7 +591,7 @@ permalink: /tools/car-tax-calc/
     </details>
     <details class="faq">
       <summary>자동차세 1월 연납은 얼마나 할인되나요?</summary>
-      <p>연납 공제 이자율은 <b>5%</b>이고 납부기한 다음 날부터 12월 31일까지 남은 기간만큼 일할로 계산합니다. 1월 16~31일에 연납하면 연세액의 약 <b>4.58%</b>(평년 334/365×5%), 3월은 약 3.77%, 6월은 2기분 세액의 5%(연세액의 약 2.52%), 9월은 2기분 세액의 약 1.25%를 공제합니다. 1,999cc 신차(연 519,740원)를 1월에 연납하면 <b>23,780원</b>을 아낀 495,960원을 냅니다.</p>
+      <p>연납 공제 이자율은 <b>5%</b>이고 납부기한 다음 날부터 12월 31일까지 남은 기간만큼 일할로 계산합니다. 1월 16~31일에 연납하면 연세액의 약 <b>4.58%</b>(평년 334/365×5%), 3월은 약 3.77%, 6월은 제2기분 세액의 5%, 9월은 제2기분 세액의 2.5%를 공제합니다. 1,999cc 신차(연 519,740원)를 1월에 연납하면 <b>23,780원</b>을 아낀 495,960원을 냅니다.</p>
     </details>
     <details class="faq">
       <summary>자동차세 차령 경감은 어떻게 계산되나요?</summary>
@@ -614,7 +615,7 @@ permalink: /tools/car-tax-calc/
     </details>
     <details class="faq">
       <summary>자동차세 연납은 어떻게 신청하고 언제까지 내야 하나요?</summary>
-      <p>위택스, 스마트위택스, 서울시 이택스 또는 관할 시·군·구청에서 신청합니다. 1월 연납은 1월 16일부터 31일까지이고, <b>2027년 1월 31일은 일요일이라 2월 1일 월요일까지</b>로 연장됩니다. 3월은 3월 16~31일, 6월은 6월 16~30일, 9월은 9월 16~30일입니다. 6월·9월 연납은 제2기분 세액만 공제되고 1기분은 별도로 납부하며, 연납 후 차량을 팔거나 폐차해도 이미 낸 세금은 환급되지 않는 것이 원칙입니다.</p>
+      <p>위택스, 서울시 이택스 또는 관할 시·군·구청에서 신청합니다. 통상 1월, 3월, 6월, 9월의 16일부터 말일까지이며 실제 접수 기간과 대상은 해당 연도 지자체 공지를 확인하세요. 6월과 9월에는 제2기분만 공제되며 제1기분은 별도로 납부합니다. 연납 후 양도하거나 폐차하면 이전·말소 등록 후 남은 기간의 세금을 환급받을 수 있습니다. 양도인의 동의로 양수인이 연납 세액을 승계한 경우는 제외됩니다.</p>
     </details>
   </section>
 
@@ -622,7 +623,7 @@ permalink: /tools/car-tax-calc/
   <section class="next-step" aria-labelledby="ns-title">
     <p class="ns-eyebrow">다음 행동</p>
     <h2 id="ns-title">차량 비용, 이어서 계산해 보세요</h2>
-    <p class="ns-lead">1월 연납은 1월 16일부터 31일(2027년은 2월 1일까지) 사이에 위택스에서 신청하면 됩니다. 차량 할부·대출 이자나 종합소득세, 월급 실수령액도 함께 확인해 두세요.</p>
+    <p class="ns-lead">연납을 신청하기 전에 위택스에서 접수 기간과 대상 차량을 확인하세요. 차량 할부·대출 이자나 종합소득세, 월급 실수령액도 함께 확인해 두세요.</p>
     <div class="ns-grid">
       <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/loan-refinance-calc/">
         <span class="ns-badge">대출·할부</span>
@@ -687,18 +688,19 @@ permalink: /tools/car-tax-calc/
     </div>
   </section>
 
-  <section class="sources">
+  <section class="sources" id="tax-sources">
     <h2>기준과 가정</h2>
     <ul>
-      <li>지방세법 [시행 2026. 7. 1.] 제127조(과세표준과 세율 — 비영업용 승용차 80·140·200원/cc, 차령 경감, 전기·수소 정액 100,000원) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000226842" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세법 제128조(납기와 징수방법 — 연납 공제 100분의 10 범위, 연세액 10만원 이하 6월 일괄 부과) — <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033362375" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세법 제150조·제151조(지방교육세 — 비영업용 승용차 자동차세의 30%, 자동차 취득세는 교육세 대상 아님) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000226842" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세법 시행령 [시행 2026. 12. 3.] 제122조(차령 계산 — 기산일 1~6월/7~12월) — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1035006273" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세법 시행령 제125조 제6항(연납 공제 이자율 5%) — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C125%EC%A1%B0" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세법 제12조 제1항 제2호(차량 취득세율 — 비영업용 승용차 7%, 경자동차 4%) — <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031175361" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세특례제한법 제66조(전기차 140만원 2026.12.31까지, 수소차 140만원 2027.12.31까지, 하이브리드 감면 2024.12.31 종료) — <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018475201" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
-      <li>지방세특례제한법 제67조(경형자동차 취득세 75만원 감면, 2027.12.31까지) — <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018475205" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>지방세법 제127조~제130조(승용차 표준세율, 차령 경감, 연납과 이전·말소 시 정산) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000226842" rel="noopener nofollow" target="_blank">자동차세 과세 기준</a></li>
+      <li>지방세법 제150조(지방교육세 납세의무자) — <a href="https://www.law.go.kr/lsLinkProc.do?joNo=015000000&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=10" rel="noopener nofollow" target="_blank">지방교육세 부과 대상</a></li>
+      <li>지방세법 제151조(비영업용 승용차 자동차세액의 30%) — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031196225" rel="noopener nofollow" target="_blank">지방교육세율</a></li>
+      <li>지방세법 시행령 제122조(기산일과 반기별 차령) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=120289" rel="noopener nofollow" target="_blank">차령 계산 방법</a></li>
+      <li>지방세법 시행령 제125조 제6항(연납 공제 이자율 5%) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031061503" rel="noopener nofollow" target="_blank">연납 공제율</a></li>
+      <li>지방세법 제12조 제1항 제2호(비영업용 승용차 7%, 경차 4%) — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031175361" rel="noopener nofollow" target="_blank">차량 취득세율</a></li>
+      <li>지방세특례제한법 제66조(전기차·수소전기차 취득세 감면 요건과 기한) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026462017" rel="noopener nofollow" target="_blank">친환경차 감면 기준</a></li>
+      <li>지방세특례제한법 제67조(경차 취득세 감면 요건과 기한) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018475205" rel="noopener nofollow" target="_blank">경차 감면 기준</a></li>
       <li>국민콜110 — 위택스 자동차세 연납 신청·시기별 공제세액 안내(2026년 기준) — <a href="https://www.110.go.kr/data/counselView.do?curPage=1&amp;num=A01_660057&amp;scCate1=&amp;scCate2=&amp;scIntt=&amp;scText=&amp;scType=" rel="noopener nofollow" target="_blank">110.go.kr</a></li>
+      <li>서초구 — <a href="https://www.seocho.go.kr/site/tax/ex/bbs/View.do?bcIdx=375912&amp;cbIdx=413&amp;pageIndex=1" rel="noopener nofollow" target="_blank">양도·폐차 시 연납 세액 환급 안내</a></li>
       <li>서초구 — 자동차세 연납(선납) 할인혜택(2026년 기준 1월 334/365, 3월 275/365 등) — <a href="https://www.seocho.go.kr/site/tax/03/10303010000002023050810.jsp" rel="noopener nofollow" target="_blank">seocho.go.kr</a></li>
     </ul>
     <p class="fine">기준은 2026년 12월에 확인한 2026·2027년 현행 지방세법·지방세특례제한법 표준세율입니다. 지자체 조례 세율 조정, 일할 계산, 등록 공채 매입비·번호판 대행료 등 부대비용, 다른 세금 감면은 반영하지 않은 참고용 추정치입니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
@@ -712,7 +714,7 @@ permalink: /tools/car-tax-calc/
   </div>
 </footer>
 
-<script src="assets/calc.js?v=20261222-1"></script>
-<script src="assets/app.js?v=20261222-1"></script>
+<script src="assets/calc.js?v=20261224-1"></script>
+<script src="assets/app.js?v=20261224-1"></script>
 </body>
 </html>

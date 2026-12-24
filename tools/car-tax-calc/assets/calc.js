@@ -82,6 +82,10 @@
   function daysInYear(y) { return isLeap(y) ? 366 : 365; }
   function janDays(y) { return isLeap(y) ? BASIS.prepay.janDaysLeap : BASIS.prepay.janDays; }
 
+  function januaryDiscount(tax, year) {
+    return floor10(tax * janDays(year) / daysInYear(year) * BASIS.prepay.rate);
+  }
+
   function ccRate(cc) {
     var c = num(cc);
     for (var i = 0; i < BASIS.ccRates.length; i++) {
@@ -201,7 +205,7 @@
     var rate = BASIS.prepay.rate;
     var defs = [
       { key: 'jan', label: '1월 연납', period: '1월 16~31일', full: true,
-        discount: floor10(info.tax * janDays(ty) / days * rate) },
+        discount: januaryDiscount(info.tax, ty) },
       { key: 'mar', label: '3월 연납', period: '3월 16~31일', full: true,
         discount: floor10(info.tax * BASIS.prepay.marDays / days * rate) },
       { key: 'jun', label: '6월 연납', period: '6월 16~30일', full: false,
@@ -245,11 +249,10 @@
   /* ------------------------------------- 2. 배기량·차령별 10년 비교 */
 
   function evYearValues(taxYear) {
-    var ratio = janDays(taxYear) / daysInYear(taxYear) * BASIS.prepay.rate;
     var q = floor10(BASIS.evAnnualTax / 2);
     var edu = floor10(q * BASIS.eduRate) * 2;
     var annual = q * 2 + edu;
-    var discount = floor10(BASIS.evAnnualTax * ratio);
+    var discount = januaryDiscount(BASIS.evAnnualTax, taxYear);
     var after = BASIS.evAnnualTax - discount;
     var pay = after + floor10(after * BASIS.eduRate);
     return { annual: annual, prepay: pay, saving: annual - pay };
@@ -270,16 +273,16 @@
     if (cc < 500) cc = 500;
     if (cc > 10000) cc = 10000;
     var A = cc * ccRate(cc);
-    var ratio = janDays(taxYear) / daysInYear(taxYear) * BASIS.prepay.rate;
-    var ev = evYearValues(taxYear);
     var rows = [];
     var iceAnnualSum = 0, icePrepaySum = 0, evAnnualSum = 0, evPrepaySum = 0;
     for (var k = 1; k <= years; k++) {
+      var year = taxYear + k - 1;
+      var ev = evYearValues(year);
       var q = perInstallment(A, k);
       var tax = q * 2;
       var edu = floor10(q * BASIS.eduRate) * 2;
       var annual = tax + edu;
-      var discount = floor10(tax * ratio);
+      var discount = januaryDiscount(tax, year);
       var after = tax - discount;
       var pay = after + floor10(after * BASIS.eduRate);
       iceAnnualSum += annual;
@@ -307,9 +310,13 @@
     if (years < 1) years = 1;
     if (years > 20) years = 20;
     var taxYear = int(opts.taxYear) || BASIS.taxYearDefault;
-    var ev = evYearValues(taxYear);
-    var evAnnual = ev.annual * years;
-    var evPrepay = ev.prepay * years;
+    // The electric baseline is identical for every preset, including leap years.
+    var evAnnual = 0, evPrepay = 0;
+    for (var i = 0; i < years; i++) {
+      var ev = evYearValues(taxYear + i);
+      evAnnual += ev.annual;
+      evPrepay += ev.prepay;
+    }
     var rows = BASIS.presets.map(function (p) {
       var r = tenYear({ cc: p.cc, years: years, taxYear: taxYear });
       return {

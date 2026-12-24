@@ -174,7 +174,7 @@
       ' · 최초등록 ' + q.regYear + '년 ' + q.regMonth + '월 · ' + depText);
     setText('ct-next', '연세액 ' + won(info.total) + ' → 1월 연납 ' + won(jan.total) +
       ' (' + won(jan.saving) + ' 절감 · ' + pct2(jan.savingPct) + ')');
-    setText('ct-note', '1월 연납 신청 ' + q.taxYear + '년 1월 16~31일 · 위택스·서울 이택스·지자체 신청 · 표준세율 기준(지자체 조례 세율 ±50% 미반영)');
+    setText('ct-note', q.taxYear + '년 연납 기간과 대상은 위택스·서울 이택스 또는 관할 지자체에서 확인하세요. 표준세율로 계산한 추정치입니다.');
     setText('ct-auto', pt.autoJune
       ? '연세액 10만원 이하 차량은 ' + q.taxYear + '년 6월 일괄 부과 시 제2기분의 5%(' + won(pt.autoJune.discount) +
         ')가 자동 공제되어 ' + won(pt.autoJune.total) + '이 됩니다(지방세법 제128조 제4항).'
@@ -229,6 +229,11 @@
 
   /* -------------------------------------- 2. 배기량·차령별 10년 비교 */
 
+  function comparisonText(diff) {
+    if (diff === 0) return '두 차종의 세액이 같음';
+    return (diff > 0 ? '전기차가 ' : '내연차가 ') + won(Math.abs(diff)) + ' 적음';
+  }
+
   function copyTenText(res) {
     var lines = [];
     lines.push('[배기량·차령별 ' + res.years + '년 보유 총액 비교]');
@@ -236,7 +241,7 @@
       ' (1월 연납 시 ' + won(res.icePrepay) + ' · ' + won(res.icePrepaySaving) + ' 절감)');
     lines.push('· 전기차 ' + res.years + '년 누적: ' + won(res.evAnnual) +
       ' (1월 연납 시 ' + won(res.evPrepay) + ' · ' + won(res.evPrepaySaving) + ' 절감)');
-    lines.push('· 차이: 전기차가 ' + won(res.diffAnnual) + ' 적음 (연납 반영 시 ' + won(res.diffPrepay) + ')');
+    lines.push('· 분납 시 ' + comparisonText(res.diffAnnual) + ' (1월 연납 시 ' + comparisonText(res.diffPrepay) + ')');
     lines.push('· 가정: 신차(차령 1년차)부터 보유, 기산일 1~6월, 표준세율, 매년 1월 연납 공제 5% 일할 반영. 참고용입니다.');
     return lines.join('\n');
   }
@@ -244,15 +249,15 @@
   function renderTen() {
     var cc = Number(val('ten-cc')) || 1999;
     var years = Number(val('ten-years')) || 10;
-    var res = C.tenYear({ cc: cc, years: years, taxYear: 2027 });
-    var pre = C.tenYearPresets({ years: years, taxYear: 2027 });
+    var res = C.tenYear({ cc: cc, years: years, taxYear: C.BASIS.taxYearDefault });
+    var pre = C.tenYearPresets({ years: years, taxYear: C.BASIS.taxYearDefault });
 
-    setTag('tn-verdict', res.diffAnnual >= 0 ? '전기차가 ' + won(res.diffAnnual) + ' 적음' : '내연차가 ' + won(-res.diffAnnual) + ' 적음', 'good');
-    setText('tn-detail', '신차(차령 1년차)부터 ' + res.years + '년 보유 · 내연차 ' + fmt(res.cc) + 'cc(' + C.ccRate(res.cc) + '원/cc) vs 전기차 정액 13만원 · 기산일 1~6월 가정');
+    setTag('tn-verdict', comparisonText(res.diffAnnual), 'good');
+    setText('tn-detail', res.taxYear + '년 신차부터 ' + res.years + '년 보유 · 내연차 ' + fmt(res.cc) + 'cc(' + C.ccRate(res.cc) + '원/cc) vs 전기차 정액 13만원 · 기산일 1~6월 가정');
     setText('tn-next', res.years + '년 누적 ' + won(res.iceAnnual) + ' vs 전기차 ' + won(res.evAnnual) +
       ' · 매년 1월 연납 시 ' + won(res.icePrepay) + ' vs ' + won(res.evPrepay) +
       ' (절감 ' + won(res.icePrepaySaving) + ' / ' + won(res.evPrepaySaving) + ')');
-    setText('tn-note', '1월 연납 공제액은 연세액 × 남은 기간(평년 334/365) × 5% · 전기차는 차령 경감이 없어 ' + res.years + '년 내내 연 130,000원입니다.');
+    setText('tn-note', '1월 연납 공제액은 연세액 × 남은 기간(평년 334/365, 윤년 335/366) × 5% · 전기차는 차령 경감이 없어 ' + res.years + '년 내내 연 130,000원입니다.');
 
     setText('tn-ice', won(res.iceAnnual));
     setText('tn-ev', won(res.evAnnual));
@@ -359,7 +364,7 @@
       ]);
     }
     if (b && guard('ten', 'panel-ten')) {
-      AIT('ten', '배기량·차령별 10년 비교', b.years + '년 차이 ' + won(b.diff), [
+      AIT('ten', '배기량·차령별 ' + b.years + '년 비교', comparisonText(b.diff), [
         { label: '내연차 ' + b.years + '년 누적', value: b.iceAnnual, format: 'won', better: 'lower' },
         { label: '전기차 ' + b.years + '년 누적', value: b.evAnnual, format: 'won', better: 'lower' }
       ]);
