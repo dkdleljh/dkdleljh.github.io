@@ -1,0 +1,689 @@
+---
+layout: null
+title: 2027 연차 · 황금연휴 휴가 설계기 (연차 배치·발생·공휴일 달력)
+permalink: /tools/annual-leave-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>2027 연차 · 황금연휴 휴가 설계기 (연차 배치·발생·공휴일 달력)</title>
+<meta name="description" content="2027년 공휴일·대체공휴일(우주항공청 2027년 월력요항)로 연차 N일을 어디에 붙이면 가장 길게 쉬는지 계산합니다. 연차 1일이면 추석 앞뒤 6일, 5월은 연차 7일로 16일. 입사일 기준 vs 회계연도 기준 연차 발생·소멸일 계산과 2027년 열두 달 공휴일 달력까지 한 화면에서 확인하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 연차 · 황금연휴 휴가 설계기 (연차 배치·발생·공휴일 달력)">
+<meta property="og:description" content="2027년 공휴일·대체공휴일로 연차 배치 최적 조합을 찾고, 입사일 기준 vs 회계연도 기준 연차 발생·소멸일과 2027년 전체 달력을 확인하세요.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/annual-leave-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 2027 연차 · 황금연휴 휴가 설계기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 연차 · 황금연휴 휴가 설계기 (연차 배치·발생·공휴일 달력)">
+<meta name="twitter:description" content="2027년 공휴일·대체공휴일 기준으로 연차 N일 최장 연휴 조합, 연차 발생·소멸 계산, 열두 달 공휴일 달력을 한 번에.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261224-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Crect x='7' y='9' width='18' height='16' rx='3' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M7 14h18M11 7v4M21 7v4' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 연차 · 황금연휴 휴가 설계기",
+  "url": "https://dkdleljh.github.io/tools/annual-leave-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "우주항공청 2027년 월력요항의 공휴일·대체공휴일과 근로기준법 제60조 연차 규정으로 연차 N일 최장 연휴 조합, 입사일 기준 vs 회계연도 기준 연차 발생·소멸일, 2027년 열두 달 공휴일 달력을 계산하는 무료 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "2027 연차 · 황금연휴 휴가 설계기", "item": "https://dkdleljh.github.io/tools/annual-leave-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 황금연휴는 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년에는 주 5일제 기준 3일 이상 이어지는 연휴가 모두 10번 있습니다. 1월 1~3일, 설 연휴 2월 6~9일(4일), 2월 27일~3월 1일, 5월 1~3일, 7월 17~19일, 8월 14~16일, 추석 9월 14~16일, 10월 2~4일, 10월 9~11일, 12월 25~27일입니다. 여기에 연차를 붙이면 추석은 9월 13일 또는 17일 하루로 6일, 5월은 연차 7일로 5월 1일~16일 16일까지 늘릴 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연차 1일로 가장 길게 쉬는 날은 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 추석 연휴(9월 14~16일) 앞의 9월 13일(월) 또는 뒤의 9월 17일(금)에 연차 1일을 쓰면 9월 11일(토)~16일 또는 9월 14일~19일로 6일을 쉬게 됩니다. 연차 2일이면 9월 13일·17일을 모두 써서 9월 11~19일 9일, 연차 5일이면 9월 8~19일 12일까지 늘어납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 대체공휴일은 며칠이고 왜 생기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 대체공휴일은 7일(2월 9일, 5월 3일, 7월 19일, 8월 16일, 10월 4일, 10월 11일, 12월 27일)입니다. 관공서의 공휴일에 관한 규정에 따라 국경일, 부처님 오신 날·노동절·어린이날, 기독탄신일이 토요일이나 일요일과 겹치면 다음 첫 비공휴일이 대체공휴일이 되고, 설·추석 연휴는 일요일과 겹칠 때만 대체됩니다. 1월 1일과 현충일은 대체공휴일 대상이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 현충일은 일요일인데 다음 날도 쉬나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 2027년 현충일은 6월 6일 일요일이지만, 현충일은 관공서의 공휴일에 관한 규정 제3조의 대체공휴일 대상(국경일, 부처님 오신 날·노동절·어린이날, 기독탄신일, 설·추석 연휴)에 들어가지 않아 6월 7일(월)은 평일입니다. 2027년 월력요항에도 6월 대체공휴일은 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 공휴일은 모두 며칠인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "우주항공청 2027년 월력요항 기준으로 관공서의 공휴일은 일요일과 겹친 4일(설날, 현충일, 광복절, 개천절)을 포함해 24일입니다. 일요일 52일을 더하면 빨간 날은 76일이고, 겹친 4일을 빼면 실질 공휴일은 72일입니다. 토요일 52일을 더하되 토요일과 겹친 공휴일 5일을 빼면 주 5일제 직장인의 실질 휴일은 119일입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연차는 1년에 며칠 생기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제60조에 따라 1년간 80퍼센트 이상 출근한 근로자는 15일의 연차가 생깁니다. 3년 이상 계속 근로하면 최초 1년을 초과하는 계속근로연수 2년마다 1일씩 가산되어 3년째 16일, 5년째 17일처럼 늘고 최대 25일입니다. 1년 미만이거나 1년간 80퍼센트 미만 출근한 경우에는 1개월 개근 시 1일(최대 11일)이 발생합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회계연도 기준 연차와 입사일 기준 연차는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입사일 기준은 입사 기념일마다 연차가 새로 생기고 발생일부터 1년간 쓰면 됩니다. 회계연도 기준은 매년 1월 1일에 그 해 연차를 일괄 부여하고 12월 31일까지 쓰는 방식으로, 입사 첫 해는 재직일수 비례(15 × 재직일수 ÷ 365)로 부여하는 경우가 많습니다. 연차 총량은 장기적으로 비슷하지만 입사 시점에 따라 유리한 쪽이 달라질 수 있어 회사 취업규칙을 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미사용 연차수당은 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년 이상 근무한 근로자의 연차를 사용자가 사용 촉진(근로기준법 제61조) 절차 없이 쓰지 못하게 됐다면 퇴직하거나 연차가 소멸할 때 미사용 연차수당을 1일 통상임금 × 미사용 일수로 지급해야 합니다. 다만 1년 미만 근로자의 월차는 입사일부터 1년이 되는 날까지 쓰지 않으면 소멸하며 수당 청구권이 인정되지 않는 것이 일반적입니다."
+      }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=7"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">2027 연차 · 황금연휴 · 공휴일 · 우주항공청 2027년 월력요항 · 근로기준법 제60조 기준 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <aside class="policy-notice" role="note" aria-label="정부 기관 미대표 안내">
+    <strong>안내 · 비공식 참고용 계산기</strong>
+    <p>이 계산기는 <b>인사혁신처·고용노동부·우주항공청 등 정부 기관을 대표하지 않으며, 정부와 제휴·승인 관계가 없는 비공식 참고용 계산기</b>입니다. 우주항공청이 발표한 2027년 월력요항과 근로기준법·관공서의 공휴일에 관한 규정을 바탕으로 계산하지만, 실제 휴일·연차는 회사 취업규칙과 근로계약에 따라 달라질 수 있습니다. 정부 공식 출처 링크는 페이지 아래 <a href="#official-sources">정부 공식 출처</a>에서 바로 열 수 있습니다.</p>
+  </aside>
+
+  <section class="hero">
+    <p class="eyebrow">2027 연차 · 황금연휴 휴가 설계기</p>
+    <h1>2027년, 연차 어디에 쓸까?</h1>
+    <p class="lede">우주항공청 <b>2027년 월력요항</b>의 공휴일·대체공휴일로 <b>연차 N일을 어디에 붙이면 가장 길게 쉬는지</b> 계산합니다. <b>연차 1일이면 추석 앞뒤(9/13 또는 9/17)로 6일</b>, <b>5월은 연차 7일로 5월 1일~16일 16일</b>, <b>연차 4일이면 9월 9일~19일 11일</b>. <b>입사일 기준 vs 회계연도(1/1) 기준 연차 발생·소멸일</b>과 <b>2027년 열두 달 공휴일 달력</b>도 함께 확인하세요.</p>
+    <ul class="hero-facts">
+      <li>2027년 관공서 공휴일 <b>24일</b> · 대체공휴일 <b>7일</b> · 주 5일제 실질 휴일 <b>119일</b> · 3일 이상 연휴 <b>10번</b></li>
+      <li>연차 없이 가장 긴 연휴는 <b>설 연휴 2월 6일(토)~9일(화) 4일</b> · 추석 <b>9월 14~16일</b></li>
+      <li>연차 <b>1일</b> → 9월 13일 또는 9월 17일로 <b>6일</b> · 연차 <b>2일</b> → 9월 11~19일 <b>9일</b> · 연차 <b>5일</b> → 9월 8~19일 <b>12일</b></li>
+      <li>5월은 노동절·어린이날·부처님 오신 날이 몰려 있어 <b>연차 7일로 5/1~5/16 16일</b>까지 가능</li>
+      <li>2026년 말 연차 <b>4일(12/28~31)</b>이면 <b>12월 25일~2027년 1월 3일 10일</b> · 연차 <b>4일(10/5~8)</b>이면 <b>10월 2~11일 10일</b></li>
+      <li>근로기준법 제60조 — 1년 미만 월 1일(<b>최대 11일</b>), 1년 이상 <b>15일</b>, 3년 이상 2년마다 <b>+1일</b>(최대 <b>25일</b>)</li>
+    </ul>
+    <p class="app-link">월급 실수령액은 <a href="https://dkdleljh.github.io/tools/salary-calc/"><b>연봉 실수령액 계산기</b></a>, 퇴직할 때 남은 연차수당은 <a href="https://dkdleljh.github.io/tools/severance-calc/"><b>퇴직금·연차수당 계산기</b></a>, 알바 주휴수당은 <a href="https://dkdleljh.github.io/tools/alba-pay-calc/"><b>주휴수당·알바 실수령 계산기</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="true">황금연휴 배치</button>
+    <button class="tab" role="tab" id="tab-leave" aria-controls="panel-leave" aria-selected="false" tabindex="-1">연차 발생·소멸</button>
+    <button class="tab" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1">2027 공휴일 달력</button>
+  </div>
+
+  <!-- ============================================ 1. 2027 황금연휴 · 연차 배치 -->
+  <section class="panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+
+    <div class="card">
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="plan-days">쓸 수 있는 연차 (일)</label>
+          <input id="plan-days" type="number" inputmode="numeric" min="0" max="30" step="1" value="5" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint">주 5일제(월~금 근무, 토·일 휴무) 기준입니다. <b>2027년 공휴일·대체공휴일 + 2026년 말·2028년 신정</b>을 반영하며, 오늘 이후에 시작하는 기간만 추천합니다. 회사 창립기념일·자체 휴무·특정 근로일 대체(근로기준법 제55조 제2항)가 있으면 실제와 달라질 수 있습니다.</p>
+      <p class="hint" id="pl-today-note">–</p>
+    </div>
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>연차 배치 추천</strong>
+        <span class="tag" id="pl-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="pl-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="pl-next">–</p>
+      <p class="next-date" id="pl-note"></p>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>최장 연휴</span>
+        <strong id="pl-longest">–</strong>
+        <small>연차를 가장 길게 붙였을 때</small>
+      </div>
+      <div class="stat">
+        <span>쉬는 기간</span>
+        <strong id="pl-window">–</strong>
+        <small>이어서 쉬는 첫날 ~ 마지막 날</small>
+      </div>
+      <div class="stat">
+        <span>쓰는 연차</span>
+        <strong id="pl-used">–</strong>
+        <small>주말·공휴일이 아닌 근로일</small>
+      </div>
+      <div class="stat">
+        <span>연차 효율</span>
+        <strong id="pl-eff">–</strong>
+        <small>총 휴일 ÷ 쓴 연차 1일</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>연차 배치 추천 TOP 8 — 기간이 서로 겹치지 않는 조합</caption>
+        <thead>
+          <tr><th scope="col">순위 · 총 일수</th><th scope="col">쉬는 기간</th><th scope="col">쓸 연차(날짜)</th><th scope="col">효율</th><th scope="col">내 계획</th></tr>
+        </thead>
+        <tbody id="pl-combos"></tbody>
+      </table>
+      <p class="hint" id="pl-summary">–</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>연차 1일 징검다리 — 하루만 쓸 수 있다면 (총 4일 이상)</caption>
+        <thead>
+          <tr><th scope="col">쉬는 기간</th><th scope="col">총 일수</th><th scope="col">쓸 연차</th></tr>
+        </thead>
+        <tbody id="pl-bridge"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>연차 일수별 최장 연휴 — 연차 0~15일</caption>
+        <thead>
+          <tr><th scope="col">연차</th><th scope="col">최장 기간</th><th scope="col">총 일수</th><th scope="col">1일당 총 휴일</th><th scope="col">연차 0일 대비</th></tr>
+        </thead>
+        <tbody id="pl-bydays"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <h2>나만의 휴가 계획</h2>
+      <p class="hint">위 추천 표의 <b>저장</b> 버튼을 누르거나, 아래에 기간을 직접 넣어 저장하세요. 저장한 계획은 <b>이 브라우저(localStorage)에만</b> 남고 서버로 보내지 않습니다. <span id="pl-saved-count">0개 저장됨</span></p>
+      <div class="inline-form">
+        <div class="field">
+          <label for="pl-custom-start">시작일</label>
+          <input id="pl-custom-start" type="date" value="2027-05-01">
+        </div>
+        <div class="field">
+          <label for="pl-custom-end">종료일</label>
+          <input id="pl-custom-end" type="date" value="2027-05-05">
+        </div>
+        <div class="field">
+          <label for="pl-custom-label">메모 (선택)</label>
+          <input id="pl-custom-label" type="text" maxlength="40" placeholder="예: 제주 여행" autocomplete="off">
+        </div>
+        <div class="field">
+          <button type="button" id="pl-custom-add" class="btn-primary">계획에 추가</button>
+        </div>
+      </div>
+      <p class="hint" id="pl-custom-msg" role="status"></p>
+      <ul class="saved-list" id="pl-saved"></ul>
+      <div class="copy-row">
+        <button type="button" id="pl-saved-clear" class="btn-ghost">저장한 계획 모두 지우기</button>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="pl-copy-text" class="dl-text" rows="10" readonly aria-label="2027 황금연휴 배치 추천 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="pl-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="pl-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>2027년 3일 이상 연휴 10번 — 공식 발표 기준</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>2027년 주 5일제 기준 3일 이상 연휴 (우주항공청 2027년 월력요항)</caption>
+          <thead>
+            <tr><th scope="col">연휴</th><th scope="col">기간</th><th scope="col">일수</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">신정</th><td data-label="기간">1월 1일(금) ~ 1월 3일(일)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">설 연휴</th><td data-label="기간">2월 6일(토) ~ 2월 9일(화)</td><td data-label="일수">4일</td></tr>
+            <tr><th scope="row">삼일절</th><td data-label="기간">2월 27일(토) ~ 3월 1일(월)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">노동절</th><td data-label="기간">5월 1일(토) ~ 5월 3일(월)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">제헌절</th><td data-label="기간">7월 17일(토) ~ 7월 19일(월)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">광복절</th><td data-label="기간">8월 14일(토) ~ 8월 16일(월)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">추석</th><td data-label="기간">9월 14일(화) ~ 9월 16일(목)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">개천절</th><td data-label="기간">10월 2일(토) ~ 10월 4일(월)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">한글날</th><td data-label="기간">10월 9일(토) ~ 10월 11일(월)</td><td data-label="일수">3일</td></tr>
+            <tr><th scope="row">기독탄신일</th><td data-label="기간">12월 25일(토) ~ 12월 27일(월)</td><td data-label="일수">3일</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes-grid">
+        <div>
+          <h3>이 계산기가 가정한 것</h3>
+          <ul>
+            <li><b>주 5일제(월~금 근무, 토·일 휴무)</b>를 가정합니다. 교대근무·주 4일제·격주 근무는 결과가 달라집니다.</li>
+            <li>2027년 공휴일·대체공휴일은 <b>우주항공청 2027년 월력요항</b> 그대로이고, 연말·신년 연휴를 위해 2026년 12월 25일과 2028년 1월 1일도 반영했습니다.</li>
+            <li>연차는 <b>근로일(월~금 중 공휴일이 아닌 날)</b>에 1일씩 쓰는 것으로 셉니다. 반차(0.5일)는 반올림하지 않고 하루 단위로만 계산합니다.</li>
+            <li>오늘 이전에 시작하는 기간은 추천에서 뺍니다(지난 날짜에는 연차를 쓸 수 없으므로).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>빠진 것 · 주의</h3>
+          <ul>
+            <li>회사 창립기념일·하계휴가·자체 휴무일, <b>특정 근로일로 대체하기로 한 서면 합의</b>(근로기준법 제55조 제2항)는 반영하지 않았습니다.</li>
+            <li>지방공휴일(제주 4·3, 정읍 동학농민혁명 기념일, 광주 5·18)은 그 지자체 관공서만 쉬는 날이라 계산에서 뺐습니다.</li>
+            <li>정부가 정하는 <b>임시공휴일</b>과 선거일은 월력요항에 없어 반영하지 않았습니다. 발표되면 결과가 달라집니다.</li>
+            <li>연차 승인 여부, 부서 인원, 동료와 겹치지 않는 배치 등은 회사 사정에 따라 조정하세요.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">공휴일 날짜는 2026년 12월에 확인한 우주항공청 2027년 월력요항(2026. 6. 29. 공고)과 관공서의 공휴일에 관한 규정에 따른 것입니다. 실제 쉬는 날은 회사 규정과 임시공휴일 지정에 따라 달라질 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2. 연차 발생 · 소멸 계산 -->
+  <section class="panel" id="panel-leave" role="tabpanel" aria-labelledby="tab-leave" hidden>
+
+    <div class="card">
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="lv-hire">입사일</label>
+          <input id="lv-hire" type="date" value="2024-03-01">
+        </div>
+        <div class="field">
+          <label for="lv-ref">기준일 (오늘)</label>
+          <input id="lv-ref" type="date">
+        </div>
+        <div class="field">
+          <label for="lv-basis">우리 회사 연차 기준</label>
+          <select id="lv-basis">
+            <option value="calendar" selected>회계연도 기준 (매년 1월 1일 일괄 부여)</option>
+            <option value="hire">입사일 기준 (입사 기념일마다 발생)</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">근로기준법 제60조의 <b>입사일 기준 연차</b>와, 취업규칙으로 정할 수 있는 <b>회계연도(1/1) 기준 연차</b>를 나란히 계산합니다. 회계연도 기준은 입사 첫 해를 <b>재직일수 비례(15 × 재직일수 ÷ 365, 반올림)</b>로, 이듬해 1월 1일부터는 전액 부여하는 방식을 가정합니다. 회사마다 절사·올림·반올림과 첫 해 처리 방식이 다를 수 있습니다.</p>
+    </div>
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>내 연차 발생·소멸</strong>
+        <span class="tag" id="lv-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="lv-detail">입사일을 넣으면 계산됩니다.</span></p>
+      <p class="next-line" id="lv-next">–</p>
+      <p class="next-date" id="lv-note"></p>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>근속기간</span>
+        <strong id="lv-service">–</strong>
+        <small>입사일 ~ 기준일</small>
+      </div>
+      <div class="stat">
+        <span>기준일 현재 연차 (회사 기준)</span>
+        <strong id="lv-entitle">–</strong>
+        <small>이번 연차연도 부여 일수</small>
+      </div>
+      <div class="stat">
+        <span>다음 발생일</span>
+        <strong id="lv-next-date">–</strong>
+        <small>다음에 새로 생기는 날</small>
+      </div>
+      <div class="stat">
+        <span>사용기한</span>
+        <strong id="lv-expiry">–</strong>
+        <small>이 연차를 쓸 수 있는 마지막 날</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>입사일 기준 연차 (근로기준법 제60조)</caption>
+        <thead>
+          <tr><th scope="col">발생일</th><th scope="col">구분</th><th scope="col">발생 일수</th><th scope="col">사용기한 · 소멸</th><th scope="col">계산 근거</th></tr>
+        </thead>
+        <tbody id="lv-hire-table"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>회계연도(1/1) 기준 연차 — 연도별 부여</caption>
+        <thead>
+          <tr><th scope="col">연도</th><th scope="col">부여일</th><th scope="col">부여 일수</th><th scope="col">사용기한</th><th scope="col">계산 근거</th></tr>
+        </thead>
+        <tbody id="lv-cal-table"></tbody>
+      </table>
+      <p class="hint">회계연도 기준은 1월 1일에 그 해 연차 전액을 부여하고 12월 31일까지 쓰는 방식입니다. 입사 첫 해는 재직일수 비례로 부여하고, 이듬해 1월 1일부터 전액 부여합니다.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>입사일 기준 vs 회계연도 기준 비교 (기준일 현재)</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">입사일 기준</th><th scope="col">회계연도 기준</th><th scope="col">차이</th></tr>
+        </thead>
+        <tbody id="lv-compare"></tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="lv-copy-text" class="dl-text" rows="8" readonly aria-label="연차 발생·소멸 계산 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="lv-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="lv-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>근로기준법 제60조 연차 규정 한눈에 보기</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>근속기간별 연차 발생 일수 (근로기준법 제60조 제1항·제2항·제4항)</caption>
+          <thead>
+            <tr><th scope="col">근속기간</th><th scope="col">발생 일수</th><th scope="col">근거 · 요건</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1년 미만</th><td data-label="발생 일수" class="years-cell">월 1일 (최대 11일)</td><td data-label="근거 · 요건">1개월 개근 시 1일 · 입사일부터 1년이 되는 날 미사용분 소멸</td></tr>
+            <tr><th scope="row">1년 이상</th><td data-label="발생 일수" class="years-cell">15일</td><td data-label="근거 · 요건">1년간 80% 이상 출근 · 발생일부터 1년간 사용</td></tr>
+            <tr><th scope="row">3년 이상</th><td data-label="발생 일수" class="years-cell">16일</td><td data-label="근거 · 요건">최초 1년을 초과하는 계속근로연수 매 2년마다 1일 가산</td></tr>
+            <tr><th scope="row">5년 이상</th><td data-label="발생 일수" class="years-cell">17일</td><td data-label="근거 · 요건">3년에 16일, 5년에 17일, 7년에 18일 … 2년마다 +1일</td></tr>
+            <tr><th scope="row">21년 이상</th><td data-label="발생 일수" class="years-cell">25일 (최대)</td><td data-label="근거 · 요건">가산휴가를 포함한 총 연차 일수 25일 한도</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes-grid">
+        <div>
+          <h3>꼭 확인할 것</h3>
+          <ul>
+            <li><b>1년 미만</b>은 1개월 개근할 때마다 1일이 생기고, 입사일부터 <b>1년이 되는 날</b> 쓰지 않은 월차는 소멸합니다(수당 청구권 없음).</li>
+            <li><b>1년 이상</b> 연차는 발생일부터 1년간 쓰는 것이 원칙이고, 회사가 <b>사용 촉진(제61조)</b> 절차를 밟지 않았다면 미사용 연차수당을 받을 수 있습니다.</li>
+            <li>연차 사용 촉진: 사용기한 6개월 전부터 10일 전까지 서면 통보 → 근로자가 시기를 정하지 않으면 회사가 정해 통보(1년 이상은 6개월 이내 기간을 정해 통보)합니다.</li>
+            <li>미사용 연차수당은 <b>1일 통상임금 × 미사용 일수</b>이며 소멸시효는 3년입니다. 퇴직 시 정산은 퇴직금·연차수당 계산기에서 계산해 보세요.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>이 계산기에 넣지 않은 것</h3>
+          <ul>
+            <li>실제 사용 일수(차감)와 발생 이후의 추가 사용 — 부여 일수만 보여 줍니다.</li>
+            <li>주 15시간 미만 단시간 근로자(연차 대상 아님), 5인 미만 사업장의 별도 해석</li>
+            <li>출산휴가·육아휴직 등 법정 휴가 기간의 출근율 처리, 휴직 기간</li>
+            <li>회사 취업규칙의 유리한 특약(예: 입사 즉시 연차 부여), 회계연도 기준 첫 해 절사 방식</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">「근로기준법」 제60조·제61조, 「관공서의 공휴일에 관한 규정」에 따른 일반적인 계산입니다. 회계연도 기준 부여는 법령이 아닌 취업규칙·근로계약으로 정하는 방식이며, 회사마다 계산 방식이 다를 수 있습니다. 실제 연차 일수는 회사 인사팀과 고용노동부 고객상담센터(1350)에서 확인하세요.</p>
+    </div>
+
+    <div class="notes">
+      <h2>회계연도 기준 vs 입사일 기준, 무엇이 유리한가요?</h2>
+      <ul>
+        <li><b>입사일 기준</b> — 입사 기념일에 새 연차가 생기고 그날부터 1년 동안 씁니다. 언제 입사했든 규칙이 똑같습니다.</li>
+        <li><b>회계연도 기준</b> — 매년 1월 1일에 그 해 연차를 한꺼번에 받고 12월 31일까지 씁니다. 연차 계획을 세우기 쉽고, <b>입사 첫 해에 일할계산보다 이듬해 1월 1일 전액을 받아 초년도에 유리한 경우</b>가 있습니다.</li>
+        <li>반대로 1월 초나 연말에 입사하면 입사일 기준이 더 빨리·많이 받을 수 있습니다. 위 표의 차이를 비교해 보세요.</li>
+        <li>어느 방식을 쓰든 근로자에게 불리하게 바꾸지는 못하며, 바꿀 때는 취업규칙 변경 절차를 따라야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================ 3. 2027 공휴일 · 대체공휴일 달력 -->
+  <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+
+    <div class="notes">
+      <h2>2027년 공휴일 · 대체공휴일 한눈에 보기</h2>
+      <div class="stat-grid is-4" id="cal-stats"></div>
+      <p class="hint">우주항공청 「2027년 월력요항」(2026. 6. 29. 공고) 기준. 관공서 공휴일 24일에는 일요일과 겹친 4일(설날·현충일·광복절·개천절)이 포함되어 있습니다. 토·일요일과 공휴일을 모두 더한 주 5일제 실질 휴일은 <b>119일</b>입니다.</p>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>2027년 3일 이상 연휴 10번 (주 5일제 기준)</caption>
+          <thead>
+            <tr><th scope="col">기간</th><th scope="col">일수</th></tr>
+          </thead>
+          <tbody id="cal-long"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>2027년 열두 달 달력</h2>
+      <p class="hint">붉은 칸은 공휴일, 붉은 테두리는 대체공휴일, 점선 테두리는 지방공휴일(해당 지자체 관공서만 휴무)입니다. 각 달 아래에 공휴일 목록과 그 달의 쉬는 날 수를 적었습니다.</p>
+      <div class="cal-months" id="cal-months"></div>
+    </div>
+
+    <div class="notes">
+      <h2>월별 쉬는 날 수</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>2027년 월별 공휴일 수 · 주 5일제 기준 쉬는 날 수</caption>
+          <thead>
+            <tr><th scope="col">월</th><th scope="col">공휴일 수</th><th scope="col">쉬는 날 수</th></tr>
+          </thead>
+          <tbody id="cal-rest-table"></tbody>
+        </table>
+      </div>
+      <p class="hint">쉬는 날 수는 토요일·일요일·관공서 공휴일(대체공휴일 포함)을 겹치지 않게 센 값입니다. 지방공휴일과 임시공휴일은 넣지 않았습니다.</p>
+    </div>
+
+    <div class="notes">
+      <h2>2027년 공휴일·대체공휴일 전체 목록</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>2027년 관공서 공휴일 24일 (우주항공청 2027년 월력요항)</caption>
+          <thead>
+            <tr><th scope="col">날짜</th><th scope="col">요일</th><th scope="col">공휴일</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1월 1일</th><td data-label="요일">금</td><td data-label="공휴일">1월 1일(신정)</td><td data-label="비고">대체공휴일 대상 아님</td></tr>
+            <tr><th scope="row">2월 6일 ~ 2월 8일</th><td data-label="요일">토·일·월</td><td data-label="공휴일">설날 연휴</td><td data-label="비고">설날은 2월 7일(일)</td></tr>
+            <tr><th scope="row">2월 9일</th><td data-label="요일">화</td><td data-label="공휴일">대체공휴일(설날)</td><td data-label="비고">설날(2/7)이 일요일과 겹침</td></tr>
+            <tr><th scope="row">3월 1일</th><td data-label="요일">월</td><td data-label="공휴일">삼일절</td><td data-label="비고">국경일</td></tr>
+            <tr><th scope="row">5월 1일</th><td data-label="요일">토</td><td data-label="공휴일">노동절</td><td data-label="비고">2026년 개정으로 관공서 공휴일</td></tr>
+            <tr><th scope="row">5월 3일</th><td data-label="요일">월</td><td data-label="공휴일">대체공휴일(노동절)</td><td data-label="비고">노동절(5/1)이 토요일과 겹침</td></tr>
+            <tr><th scope="row">5월 5일</th><td data-label="요일">수</td><td data-label="공휴일">어린이날</td><td data-label="비고">—</td></tr>
+            <tr><th scope="row">5월 13일</th><td data-label="요일">목</td><td data-label="공휴일">부처님 오신 날</td><td data-label="비고">음력 4월 8일</td></tr>
+            <tr><th scope="row">6월 6일</th><td data-label="요일">일</td><td data-label="공휴일">현충일</td><td data-label="비고">대체공휴일 대상 아님 — 6월 7일(월)은 평일</td></tr>
+            <tr><th scope="row">7월 17일</th><td data-label="요일">토</td><td data-label="공휴일">제헌절</td><td data-label="비고">국경일 · 2026년 개정으로 관공서 공휴일</td></tr>
+            <tr><th scope="row">7월 19일</th><td data-label="요일">월</td><td data-label="공휴일">대체공휴일(제헌절)</td><td data-label="비고">제헌절(7/17)이 토요일과 겹침</td></tr>
+            <tr><th scope="row">8월 15일</th><td data-label="요일">일</td><td data-label="공휴일">광복절</td><td data-label="비고">국경일</td></tr>
+            <tr><th scope="row">8월 16일</th><td data-label="요일">월</td><td data-label="공휴일">대체공휴일(광복절)</td><td data-label="비고">광복절(8/15)이 일요일과 겹침</td></tr>
+            <tr><th scope="row">9월 14일 ~ 9월 16일</th><td data-label="요일">화·수·목</td><td data-label="공휴일">추석 연휴</td><td data-label="비고">추석은 9월 15일(수)</td></tr>
+            <tr><th scope="row">10월 3일</th><td data-label="요일">일</td><td data-label="공휴일">개천절</td><td data-label="비고">국경일</td></tr>
+            <tr><th scope="row">10월 4일</th><td data-label="요일">월</td><td data-label="공휴일">대체공휴일(개천절)</td><td data-label="비고">개천절(10/3)이 일요일과 겹침</td></tr>
+            <tr><th scope="row">10월 9일</th><td data-label="요일">토</td><td data-label="공휴일">한글날</td><td data-label="비고">국경일</td></tr>
+            <tr><th scope="row">10월 11일</th><td data-label="요일">월</td><td data-label="공휴일">대체공휴일(한글날)</td><td data-label="비고">한글날(10/9)이 토요일과 겹침</td></tr>
+            <tr><th scope="row">12월 25일</th><td data-label="요일">토</td><td data-label="공휴일">기독탄신일</td><td data-label="비고">성탄절</td></tr>
+            <tr><th scope="row">12월 27일</th><td data-label="요일">월</td><td data-label="공휴일">대체공휴일(기독탄신일)</td><td data-label="비고">기독탄신일(12/25)이 토요일과 겹침</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">지방공휴일(관공서의 공휴일 아님): 4월 3일(토) 제주 4·3희생자 추념일(제주특별자치도) · 5월 11일(화) 동학농민혁명 기념일(전북특별자치도 정읍시) · 5월 18일(화) 5·18민주화운동 기념일(광주광역시). 2027년에는 월력요항에 선거일·임시공휴일이 없습니다.</p>
+      <p class="fine">공휴일 목록은 2026년 12월에 확인한 우주항공청 2027년 월력요항(우주항공청공고 제2026-0078호, 2026. 6. 29.)을 옮긴 것입니다. 임시공휴일 지정이나 법령 개정으로 달라질 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>2027년 황금연휴는 언제인가요?</summary>
+      <p>2027년에는 주 5일제 기준 <b>3일 이상 이어지는 연휴가 10번</b> 있습니다. 1월 1~3일, <b>설 연휴 2월 6~9일(4일)</b>, 2월 27일~3월 1일, 5월 1~3일, 7월 17~19일, 8월 14~16일, <b>추석 9월 14~16일</b>, 10월 2~4일, 10월 9~11일, 12월 25~27일입니다. 여기에 연차를 붙이면 추석은 9월 13일 또는 17일 하루로 <b>6일</b>, 5월은 연차 7일로 <b>5월 1일~16일 16일</b>까지 늘릴 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>연차 1일로 가장 길게 쉬는 날은 언제인가요?</summary>
+      <p>2027년 <b>추석 연휴(9월 14~16일)</b> 앞의 <b>9월 13일(월)</b> 또는 뒤의 <b>9월 17일(금)</b>에 연차 1일을 쓰면 9월 11일(토)~16일 또는 9월 14일~19일로 <b>6일</b>을 쉬게 됩니다. 연차 2일이면 9월 13일·17일을 모두 써서 <b>9월 11~19일 9일</b>, 연차 5일이면 <b>9월 8~19일 12일</b>까지 늘어납니다.</p>
+    </details>
+    <details class="faq">
+      <summary>2027년 대체공휴일은 며칠이고 왜 생기나요?</summary>
+      <p>2027년 대체공휴일은 <b>7일</b>(2월 9일, 5월 3일, 7월 19일, 8월 16일, 10월 4일, 10월 11일, 12월 27일)입니다. 관공서의 공휴일에 관한 규정에 따라 국경일, 부처님 오신 날·노동절·어린이날, 기독탄신일이 토요일이나 일요일과 겹치면 다음 첫 비공휴일이 대체공휴일이 되고, 설·추석 연휴는 일요일과 겹칠 때만 대체됩니다. 1월 1일과 현충일은 대체공휴일 대상이 아닙니다.</p>
+    </details>
+    <details class="faq">
+      <summary>2027년 현충일은 일요일인데 다음 날도 쉬나요?</summary>
+      <p>아니요. 2027년 현충일은 <b>6월 6일 일요일</b>이지만, 현충일은 관공서의 공휴일에 관한 규정 제3조의 대체공휴일 대상(국경일, 부처님 오신 날·노동절·어린이날, 기독탄신일, 설·추석 연휴)에 들어가지 않아 <b>6월 7일(월)은 평일</b>입니다. 2027년 월력요항에도 6월 대체공휴일은 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>2027년 공휴일은 모두 며칠인가요?</summary>
+      <p>우주항공청 2027년 월력요항 기준으로 관공서의 공휴일은 일요일과 겹친 4일(설날, 현충일, 광복절, 개천절)을 포함해 <b>24일</b>입니다. 일요일 52일을 더하면 빨간 날은 76일이고, 겹친 4일을 빼면 실질 공휴일은 <b>72일</b>입니다. 토요일 52일을 더하되 토요일과 겹친 공휴일 5일을 빼면 주 5일제 직장인의 실질 휴일은 <b>119일</b>입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>연차는 1년에 며칠 생기나요?</summary>
+      <p>근로기준법 제60조에 따라 1년간 80퍼센트 이상 출근한 근로자는 <b>15일</b>의 연차가 생깁니다. 3년 이상 계속 근로하면 최초 1년을 초과하는 계속근로연수 2년마다 1일씩 가산되어 3년째 16일, 5년째 17일처럼 늘고 <b>최대 25일</b>입니다. 1년 미만이거나 1년간 80퍼센트 미만 출근한 경우에는 <b>1개월 개근 시 1일(최대 11일)</b>이 발생합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>회계연도 기준 연차와 입사일 기준 연차는 어떻게 다른가요?</summary>
+      <p><b>입사일 기준</b>은 입사 기념일마다 연차가 새로 생기고 발생일부터 1년간 쓰면 됩니다. <b>회계연도 기준</b>은 매년 1월 1일에 그 해 연차를 일괄 부여하고 12월 31일까지 쓰는 방식으로, 입사 첫 해는 재직일수 비례(15 × 재직일수 ÷ 365)로 부여하는 경우가 많습니다. 연차 총량은 장기적으로 비슷하지만 입사 시점에 따라 유리한 쪽이 달라질 수 있어 회사 취업규칙을 확인해야 합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>미사용 연차수당은 받을 수 있나요?</summary>
+      <p>1년 이상 근무한 근로자의 연차를 사용자가 <b>사용 촉진(근로기준법 제61조)</b> 절차 없이 쓰지 못하게 됐다면 퇴직하거나 연차가 소멸할 때 미사용 연차수당을 <b>1일 통상임금 × 미사용 일수</b>로 지급해야 합니다. 다만 1년 미만 근로자의 월차는 입사일부터 1년이 되는 날까지 쓰지 않으면 소멸하며 수당 청구권이 인정되지 않는 것이 일반적입니다.</p>
+    </details>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">휴가 계획을 세웠다면, 이어서 확인해 보세요</h2>
+    <p class="ns-lead">연차를 다 쓴 뒤의 월급·퇴직 정산과, 남는 연차수당까지 미리 계산해 둘 수 있습니다. 2027년 연차는 회사 취업규칙에서 부여 방식을 꼭 확인하세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="ns-badge">퇴직·연차</span>
+        <span class="ns-title">퇴직금 · 연차수당 계산기</span>
+        <span class="ns-desc">평균임금·통상임금 하한과 미사용 연차수당, 퇴직소득세까지 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="ns-badge">월급</span>
+        <span class="ns-title">연봉 실수령액 · 4대보험 계산기</span>
+        <span class="ns-desc">2026년 요율로 4대보험·소득세를 빼고 월 실수령액을 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/alba-pay-calc/">
+        <span class="ns-badge">알바</span>
+        <span class="ns-title">주휴수당 · 알바 실수령 계산기</span>
+        <span class="ns-desc">주휴수당·최저임금·연장·야간·휴일 가산수당을 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/severance-calc/">
+        <span class="related-title">퇴직금 · 연차수당 계산기</span>
+        <span class="related-desc">퇴직금·미사용 연차수당·퇴직소득세와 이직 손익분기를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 · 4대보험 계산기</span>
+        <span class="related-desc">2026년 요율로 4대보험·소득세를 빼고 월 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/alba-pay-calc/">
+        <span class="related-title">주휴수당 · 알바 실수령 계산기</span>
+        <span class="related-desc">주휴수당·최저임금 위반 진단과 알바 월 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/year-end-tax-calc/">
+        <span class="related-title">연말정산 카드 소득공제 · 환급 계산기</span>
+        <span class="related-desc">2026년 귀속 카드 소득공제·황금비율·세액공제와 예상 환급액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">연차·공휴일·급여처럼 매달 새는 돈과 챙길 돈을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <h3 id="official-sources">정부 공식 출처 (원문 확인)</h3>
+    <ul>
+      <li>대한민국 정책브리핑 — 우주항공청 「2027년 월력요항」 발표 (2026. 6. 29.) — <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768474" rel="noopener nofollow" target="_blank">korea.kr</a></li>
+      <li>한국천문연구원 천문우주지식정보 — 월력요항 2027년 (우주항공청 관보 게재) — <a href="https://astro.kasi.re.kr/kor/life/post/almanac?bbs_uniq_id=almanac&amp;search_year=2027" rel="noopener nofollow" target="_blank">astro.kasi.re.kr</a></li>
+      <li>국가법령정보센터 — 관공서의 공휴일에 관한 규정 (제2조 공휴일, 제3조 대체공휴일) — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EA%B3%B5%EC%84%9C%EC%9D%98%20%EA%B3%B5%ED%9C%B4%EC%9D%BC%EC%97%90%20%EA%B4%80%ED%95%9C%20%EA%B7%9C%EC%A0%95" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 근로기준법 (제55조 휴일, 제60조 연차 유급휴가, 제61조 사용 촉진) — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>고용노동부 — 근로기준법 연차 유급휴가 안내 — <a href="https://www.moel.go.kr/" rel="noopener nofollow" target="_blank">moel.go.kr</a></li>
+      <li>행정안전부 — 공휴일·대체공휴일 제도 안내 — <a href="https://www.mois.go.kr/" rel="noopener nofollow" target="_blank">mois.go.kr</a></li>
+    </ul>
+    <h3>법령·안내 정리</h3>
+    <ul>
+      <li>우주항공청 「2027년 월력요항」(우주항공청공고 제2026-0078호, 2026. 6. 29. 공고): 관공서 공휴일 24일, 대체공휴일 7일, 주 5일제 실질 휴일 119일, 3일 이상 연휴 10번</li>
+      <li>관공서의 공휴일에 관한 규정 제2조·제3조: 대체공휴일 대상(국경일, 부처님 오신 날·노동절·어린이날, 기독탄신일, 설·추석 연휴) — 1월 1일·현충일은 제외</li>
+      <li>2026년 개정으로 노동절(5월 1일)과 제헌절(7월 17일)이 관공서 공휴일에 새로 포함(2027년에는 두 날 모두 토요일이라 5월 3일·7월 19일이 대체공휴일)</li>
+      <li>근로기준법 제60조: 1년 미만 1개월 개근 시 1일(최대 11일) · 1년 이상 15일 · 3년 이상 2년마다 1일 가산(최대 25일) · 1년 미만 연차는 1년이 되는 날 소멸</li>
+      <li>근로기준법 제61조: 연차 유급휴가 사용 촉진 — 서면 통보, 근로자가 시기를 정하지 않으면 회사가 정해 통보</li>
+      <li>근로기준법 제55조 제2항: 대통령령으로 정하는 휴일은 유급으로 보장하되, 근로자대표와 서면 합의로 특정 근로일로 대체할 수 있음</li>
+    </ul>
+    <p class="fine">이 계산기는 인사혁신처·고용노동부·우주항공청 등 정부 기관을 대표하지 않으며, 정부와 제휴·승인 관계가 없는 비공식 참고용 계산기입니다. 기준은 2026년 12월에 확인한 우주항공청 2027년 월력요항, 관공서의 공휴일에 관한 규정, 근로기준법 제60조·제61조입니다. 주 5일제(월~금) 가정이며 임시공휴일·회사 자체 휴무·취업규칙의 특약은 반영하지 않았습니다. 실제 휴일과 연차는 회사 규정과 인사팀에서 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">이 계산기는 인사혁신처·고용노동부·우주항공청 등 정부 기관을 대표하지 않으며, 정부와 제휴·승인 관계가 없는 비공식 참고용 계산기입니다. 계산 결과는 참고용이며, 실제 휴일과 연차는 회사 규정과 취업규칙으로 확인하세요.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261224-1"></script>
+<script src="assets/app.js?v=20261224-1"></script>
+</body>
+</html>
