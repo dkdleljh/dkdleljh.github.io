@@ -14,7 +14,7 @@ GitHub Pages와 Jekyll로 생활 계산기 도구 허브와 공개 프로젝트�
 
 ## 방문 분석과 색인 제출
 
-방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=8"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
+방문 통계는 `assets/zenith_analytics.js` 한 파일에서 처리합니다. 페이지에는 `<script defer src="/assets/zenith_analytics.js?v=9"></script>`만 넣고, 새 페이지는 이 파일의 `publicPaths`에 경로를 추가합니다.
 
 - Google Analytics 4 측정 ID `G-2SZ4JS6KW4` (속성 `By.Zenith` / 스트림 `Zenith · Web Calculators`)
 - Microsoft Clarity 프로젝트 ID `zusqxq99j2` (`Dev.Zenith Web`, GA4 속성 `By.Zenith`와 연결됨)

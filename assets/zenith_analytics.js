@@ -115,7 +115,7 @@
           if (now - lastCopy < 3000) return;
           lastCopy = now;
           send('calc_result_copy');
-        } else if (/(계산|진단|calc|result|submit|calculate)/i.test(label)) {
+        } else if (/(계산|진단|calc|result|submit|calculate)/i.test(label) || (node.getAttribute && node.getAttribute('role') === 'tab')) {
           if (now - lastSubmit < 3000) return;
           lastSubmit = now;
           send('calc_submit');

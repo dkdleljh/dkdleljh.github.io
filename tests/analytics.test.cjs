@@ -30,7 +30,7 @@ function boot(pathname, {allow, gpc, blocked, noindex}={}) {
  const norm=x=>JSON.parse(JSON.stringify(x))
  const q=()=>norm(Array.from(window.zenithAnalytics||[]).map(a=>Array.from(a)))
  const cq=()=>norm(Array.isArray(window.clarity&&window.clarity.q)?window.clarity.q.map(a=>Array.from(a)):[])
- const click=label=>{ const n={textContent:label,value:'',closest(){return n}}; listeners.click({isTrusted:true,target:n}) }
+ const click=(label,role)=>{ const n={textContent:label,value:'',getAttribute:k=>k==='role'?role:null,closest(){return n}}; listeners.click({isTrusted:true,target:n}) }
  const change=()=>listeners.change({isTrusted:true,target:{matches:()=>true}})
  const tick=ms=>timers.splice(0).forEach(fn=>fn()) // not used for time
  const xhr=url=>{const x=new window.XMLHttpRequest();x.open('POST',url);x.send('payload')}
@@ -151,4 +151,14 @@ test('privacy subpages with the shared layout are measured after consent',()=>{
   assert.ok(a.srcs().includes(GTAG),p)
   assert.ok(a.srcs().includes(CLARITY),p)
  }
+})
+
+test('calculator tabs count as calc_submit (throttled)',()=>{
+ const a=boot('/tools/jeonse-calc/')
+ a.controls['허용']()
+ a.click('전세 vs 월세','tab')
+ assert.deepEqual(a.q().filter(args=>args[0]==='event').map(args=>args[1]),['calc_submit'])
+ a.click('HUG 보증보험','tab')
+ assert.deepEqual(a.q().filter(args=>args[0]==='event').map(args=>args[1]),['calc_submit'])
+ assert.deepEqual(a.cq().at(-1),['event','calc_submit'])
 })
