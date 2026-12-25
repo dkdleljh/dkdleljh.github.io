@@ -144,3 +144,11 @@ test('declining before any allow never loads Clarity and clears cookies',()=>{
  assert.ok(writes.includes('_clck=; Max-Age=0'))
  assert.ok(writes.includes('zenith_ga=; Max-Age=0'))
 })
+
+test('privacy subpages with the shared layout are measured after consent',()=>{
+ for(const p of ['/privacy/apps/','/privacy/apps/en/','/privacy/photo-memories-widget/']){
+  const a=boot(p,{allow:true})
+  assert.ok(a.srcs().includes(GTAG),p)
+  assert.ok(a.srcs().includes(CLARITY),p)
+ }
+})

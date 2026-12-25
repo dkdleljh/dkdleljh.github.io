@@ -39,6 +39,7 @@ GENERAL = [
     '/tools/rider-pass-calc/', '/tools/kica-grade-calc/', '/tools/baby-benefit-calc/', '/tools/car-tax-calc/', '/tools/annual-leave-calc/', '/en/tools/cost-per-use/', '/en/tools/compound-fire/',
     '/en/tools/en-jeonse/', '/en/tools/loan-refinance/', '/kit/jeonse-safety/',
     '/about/', '/privacy/', '/terms/', '/projects/', '/links/',
+    '/privacy/apps/', '/privacy/apps/en/', '/privacy/photo-memories-widget/',
 ]
 
 HARNESS = r'''
