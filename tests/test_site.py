@@ -13,7 +13,7 @@ TOOLS = ['jeonse-calc', 'salary-calc', 'cheongyak-calc', 'loan-refinance-calc',
          'isa-pension-calc', 'severance-calc', 'freelance-tax-calc', 'alba-pay-calc',
          'nhis-dependent-calc', 'rider-pass-calc', 'unemployment-calc',
          'health-checkup-calc', 'kica-grade-calc', 'parental-leave-calc', 'baby-benefit-calc',
-         'car-tax-calc', 'year-end-tax-calc', 'annual-leave-calc', 'electricity-bill-calc']
+         'car-tax-calc', 'year-end-tax-calc', 'annual-leave-calc', 'electricity-bill-calc', 'ev-charge-calc']
 OFFICIAL_EMAIL = 'dev.zenith.official@gmail.com'
 
 

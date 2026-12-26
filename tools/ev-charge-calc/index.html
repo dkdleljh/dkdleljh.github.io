@@ -1,0 +1,897 @@
+---
+layout: null
+title: 전기차 충전요금 비교 · 유류비 절약 계산기 (2026년 12월 기준)
+permalink: /tools/ev-charge-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>전기차 충전요금 비교 · 유류비 절약 계산기 (2026년 12월 기준)</title>
+<meta name="description" content="기후에너지환경부 공공충전 5단계 요금(완속 295원·급속 325.6~348.4원·초급속 393.1원/kWh)과 오피넷 전국 평균 유가(휘발유 1,806.79원·경유 1,799.13원/L)로 전기차 충전비와 휘발유·경유 유류비를 비교합니다. 충전 속도별 1회 비용·시간, 전기차 구매 차액 회수(손익분기) 연수와 km까지 계산하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/ev-charge-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전기차 충전요금 비교 · 유류비 절약 계산기 (2026년 12월 기준)">
+<meta property="og:description" content="공공충전 5단계 요금과 오피넷 평균 유가로 전기차 충전비 vs 유류비, 속도별 1회 충전 비용·시간, 전기차 구매 차액 회수 연수까지 계산합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/ev-charge-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 전기차 충전요금 비교 · 유류비 절약 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전기차 충전요금 비교 · 유류비 절약 계산기 (2026년 12월 기준)">
+<meta name="twitter:description" content="전기차 충전비와 유류비를 비교하고, 충전 속도별 1회 비용·시간과 구매 차액 회수(손익분기) 연수·km를 계산합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261226-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cpath d='M17 3L7 17h6l-2 12 11-16h-6z' fill='%23ffffff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전기차 충전요금 비교 · 유류비 절약 계산기",
+  "url": "https://dkdleljh.github.io/tools/ev-charge-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "기후에너지환경부 공공충전 5단계 요금(2026. 8. 1. 시행: 완속 295원, 중속 307.2원, 급속 325.6·348.4원, 초급속 393.1원/kWh)과 한국석유공사 오피넷 전국 평균 유가(2026. 12. 25.: 보통휘발유 1,806.79원, 경유 1,799.13원/L)로 전기차 충전비와 유류비를 비교하고, 충전 속도별 1회 비용·시간과 전기차 구매 차액 회수(손익분기) 연수·km를 계산하는 무료 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "전기차 충전요금 비교 · 유류비 절약 계산기", "item": "https://dkdleljh.github.io/tools/ev-charge-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 공공 전기차 충전요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기후에너지환경부 공공 충전요금은 2026년 8월 1일부터 출력에 따라 5단계입니다. 30kW 미만 완속 295.0원, 30~50kW 미만 중속 307.2원, 50~100kW 미만 급속 325.6원, 100~200kW 미만 급속 348.4원, 200kW 이상 초급속 393.1원/kWh이고 공공 충전기는 회원·비회원 단가가 같습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "집에서 완속 충전하면 kWh당 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국전력 주택용 저압 전력 기준으로 1단계 전력량요금 120.0원에 기후환경요금 9.0원, 연료비조정요금 5.0원을 더한 134.0원에 부가가치세 10%와 전력산업기반기금 2.7%를 반영하면 약 151원/kWh입니다. 2단계는 약 257.6원, 3단계는 약 362.1원이고, 아파트 등 주택용 고압은 1단계 약 134.1원으로 더 쌉니다. 실제 청구액은 월 전체 사용량의 누진 구간에 따라 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 충전비와 휘발유 유류비는 얼마나 차이 나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 1,000km를 전비 5.0km/kWh 전기차로 타고 집 완속 60%·공용 완속 10%·급속 25%·초급속 5%로 충전하면 가중 평균 단가가 약 224.6원/kWh로 월 충전비가 44,915원입니다. 같은 거리를 휘발유 13km/L·1,806.79원/L 차량으로 타면 월 138,984원으로, 월 94,069원(연 1,128,826원, 약 67.7%)을 아낍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 전비(km/kWh)는 어떻게 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전비는 1kWh로 달릴 수 있는 거리(km)입니다. 차량 계기판의 평균 전비나 제조사 복합전비를 확인해 넣으세요. 국내 승용 전기차는 계절과 주행 환경에 따라 보통 4~6km/kWh 범위이고, 겨울철이나 고속 주행이 많으면 3.5~4.5km/kWh까지 낮아질 수 있습니다. 전비를 낮게 잡으면 충전비가 그만큼 올라갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "급속·초급속 충전은 10%에서 80%까지 얼마나 걸리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "64kWh 배터리를 10%에서 80%까지(44.8kWh) 채울 때 이론값은 완속 7kW 384분(6시간 24분), 중속 30kW 90분, 급속 50kW 54분, 급속 100kW 27분, 초급속 200kW 13분입니다. 실제로는 배터리 충전 곡선과 차량 BMS 때문에 80%에 가까워질수록 느려져 시간이 더 길어질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차와 내연기관 차량의 구매 차액은 몇 년이면 회수되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예를 들어 전기차 4,500만원(보조금 700만원·취득세 감면 등 일회성 혜택 140만원 반영)과 2,000cc 내연기관 3,200만원을 비교하면 구매 차액은 460만원입니다. 연 15,000km 기준 연료·충전비 절약 141.1만원에 자동차세 절약 39만원(1년차)을 더한 연 180.1만원이 절약되어 약 2.6년, 38,436km 주행에서 본전을 넘습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 자동차세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비영업용 승용 전기·수소차는 지방세법 제127조에 따라 연 100,000원이고 지방교육세 30%를 더하면 연 130,000원입니다. 배기량에 따른 차령 경감은 적용되지 않습니다. 같은 기준으로 2,000cc 휘발유 승용차는 연 520,000원(1년차)이고, 차령이 3년 이상이면 매년 5%씩 경감되어 12년 이상은 260,000원이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 전기차 보조금과 취득세 감면은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 전기승용차 국비 보조금 기본 상한은 중·대형 580만원, 소형 530만원, 초소형 200만원이고 지자체 보조금은 지역마다 다릅니다. 기본가격 5,300만원 미만은 전액, 5,300만원 이상 8,500만원 미만은 50%, 8,500만원 이상은 지원하지 않습니다. 전기차 취득세 감면은 2026년 12월 31일까지 최대 140만원(지방세특례제한법 제66조④)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과와 실제 청구 금액이 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "민간 충전사업자 요금은 회원 등급·로밍·시간대 할인·프로모션·주차료에 따라 달라지고, 집 충전은 월 전체 전기 사용량의 누진 단계에 따라 단가가 달라집니다. 계절별 전비 차이, 배터리 충전 손실, 고속도로 휴게소 등 별도 요금 충전소도 결과에 영향을 줍니다. 자동차세는 차령 경감과 연납 할인(약 5% 일할) 여부로도 달라집니다."
+      }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=9"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">전기차 충전요금 · 유류비 비교 · 공공충전 5단계(2026.8.1~) · 오피넷 평균유가(2026.12.25) · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <aside class="policy-notice" role="note" aria-label="공공기관 미대표 안내">
+    <strong>안내 · 비공식 참고용 계산기</strong>
+    <p>이 계산기는 <b>기후에너지환경부·한국환경공단·한국석유공사 등 공공기관을 대표하지 않으며, 공식 서비스가 아닌 비공식 참고용 계산기</b>입니다. 공공충전 5단계 요금과 오피넷 평균 유가, 한국전력 주택용 전기요금표를 바탕으로 계산하지만 실제 결제 금액은 충전 사업자·회원 등급·시간대·주차료·누진 단계에 따라 달라질 수 있습니다. 공식 출처 링크는 페이지 아래 <a href="#official-sources">공식 출처</a>에서 바로 열 수 있습니다.</p>
+  </aside>
+
+  <section class="hero">
+    <p class="eyebrow">전기차 충전요금 · 유류비 절약 · 손익분기 계산기</p>
+    <h1>전기차, 얼마나 아낄까?</h1>
+    <p class="lede"><b>기후에너지환경부 공공충전 5단계 요금</b>(완속 295원·중속 307.2원·급속 325.6·348.4원·초급속 393.1원/kWh, 2026. 8. 1. 시행)과 <b>오피넷 전국 평균 유가</b>(보통휘발유 1,806.79원·경유 1,799.13원/L, 2026. 12. 25.)로 <b>전기차 충전비와 휘발유·경유 유류비</b>를 비교합니다. 충전 속도별 <b>1회 충전 비용·시간</b>과 전기차 <b>구매 차액 회수(손익분기)</b> 연수·km까지 한 화면에서 확인하세요.</p>
+    <ul class="hero-facts">
+      <li>공공충전 5단계 — 완속(30kW 미만) <b>295원</b> · 중속 <b>307.2원</b> · 급속 50~99kW <b>325.6원</b> · 급속 100~199kW <b>348.4원</b> · 초급속(200kW+) <b>393.1원/kWh</b> (회원·비회원 동일)</li>
+      <li>오피넷 전국 평균(2026. 12. 25.) — 보통휘발유 <b>1,806.79원/L</b> · 자동차용 경유 <b>1,799.13원/L</b> · 주간 평균 휘발유 1,810.8원</li>
+      <li>집 완속(주택용 저압 1단계 + 기후환경 9원 + 연료비조정 5원 + 부가세·기금) — 약 <b>151원/kWh</b> · 2단계 약 257.6원 · 3단계 약 362.1원</li>
+      <li>예시 — 월 1,000km·전비 5km/kWh·평균 224.6원/kWh → 월 <b>44,915원</b> vs 휘발유 13km/L <b>138,984원</b> → 월 <b>94,069원</b> 절약</li>
+      <li>64kWh 배터리 10%→80%(44.8kWh) — 완속 7kW <b>13,216원</b>(6시간 24분) · 급속 50kW <b>14,587원</b>(54분) · 급속 100kW <b>15,608원</b>(27분) · 초급속 200kW <b>17,611원</b>(13분)</li>
+      <li>구매 차액 예시 — 전기차 4,500만원·보조금 700만원 vs 내연차 3,200만원(2,000cc) → 약 <b>2.6년 · 38,436km</b>에서 본전</li>
+    </ul>
+    <p class="app-link">전기요금은 <a href="https://dkdleljh.github.io/tools/electricity-bill-calc/"><b>전기요금 누진제·복지할인 계산기</b></a>, 자동차세·취득세는 <a href="https://dkdleljh.github.io/tools/car-tax-calc/"><b>자동차세·전기차 세금 계산기</b></a>, 자동차 구매 본전은 <a href="https://dkdleljh.github.io/tools/bonjeon-calculator/"><b>본전 계산기</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="true">충전요금 · 유류비 비교</button>
+    <button class="tab" role="tab" id="tab-chargers" aria-controls="panel-chargers" aria-selected="false" tabindex="-1">충전사업자 · 속도별 단가</button>
+    <button class="tab" role="tab" id="tab-breakeven" aria-controls="panel-breakeven" aria-selected="false" tabindex="-1">구매 차액 회수(손익분기)</button>
+  </div>
+
+  <!-- ============================================ 1. 충전요금 · 유류비 비교 -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare">
+
+    <div class="card">
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="cmp-km">월 주행거리 (km)</label>
+          <input id="cmp-km" type="number" inputmode="decimal" min="0" max="20000" step="10" value="1000" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cmp-eff">전기차 전비 (km/kWh)</label>
+          <input id="cmp-eff" type="number" inputmode="decimal" min="0.5" max="20" step="0.1" value="5" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cmp-fuel-type">비교 차량 연료</label>
+          <select id="cmp-fuel-type">
+            <option value="gasoline" selected>휘발유</option>
+            <option value="diesel">경유</option>
+            <option value="hybrid">하이브리드 (휘발유)</option>
+            <option value="lpg">LPG (참고 단가)</option>
+          </select>
+        </div>
+      </div>
+      <div class="kwh-chips" role="group" aria-label="월 주행거리 빠른 선택">
+        <button type="button" class="preset-chip kwh-chip" data-target="cmp-km" data-value="500" data-slot="compare">500km</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="cmp-km" data-value="1000" data-slot="compare">1,000km</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="cmp-km" data-value="1500" data-slot="compare">1,500km</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="cmp-km" data-value="2000" data-slot="compare">2,000km</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="cmp-km" data-value="3000" data-slot="compare">3,000km</button>
+      </div>
+      <div class="pf-grid is-2">
+        <div class="field">
+          <label for="cmp-fuel-eff">비교 차량 연비 (km/L)</label>
+          <input id="cmp-fuel-eff" type="number" inputmode="decimal" min="1" max="60" step="0.1" value="13" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cmp-fuel-price">유가 (원/L) — 기본값은 오피넷 전국 평균(2026. 12. 25.)</label>
+          <input id="cmp-fuel-price" type="number" inputmode="decimal" min="0" max="5000" step="0.01" value="1806.79" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint">휘발유 기본값은 <b>보통휘발유 1,806.79원/L</b>, 경유는 <b>1,799.13원/L</b>(한국석유공사 오피넷 2026. 12. 25. 전국 평균)입니다. 연료를 바꾸면 기본 연비·유가가 함께 바뀌고, 직접 고쳐도 됩니다. LPG는 대표 참고값이므로 주유소 가격으로 바꿔 넣으세요.</p>
+    </div>
+
+    <div class="card callout-table-card">
+      <h3 class="table-title">충전 비율과 단가 — 어디서 얼마나 충전하나요?</h3>
+      <div class="pf-grid is-2">
+        <div class="field">
+          <label for="cmp-home-tier">집 충전 전기요금 기준 (한전 주택용)</label>
+          <select id="cmp-home-tier">
+            <option value="low1" selected>주택용 저압 1단계 — 약 151원/kWh (120.0+9+5, 부가세·기금)</option>
+            <option value="low2">주택용 저압 2단계 — 약 257.6원/kWh (214.6+9+5)</option>
+            <option value="low3">주택용 저압 3단계 — 약 362.1원/kWh (307.3+9+5)</option>
+            <option value="high1">주택용 고압 1단계 — 약 134.1원/kWh (105.0+9+5)</option>
+            <option value="high2">주택용 고압 2단계 — 약 211.9원/kWh (174.0+9+5)</option>
+            <option value="high3">주택용 고압 3단계 — 약 288.9원/kWh (242.3+9+5)</option>
+            <option value="custom">직접 입력 (아래 집 요금 칸에 입력)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cmp-operator">공용 충전 단가 프리셋</label>
+          <select id="cmp-operator">
+            <option value="public" selected>기후에너지환경부 공공 — 295 / 325.6 / 348.4 / 393.1 (공식)</option>
+            <option value="gs_member">GS차지비 회원 — 295 / 325 / 345 / 345 (공식 2026.8.1)</option>
+            <option value="gs_guest">GS차지비 비회원 — 전 출력 470 (공식 2026.8.1)</option>
+            <option value="everon_member">에버온 회원(베이직) — 전 출력 296 (참고)</option>
+            <option value="everon_guest">에버온 비회원 — 전 출력 380 (참고)</option>
+            <option value="sk_member">SK일렉링크 회원 — 완속 295 / 급속 391 (참고)</option>
+            <option value="sk_guest">SK일렉링크 비회원 — 전 출력 590 (참고)</option>
+            <option value="custom">직접 입력 (아래 단가 칸에 입력)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table" id="cmp-mix-input">
+          <caption>충전 비율(%)과 kWh당 단가(원) — 합계가 100%가 아니어도 비중을 나눠 계산합니다</caption>
+          <thead>
+            <tr><th scope="col">충전 유형</th><th scope="col">비율 (%)</th><th scope="col">단가 (원/kWh)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">집·직장 완속</th>
+              <td data-label="비율 (%)"><input id="cmp-share-home" type="number" inputmode="decimal" min="0" max="100" step="5" value="60" aria-label="집·직장 완속 비율 (%)"></td>
+              <td data-label="단가 (원/kWh)"><input id="cmp-rate-home" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="151" aria-label="집·직장 완속 단가 (원/kWh)"></td>
+            </tr>
+            <tr>
+              <th scope="row">공용 완속 (30kW 미만)</th>
+              <td data-label="비율 (%)"><input id="cmp-share-slow" type="number" inputmode="decimal" min="0" max="100" step="5" value="10" aria-label="공용 완속 비율 (%)"></td>
+              <td data-label="단가 (원/kWh)"><input id="cmp-rate-slow" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="295" aria-label="공용 완속 단가 (원/kWh)"></td>
+            </tr>
+            <tr>
+              <th scope="row">공용 급속 (50~99kW)</th>
+              <td data-label="비율 (%)"><input id="cmp-share-fast50" type="number" inputmode="decimal" min="0" max="100" step="5" value="10" aria-label="공용 급속 50~99kW 비율 (%)"></td>
+              <td data-label="단가 (원/kWh)"><input id="cmp-rate-fast50" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="325.6" aria-label="공용 급속 50~99kW 단가 (원/kWh)"></td>
+            </tr>
+            <tr>
+              <th scope="row">공용 급속 (100~199kW)</th>
+              <td data-label="비율 (%)"><input id="cmp-share-fast100" type="number" inputmode="decimal" min="0" max="100" step="5" value="15" aria-label="공용 급속 100~199kW 비율 (%)"></td>
+              <td data-label="단가 (원/kWh)"><input id="cmp-rate-fast100" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="348.4" aria-label="공용 급속 100~199kW 단가 (원/kWh)"></td>
+            </tr>
+            <tr>
+              <th scope="row">초급속 (200kW 이상)</th>
+              <td data-label="비율 (%)"><input id="cmp-share-ultra" type="number" inputmode="decimal" min="0" max="100" step="5" value="5" aria-label="초급속 비율 (%)"></td>
+              <td data-label="단가 (원/kWh)"><input id="cmp-rate-ultra" type="number" inputmode="decimal" min="0" max="2000" step="0.1" value="393.1" aria-label="초급속 단가 (원/kWh)"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">기본값은 <b>집 완속 60%·공용 완속 10%·급속 50~99kW 10%·급속 100~199kW 15%·초급속 5%</b>입니다. 공공 충전기 단가는 회원·비회원이 같고(2026. 8. 1. 시행), GS차지비는 공식 요금 페이지(2026. 8. 1. 기준)에서 확인한 값입니다. 에버온·SK일렉링크는 공식 안내를 인용한 <b>참고 프리셋</b>이므로 충전 전 사업자 앱의 요금을 확인하고 단가를 직접 수정하세요.</p>
+    </div>
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>월 절약액</strong>
+        <span class="tag" id="cmp-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="cmp-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="cmp-next">–</p>
+      <p class="next-date" id="cmp-note"></p>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>전기차 월 충전비</span>
+        <strong id="cmp-ev-month">–</strong>
+        <small id="cmp-ev-month-note">월 kWh × 평균 단가</small>
+      </div>
+      <div class="stat">
+        <span>전기차 연 충전비</span>
+        <strong id="cmp-ev-year">–</strong>
+        <small>월 충전비 × 12</small>
+      </div>
+      <div class="stat">
+        <span>비교차 월 유류비</span>
+        <strong id="cmp-ice-month">–</strong>
+        <small id="cmp-ice-month-note">월 L × 유가</small>
+      </div>
+      <div class="stat">
+        <span>비교차 연 유류비</span>
+        <strong id="cmp-ice-year">–</strong>
+        <small>월 유류비 × 12</small>
+      </div>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>전기차 km당</span>
+        <strong id="cmp-ev-km">–</strong>
+        <small id="cmp-ev-km-note">100km당 비용</small>
+      </div>
+      <div class="stat">
+        <span>비교차 km당</span>
+        <strong id="cmp-ice-km">–</strong>
+        <small id="cmp-ice-km-note">100km당 비용</small>
+      </div>
+      <div class="stat">
+        <span>월 절약액</span>
+        <strong id="cmp-save-month">–</strong>
+        <small>비교차 − 전기차</small>
+      </div>
+      <div class="stat">
+        <span>5년 누적 절약</span>
+        <strong id="cmp-save-5y">–</strong>
+        <small>월 절약액 × 60</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>충전 구성별 월 사용량과 비용</caption>
+        <thead>
+          <tr><th scope="col">충전 유형</th><th scope="col">비율</th><th scope="col">월 사용량</th><th scope="col">단가</th><th scope="col">월 비용</th></tr>
+        </thead>
+        <tbody id="cmp-mix-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>5년 누적 비교 — 전기차 충전비 vs 비교차 유류비 (등록비·보험·정비 제외)</caption>
+        <thead>
+          <tr><th scope="col">기간</th><th scope="col">전기차 누적 충전비</th><th scope="col">비교차 누적 유류비</th><th scope="col">누적 차이</th></tr>
+        </thead>
+        <tbody id="cmp-years-rows"></tbody>
+      </table>
+      <p class="hint">자동차세·보험료·정비비·감가상각은 포함하지 않은 순수 에너지 비용 비교입니다. 차량 구매 차액까지 포함한 손익분기는 <b>구매 차액 회수(손익분기)</b> 탭에서 확인하세요.</p>
+    </div>
+
+    <div class="notes">
+      <h2>비교 시나리오 저장 · 불러오기 · 삭제</h2>
+      <p class="hint">현재 입력(주행거리·전비·충전 비율·단가·유가)과 다른 탭의 입력을 이름 붙여 저장하면 아래에서 불러오거나 나란히 비교할 수 있습니다. 저장한 값은 <b>이 브라우저(localStorage)에만</b> 남고 서버로 보내지 않습니다. <span id="cmp-saved-count">0개 저장됨</span></p>
+      <div class="inline-form">
+        <div class="field">
+          <label for="cmp-save-name">시나리오 이름 (선택)</label>
+          <input id="cmp-save-name" type="text" maxlength="30" placeholder="예: 출퇴근 · 집충전 70%" autocomplete="off">
+        </div>
+        <div class="field">
+          <button type="button" id="cmp-save-btn" class="btn-primary">현재 설정 저장</button>
+        </div>
+      </div>
+      <p class="hint" id="cmp-save-msg" role="status"></p>
+      <ul class="saved-list" id="cmp-saved-list"></ul>
+      <div class="copy-row">
+        <button type="button" id="cmp-saved-clear" class="btn-ghost">저장한 시나리오 모두 지우기</button>
+      </div>
+      <div class="table-wrap">
+        <table class="rates cards-table">
+          <caption>저장한 시나리오 한눈에 비교</caption>
+          <thead>
+            <tr><th scope="col">이름</th><th scope="col">월 주행</th><th scope="col">전비</th><th scope="col">월 충전비</th><th scope="col">월 유류비</th><th scope="col">월 절약</th></tr>
+          </thead>
+          <tbody id="cmp-saved-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="cmp-copy-text" class="dl-text" rows="10" readonly aria-label="전기차 충전요금 비교 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="cmp-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="cmp-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>이 계산기가 가정한 것 · 빠진 것</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>가정</h3>
+          <ul>
+            <li>전비(km/kWh)는 <b>배터리에 저장된 1kWh로 주행 가능한 거리</b>로 보고, 충전 손실(계량기 기준 kWh와 배터리 저장 kWh 차이)은 따로 넣지 않았습니다.</li>
+            <li>충전 비율은 5개 유형의 비율(%) 합계를 기준으로 정규화해 가중 평균 단가를 계산합니다.</li>
+            <li>집 충전 단가는 <b>한전 주택용 전력의 구간별 전력량요금</b>에 기후환경요금 9원·연료비조정 5원·부가세 10%·기금 2.7%를 더한 한계 단가입니다.</li>
+            <li>유류비는 오피넷 전국 평균 판매가격(부가세 포함) 기준이고, 연비는 차량의 실제 평균 연비로 바꿔 넣는 것을 권합니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>빠진 것 · 주의</h3>
+          <ul>
+            <li>충전소 <b>주차료·회원 구독료·로밍 수수료·시간대 할인·프로모션</b>은 반영하지 않았습니다.</li>
+            <li>겨울철 전비 하락, 고속 주행, 히터·에어컨 사용에 따른 전비 변화는 사용자가 전비 입력값으로 반영해야 합니다.</li>
+            <li>자동차 보험료, 정비비(엔진오일 등), 엔진·배터리 유지비, 감가상각·잔존가치는 비교하지 않았습니다.</li>
+            <li>집 충전 시 월 전체 전기 사용량이 2·3단계로 올라가면 한계 단가가 달라집니다. 실제 한전 청구액은 <a href="https://dkdleljh.github.io/tools/electricity-bill-calc/">전기요금 계산기</a>에서 확인하세요.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">요금·유가는 2026년 12월 25~26일에 확인한 공식 자료(기후에너지환경부 공공충전 요금 개편, 무공해차 통합누리집, 한국석유공사 오피넷, 한국전력 전기요금표)를 기준으로 합니다. 유가와 민간 충전 요금은 수시로 바뀌므로 실제 결제 전 충전기 화면·사업자 앱의 금액을 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2. 충전사업자 · 속도별 단가 -->
+  <section class="panel" id="panel-chargers" role="tabpanel" aria-labelledby="tab-chargers" hidden>
+
+    <div class="card">
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="chg-battery">배터리 용량 (kWh)</label>
+          <input id="chg-battery" type="number" inputmode="decimal" min="1" max="300" step="0.1" value="64" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="chg-start">시작 SOC (%)</label>
+          <input id="chg-start" type="number" inputmode="decimal" min="0" max="99" step="1" value="10" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="chg-end">종료 SOC (%)</label>
+          <input id="chg-end" type="number" inputmode="decimal" min="1" max="100" step="1" value="80" autocomplete="off">
+        </div>
+      </div>
+      <div class="kwh-chips" role="group" aria-label="충전 구간 빠른 선택">
+        <button type="button" class="preset-chip kwh-chip" data-target="chg-start" data-value="10" data-slot="chargers">10%</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="chg-start" data-value="20" data-slot="chargers">20%</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="chg-start" data-value="30" data-slot="chargers">30%</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="chg-end" data-value="80" data-slot="chargers">80%</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="chg-end" data-value="90" data-slot="chargers">90%</button>
+        <button type="button" class="preset-chip kwh-chip" data-target="chg-end" data-value="100" data-slot="chargers">100%</button>
+      </div>
+      <div class="pf-grid is-2">
+        <div class="field">
+          <label for="chg-operator">충전사업자 프리셋 (단가를 자동으로 채웁니다)</label>
+          <select id="chg-operator">
+            <option value="public" selected>기후에너지환경부 공공 — 295 / 307.2 / 325.6 / 348.4 / 393.1 (공식)</option>
+            <option value="gs_member">GS차지비 회원 — 295 / 307 / 325 / 345 / 345 (공식 2026.8.1)</option>
+            <option value="gs_guest">GS차지비 비회원 — 전 출력 470 (공식 2026.8.1)</option>
+            <option value="everon_member">에버온 회원(베이직) — 전 출력 296 (참고)</option>
+            <option value="everon_guest">에버온 비회원 — 전 출력 380 (참고)</option>
+            <option value="sk_member">SK일렉링크 회원 — 완속 295 / 급속 391 (참고)</option>
+            <option value="sk_guest">SK일렉링크 비회원 — 전 출력 590 (참고)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">기본값은 기후에너지환경부 공공충전 5단계 요금(2026. 8. 1. 시행)입니다. 아래 표에서 <b>단가를 직접 고쳐</b> 내가 이용하는 사업자·로밍 요금을 넣을 수 있습니다. 예상 시간은 대표 출력(7·30·50·100·200kW)으로 나눈 이론값입니다.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table sim-table" id="chg-rates-table">
+        <caption>속도별 단가 입력 (원/kWh) — 사업자 프리셋을 바꾸면 자동으로 채워집니다</caption>
+        <thead>
+          <tr><th scope="col">충전 유형</th><th scope="col">출력 구간</th><th scope="col">단가 (원/kWh)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">완속</th>
+            <td data-label="출력 구간">30kW 미만</td>
+            <td data-label="단가 (원/kWh)"><input id="chg-rate-slow" type="number" inputmode="decimal" min="0" max="3000" step="0.1" value="295" aria-label="완속 단가 (원/kWh)"></td>
+          </tr>
+          <tr>
+            <th scope="row">중속</th>
+            <td data-label="출력 구간">30~49kW</td>
+            <td data-label="단가 (원/kWh)"><input id="chg-rate-mid" type="number" inputmode="decimal" min="0" max="3000" step="0.1" value="307.2" aria-label="중속 단가 (원/kWh)"></td>
+          </tr>
+          <tr>
+            <th scope="row">급속</th>
+            <td data-label="출력 구간">50~99kW</td>
+            <td data-label="단가 (원/kWh)"><input id="chg-rate-fast50" type="number" inputmode="decimal" min="0" max="3000" step="0.1" value="325.6" aria-label="급속 50~99kW 단가 (원/kWh)"></td>
+          </tr>
+          <tr>
+            <th scope="row">급속</th>
+            <td data-label="출력 구간">100~199kW</td>
+            <td data-label="단가 (원/kWh)"><input id="chg-rate-fast100" type="number" inputmode="decimal" min="0" max="3000" step="0.1" value="348.4" aria-label="급속 100~199kW 단가 (원/kWh)"></td>
+          </tr>
+          <tr>
+            <th scope="row">초급속</th>
+            <td data-label="출력 구간">200kW 이상</td>
+            <td data-label="단가 (원/kWh)"><input id="chg-rate-ultra" type="number" inputmode="decimal" min="0" max="3000" step="0.1" value="393.1" aria-label="초급속 단가 (원/kWh)"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>1회 충전</strong>
+        <span class="tag" id="chg-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="chg-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="chg-note">–</p>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>1회 충전량</span>
+        <strong id="chg-kwh">–</strong>
+        <small>배터리 용량 × (종료−시작 SOC)</small>
+      </div>
+      <div class="stat">
+        <span>주행 가능 거리</span>
+        <strong id="chg-km">–</strong>
+        <small>1회 충전량 × 전기차 전비(탭 1)</small>
+      </div>
+      <div class="stat">
+        <span>가장 싼 1회 비용</span>
+        <strong id="chg-cheapest">–</strong>
+        <small>속도별 단가 중 최저</small>
+      </div>
+      <div class="stat">
+        <span>최고 − 최저 차이</span>
+        <strong id="chg-diff">–</strong>
+        <small>같은 충전량에서 속도별 차이</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>속도별 1회 충전 예상 시간·비용 — 강조 행이 가장 저렴한 유형</caption>
+        <thead>
+          <tr><th scope="col">충전 유형</th><th scope="col">대표 출력</th><th scope="col">단가</th><th scope="col">예상 시간</th><th scope="col">1회 비용</th></tr>
+        </thead>
+        <tbody id="chg-rows"></tbody>
+      </table>
+      <p class="hint">예상 시간 = 충전량 ÷ 대표 출력 × 60분. 급속·초급속은 배터리 충전 곡선과 차량 BMS 때문에 80%에 가까워질수록 출력이 줄어 실제 시간이 더 길어질 수 있습니다.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>사업자별 1회 충전 비용 비교 (같은 충전량 기준) — 참고용</caption>
+        <thead>
+          <tr><th scope="col">사업자</th><th scope="col">완속</th><th scope="col">급속 50~99kW</th><th scope="col">급속 100~199kW</th><th scope="col">초급속</th><th scope="col">비고</th></tr>
+        </thead>
+        <tbody id="chg-op-rows"></tbody>
+      </table>
+      <p class="hint"><b>기후에너지환경부 공공</b>은 2026. 8. 1. 시행 5단계 요금(회원·비회원 동일), <b>GS차지비</b>는 공식 요금 페이지(2026. 8. 1. 기준) 값입니다. <b>에버온·SK일렉링크</b>는 각 사 공식 안내를 인용한 참고값이므로 실제 결제 전 앱에서 확인하세요. 로밍·구독·시간대 할인·주차료는 반영하지 않았습니다.</p>
+    </div>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="chg-copy-text" class="dl-text" rows="9" readonly aria-label="1회 충전 비용·시간 비교 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="chg-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="chg-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>충전 속도 구분 · 단가 기준</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>충전 속도 구분 (기후에너지환경부 5단계)</h3>
+          <ul>
+            <li><b>완속</b> 30kW 미만 — 295.0원/kWh (전체 충전기의 약 90%)</li>
+            <li><b>중속</b> 30~50kW 미만 — 307.2원/kWh</li>
+            <li><b>급속</b> 50~100kW 미만 — 325.6원/kWh</li>
+            <li><b>급속</b> 100~200kW 미만 — 348.4원/kWh</li>
+            <li><b>초급속</b> 200kW 이상 — 393.1원/kWh</li>
+          </ul>
+        </div>
+        <div>
+          <h3>알아 둘 점</h3>
+          <ul>
+            <li>공공 충전기는 <b>회원·비회원 단가가 같습니다</b>(후불교통카드로 비회원 결제 가능). 민간 충전기는 회원·비회원 차이가 큽니다.</li>
+            <li>민간 사업자(예: GS차지비 비회원 470원, SK일렉링크 비회원 590원)는 비회원 단가가 회원가보다 훨씬 높습니다.</li>
+            <li>요금은 2026. 8. 1. 개편 때 완속이 내려가고 초급속이 올랐습니다(기존 100kW 미만 324.4원·이상 347.2원).</li>
+            <li>계시별·시간대 할인과 로밍 수수료는 사업자마다 달라 반영하지 않았습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ 3. 구매 차액 회수(손익분기) -->
+  <section class="panel" id="panel-breakeven" role="tabpanel" aria-labelledby="tab-breakeven" hidden>
+
+    <div class="card">
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="be-ev-price">전기차 차량가 (만원, 보조금 전)</label>
+          <input id="be-ev-price" type="number" inputmode="decimal" min="0" max="30000" step="10" value="4500" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="be-subsidy">구매 보조금 (만원, 국비+지자체)</label>
+          <input id="be-subsidy" type="number" inputmode="decimal" min="0" max="5000" step="10" value="700" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="be-benefit">기타 일회성 혜택 (만원, 취득세 감면 등)</label>
+          <input id="be-benefit" type="number" inputmode="decimal" min="0" max="2000" step="10" value="140" autocomplete="off">
+        </div>
+      </div>
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="be-ice-price">내연기관 차량가 (만원)</label>
+          <input id="be-ice-price" type="number" inputmode="decimal" min="0" max="30000" step="10" value="3200" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="be-annual-km">연 주행거리 (km)</label>
+          <input id="be-annual-km" type="number" inputmode="decimal" min="0" max="200000" step="500" value="15000" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="be-engine-cc">내연기관 배기량 (cc)</label>
+          <input id="be-engine-cc" type="number" inputmode="numeric" min="500" max="6000" step="10" value="2000" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint">구매 차액 = (전기차 차량가 − 보조금) − 내연기관 차량가 − 일회성 혜택. 연료·충전비 절약은 <b>탭 1에서 입력한 전기차 km당 충전비와 비교차 km당 유류비</b>를 그대로 씁니다. 자동차세는 전기차 130,000원, 내연기관은 배기량별 세율(80·140·200원/cc)과 차령 경감(3년차부터 매년 5%, 12년 이상 50%)을 반영합니다.</p>
+    </div>
+
+    <div class="verdict">
+      <div class="grade-line">
+        <strong>본전까지</strong>
+        <span class="tag" id="be-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="be-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="be-next">–</p>
+      <p class="next-date" id="be-note"></p>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>구매 차액 (보조금 반영 후)</span>
+        <strong id="be-gap">–</strong>
+        <small>전기차 실구매가 − 내연차 − 일회성 혜택</small>
+      </div>
+      <div class="stat">
+        <span>연간 절약액 (1년차)</span>
+        <strong id="be-annual-save">–</strong>
+        <small>연료·충전비 + 자동차세 절약</small>
+      </div>
+      <div class="stat">
+        <span>본전까지</span>
+        <strong id="be-years">–</strong>
+        <small>구매 차액 ÷ 연간 절약액</small>
+      </div>
+      <div class="stat">
+        <span>본전까지 주행거리</span>
+        <strong id="be-km">–</strong>
+        <small>본전 연수 × 연 주행거리</small>
+      </div>
+    </div>
+
+    <div class="stat-grid is-4">
+      <div class="stat">
+        <span>연료·충전비 절약 (연)</span>
+        <strong id="be-fuel-save">–</strong>
+        <small>연 주행거리 × km당 차이</small>
+      </div>
+      <div class="stat">
+        <span>자동차세 절약 (1년차)</span>
+        <strong id="be-tax-save">–</strong>
+        <small>내연차 자동차세 − 전기차 13만원</small>
+      </div>
+      <div class="stat">
+        <span>전기차 자동차세</span>
+        <strong id="be-ev-tax">–</strong>
+        <small>비영업용 승용 연 100,000원 + 교육세 30%</small>
+      </div>
+      <div class="stat">
+        <span>내연차 자동차세 (1년차)</span>
+        <strong id="be-ice-tax">–</strong>
+        <small>배기량별 세율 + 지방교육세 30%</small>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rates cards-table">
+        <caption>연차별 누적 손익 — 차액 회수 후 순이익이 0을 넘는 해부터 강조</caption>
+        <thead>
+          <tr><th scope="col">연차</th><th scope="col">내연차 자동차세</th><th scope="col">전기차 자동차세</th><th scope="col">연료 절약</th><th scope="col">연 절약 합계</th><th scope="col">누적 절약</th><th scope="col">차액 회수 후 순이익</th></tr>
+        </thead>
+        <tbody id="be-rows"></tbody>
+      </table>
+      <p class="hint">자동차세는 차령 경감만 반영했습니다(1·2년차 전액, 3년차부터 매년 5%p 경감, 12년 이상 50%). 1월 연납 할인(약 4.58%)과 보험료·정비비·감가상각 차이는 반영하지 않았습니다.</p>
+    </div>
+
+    <div class="notes">
+      <h2>전기차 구매 전 체크리스트</h2>
+      <div class="chk-head">
+        <span class="chk-progress" id="be-chk-progress">0 / 7 확인</span>
+      </div>
+      <div class="chk-bar"><span id="be-chk-bar"></span></div>
+      <ul class="chk-list" id="be-checklist">
+        <li><input class="chk-item" type="checkbox" id="chk-1"><label for="chk-1">집·직장에 완속 충전할 자리가 있다 (아파트는 공용 충전기·관리소 계약도 확인)<small>완속 295원(공공) vs 급속 325.6~393.1원 — 집·직장 충전 비중이 높을수록 유리합니다.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-2"><label for="chk-2">하루 평균 주행거리와 연 주행거리를 알고 있다<small>연 15,000km 이상이면 절약 회수가 빨라집니다.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-3"><label for="chk-3">거주 지자체의 전기차 보조금 공고와 예산 잔여분을 확인했다<small>2026년 국비 중·대형 580만·소형 530만원 상한 + 지자체 보조금(지역별 상이). 예산 소진 시 마감됩니다.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-4"><label for="chk-4">취득세 감면(2026.12.31.까지 최대 140만원)과 의무운행기간 2년을 확인했다<small>보조금 수령 후 2년 내 매각하면 보조금을 환수합니다.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-5"><label for="chk-5">내연기관 차와 보험료·정비비 차이를 대략 알고 있다<small>이 계산기는 연료비·자동차세만 비교합니다. 보험료·감가상각은 별도로 확인하세요.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-6"><label for="chk-6">겨울철 전비 하락과 고속 주행 시 전비를 감안했다<small>전비가 5.0에서 4.0km/kWh로 떨어지면 충전비가 25% 오릅니다.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-7"><label for="chk-7">내가 자주 쓰는 충전 사업자의 회원 단가를 알고 있다<small>비회원 결제는 회원가보다 크게 비쌀 수 있습니다(예: GS차지비 470원, SK일렉링크 590원).</small></label></li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <h3>결과 요약 복사</h3>
+      <textarea id="be-copy-text" class="dl-text" rows="9" readonly aria-label="전기차 구매 차액 회수 시뮬레이션 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="be-copy" class="btn-primary">결과 복사</button>
+        <span class="copy-status" id="be-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>이 시뮬레이터가 가정한 것 · 빠진 것</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>가정</h3>
+          <ul>
+            <li>차량가는 <b>보조금 전 출고가(만원)</b> 기준이며, 보조금·일회성 혜택(취득세 감면 등)을 뺀 실구매가 차이를 구매 차액으로 봅니다.</li>
+            <li>연료·충전비 절약은 탭 1의 <b>km당 단가</b>에 연 주행거리를 곱해 계산하고, 주행거리가 늘어도 단가는 그대로라고 가정합니다.</li>
+            <li>전기차 자동차세는 연 130,000원(100,000원 + 교육세 30%) 고정, 내연기관은 배기량별 세율에 <b>차령 경감</b>을 반영합니다.</li>
+            <li>배터리 용량이 남아도 잔존가치는 반영하지 않았습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>빠진 것 · 주의</h3>
+          <ul>
+            <li>자동차 보험료 차이(전기차가 비싼 경우 많음), 정비비(엔진오일·소모품), 타이어 마모, 감가상각·중고 잔존가치.</li>
+            <li>1월 연납 할인(약 4.58%), 자동차세 차령 기산 방식(등록 월), 보조금 환수 조건(2년 의무운행).</li>
+            <li>전기 요금·유가·충전 요금은 매년·분기마다 변동하므로 한 번의 결과로 장기 판단하지 마세요.</li>
+            <li>연 주행거리가 매우 적으면 절약액이 작아 회수 기간이 15년을 넘거나 회수되지 않을 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">전기차 자동차세 130,000원은 지방세법 제127조 제1항 제3호(비영업용 승용 전기·수소 자동차 연 100,000원)와 같은 법 제151조(지방교육세 30%)에 따른 값이고, 배기량별 세율·차령 경감은 제127조 제1항 제1호·제2호에 따릅니다. 전기차 취득세 감면(최대 140만원)은 지방세특례제한법 제66조 제4항에 따라 2026년 12월 31일까지 적용됩니다.</p>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>2026년 공공 전기차 충전요금은 얼마인가요?</summary>
+      <p>기후에너지환경부 공공 충전요금은 <b>2026년 8월 1일부터 5단계</b>입니다. 30kW 미만 <b>완속 295.0원</b>, 30~50kW 미만 <b>중속 307.2원</b>, 50~100kW 미만 <b>급속 325.6원</b>, 100~200kW 미만 <b>급속 348.4원</b>, 200kW 이상 <b>초급속 393.1원/kWh</b>이고 공공 충전기는 <b>회원·비회원 단가가 같습니다</b>. 2026. 8. 1. 개편 전에는 100kW 미만 324.4원·이상 347.2원 2단계였습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>집에서 완속 충전하면 kWh당 얼마인가요?</summary>
+      <p>한국전력 <b>주택용 저압</b> 기준으로 1단계 전력량요금 120.0원 + 기후환경요금 9.0원 + 연료비조정요금 5.0원 = 134.0원에 부가가치세 10%와 전력산업기반기금 2.7%를 반영하면 <b>약 151원/kWh</b>입니다. 2단계는 약 <b>257.6원</b>, 3단계는 약 <b>362.1원</b>이고, 아파트 등 <b>주택용 고압</b>은 1단계 약 <b>134.1원</b>입니다. 실제 청구액은 월 전체 전기 사용량이 속한 누진 구간에 따라 달라집니다.</p>
+    </details>
+    <details class="faq">
+      <summary>전기차 충전비와 휘발유 유류비는 얼마나 차이 나나요?</summary>
+      <p>월 1,000km를 전비 <b>5.0km/kWh</b> 전기차로 타고 집 완속 60%·공용 완속 10%·급속 25%·초급속 5%로 충전하면 가중 평균 단가 약 <b>224.6원/kWh</b>로 월 충전비가 <b>44,915원</b>입니다. 같은 거리를 <b>휘발유 13km/L·1,806.79원/L</b> 차량으로 타면 월 <b>138,984원</b>으로, 월 <b>94,069원</b>(연 1,128,826원, 약 67.7%)을 아낍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>전기차 전비(km/kWh)는 어떻게 넣나요?</summary>
+      <p>전비는 <b>1kWh로 달릴 수 있는 거리(km)</b>입니다. 차량 계기판의 평균 전비나 제조사 복합전비를 확인해 넣으세요. 국내 승용 전기차는 계절과 주행 환경에 따라 보통 <b>4~6km/kWh</b> 범위이고, 겨울철이나 고속 주행이 많으면 3.5~4.5km/kWh까지 낮아질 수 있습니다. 전비를 낮게 잡으면 충전비가 그만큼 올라갑니다.</p>
+    </details>
+    <details class="faq">
+      <summary>급속·초급속 충전은 10%에서 80%까지 얼마나 걸리나요?</summary>
+      <p>64kWh 배터리를 10%에서 80%까지(44.8kWh) 채울 때 이론값은 <b>완속 7kW 384분(6시간 24분)</b>, 중속 30kW 90분, <b>급속 50kW 54분</b>, <b>급속 100kW 27분</b>, <b>초급속 200kW 13분</b>입니다. 실제로는 배터리 충전 곡선과 차량 BMS 때문에 80%에 가까워질수록 느려져 시간이 더 길어질 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>전기차와 내연기관 차량의 구매 차액은 몇 년이면 회수되나요?</summary>
+      <p>예를 들어 전기차 <b>4,500만원</b>(보조금 700만원·취득세 감면 등 일회성 혜택 140만원 반영)과 <b>2,000cc 내연기관 3,200만원</b>을 비교하면 구매 차액은 <b>460만원</b>입니다. 연 15,000km 기준 연료·충전비 절약 <b>141.1만원</b>에 자동차세 절약 <b>39만원</b>(1년차)을 더한 연 <b>180.1만원</b>이 절약되어 약 <b>2.6년, 38,436km</b> 주행에서 본전을 넘습니다. 10년 누적 순이익은 약 1,247.3만원입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>전기차 자동차세는 얼마인가요?</summary>
+      <p>비영업용 승용 전기·수소차는 지방세법 제127조에 따라 <b>연 100,000원</b>이고 지방교육세 30%를 더하면 <b>연 130,000원</b>입니다. 배기량에 따른 차령 경감은 적용되지 않습니다. 같은 기준으로 2,000cc 휘발유 승용차는 연 <b>520,000원</b>(1년차)이고, 차령이 3년 이상이면 매년 5%씩 경감되어 12년 이상은 260,000원이 됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>2026년 전기차 보조금과 취득세 감면은 얼마인가요?</summary>
+      <p>2026년 전기승용차 국비 보조금 기본 상한은 <b>중·대형 580만원, 소형 530만원, 초소형 200만원</b>이고 지자체 보조금은 지역마다 다릅니다. 기본가격 5,300만원 미만은 전액, 5,300만원 이상 8,500만원 미만은 50%, 8,500만원 이상은 지원하지 않습니다. 전기차 <b>취득세 감면</b>은 2026년 12월 31일까지 <b>최대 140만원</b>(지방세특례제한법 제66조④)입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>계산 결과와 실제 청구 금액이 다른 이유는 무엇인가요?</summary>
+      <p>민간 충전사업자 요금은 회원 등급·로밍·시간대 할인·프로모션·주차료에 따라 달라지고, 집 충전은 월 전체 전기 사용량의 누진 단계에 따라 단가가 달라집니다. 계절별 전비 차이, 배터리 충전 손실, 고속도로 휴게소 등 별도 요금 충전소도 결과에 영향을 줍니다. 자동차세는 차령 경감과 1월 연납 할인(약 5% 일할) 여부로도 달라집니다.</p>
+    </details>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">전기차 충전비를 계산했다면, 이어서 확인해 보세요</h2>
+    <p class="ns-lead">집에서 충전하는 전기요금과 전기차 세금, 구매 본전까지 함께 챙겨 보세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/electricity-bill-calc/">
+        <span class="ns-badge">전기요금</span>
+        <span class="ns-title">전기요금 누진제 · 복지할인 · 냉난방비 계산기</span>
+        <span class="ns-desc">한전 주택용 전기요금표로 월 청구액과 누진 구간, 집 충전 한계 단가를 확인합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/car-tax-calc/">
+        <span class="ns-badge">자동차세</span>
+        <span class="ns-title">자동차세 · 1월 연납 할인 · 전기차 세금 계산기</span>
+        <span class="ns-desc">배기량·차령 자동차세와 1월 연납 할인, 전기차 세금·취득세를 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="ns-badge">본전 계산</span>
+        <span class="ns-title">본전 계산기</span>
+        <span class="ns-desc">산 물건·이용권·구독이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/electricity-bill-calc/">
+        <span class="related-title">전기요금 누진제 · 복지할인 · 냉난방비 계산기</span>
+        <span class="related-desc">한전 주택용 전기요금표로 월 청구액·복지할인·가전 추가 요금을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/car-tax-calc/">
+        <span class="related-title">자동차세 · 1월 연납 할인 · 전기차 세금 계산기</span>
+        <span class="related-desc">배기량·차령 자동차세, 1월 연납 할인과 전기차 세금을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 · 4대보험 계산기</span>
+        <span class="related-desc">2026년 요율로 4대보험·소득세를 빼고 월 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
+        <span class="related-title">2027 연차 · 황금연휴 휴가 설계기</span>
+        <span class="related-desc">2027년 공휴일과 연차 배치, 연차 발생·소멸을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그</span>
+        <span class="related-desc">전기차·전기요금·절약처럼 매달 새는 돈과 챙길 돈을 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <h3 id="official-sources">공식 출처 (원문 확인)</h3>
+    <ul>
+      <li>대한민국 정책브리핑 — 전기차 공공충전요금이 세분화됩니다 (2026. 7. 9. 개편안, 8. 1. 시행) — <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148967839" rel="noopener nofollow" target="_blank">korea.kr</a></li>
+      <li>무공해차 통합누리집(기후에너지환경부·한국환경공단) — 전기차 충전요금 안내·충전 요금 비교 — <a href="https://ev.or.kr/nportal/main.do" rel="noopener nofollow" target="_blank">ev.or.kr</a></li>
+      <li>무공해차 통합누리집 — 내 충전요금 시뮬레이터 — <a href="https://ev.or.kr/nportal/evcarInfo/initEvcarChargeSimulator.do" rel="noopener nofollow" target="_blank">ev.or.kr</a></li>
+      <li>무공해차 통합누리집 — 보조금 지원 대상 및 신청절차·확인 (2026년 기준) — <a href="https://ev.or.kr/nportal/buySupprt/initSubsiGuideAction.do" rel="noopener nofollow" target="_blank">ev.or.kr</a></li>
+      <li>한국석유공사 오피넷 — 전국 평균판매가격(2026. 12. 25. 보통휘발유 1,806.79원·경유 1,799.13원/L) — <a href="https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgSelect.do" rel="noopener nofollow" target="_blank">opinet.co.kr</a></li>
+      <li>연합뉴스 — 주유소 기름값 32주째 하락, 12월 넷째 주 전국 휘발유 1,810.8원·경유 1,803.0원 (2026. 12. 26.) — <a href="https://www.yna.co.kr/view/AKR20261225041800003" rel="noopener nofollow" target="_blank">yna.co.kr</a></li>
+      <li>GS차지비 — 충전 요금 안내 (2026. 8. 1. 기준) — <a href="https://www.gschargev.co.kr/pricing.html" rel="noopener nofollow" target="_blank">gschargev.co.kr</a></li>
+      <li>에버온 — 요금 안내 — <a href="https://www.everon.co.kr/pricing" rel="noopener nofollow" target="_blank">everon.co.kr</a></li>
+      <li>SK일렉링크 — 충전 요금 정보 (2026. 5. 21. 기준) — <a href="https://skelectlink.co.kr/membership/charge" rel="noopener nofollow" target="_blank">skelectlink.co.kr</a></li>
+      <li>한국전력공사 사이버지점 — 전기요금표(주택용-저압/고압) — <a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" rel="noopener nofollow" target="_blank">cyber.kepco.co.kr</a></li>
+      <li>국가법령정보센터 — 지방세법 제127조(자동차세)·제151조(지방교육세), 지방세특례제한법 제66조(전기차 감면) — <a href="https://www.law.go.kr/LSW/lsSc.do?menuId=1&amp;subMenuId=15&amp;tabMenuId=81&amp;query=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+    </ul>
+    <h3>요금·제도 기준 정리</h3>
+    <ul>
+      <li>기후에너지환경부 공공충전요금 (2026. 8. 1. 시행): 완속(30kW 미만) 295.0 · 중속(30~50kW 미만) 307.2 · 급속(50~100kW 미만) 325.6 · 급속(100~200kW 미만) 348.4 · 초급속(200kW 이상) 393.1 원/kWh, 회원·비회원 동일</li>
+      <li>민간 사업자 (참고): GS차지비 2026. 8. 1. 기준 회원 완속 295·중속 307·급속 325/345·초급속 345, 비회원 470원 · 에버온 2026. 5. 27.~ 회원 베이직 296·비회원 380원 · SK일렉링크 2026. 5. 21. 기준 완속 295·급속 391, 비회원 590원</li>
+      <li>오피넷 전국 평균 (2026. 12. 25.): 보통휘발유 1,806.79원/L, 자동차용 경유 1,799.13원/L(부가세 포함). 12월 넷째 주(20~24일) 주간 평균은 휘발유 1,810.8원·경유 1,803.0원</li>
+      <li>한국전력 주택용 전력(2026. 12. 25. 확인): 저압 전력량요금 120.0·214.6·307.3원/kWh, 고압 105.0·174.0·242.3원/kWh · 기후환경요금 9.0원 · 연료비조정 +5.0원 · 부가가치세 10% · 전력산업기반기금 2.7% → 한계 단가 저압 151·257.6·362.1원, 고압 134.1·211.9·288.9원</li>
+      <li>자동차세 (지방세법 제127조): 비영업용 승용 전기·수소 연 100,000원 + 지방교육세 30% = 130,000원 · 일반 승용 배기량 1,000cc 이하 80원, 1,600cc 이하 140원, 초과 200원/cc + 지방교육세 30%, 차령 3년 이상 매년 5%p 경감(12년 이상 50%)</li>
+      <li>전기차 보조금 (2026): 전기승용 국비 기본 상한 중·대형 580만원·소형 530만원·초소형 200만원, 기본가격 5,300만원 미만 전액·5,300만~8,500만원 50%·8,500만원 이상 0원, 지자체 보조금은 지역별 상이 · 취득세 감면 2026. 12. 31.까지 최대 140만원</li>
+    </ul>
+    <p class="fine">이 계산기는 기후에너지환경부·한국환경공단·한국석유공사·한국전력공사 등 공공기관을 대표하지 않으며, 공식 서비스와 제휴·승인 관계가 없는 비공식 참고용 계산기입니다. 기준은 2026년 12월 25~26일에 확인한 기후에너지환경부 공공충전 요금 개편, 무공해차 통합누리집, 한국석유공사 오피넷, GS차지비 공식 요금 페이지, 한국전력 전기요금표, 지방세법입니다. 충전 손실, 시간대 할인·로밍, 주차료, 보험료·정비비·감가상각은 반영하지 않았습니다. 실제 금액은 충전기 화면·사업자 앱·고지서에서 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">이 계산기는 기후에너지환경부·한국환경공단·한국석유공사·한국전력공사 등 공공기관을 대표하지 않으며, 공식 서비스가 아닌 비공식 참고용 계산기입니다. 계산 결과는 참고용이며, 실제 요금은 충전기 화면·사업자 앱·고지서에서 확인하세요.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261226-1"></script>
+<script src="assets/app.js?v=20261226-1"></script>
+</body>
+</html>
