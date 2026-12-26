@@ -57,7 +57,9 @@ jobs:
           python -m json.tool "$proof" >/dev/null
           archive="$RUNNER_TEMP/artifact.tar"
           tar --dereference --hard-dereference -C _site -cf "$archive" --exclude=.git --exclude=.github --exclude='.[^/]*' .
-          tar -rf "$archive" "./$proof"
+          stage=$(mktemp -d)
+          install -Dm644 "$proof" "$stage/$proof"
+          tar --dereference --hard-dereference -C "$stage" -rf "$archive" ./.well-known
           tar -xOf "$archive" "./$proof" | cmp - "$proof"
           echo "Verified $proof in the Pages artifact"
       - uses: actions/upload-artifact@v4
