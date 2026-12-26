@@ -48,7 +48,24 @@ jobs:
           destination: ./_site
       - name: Validate generated sitemaps and robots.txt
         run: python tests/validate_sitemaps.py _site
-      - uses: actions/upload-pages-artifact@v4
+      # Retain the Pages hidden-file filter and explicitly include only the DAL file.
+      - name: Package Pages with the verified Android App Links file
+        run: |
+          set -euo pipefail
+          proof=.well-known/assetlinks.json
+          test -f "$proof" && test ! -L "$proof"
+          python -m json.tool "$proof" >/dev/null
+          archive="$RUNNER_TEMP/artifact.tar"
+          tar --dereference --hard-dereference -C _site -cf "$archive" --exclude=.git --exclude=.github --exclude='.[^/]*' .
+          tar -rf "$archive" "./$proof"
+          tar -xOf "$archive" "./$proof" | cmp - "$proof"
+          echo "Verified $proof in the Pages artifact"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

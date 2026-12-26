@@ -51,10 +51,6 @@ defaults:
     values:
       sitemap: false
 
-# Publish only this Android App Links association from the hidden directory.
-include:
-  - .well-known/assetlinks.json
-
 exclude:
   - tests
   - scripts
