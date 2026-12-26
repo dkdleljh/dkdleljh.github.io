@@ -21,7 +21,7 @@
      · 교육비 세액공제 — 소득세법 제59조의4③: 15% (1명당 취학전·초중고 300만원 / 대학 900만원 한도)
      · 기부금 세액공제 — 소득세법 제59조의4④: 1,000만원 이하 15%, 초과분 30%
      · 자녀세액공제 — 소득세법 제59조의2: 1명 25만 / 2명 55만 / 3명 이상 55만 + 1명당 40만원
-       (2026년 귀속 대상: 만 9세 이상)
+       (2026년 귀속 대상: 2016년생까지, 2017년생 제외, 법률 제21548호 부칙 제2조)
      · 근로소득세액공제 — 소득세법 제59조: 산출세액 130만원 이하 55%, 초과 71.5만 + 30%,
        총급여별 한도 74만 / 74만−(총급여−3,300만)×8/1000(최저 66만) / 66만−(총급여−7천만)×1/2(최저 50만) /
        50만−(총급여−1억2천만)×1/2(최저 20만)
@@ -56,7 +56,7 @@
     // 소득·세율
     laborCap: 20000000,
     basicDeductionPerPerson: 1500000,
-    nationalPension: { employeeRate: 0.0475, maxBaseAnnual: 79080000 },
+    nationalPension: { employeeRate: 0.0475, first: [400000, 6370000], second: [410000, 6590000] },
     // 건강보험 3.595% + 장기요양 0.4724% + 고용보험 0.9%
     socialInsuranceRate: 0.049674,
     localTaxRate: 0.10,
@@ -87,7 +87,7 @@
   function num(v) {
     if (typeof v === 'number') return isFinite(v) ? v : 0;
     if (v === null || v === undefined) return 0;
-    var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+    var n = Number(String(v).trim().replace(/,/g, ''));
     return isFinite(n) ? n : 0;
   }
 
@@ -95,7 +95,19 @@
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
-  function floor10(v) { return Math.floor((num(v) + 1e-7) / 10) * 10; }
+  function supplied(v) {
+    return v != null && String(v).trim() !== '' && Number.isFinite(Number(String(v).replace(/,/g, ''))) && num(v) >= 0;
+  }
+
+  // 12개월 균등 급여 추정. 실제 공제액은 급여명세서의 납부액을 우선한다.
+  function estimatePension(g) {
+    if (g <= 0) return 0;
+    var p = BASIS.nationalPension;
+    var monthly = Math.floor(g / 12000) * 1000;
+    return [p.first, p.second].reduce(function (sum, range) {
+      return sum + 6 * Math.floor(clamp(monthly, range[0], range[1]) * p.employeeRate + 1e-7);
+    }, 0);
+  }
 
   function isLowIncome(gross) { return num(gross) <= BASIS.grossLimit; }
 
@@ -139,7 +151,7 @@
    * 2026년 귀속 신용카드 등 소득공제 계산.
    * input: { gross, children, credit, debit, market, transit, culture }
    *   - 5개 사용액은 서로 겹치지 않는 구분으로 본다(간소화 자료의 구분과 같음).
-   *   - 총급여 7천만원 초과자는 문화체육 별도 공제율이 없어 문화체육 입력은 계산에서 제외된다.
+   *   - 총급여 7천만원 초과자는 문화체육을 일반 결제수단으로 재분류한다. cultureDebit은 문화체육 총액 중 체크·현금분이다.
    */
   function cardDeduction(input) {
     input = input || {};
@@ -148,40 +160,38 @@
     var u = normalizeUsage(input);
     var low = isLowIncome(gross);
     var cultureUsed = low ? u.culture : 0;
-    var cultureIgnored = !low && u.culture > 0;
+    var cultureDebit = low ? 0 : clamp(int(input.cultureDebit), 0, u.culture);
+    if (!low) {
+      u.credit += u.culture - cultureDebit;
+      u.debit += cultureDebit;
+    }
 
     var threshold = Math.floor(gross * BASIS.thresholdRate);
     var total = u.credit + u.debit + u.market + u.transit + cultureUsed;
     var overThreshold = Math.max(0, total - threshold);
-    var eligible = total > threshold;
+    var eligible = gross > 0 && total > threshold;
 
+    // 정수 백분율로 누적해 소수점 오차와 차감액이 사용액을 초과하는 표시를 방지한다.
     var R = BASIS.rates;
-    var dCredit = u.credit * R.credit;
-    var dDebit = u.debit * R.debit;
-    var dCulture = cultureUsed * R.culture;
-    var dMarket = u.market * R.market;
-    var dTransit = u.transit * R.transit;
+    function weighted(amount, rate) { return amount * Math.round(rate * 100); }
+    var dCredit = weighted(u.credit, R.credit);
+    var dDebit = weighted(u.debit, R.debit);
+    var dCulture = weighted(cultureUsed, R.culture);
+    var dMarket = weighted(u.market, R.market);
+    var dTransit = weighted(u.transit, R.transit);
     var rawSum = dCredit + dDebit + dCulture + dMarket + dTransit;
-
-    // 제6호: 최저사용금액 차감 (신용 15% → 직불·문화 30% → 전통시장·대중교통 40% 순)
-    var cut;
-    var thirtyBase = u.debit + cultureUsed;
-    if (threshold <= u.credit) {
-      cut = threshold * R.credit;
-    } else if (threshold <= u.credit + thirtyBase) {
-      cut = u.credit * R.credit + (threshold - u.credit) * R.debit;
-    } else {
-      cut = u.credit * R.credit + thirtyBase * R.debit +
-        (threshold - u.credit - thirtyBase) * R.market;
-    }
-
-    var computed = eligible ? Math.max(0, Math.floor(rawSum - cut + 1e-7)) : 0;
+    var left = Math.min(total, threshold);
+    var first = Math.min(left, u.credit);
+    var second = Math.min(left - first, u.debit + cultureUsed);
+    var cut = weighted(first, R.credit) + weighted(second, R.debit) +
+      weighted(left - first - second, R.market);
+    var computed = eligible ? Math.floor((rawSum - cut) / 100) : 0;
 
     var bl = baseLimitInfo(gross, children);
     var basicDeduction = Math.min(computed, bl.limit);
 
     var extraCapMax = low ? BASIS.extraCap.low : BASIS.extraCap.high;
-    var extraSource = Math.floor(dMarket + dTransit + dCulture + 1e-7);
+    var extraSource = Math.floor((dMarket + dTransit + dCulture) / 100);
     var extraCap = Math.min(extraCapMax, extraSource);
     var overBasic = Math.max(0, computed - bl.limit);
     var extraDeduction = Math.min(overBasic, extraCap);
@@ -191,7 +201,7 @@
       gross: gross,
       children: children,
       lowIncome: low,
-      cultureIgnored: cultureIgnored,
+      cultureReclassified: !low && u.culture > 0,
       threshold: threshold,
       total: total,
       overThreshold: overThreshold,
@@ -202,13 +212,13 @@
         transit: u.transit, culture: cultureUsed, cultureInput: u.culture
       },
       deductions: {
-        credit: Math.floor(dCredit + 1e-7),
-        debit: Math.floor(dDebit + 1e-7),
-        culture: Math.floor(dCulture + 1e-7),
-        market: Math.floor(dMarket + 1e-7),
-        transit: Math.floor(dTransit + 1e-7),
-        rawSum: Math.floor(rawSum + 1e-7),
-        cut: Math.floor(cut + 1e-7),
+        credit: Math.floor(dCredit / 100),
+        debit: Math.floor(dDebit / 100),
+        culture: Math.floor(dCulture / 100),
+        market: Math.floor(dMarket / 100),
+        transit: Math.floor(dTransit / 100),
+        rawSum: Math.floor(rawSum / 100),
+        cut: Math.floor(rawSum / 100) - computed,
         computed: computed
       },
       baseLimit: bl.limit,
@@ -262,8 +272,8 @@
   function estimateMarginalRate(gross) {
     var g = Math.max(0, int(gross));
     var ld = laborIncomeDeduction(g);
-    var pen = Math.floor(Math.min(g, BASIS.nationalPension.maxBaseAnnual) * BASIS.nationalPension.employeeRate);
-    var social = Math.floor(g * BASIS.socialInsuranceRate);
+    var pen = estimatePension(g);
+    var social = Math.floor(g * BASIS.socialInsuranceRate + 1e-7);
     var taxBase = Math.max(0, g - ld - BASIS.basicDeductionPerPerson - pen - social);
     var b = bracketOf(taxBase);
     return {
@@ -291,7 +301,7 @@
       gross: Math.max(0, int(input.gross)),
       children: normalizeChildren(input.children),
       credit: u.credit, debit: u.debit, market: u.market,
-      transit: u.transit, culture: u.culture
+      transit: u.transit, culture: u.culture, cultureDebit: clamp(int(input.cultureDebit), 0, u.culture)
     };
   }
 
@@ -330,121 +340,47 @@
     return { probe: probe, base: base, rows: rows, best: best };
   }
 
-  /**
-   * 추가 지출 예산(budget)을 결제수단에 배분해 소득공제를 가장 많이 늘리는 조합(황금비율)을 찾는다.
-   * 한계공제가 가장 큰 칸에 작은 단위(step)로 차례로 넣는 탐욕법.
-   * - 최저사용금액(총급여 25%)에 못 미치는 구간은 어떤 수단으로 써도 공제가 0이므로
-   *   우대공제율이 가장 높은 전통시장으로 먼저 채운 뒤, 문턱을 넘은 뒤부터 최적 배분한다.
-   * - 기본한도+추가한도(최대 공제)에 닿으면 남은 예산은 쓰지 않고 멈춘다.
-   */
+  // 40% 사용분은 문턱 차감 순서가 마지막이고 추가한도에도 포함된다.
+  // 동일 금액에서 다른 수단보다 불리할 수 없으므로 전통시장(대중교통 동률)으로
+  // 목표 공제액을 만드는 최소 추가액을 이분 탐색한다. 입력 객체는 변경하지 않는다.
+  function marketTotal(state, amount) {
+    return cardDeduction(Object.assign({}, state, { market: state.market + amount })).totalDeduction;
+  }
+
+  function minimumSpend(state, target, upper) {
+    var lower = 0;
+    while (lower < upper) {
+      var mid = lower + Math.floor((upper - lower) / 2);
+      if (marketTotal(state, mid) >= target) upper = mid;
+      else lower = mid + 1;
+    }
+    return lower;
+  }
+
   function optimizeExtra(input, budget) {
-    budget = Math.max(0, int(budget));
+    budget = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, int(budget)));
     var state = cloneInput(input);
-    var low = isLowIncome(state.gross);
     var base = cardDeduction(state);
-    var cap = base.baseLimit + (low ? BASIS.extraCap.low : BASIS.extraCap.high);
-    var allocation = { credit: 0, debit: 0, market: 0, transit: 0, culture: 0 };
-    if (budget <= 0) {
-      return {
-        budget: 0, spent: 0, unused: 0, allocation: allocation,
-        beforeDeduction: base.totalDeduction, afterDeduction: base.totalDeduction,
-        addedDeduction: 0, capped: base.totalDeduction >= cap - 0.5, cap: cap, shares: {}
-      };
-    }
-    var step = Math.max(10000, Math.ceil(budget / 4000 / 1000) * 1000);
-    var current = base.totalDeduction;
-    var remaining = budget;
-    var guard = 0;
-    while (remaining > 0 && guard < 20000) {
-      guard++;
-      if (current >= cap - 0.5) break; // 한도 소진: 더 써도 공제가 늘지 않는다
-      var chunk = Math.min(step, remaining);
-      var bestKey = null;
-      var bestVal = current;
-      for (var i = 0; i < BUCKET_KEYS.length; i++) {
-        var k = BUCKET_KEYS[i];
-        if (k === 'culture' && !low) continue;
-        state[k] += chunk;
-        var v = cardDeduction(state).totalDeduction;
-        state[k] -= chunk;
-        if (v > bestVal + 0.5) { bestVal = v; bestKey = k; }
-      }
-      if (bestKey === null) {
-        var usage = state.credit + state.debit + state.market + state.transit + (low ? state.culture : 0);
-        if (usage < base.threshold) {
-          bestKey = 'market'; // 문턱 미달 구간: 어차피 공제 0 — 우대공제율이 가장 높은 칸으로 채운다
-        } else {
-          break; // 더 늘어날 공제가 없다
-        }
-      }
-      state[bestKey] += chunk;
-      allocation[bestKey] += chunk;
-      remaining -= chunk;
-      current = cardDeduction(state).totalDeduction;
-    }
-    var spent = budget - remaining;
-    var shares = {};
-    BUCKET_KEYS.forEach(function (k) {
-      shares[k] = spent > 0 ? Math.round(allocation[k] / spent * 1000) / 10 : 0;
-    });
+    var after = marketTotal(state, budget);
+    var spent = after > base.totalDeduction ? minimumSpend(state, after, budget) : 0;
     return {
-      budget: budget,
-      spent: spent,
-      unused: remaining,
-      allocation: allocation,
-      beforeDeduction: base.totalDeduction,
-      afterDeduction: current,
-      addedDeduction: current - base.totalDeduction,
-      capped: current >= cap - 0.5,
-      cap: cap,
-      shares: shares
+      budget: budget, spent: spent, unused: budget - spent,
+      allocation: { credit: 0, debit: 0, market: spent, transit: 0, culture: 0 },
+      shares: { credit: 0, debit: 0, market: spent ? 100 : 0, transit: 0, culture: 0 },
+      beforeDeduction: base.totalDeduction, afterDeduction: after,
+      addedDeduction: after - base.totalDeduction, capped: after >= base.maxPossible, cap: base.maxPossible
     };
   }
 
-  /**
-   * 남은 한도를 모두 채우려면 약 얼마를 더 써야 하는지(50,000원 단위 탐욕법).
-   * 정말 필요해서 지출할 계획이 있을 때만 참고하는 값이다.
-   */
   function fillToCap(input) {
     var state = cloneInput(input);
-    var low = isLowIncome(state.gross);
     var base = cardDeduction(state);
-    var cap = base.baseLimit + (low ? BASIS.extraCap.low : BASIS.extraCap.high);
-    var current = base.totalDeduction;
-    if (current >= cap - 0.5) {
-      return { cap: cap, needed: 0, achievable: true, achieved: current, remaining: 0 };
-    }
-    var step = 50000;
-    var spent = 0;
-    var guard = 0;
-    while (current < cap - 0.5 && guard < 2000) {
-      guard++;
-      var bestKey = null;
-      var bestVal = current;
-      for (var i = 0; i < BUCKET_KEYS.length; i++) {
-        var k = BUCKET_KEYS[i];
-        if (k === 'culture' && !low) continue;
-        state[k] += step;
-        var v = cardDeduction(state).totalDeduction;
-        state[k] -= step;
-        if (v > bestVal + 0.5) { bestVal = v; bestKey = k; }
-      }
-      if (bestKey === null) {
-        var usage = state.credit + state.debit + state.market + state.transit + (low ? state.culture : 0);
-        if (usage < base.threshold) bestKey = 'market';
-        else break;
-      }
-      state[bestKey] += step;
-      spent += step;
-      current = cardDeduction(state).totalDeduction;
-    }
-    return {
-      cap: cap,
-      needed: spent,
-      achievable: current >= cap - 0.5,
-      achieved: current,
-      remaining: Math.max(0, cap - current)
-    };
+    var cap = base.maxPossible;
+    var upper = base.thresholdGap + Math.ceil(cap / BASIS.rates.market);
+    var needed = state.gross ? minimumSpend(state, cap, upper) : 0;
+    var achieved = marketTotal(state, needed);
+    return { cap: cap, needed: needed, achievable: achieved >= cap, achieved: achieved,
+      remaining: cap - base.totalDeduction };
   }
 
   /* ------------------------------------------- 세액공제·환급 시뮬레이션 (탭 2) */
@@ -473,40 +409,79 @@
     return BASIS.childCredit.two + (n - 2) * BASIS.childCredit.extra;
   }
 
-  /**
-   * 주요 세액공제(월세·연금저축/IRP·의료비·교육비·기부금)와 기납부세액 대비 환급·추가납부를 간이 계산한다.
-   * input: { gross, dependents(본인 제외 기본공제 대상 수), children(9세 이상 자녀 수), paid(기납부세액),
-   *          rent, pension, irp, medical, education, donation, cardDeduction(1번 탭 소득공제액) }
-   */
+  function medicalAmounts(input, gross) {
+    var m = BASIS.medical;
+    var threshold = Math.floor(gross * m.thresholdRate + 1e-7);
+    var gap = threshold;
+    var total = 0;
+    function excess(value) {
+      var amount = Math.max(0, int(value));
+      total += amount;
+      var used = Math.min(amount, gap);
+      gap -= used;
+      return amount - used;
+    }
+    // 제59조의4 제2항 각 호의 순서로 3% 문턱을 한 번만 차감한다.
+    var family = Math.min(m.dependantCap, excess(input.medicalFamily));
+    var normal = family + excess(input.medical);
+    var premature = excess(input.premature);
+    var infertility = excess(input.infertility);
+    return { input: total, threshold: threshold, base: normal + premature + infertility,
+      normal: normal, premature: premature, infertility: infertility, rate: m.rate,
+      credit: Math.floor(normal * m.rate + premature * m.prematureRate + infertility * m.infertilityRate + 1e-7) };
+  }
+
+  function educationAmounts(input) {
+    var total = Math.max(0, int(input.education));
+    var base = total;
+    function add(amounts, cap) {
+      [].concat(amounts || []).forEach(function (v) {
+        var amount = Math.max(0, int(v));
+        total += amount;
+        base += Math.min(amount, cap);
+      });
+    }
+    add(input.school, BASIS.education.k12Cap);
+    add(input.college, BASIS.education.collegeCap);
+    return { input: total, base: base, rate: BASIS.education.rate,
+      credit: Math.floor(base * BASIS.education.rate + 1e-7) };
+  }
+
+  // 다른 소득·이월금 없이 당해 일반기부금만 있는 경우 (소득세법 제34조).
+  function donationAmounts(input, income) {
+    var general = Math.max(0, int(input.donation));
+    var religious = Math.max(0, int(input.religious));
+    var cap = religious ? Math.floor(income / 10) + Math.min(general, Math.floor(income / 5))
+      : Math.floor(income * 3 / 10);
+    var base = Math.min(cap, general + religious);
+    var low = Math.min(base, BASIS.donation.split);
+    var high = base - low;
+    return { input: general + religious, base: base, cap: cap, low: low, high: high,
+      credit: Math.floor(low * BASIS.donation.rateLow + high * BASIS.donation.rateHigh + 1e-7) };
+  }
+
+  // 본인 외 기본공제 인원에는 자녀세액공제 대상 자녀·손자녀도 포함한다.
   function simulate(input) {
     input = input || {};
     var g = Math.max(0, int(input.gross));
     var dependents = clamp(int(input.dependents), 0, 12);
-    var children = clamp(int(input.children), 0, 12);
+    var children = clamp(int(input.children), 0, dependents);
     var paid = Math.max(0, int(input.paid));
     var rent = Math.max(0, int(input.rent));
     var pension = Math.max(0, int(input.pension));
     var irp = Math.max(0, int(input.irp));
-    var medical = Math.max(0, int(input.medical));
-    var education = Math.max(0, int(input.education));
-    var donation = Math.max(0, int(input.donation));
     var cardDed = Math.max(0, int(input.cardDeduction));
     var lowGross = g <= 55000000;
 
     /* 소득공제 */
     var labor = Math.floor(laborIncomeDeduction(g) + 1e-7);
     var basic = BASIS.basicDeductionPerPerson * (1 + dependents);
-    var nationalPension = Math.floor(Math.min(g, BASIS.nationalPension.maxBaseAnnual) * BASIS.nationalPension.employeeRate + 1e-7);
-    var socialInsurance = Math.floor(g * BASIS.socialInsuranceRate + 1e-7);
-    var totalIncomeDeduction = labor + basic + nationalPension + socialInsurance + cardDed;
-    var taxBase = Math.max(0, g - totalIncomeDeduction);
-    var grossTax = floor10(bracketTax(taxBase));
+    var nationalPension = supplied(input.nationalPension) ? int(input.nationalPension) : estimatePension(g);
+    var socialPaid = supplied(input.socialInsurance) ? int(input.socialInsurance) :
+      Math.floor(g * BASIS.socialInsuranceRate + 1e-7);
+    var common = labor + basic + nationalPension + cardDed;
 
-    /* 세액공제 */
-    var workCredit = workTaxCredit(grossTax, g);
-    var childCredit = childTaxCredit(children);
-
-    var rentEligible = g <= BASIS.rent.grossLimit;
+    var rentEligible = g > 0 && g <= BASIS.rent.grossLimit;
     var rentBase = rentEligible ? Math.min(rent, BASIS.rent.cap) : 0;
     var rentRate = lowGross ? BASIS.rent.rateLow : BASIS.rent.rateHigh;
     var rentCredit = Math.floor(rentBase * rentRate + 1e-7);
@@ -516,68 +491,53 @@
     var pensionRate = lowGross ? BASIS.pension.rateLow : BASIS.pension.rateHigh;
     var pensionCredit = Math.floor(pensionEligible * pensionRate + 1e-7);
 
-    var medicalThreshold = Math.floor(g * BASIS.medical.thresholdRate);
-    var medicalBase = Math.max(0, medical - medicalThreshold);
-    var medicalCredit = Math.floor(medicalBase * BASIS.medical.rate + 1e-7);
+    var medical = medicalAmounts(input, g);
+    var education = educationAmounts(input);
+    var donation = donationAmounts(input, g - labor);
+    var specialTotal = rentCredit + pensionCredit + medical.credit + education.credit + donation.credit;
 
-    var educationBase = education;
-    var educationCredit = Math.floor(educationBase * BASIS.education.rate + 1e-7);
+    // 표준세액공제를 선택하면 건강·고용보험료 특별소득공제와 월세·특별세액공제를
+    // 제외한다. 국민연금·카드 소득공제와 연금계좌·자녀세액공제는 양쪽에 남는다.
+    function calculate(standard) {
+      var social = standard ? 0 : socialPaid;
+      var taxBase = Math.max(0, g - common - social);
+      var grossTax = Math.floor(bracketTax(taxBase) + 1e-7);
+      var work = workTaxCredit(grossTax, g);
+      var afterWork = grossTax - work;
+      var child = Math.min(afterWork, childTaxCredit(children));
+      var afterChild = afterWork - child;
+      var standardCredit = standard ? Math.min(afterChild, 130000) : 0;
+      var available = standard ? pensionCredit : specialTotal;
+      var applied = Math.min(afterChild - standardCredit, available);
+      var national = afterChild - standardCredit - applied;
+      var local = Math.floor(national / 10);
+      return { standard: standard, standardCredit: standardCredit,
+        socialInsurance: social, totalIncomeDeduction: common + social,
+        taxBase: taxBase, grossTax: grossTax, workCredit: work, childCredit: child,
+        taxAfterWork: afterWork, taxAfterChild: afterChild,
+        specialApplied: applied, specialClipped: available - applied,
+        determinedNational: national, localTax: local, determinedTax: national + local,
+        specialSaving: applied + Math.floor((national + applied) / 10) - local };
+    }
+    var itemized = calculate(false);
+    var standard = calculate(true);
+    var result = standard.determinedTax < itemized.determinedTax ? standard : itemized;
+    var hasPaid = supplied(input.paid);
+    var refund = hasPaid ? paid - result.determinedTax : null;
 
-    var donationLow = Math.min(donation, BASIS.donation.split);
-    var donationHigh = Math.max(0, donation - BASIS.donation.split);
-    var donationCredit = Math.floor(donationLow * BASIS.donation.rateLow + donationHigh * BASIS.donation.rateHigh + 1e-7);
-
-    var specialTotal = rentCredit + pensionCredit + medicalCredit + educationCredit + donationCredit;
-
-    var taxAfterWork = Math.max(0, grossTax - workCredit);
-    var taxAfterChild = Math.max(0, taxAfterWork - childCredit);
-    var specialApplied = Math.min(specialTotal, taxAfterChild);
-    var specialClipped = specialTotal - specialApplied;
-    var determinedNational = Math.max(0, taxAfterChild - specialTotal);
-    var localTax = Math.floor(determinedNational * BASIS.localTaxRate + 1e-7);
-    var determinedTax = determinedNational + localTax;
-    var hasPaid = paid > 0;
-    var refund = hasPaid ? paid - determinedTax : null;
-
-    return {
-      gross: g,
-      lowGross: lowGross,
-      dependents: dependents,
-      children: children,
-      paid: paid,
-      hasPaid: hasPaid,
-      // 소득공제
-      laborDeduction: labor,
-      basicDeduction: basic,
-      nationalPension: nationalPension,
-      socialInsurance: socialInsurance,
-      cardDeduction: cardDed,
-      totalIncomeDeduction: totalIncomeDeduction,
-      taxBase: taxBase,
-      grossTax: grossTax,
-      // 세액공제
-      workCredit: workCredit,
-      childCredit: childCredit,
+    return Object.assign(result, {
+      gross: g, lowGross: lowGross, dependents: dependents, children: children,
+      paid: paid, hasPaid: hasPaid, refund: refund, laborDeduction: labor, basicDeduction: basic,
+      nationalPension: nationalPension, socialPaid: socialPaid, cardDeduction: cardDed,
+      pensionEstimated: !supplied(input.nationalPension), socialEstimated: !supplied(input.socialInsurance),
+      standardTax: standard.determinedTax, itemizedTax: itemized.determinedTax,
       rent: { input: rent, eligible: rentEligible, base: rentBase, rate: rentRate, credit: rentCredit },
       pension: {
         input: pension, irpInput: irp, eligible: pensionEligible, rate: pensionRate,
         credit: pensionCredit, savingsPart: pensionSavingsPart
       },
-      medical: { input: medical, threshold: medicalThreshold, base: medicalBase, rate: BASIS.medical.rate, credit: medicalCredit },
-      education: { input: education, base: educationBase, rate: BASIS.education.rate, credit: educationCredit },
-      donation: { input: donation, low: donationLow, high: donationHigh, credit: donationCredit },
-      specialTotal: specialTotal,
-      specialApplied: specialApplied,
-      specialClipped: specialClipped,
-      taxAfterWork: taxAfterWork,
-      taxAfterChild: taxAfterChild,
-      determinedNational: determinedNational,
-      localTax: localTax,
-      determinedTax: determinedTax,
-      refund: refund,
-      // 절세 합계(국세 + 지방세 기준)
-      specialSaving: Math.floor(specialApplied * (1 + BASIS.localTaxRate) + 1e-7)
-    };
+      medical: medical, education: education, donation: donation, specialTotal: specialTotal
+    });
   }
 
   return {

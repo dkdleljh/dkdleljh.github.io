@@ -939,3 +939,38 @@ table.ref td { font-size: 0.82rem; }
 .policy-notice p { margin: 0; }
 .policy-notice b { color: var(--ink); }
 .policy-notice a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
+.input-error {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--brand);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.field, .stat { min-width: 0; }
+.stat strong, .cards-table td { overflow-wrap: anywhere; }
+@media (min-width: 720px) {
+  #cd-results .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  #cd-results .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+table.rates.cards-table td {
+  white-space: normal;
+  word-break: keep-all;
+}
+@media (max-width: 600px) {
+  .cards-table, .cards-table caption, .cards-table tbody { display: block; }
+  .cards-table td[data-label="계산 근거"],
+  .cards-table td[data-label="근거"] { grid-column: 1 / -1; }
+}

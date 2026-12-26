@@ -66,14 +66,15 @@
       debit: val('card-debit'),
       market: val('card-market'),
       transit: val('card-transit'),
-      culture: val('card-culture')
+      culture: val('card-culture'),
+      cultureDebit: val('card-culture-debit')
     };
   }
 
   function marginalRate() {
     var sel = val('card-rate');
     if (sel === 'auto' || sel === '') {
-      return { rate: C.estimateMarginalRate(val('pf-gross')).rate, auto: true };
+      return { auto: true };
     }
     return { rate: Number(sel), auto: false };
   }
@@ -88,7 +89,15 @@
       pension: val('sim-pension'),
       irp: val('sim-irp'),
       medical: val('sim-medical'),
+      medicalFamily: val('sim-medical-family'),
+      premature: val('sim-premature'),
+      infertility: val('sim-infertility'),
+      nationalPension: val('sim-national'),
+      socialInsurance: val('sim-social'),
       education: val('sim-education'),
+      school: students('sim-school'),
+      college: students('sim-college'),
+      religious: val('sim-religious'),
       donation: val('sim-donation'),
       cardDeduction: cardRes ? cardRes.totalDeduction : 0
     };
@@ -136,7 +145,7 @@
   function syncTabFromHash() {
     var h = String(location.hash || '').replace('#', '');
     var idx = TAB_IDS.indexOf(h);
-    if (idx > 0 && tabs[idx] && tabs[idx].getAttribute('aria-selected') !== 'true') {
+    if (idx >= 0 && tabs[idx] && tabs[idx].getAttribute('aria-selected') !== 'true') {
       selectTab(idx, false);
     }
   }
@@ -169,11 +178,10 @@
     lines.push('· 기본한도 ' + won(res.baseLimit) + ' (' + res.baseLimitLabel + ') → 기본 공제 ' +
       won(res.basicDeduction) + ' + 추가 공제 ' + won(res.extraDeduction) +
       ' (추가한도 대상 ' + won(res.extraSource) + ' · 한도 ' + won(res.extraCapMax) + ')');
-    lines.push('· 최종 소득공제 ' + won(res.totalDeduction) + ' · 한계세율 ' + pctInt(rate.rate) +
-      (rate.auto ? '(총급여 기준 추정)' : '') + ' · 지방세 포함 ' + pct1(rate.rate * 1.1) +
-      ' 기준 예상 절세 ' + won(C.taxSaving(res.totalDeduction, rate.rate)));
+    lines.push('· 최종 소득공제 ' + won(res.totalDeduction) + ' · ' + rate.note + ' · 예상 절세 ' + won(rate.saving));
+    if (res.cultureReclassified) lines.push('· 문화체육은 신용·체크에 나눠 합산했습니다.');
     if (marg.best) {
-      lines.push('· 다음 ' + won(marg.probe) + '은 ' + marg.best.name + '(' + pctInt(marg.best.rate) +
+      lines.push('· 다음 ' + won(marg.probe) + '은 ' + marg.best.name + '(' + pct1(marg.best.rate) +
         ')이 가장 유리 → 공제 +' + won(marg.best.gain));
     } else {
       lines.push('· ' + (res.thresholdGap > 0 ? '최저사용금액 미달 상태 — 추가 지출해도 소득공제 0원' : '추가 지출로 늘어날 소득공제 없음(한도 소진)'));
@@ -196,8 +204,13 @@
   function renderCard() {
     var inp = cardInput();
     var res = C.cardDeduction(inp);
-    var estate = C.estimateMarginalRate(inp.gross);
+
     var rate = marginalRate();
+    rate.saving = rate.auto
+      ? C.simulate(simInput(null)).determinedTax - C.simulate(simInput(res)).determinedTax
+      : C.taxSaving(res.totalDeduction, rate.rate);
+    rate.note = rate.auto ? '2번 탭 입력 기준 카드 공제 전후 결정세액 차이 (지방세 포함)'
+      : '직접 선택한 한계세율 ' + pctInt(rate.rate) + ' × 1.1 단순 추정 (세액 한도 미적용)';
     var marg = C.marginalRates(inp, 100000);
     var extraBudget = Math.max(0, Math.round(Number(val('card-extra')) || 0));
     var opt = C.optimizeExtra(inp, extraBudget);
@@ -207,7 +220,7 @@
     if (res.total === 0) {
       setTag('cd-verdict', '사용액 0원', '');
     } else if (!res.eligible) {
-      setTag('cd-verdict', '최저사용금액 미달', 'bad');
+      setTag('cd-verdict', res.thresholdGap ? '최저사용금액 미달' : '최저사용금액과 동일', 'bad');
     } else if (res.totalDeduction >= res.maxPossible) {
       setTag('cd-verdict', '한도 소진', 'good');
     } else {
@@ -216,33 +229,33 @@
 
     setText('cd-detail', '총급여 ' + won(res.gross) + ' · 최저사용금액(25%) ' + won(res.threshold) +
       ' → 사용액 ' + won(res.total) +
-      (res.eligible ? ' (' + won(res.overThreshold) + ' 초과)' : ' (' + won(res.thresholdGap) + ' 부족)') +
+      (res.eligible ? ' (' + won(res.overThreshold) + ' 초과)' : res.thresholdGap ? ' (' + won(res.thresholdGap) + ' 부족)' : ' (최저사용금액과 동일)') +
       ' · 기본한도 ' + won(res.baseLimit) + ' (' + res.baseLimitLabel + ')');
 
     var next;
     if (res.total === 0) {
       next = '신용카드·체크카드·현금영수증 사용액을 입력하면 소득공제와 예상 절세액을 계산합니다.';
     } else if (!res.eligible) {
-      next = '최저사용금액까지 ' + won(res.thresholdGap) + ' 부족합니다. 이 구간은 어떤 카드로 써도 소득공제가 0원입니다.';
+      next = res.thresholdGap ? '최저사용금액까지 ' + won(res.thresholdGap) + ' 부족합니다.'
+        : '최저사용금액과 같습니다. 초과한 사용분부터 공제됩니다.';
     } else if (res.totalDeduction >= res.maxPossible) {
       next = '기본한도 ' + won(res.baseLimit) + ' + 추가한도 ' + won(fill.cap - res.baseLimit) +
         ' = 최대 ' + won(res.maxPossible) + '을 모두 채웠습니다. 더 써도 소득공제는 늘지 않습니다.';
     } else if (marg.best) {
-      next = '다음 ' + won(marg.probe) + '은 ' + marg.best.name + '(' + pctInt(marg.best.rate) +
+      next = '다음 ' + won(marg.probe) + '은 ' + marg.best.name + '(' + pct1(marg.best.rate) +
         ')로 쓰면 공제 +' + won(marg.best.gain) + ' · 한도까지 남은 여지 ' + won(res.remainingToMax);
     } else {
       next = '추가 지출로 늘어날 소득공제가 없습니다 · 남은 여지 ' + won(res.remainingToMax);
     }
     setText('cd-next', next);
 
-    setText('cd-note', '한계세율 ' + pctInt(rate.rate) + (rate.auto ? ' (총급여 기준 자동 추정)' : ' (직접 선택)') +
-      ' · 지방소득세 포함 ' + pct1(rate.rate * 1.1) + ' 기준 예상 절세액' +
-      (res.cultureIgnored ? ' · 총급여 7천만원 초과로 문화체육 입력은 별도 공제에서 제외됩니다(결제수단 칸에 합산 입력).' : ''));
+    setText('cd-note', rate.note + (res.cultureReclassified
+      ? ' · 7천만원 초과로 문화체육 금액을 신용·체크에 나눠 합산했습니다.' : ''));
 
     setText('cd-threshold', won(res.threshold));
     setText('cd-total', won(res.total));
     setText('cd-deduction', won(res.totalDeduction));
-    setText('cd-saving', won(C.taxSaving(res.totalDeduction, rate.rate)));
+    setText('cd-saving', won(rate.saving));
 
     /* 공제 내역 */
     var d = res.deductions, u = res.usage;
@@ -276,8 +289,7 @@
       'min(기본한도 초과분 ' + won(Math.max(0, d.computed - res.baseLimit)) + ', 추가한도 대상액 ' + won(res.extraCap) + ')'));
     rows.push('<tr class="is-total"><th scope="row">최종 소득공제액</th><td data-label="금액">' + won(res.totalDeduction) +
       '</td><td data-label="계산 근거">기본 공제 ' + won(res.basicDeduction) + ' + 추가 공제 ' + won(res.extraDeduction) + '</td></tr>');
-    rows.push(row3('예상 절세액', won(C.taxSaving(res.totalDeduction, rate.rate)),
-      '소득공제 ' + won(res.totalDeduction) + ' × 한계세율 ' + pctInt(rate.rate) + ' × 1.1(지방소득세)'));
+    rows.push(row3('예상 절세액', won(rate.saving), rate.note));
     setHTML('cd-breakdown', rows.join(''));
 
     /* 다음 10만원 — 결제수단별 한계공제 */
@@ -287,11 +299,11 @@
       if (marg.best && r.key === marg.best.key) badge = '<span class="badge-soft">지금 가장 유리</span>';
       var why = r.excluded
         ? '총급여 7천만원 초과 — 별도 공제율 없음'
-        : (res.thresholdGap > 0 ? '최저사용금액 미달 구간 — 추가해도 공제 0원'
-          : (r.gain === 0 ? '한도 소진' : pctInt(r.rate) + ' 공제율'));
+        : (r.gain > 0 ? (res.thresholdGap ? '문턱 초과분만 공제' : '추가액 기준')
+          : (res.thresholdGap ? '최저사용금액 미충족' : '추가 공제 없음'));
       return '<tr' + (marg.best && r.key === marg.best.key ? ' class="is-next"' : '') + '>' +
         '<th scope="row">' + esc(r.name) + badge + '</th>' +
-        '<td data-label="공제율">' + (r.excluded ? '–' : pctInt(r.rate)) + '</td>' +
+        '<td data-label="공제율">' + (r.excluded ? '–' : pct1(r.rate)) + '</td>' +
         '<td data-label="' + fmt(marg.probe) + '원 추가 시 공제">' + gainText + '</td>' +
         '<td data-label="비고">' + esc(why) + '</td></tr>';
     }).join('');
@@ -314,7 +326,9 @@
 
     var allocSummary;
     if (opt.spent <= 0) {
-      allocSummary = '추가 지출 예정액을 입력하면 결제수단별 최적 배분(황금비율)을 계산합니다.';
+      allocSummary = opt.capped ? '공제 한도를 모두 채웠습니다.'
+        : opt.budget ? '예정액을 모두 써도 소득공제가 늘지 않습니다.'
+        : '추가 지출 예정액을 입력하면 공제액 변화를 계산합니다.';
     } else {
       var parts = [];
       ['market', 'transit', 'culture', 'debit', 'credit'].forEach(function (k) {
@@ -323,7 +337,7 @@
       allocSummary = '추가 ' + won(opt.spent) + ' → ' + parts.join(' + ') +
         ' · 소득공제 ' + won(opt.beforeDeduction) + ' → ' + won(opt.afterDeduction) +
         ' (+' + won(opt.addedDeduction) + ')' +
-        (opt.unused > 0 ? ' · 한도 소진으로 ' + won(opt.unused) + '은 쓰지 않는 것이 유리합니다.' : '');
+        (opt.unused > 0 ? ' · 남은 ' + won(opt.unused) + '은 공제액을 늘리지 않습니다.' : '');
     }
     setText('cd-alloc-summary', allocSummary);
 
@@ -339,7 +353,7 @@
 
     return {
       deduction: res.totalDeduction,
-      saving: C.taxSaving(res.totalDeduction, rate.rate),
+      saving: rate.saving,
       threshold: res.threshold,
       total: res.total
     };
@@ -354,21 +368,27 @@
     lines.push('· 소득공제: 근로소득공제 ' + won(r.laborDeduction) + ' + 기본공제 ' + won(r.basicDeduction) +
       ' + 국민연금 ' + won(r.nationalPension) + ' + 건강·고용보험 ' + won(r.socialInsurance) +
       ' + 신용카드 소득공제 ' + won(r.cardDeduction) + ' → 과세표준 ' + won(r.taxBase));
+    lines.push('· ' + comparison(r));
     lines.push('· 산출세액 ' + won(r.grossTax) + ' − 근로소득세액공제 ' + won(r.workCredit) +
-      ' − 자녀세액공제 ' + won(r.childCredit) + ' − 세액공제 ' + won(r.specialApplied) +
+      ' − 자녀세액공제 ' + won(r.childCredit) + ' − 표준세액공제 ' + won(r.standardCredit) + ' − 기타 적용액 ' + won(r.specialApplied) +
       ' = 결정세액(국세) ' + won(r.determinedNational) + ' + 지방소득세 ' + won(r.localTax) +
       ' = ' + won(r.determinedTax));
-    lines.push('· 세액공제: 월세 ' + won(r.rent.credit) + ' · 연금저축·IRP ' + won(r.pension.credit) +
+    lines.push('· 잔여 세액 제한·표준공제 비교 전 계산액: 월세 ' + won(r.rent.credit) + ' · 연금저축·IRP ' + won(r.pension.credit) +
       ' · 의료비 ' + won(r.medical.credit) + ' · 교육비 ' + won(r.education.credit) +
       ' · 기부금 ' + won(r.donation.credit) + ' (합계 ' + won(r.specialTotal) + ')');
     if (r.hasPaid) {
       lines.push('· 기납부세액 ' + won(r.paid) + ' − 결정세액 ' + won(r.determinedTax) + ' → ' +
-        (r.refund >= 0 ? '약 ' + won(r.refund) + ' 환급 예상' : '약 ' + won(-r.refund) + ' 추가납부 예상'));
+        (r.refund === 0 ? '정산 차액 없음' : r.refund > 0 ? '약 ' + won(r.refund) + ' 환급 예상' : '약 ' + won(-r.refund) + ' 추가납부 예상'));
     } else {
       lines.push('· 기납부세액을 입력하면 환급·추가납부를 계산합니다. 결정세액 ' + won(r.determinedTax));
     }
-    lines.push('· 간이 추정치(건강·고용보험료·국민연금은 총급여로 추정). 실제 연말정산과 다를 수 있습니다.');
+    lines.push('· 간이 추정치(미입력 보험료는 총급여로 추정). 실제 연말정산과 다를 수 있습니다.');
     return lines.join('\n');
+  }
+
+  function comparison(r) {
+    return '특별공제 적용 시 ' + won(r.itemizedTax) + ' · 표준세액공제 적용 시 ' +
+      won(r.standardTax) + ' → ' + (r.standard ? '표준세액공제' : '특별공제') + ' 적용';
   }
 
   function renderSim(cardRes) {
@@ -377,7 +397,9 @@
     /* 판정 */
     if (!r.hasPaid) {
       setTag('sm-verdict', '결정세액 ' + won(r.determinedTax), r.determinedTax === 0 ? 'good' : '');
-    } else if (r.refund >= 0) {
+    } else if (r.refund === 0) {
+      setTag('sm-verdict', '정산 차액 없음', '');
+    } else if (r.refund > 0) {
       setTag('sm-verdict', '약 ' + won(r.refund) + ' 환급', 'good');
     } else {
       setTag('sm-verdict', '약 ' + won(-r.refund) + ' 추가납부', 'bad');
@@ -385,50 +407,49 @@
 
     setText('sm-detail', '총급여 ' + won(r.gross) + ' · 과세표준 ' + won(r.taxBase) +
       ' · 산출세액 ' + won(r.grossTax) + ' → 근로소득세액공제 ' + won(r.workCredit) +
-      ' · 자녀세액공제 ' + won(r.childCredit) + ' · 세액공제 ' + won(r.specialApplied) +
+      ' · 자녀세액공제 ' + won(r.childCredit) + ' · 표준세액공제 ' + won(r.standardCredit) + ' · 기타 적용액 ' + won(r.specialApplied) +
       ' → 결정세액 ' + won(r.determinedTax) + ' (국세 ' + won(r.determinedNational) +
       ' + 지방소득세 ' + won(r.localTax) + ')');
 
     if (r.hasPaid) {
       setText('sm-next', '기납부세액 ' + won(r.paid) + ' − 결정세액 ' + won(r.determinedTax) + ' = ' +
-        (r.refund >= 0 ? '약 ' + won(r.refund) + ' 환급' : '약 ' + won(-r.refund) + ' 추가납부') +
+        (r.refund === 0 ? '정산 차액 없음' : r.refund > 0 ? '약 ' + won(r.refund) + ' 환급' : '약 ' + won(-r.refund) + ' 추가납부') +
         (r.specialClipped > 0 ? ' · 세액공제 ' + won(r.specialClipped) + '은 결정세액을 넘어 반영되지 않았습니다.' : ''));
     } else {
       setText('sm-next', '기납부세액(급여명세서의 소득세 + 지방소득세 합계)을 입력하면 예상 환급·추가납부를 계산합니다.');
     }
 
-    setText('sm-note', '국세 + 지방소득세 10% 포함 간이 추정치 · 국민연금(4.75%)·건강·장기요양·고용보험료(4.9674%)는 총급여로 추정했고, 보장성보험·주택자금·표준세액공제 등 다른 항목은 반영하지 않았습니다.');
+    setText('sm-note', comparison(r) + ' · 미입력 보험료는 추정합니다. 보장성보험·주택자금 등은 제외한 간이 계산입니다.');
 
     setText('sm-determined', won(r.determinedTax));
     setText('sm-refund', r.hasPaid
-      ? (r.refund >= 0 ? '+' + won(r.refund) + ' 환급' : '−' + won(-r.refund) + ' 추가납부')
+      ? (r.refund === 0 ? '정산 차액 없음' : r.refund > 0 ? '+' + won(r.refund) + ' 환급' : '−' + won(-r.refund) + ' 추가납부')
       : '기납부 입력');
     setText('sm-credits', won(r.specialApplied));
 
     /* 세액공제 내역 */
     var rows = [];
-    rows.push(creditRow('월세 세액공제', r.rent.input,
+    rows.push(creditRow('월세 세액공제', r.rent.base,
       r.rent.eligible ? pctInt(r.rent.rate) : '대상 아님',
-      r.rent.base + ' × ' + (r.rent.eligible ? pctInt(r.rent.rate) : '–'),
+      won(r.rent.base) + ' × ' + (r.rent.eligible ? pctInt(r.rent.rate) : '–'),
       r.rent.credit,
-      r.rent.eligible ? '연 1,000만원 한도 · 총급여 5,500만원 이하 17% / 이하 8,000만원 15%'
+      r.rent.eligible ? '연 1,000만원 한도 · 총급여 5,500만원 이하 17% / 5,500만원 초과~8,000만원 이하 15%'
         : '총급여 8,000만원 초과 — 대상 아님'));
-    rows.push(creditRow('연금저축·IRP 세액공제', r.pension.input + r.pension.irpInput,
+    rows.push(creditRow('연금저축·IRP 세액공제', r.pension.eligible,
       pctInt(r.pension.rate), '인정 ' + won(r.pension.eligible) + ' (연금저축 600만 + IRP 합산 900만 한도)',
       r.pension.credit, '총급여 5,500만원 이하 15% / 초과 12% · 지방세 포함 ' + pct1(r.pension.rate * 1.1)));
-    rows.push(creditRow('의료비 세액공제', r.medical.input,
-      pctInt(r.medical.rate), '총급여 3%(' + won(r.medical.threshold) + ') 초과분 ' + won(r.medical.base),
-      r.medical.credit, '총급여 3% 초과분 × 15% — 난임 30%·미숙아 20%·부양가족 700만원 한도는 따로 적용'));
-    rows.push(creditRow('교육비 세액공제', r.education.input,
-      pctInt(r.education.rate), won(r.education.base) + ' × ' + pctInt(r.education.rate),
-      r.education.credit, '15% — 1명당 취학전·초중고 300만원 / 대학 900만원 한도(본인·장애인 한도 없음)'));
-    rows.push(creditRow('기부금 세액공제', r.donation.input,
-      '15% / 30%', '1,000만원 이하 ' + won(r.donation.low) + ' · 초과 ' + won(r.donation.high),
-      r.donation.credit, '1,000만원 이하 15% · 초과분 30% (소득금액 한도 별도)'));
-    rows.push('<tr class="is-total"><th scope="row">세액공제 합계</th><td data-label="대상금액">–</td>' +
+    rows.push(creditRow('의료비 세액공제', r.medical.base, '15% / 20% / 30%',
+      '일반 ' + won(r.medical.normal) + ' · 미숙아 등 ' + won(r.medical.premature) + ' · 난임 ' + won(r.medical.infertility),
+      r.medical.credit, '총급여 3% ' + won(r.medical.threshold) + ' 차감 · 일반 부양가족 연 700만원 한도'));
+    rows.push(creditRow('교육비 세액공제', r.education.base, '15%', '입력 ' + won(r.education.input) + ' 중 학생별 한도 적용',
+      r.education.credit, '1명당 취학 전·초중고 300만원 / 대학 900만원 한도'));
+    rows.push(creditRow('일반기부금 세액공제', r.donation.base, '15% / 30%',
+      '1,000만원 이하 ' + won(r.donation.low) + ' · 초과 ' + won(r.donation.high),
+      r.donation.credit, '해당 기부 유형 한도 ' + won(r.donation.cap)));
+    rows.push('<tr class="is-total"><th scope="row">항목별 계산액 합계</th><td data-label="대상금액">–</td>' +
       '<td data-label="공제율">–</td><td data-label="계산">–</td>' +
       '<td data-label="세액공제액">' + won(r.specialTotal) + '</td>' +
-      '<td data-label="근거">결정세액 한도 내 반영 ' + won(r.specialApplied) + '</td></tr>');
+      '<td data-label="근거">' + (r.standard ? '표준 선택으로 연금계좌만 반영 ' : '남은 세액 내 반영 ') + won(r.specialApplied) + '</td></tr>');
     setHTML('sm-credit-table', rows.join(''));
 
     /* 세액 계산 흐름 */
@@ -436,14 +457,15 @@
     flow.push(row3('총급여액', won(r.gross), '비과세 소득을 제외한 근로소득 (원천징수영수증의 총급여)'));
     flow.push(row3('− 근로소득공제', '−' + won(r.laborDeduction), '소득세법 제47조 (한도 2,000만원)'));
     flow.push(row3('− 기본공제', '−' + won(r.basicDeduction), '150만원 × (본인 1명 + 부양가족 ' + r.dependents + '명)'));
-    flow.push(row3('− 국민연금보험료 공제', '−' + won(r.nationalPension), '총급여 × 4.75% (근로자 부담, 2026년) — 추정'));
-    flow.push(row3('− 건강·장기요양·고용보험료', '−' + won(r.socialInsurance), '총급여 × 4.9674% (근로자 부담) — 추정'));
+    flow.push(row3('− 국민연금보험료 공제', '−' + won(r.nationalPension), r.pensionEstimated ? '상·하반기 기준소득월액 × 4.75% 추정' : '실제 입력액'));
+    flow.push(row3('− 건강·장기요양·고용보험료', '−' + won(r.socialInsurance), r.standard ? '표준세액공제 선택으로 제외' : r.socialEstimated ? '총급여 × 4.9674% 추정' : '실제 입력액'));
     flow.push(row3('− 신용카드 등 소득공제', '−' + won(r.cardDeduction), '1번 탭의 현재 입력값으로 계산한 소득공제액'));
     flow.push(row3('과세표준', won(r.taxBase), '총급여 − 소득공제 합계'));
-    flow.push(row3('산출세액', won(r.grossTax), '과세표준 × 세율(6~45% 누진) − 누진공제 · 10원 미만 절사'));
+    flow.push(row3('산출세액', won(r.grossTax), '과세표준 × 세율(6~45% 누진) − 누진공제 · 원 미만 버림'));
     flow.push(row3('− 근로소득세액공제', '−' + won(r.workCredit), '산출세액의 55%(130만원 초과분 30%) · 총급여별 한도 적용'));
-    flow.push(row3('− 자녀세액공제', '−' + won(r.childCredit), '9세 이상 자녀 ' + r.children + '명 기준 (1명 25만·2명 55만·3명 이상 +40만/명)'));
-    flow.push(row3('− 세액공제 (월세·연금·의료·교육·기부)', '−' + won(r.specialApplied), '세액공제 합계 ' + won(r.specialTotal) + ' 중 결정세액 한도 내 반영'));
+    flow.push(row3('− 자녀세액공제', '−' + won(r.childCredit), '대상 자녀·손자녀 ' + r.children + '명 기준 (1명 25만·2명 55만·3명 이상 +40만/명)'));
+    flow.push(row3('− 표준세액공제', '−' + won(r.standardCredit), comparison(r)));
+    flow.push(row3(r.standard ? '− 연금계좌 세액공제' : '− 월세·연금·의료·교육·기부', '−' + won(r.specialApplied), '계산액 ' + won(r.standard ? r.pension.credit : r.specialTotal) + ' 중 남은 세액 내 반영'));
     flow.push('<tr class="is-total"><th scope="row">결정세액 (국세)</th><td data-label="금액">' + won(r.determinedNational) +
       '</td><td data-label="계산 근거">산출세액 − 근로소득세액공제 − 자녀세액공제 − 세액공제</td></tr>');
     flow.push(row3('+ 지방소득세', '+' + won(r.localTax), '결정세액(국세) × 10%'));
@@ -451,7 +473,7 @@
       '</td><td data-label="계산 근거">국세 + 지방소득세</td></tr>');
     if (r.hasPaid) {
       flow.push(row3('기납부세액', won(r.paid), '급여명세서에서 미리 뗀 소득세 + 지방소득세 합계'));
-      flow.push('<tr class="is-total"><th scope="row">예상 ' + (r.refund >= 0 ? '환급액' : '추가납부액') + '</th><td data-label="금액">' +
+      flow.push('<tr class="is-total"><th scope="row">예상 ' + (r.refund === 0 ? '정산 차액 없음' : r.refund > 0 ? '환급액' : '추가납부액') + '</th><td data-label="금액">' +
         won(Math.abs(r.refund)) + '</td><td data-label="계산 근거">기납부세액 − 결정세액 합계</td></tr>');
     }
     setHTML('sm-flow', flow.join(''));
@@ -533,8 +555,31 @@
   /* ------------------------------------------------------------ 전체 렌더 */
 
   function renderAll() {
-    var card = renderCard();
-    var sim = renderSim(C.cardDeduction(cardInput()));
+    var split = Number(val('pf-gross')) > C.BASIS.grossLimit && Number(val('card-culture')) > 0;
+    $('culture-split').hidden = !split;
+    $('card-culture-debit').disabled = !split;
+    $('card-culture-debit').required = split;
+    var common = fieldError(['pf-gross'].concat(CARD_FIELDS));
+    if (split && val('card-culture-debit') === '' && !$('card-culture-debit').validity.badInput) {
+      common = '문화체육 중 체크·현금 결제액을 입력하세요. 전액 신용카드라면 0원을 입력하세요.';
+    }
+    if (!common && split && Number(val('card-culture-debit')) > Number(val('card-culture'))) {
+      common = '문화체육 중 체크·현금 결제액은 문화체육 총액 이하여야 합니다.';
+    }
+    var simError = fieldError(SIM_FIELDS);
+    if (!simError && Number(val('sim-children')) > Number(val('sim-dependents'))) {
+      simError = '세액공제 대상 자녀·손자녀를 기본공제 인원에도 포함하세요.';
+    }
+    if (!$('pf-gross').value && !$('pf-gross').validity.badInput) {
+      common = '총급여를 입력하거나 예시를 불러오세요.';
+    }
+    var auto = val('card-rate') === 'auto';
+    var cardError = common || (auto && simError ? '2번 탭 확인 · ' + simError : '');
+    var refundError = common ? '총급여와 1번 탭 확인 · ' + common : simError;
+    showError('cd', cardError);
+    showError('sm', refundError);
+    var card = !cardError && renderCard();
+    var sim = !refundError && renderSim(C.cardDeduction(cardInput()));
 
     if (card && guard('card', 'panel-card')) {
       AIT('card', '카드 소득공제·황금비율', '소득공제 ' + won(card.deduction), [
@@ -594,9 +639,51 @@
   /* ---------------------------------------------------------- 이벤트 연결 */
 
   var CARD_FIELDS = ['card-children', 'card-credit', 'card-debit', 'card-market',
-    'card-transit', 'card-culture', 'card-rate', 'card-extra'];
+    'card-transit', 'card-culture', 'card-culture-debit', 'card-rate', 'card-extra'];
   var SIM_FIELDS = ['sim-dependents', 'sim-children', 'sim-paid', 'sim-rent',
-    'sim-pension', 'sim-irp', 'sim-medical', 'sim-education', 'sim-donation'];
+    'sim-medical-family', 'sim-premature', 'sim-infertility', 'sim-national', 'sim-social',
+    'sim-school', 'sim-college', 'sim-religious', 'sim-pension', 'sim-irp', 'sim-medical', 'sim-education', 'sim-donation'];
+
+  function students(id) {
+    var text = val(id).trim();
+    return text ? text.split(/\s+/) : [];
+  }
+
+  function fieldError(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (el.disabled) continue;
+      if (el.type === 'text' && students(el.id).some(function (amount) {
+        return !/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(amount) || Number(amount.replace(/,/g, '')) > 2000000000;
+      })) return '교육비는 학생별 원 단위 금액을 공백으로 구분하세요. 1명당 최대 20억원입니다.';
+      if (el.type === 'number' && (!el.validity.valid || (el.value && !/^\d+$/.test(el.value)))) {
+        return el.labels[0].textContent + ' · ' + fmt(el.min) + ' 이상 ' + fmt(el.max) + ' 이하의 정수를 입력하세요.';
+      }
+    }
+    return '';
+  }
+
+  function showError(prefix, message) {
+    setText(prefix + '-error', message);
+    $(prefix + '-error').hidden = !message;
+    $(prefix + '-results').hidden = !!message;
+    if (message) $(prefix + '-copy-text').value = '';
+    setText(prefix + '-copy-status', '');
+  }
+
+  function loadValues(sample) {
+    ['pf-gross'].concat(CARD_FIELDS, SIM_FIELDS).forEach(function (id) {
+      var el = $(id);
+      if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else el.value = sample ? el.dataset.sample || '' : '';
+    });
+    setText('sample-note', sample ? '두 탭에 예시 금액이 들어 있습니다. 실제 계산 전 입력 초기화를 누르세요.'
+      : '두 탭의 입력값을 지웠습니다. 체크리스트는 유지됩니다.');
+    touched.card = touched.sim = false;
+    renderAll();
+  }
+  $('sample').addEventListener('click', function () { loadValues(true); });
+  $('clear').addEventListener('click', function () { loadValues(false); });
 
   function bindFields(ids, slot) {
     ids.forEach(function (id) {
