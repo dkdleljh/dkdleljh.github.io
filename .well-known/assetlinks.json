@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.devbyzenith.rabbitskater",
+      "sha256_cert_fingerprints": [
+        "20:D5:7A:D9:D9:81:E2:14:5B:3A:F7:0C:57:A7:DC:0A:6F:BA:90:F8:E5:04:6F:AA:EC:96:5D:E8:1F:E0:87:8C"
+      ]
+    }
+  }
+]
