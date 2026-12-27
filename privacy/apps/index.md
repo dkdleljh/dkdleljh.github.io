@@ -1,12 +1,12 @@
 ---
 layout: page
-title: 앱 개인정보처리방침 (Android 계산기 28종 · 게임 2종)
+title: 앱 개인정보처리방침 (Android 계산기 29종 · 게임 2종)
 permalink: /privacy/apps/
-description: "Zenith가 Google Play에 출시한 Android 계산기 28종(국문 21종·영문 7종)과 게임 Rabbit Skater·바스티온 코어(Bastion Core)가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
+description: "Zenith가 Google Play에 출시한 Android 계산기 29종(국문 22종·영문 7종)과 게임 Rabbit Skater·바스티온 코어(Bastion Core)가 수집하는 정보, AdMob 광고·Firebase 분석·Google Play 결제의 데이터 처리, 보관·파기, 이용자 권리를 안내합니다. 유료·무광고 앱인 라이더 패스 계산기는 광고 SDK 없이 아무 정보도 수집·공유하지 않습니다. English version — /privacy/apps/en/"
 image: /assets/img/og-card.png
 ---
 
-**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 26일 (전기차 충전요금 비교·유류비 절약 계산기 추가 · 12월 25일 전기요금 누진제·복지할인·냉난방비 계산기 추가 · 12월 24일 2027 연차·황금연휴 휴가 설계기 추가 · 12월 23일 연말정산 카드·환급 계산기 추가 · 12월 21일 부모급여·첫만남이용권·아동수당 통합 계산기 추가 · 12월 20일 육아휴직 급여·6+6 부모육아휴직·출산휴가 계산기 추가 · 12월 19일 KICA 정보통신기술자·감리원 등급 계산기 추가 · 12월 18일 건강검진 대상자 계산기 추가 · 게임 앱 Rabbit Skater·Bastion Core 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설 · Play Games·클라우드 저장·원격 설정·7일 출석 항목 추가 · Rabbit Skater 1.7.0 점수 카드 공유·초대 링크·시즌 스킨 번들 결제·다른 앱 홍보 배너 항목 추가)
+**시행일: 2026년 12월 11일** · 최종 개정일: 2026년 12월 27일 (2027 달라지는 제도·내 지갑 변화 계산기 추가 · 12월 26일 전기차 충전요금 비교·유류비 절약 계산기 추가 · 12월 25일 전기요금 누진제·복지할인·냉난방비 계산기 추가 · 12월 24일 2027 연차·황금연휴 휴가 설계기 추가 · 12월 23일 연말정산 카드·환급 계산기 추가 · 12월 21일 부모급여·첫만남이용권·아동수당 통합 계산기 추가 · 12월 20일 육아휴직 급여·6+6 부모육아휴직·출산휴가 계산기 추가 · 12월 19일 KICA 정보통신기술자·감리원 등급 계산기 추가 · 12월 18일 건강검진 대상자 계산기 추가 · 게임 앱 Rabbit Skater·Bastion Core 추가 · 광고·Firebase 분석·Google Play 결제 항목 신설 · Play Games·클라우드 저장·원격 설정·7일 출석 항목 추가 · Rabbit Skater 1.7.0 점수 카드 공유·초대 링크·시즌 스킨 번들 결제·다른 앱 홍보 배너 항목 추가)
 이 개인정보처리방침은 **Zenith**(이하 "운영자")가 Google Play에 출시하는 다음 Android 앱(이하 "앱")에 적용됩니다. English version: **[/privacy/apps/en/](/privacy/apps/en/)**
 
 | 앱 이름 | 패키지 이름 |
@@ -32,6 +32,7 @@ image: /assets/img/og-card.png
 | 2027 연차·황금연휴 휴가 설계기 (연차 배치, 연차 발생·소멸, 2027 공휴일 달력) | `com.devbyzenith.annualleave` |
 | 전기요금 누진제·복지할인·냉난방비 계산기 (월 전기요금, 냉난방비 시뮬레이터, 누진 구간·복지할인 기준표) | `com.devbyzenith.electricitybill` |
 | 전기차 충전요금 비교·유류비 절약 계산기 (충전요금·유류비 비교, 충전사업자·속도별 단가, 구매 차액 회수) | `com.devbyzenith.evcharge` |
+| 2027 달라지는 제도·내 지갑 변화 계산기 (2026 vs 2027 월 실수령액, 직군별 변경사항 체크리스트, 월별 시행 일정) | `com.devbyzenith.changes2027` |
 | Rabbit Skater (러닝 게임 · 게임 앱) | `com.devbyzenith.rabbitskater` |
 | 바스티온 코어 (Bastion Core: Idle Tower · 방치형 타워 디펜스 게임) | `com.devbyzenith.bastioncore` |
 
@@ -47,7 +48,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-계산기 스물여덟 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 스물여덟 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
+계산기 스물아홉 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 스물아홉 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
 
 > **유료·무광고 앱 — 라이더 패스 계산기 (`com.devbyzenith.riderpass`)**
 >
