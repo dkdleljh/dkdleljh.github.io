@@ -19,6 +19,14 @@ permalink: /links/
 - Instagram: <https://instagram.com/by.zenith>
 - Blog(Home): <https://dkdleljh.github.io>
 
+## 게임
+
+Dev.Zenith가 직접 만들고 직접 플레이하는 Android 게임 두 편입니다.
+
+- [LUMEN LOOP · 빛으로 포위하기](https://play.google.com/store/apps/details?id=com.devbyzenith.lumenloop&utm_source=zenith&utm_campaign=ll_2701_hub) — 당신이 지나온 길이 무기가 된다. 빛의 고리를 닫아 적을 제압하는 6분 오프라인 서바이버 라이트 (Android · 강제 광고 없음)
+- [Bastion Core · 10웨이브 도전](https://play.google.com/store/apps/details?id=com.devbyzenith.bastioncore&utm_source=zenith&utm_campaign=bc_2701_hub) — 공격은 자동으로, 전략은 당신이. 360° 자동 사격 방치형 타워 디펜스 (Android · 10웨이브마다 보스)
+- [Dev.Zenith Games 허브 →](/games/) — 두 게임 비교, 핵심 특징, 초보자 가이드·10웨이브 보스 팁, FAQ
+
 ## 프로젝트
 
 공개 프로젝트 {{ site.data.projects | size }}개의 최신 설명, 최초 개발일, 버전과 사용설명서를 한곳에서 확인하세요.

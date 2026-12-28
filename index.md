@@ -100,6 +100,28 @@ image: /assets/img/og-card.png
 </a>
 </div>
 
+### 게임 (Dev.Zenith Games)
+
+직접 만들고 직접 플레이하는 Android 게임 두 편입니다. 게임 허브에서 특징을 비교하고 공략을 볼 수 있습니다.
+
+<div class="channel-grid">
+<a class="channel-card" href="{{ "/games/" | relative_url }}">
+<span class="channel-title">Dev.Zenith Games</span>
+<span class="channel-kind">게임 허브</span>
+<span class="channel-desc">LUMEN LOOP·Bastion Core 비교, 초보자 가이드와 Google Play 직행 버튼</span>
+</a>
+<a class="channel-card" href="{{ "/games/lumen-loop/" | relative_url }}">
+<span class="channel-title">LUMEN LOOP</span>
+<span class="channel-kind">Google Play · 서바이버 라이트</span>
+<span class="channel-desc">빛의 고리를 닫아 적을 제압하는 6분 오프라인 서바이버 라이트</span>
+</a>
+<a class="channel-card" href="{{ "/games/bastion-core/" | relative_url }}">
+<span class="channel-title">Bastion Core: Idle Tower</span>
+<span class="channel-kind">Google Play · 방치형 디펜스</span>
+<span class="channel-desc">360° 자동 사격 코어로 버티는 방치형 타워 디펜스, 10웨이브 보스</span>
+</a>
+</div>
+
 ### 코드와 프로젝트
 
 공개 저장소 <strong>{{ site.data.projects | size }}개</strong>의 설명·최초 개발일·최신 버전을 한곳에 정리했습니다.

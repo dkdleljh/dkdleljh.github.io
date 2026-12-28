@@ -117,6 +117,8 @@ test('initially declined, GPC, storage failure, noindex and protected routes sta
  const en=boot('/en/index.html',{allow:true})
  assert.deepEqual(en.srcs().sort(),[GTAG,CLARITY].sort())
  assert.deepEqual(en.cq(),[['consentv2',GRANT]])
+ for(const g of ['/games/','/games/lumen-loop/','/games/bastion-core/','/games/en/'])
+   assert.deepEqual(boot(g,{allow:true}).srcs().sort(),[GTAG,CLARITY].sort())
  assert.deepEqual(boot('/en/tools/en-salary/',{allow:true}).srcs(),[GTAG])
 })
 

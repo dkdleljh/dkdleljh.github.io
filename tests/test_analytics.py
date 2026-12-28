@@ -34,7 +34,7 @@ SENSITIVE = [
     '/en/tools/en-salary/', '/en/tools/en-severance/', '/en/tools/en-freelance/',
 ]
 GENERAL = [
-    '/', '/tools/', '/en/', '/tools/jeonse-calc/', '/tools/cheongyak-calc/',
+    '/', '/tools/', '/en/', '/games/', '/games/lumen-loop/', '/games/bastion-core/', '/games/en/', '/tools/jeonse-calc/', '/tools/cheongyak-calc/',
     '/tools/loan-refinance-calc/', '/tools/isa-pension-calc/', '/tools/alba-pay-calc/',
     '/tools/rider-pass-calc/', '/tools/kica-grade-calc/', '/tools/baby-benefit-calc/', '/tools/car-tax-calc/', '/tools/annual-leave-calc/', '/tools/electricity-bill-calc/', '/tools/ev-charge-calc/', '/tools/changes-2027-calc/', '/en/tools/cost-per-use/', '/en/tools/compound-fire/',
     '/en/tools/en-jeonse/', '/en/tools/loan-refinance/', '/kit/jeonse-safety/',
