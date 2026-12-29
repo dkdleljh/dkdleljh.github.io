@@ -4,7 +4,7 @@ const GTAG = 'https://www.googletagmanager.com/gtag/js?id=G-2SZ4JS6KW4&l=zenithA
 const CLARITY = 'https://www.clarity.ms/tag/zusqxq99j2'
 const GRANT = {ad_Storage:'denied', analytics_Storage:'granted'}
 const DENY = {ad_Storage:'denied', analytics_Storage:'denied'}
-const SENSITIVE = ['/tools/overtime-pay-calc/','/tools/salary-calc/','/tools/nhis-dependent-calc/','/tools/severance-calc/',
+const SENSITIVE = ['/tools/national-pension-calc/','/tools/overtime-pay-calc/','/tools/salary-calc/','/tools/nhis-dependent-calc/','/tools/severance-calc/',
   '/tools/unemployment-calc/','/tools/freelance-tax-calc/','/tools/health-checkup-calc/','/tools/parental-leave-calc/','/tools/year-end-tax-calc/','/en/tools/en-salary/',
   '/en/tools/en-severance/','/en/tools/en-freelance/']
 function boot(pathname, {allow, gpc, blocked, noindex}={}) {
