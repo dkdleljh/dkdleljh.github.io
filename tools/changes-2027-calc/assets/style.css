@@ -1224,3 +1224,13 @@ tr.is-total th, tr.is-total td { font-weight: 800; color: var(--ink); background
   .filter-chip.is-on { color: #0b1220; }
   .status-badge.is-ok { color: #93c5fd; }
 }
+
+.status-badge.is-partial{background:#fff2d1;color:#754400}
+.field,.stat,.card,.pf-grid>*{min-width:0}
+.field select,.field input{max-width:100%;box-sizing:border-box}
+#sal-note,.hint,.chg-summary,.tl-date,.chg-meta{overflow-wrap:anywhere;line-height:1.68}
+#sal-annual td{white-space:nowrap}
+#sal-annual th{min-width:7em}
+#panel-salary details{margin:1rem 0}
+#panel-salary summary{cursor:pointer;font-weight:700;margin-bottom:.75rem}
+@media(max-width:540px){.pf-grid.is-3{grid-template-columns:1fr}.stat-grid.is-4{grid-template-columns:1fr}.stat strong{overflow-wrap:anywhere}}

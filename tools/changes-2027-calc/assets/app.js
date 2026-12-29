@@ -19,7 +19,7 @@
   function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
   function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
   function val(id) { var el = $(id); return el ? String(el.value) : ''; }
-  function numVal(id) { var n = Number(String(val(id)).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
+  function numVal(id) { var n = Number(val(id)); return isFinite(n) ? n : 0; }
 
   function setTag(id, text, kind) {
     var el = $(id);
@@ -125,34 +125,56 @@
 
   var SALARY_DEFAULTS = { gross: '3000000', meal: true, dependents: '1', children: '0', proposed: false, hourly: '10700' };
 
+  // V1 stored all children under 21. Keep that count separate from tax eligibility.
+  function savedFlag(v) { return v === true || v === 'true' || v === 1 || v === '1'; }
+  function showLegacyCount(saved) {
+    if (!saved) return;
+    var count = saved.version === 2 ? saved.legacyChildren : saved.children;
+    if (Number(count) > 0) {
+      setText('sal-age-notice', '이전 입력에 20세 이하 자녀가 ' + Number(count) +
+        '명 있습니다. 8~20세 월 공제 인원과 각 연도 연간 공제 인원을 직접 확인하세요.');
+    }
+  }
   function loadSalaryInputs() {
     var saved = lsGet(SALARY_KEY, null);
     if (!saved) return;
+    extras.forEach(k=>{ if(saved[k]!=null) $('sal-'+k).value=saved[k]; });
+    showLegacyCount(saved);
     if ($('sal-gross') && saved.gross !== undefined) $('sal-gross').value = saved.gross;
-    if ($('sal-meal') && saved.meal !== undefined) $('sal-meal').checked = !!saved.meal;
+    if ($('sal-meal') && saved.meal !== undefined) $('sal-meal').checked = savedFlag(saved.meal);
     if ($('sal-dependents') && saved.dependents !== undefined) $('sal-dependents').value = saved.dependents;
-    if ($('sal-children') && saved.children !== undefined) $('sal-children').value = saved.children;
-    if ($('sal-proposed') && saved.proposed !== undefined) $('sal-proposed').checked = !!saved.proposed;
+    if (saved.version === 2 && $('sal-children') && saved.children !== undefined) $('sal-children').value = saved.children;
+    if ($('sal-proposed') && saved.proposed !== undefined) $('sal-proposed').checked = savedFlag(saved.proposed);
     if ($('sal-hourly') && saved.hourly !== undefined) $('sal-hourly').value = saved.hourly;
   }
 
-  function saveSalaryInputs() {
+  function saveSalaryInputs(reset) {
+    var previous = lsGet(SALARY_KEY, {});
+    var legacyChildren = reset === true ? undefined : (previous.version === 2 ? previous.legacyChildren : previous.children);
     var ok = lsSet(SALARY_KEY, {
-      gross: val('sal-gross'), meal: !!($('sal-meal') && $('sal-meal').checked),
+      ...previous, legacyChildren,
+      version:2,...Object.fromEntries(extras.map(k=>[k,val('sal-'+k)])),gross: val('sal-gross'), meal: !!($('sal-meal') && $('sal-meal').checked),
       dependents: val('sal-dependents'), children: val('sal-children'),
       proposed: !!($('sal-proposed') && $('sal-proposed').checked), hourly: val('sal-hourly')
     });
     setText('sal-save-msg', ok ? '입력값을 이 브라우저(localStorage)에 저장했습니다. 다음에 열면 그대로 불러옵니다.' : '');
   }
 
+  const extras=['month','rate','annual26','annual27','family27','kids27','ei','credit','np26','np27'];
   function readSalary() {
-    return {
-      monthlyGross: numVal('sal-gross'),
-      mealNonTaxable: ($('sal-meal') && $('sal-meal').checked) ? 200000 : 0,
-      dependents: numVal('sal-dependents') || 1,
-      children: numVal('sal-children'),
-      employmentProposed: !!($('sal-proposed') && $('sal-proposed').checked)
-    };
+    const fam=numVal('sal-dependents'),kids=numVal('sal-children');
+    const coverage=val('sal-ei');
+    return {monthlyGross:Number(val('sal-gross')),mealNonTaxable:$('sal-meal').checked?200000:0,
+      employmentProposed:$('sal-proposed').checked,month:numVal('sal-month'),withholding:numVal('sal-rate'),
+      standardCredit:val('sal-credit')==='standard',employmentCovered:coverage!=='off',
+      familyByYear:{
+        2026:{dependents:fam,children:kids,annualChildren:numVal('sal-annual26')},
+        2027:{dependents:numVal('sal-family27')||fam,children:val('sal-kids27')===''?kids:numVal('sal-kids27'),annualChildren:numVal('sal-annual27')}
+      },
+      basesByMonth:Object.fromEntries(Array.from({length:24},(_,i)=>{
+        const y=i<12?2026:2027, raw=val('sal-np'+(y-2000));
+        return [y*100+i%12+1,raw===''?{}:{pensionIncome:Number(raw)}];
+      }))};
   }
 
   function diffCell(v) {
@@ -167,13 +189,13 @@
       return '<tr><th scope="row">' + esc(label) + (extra ? '<small class="row-note">' + esc(extra) + '</small>' : '') + '</th>' +
         '<td>' + esc(won(x)) + '</td><td>' + esc(won(y)) + '</td>' + diffCell(diff) + '</tr>';
     }
-    var empNote = r.diff.employmentProposed ? '고용보험 0.9% → 1.0% 개정안 반영' : '고용보험 0.9% (개정안 미반영)';
+    var empNote = val('sal-ei')==='off' ? '가입 제외 선택' : r.diff.employmentProposed ? '고용보험 0.9% → 1.0% 의결안 가정' : '고용보험 0.9% (종전 기준 가정)';
     var rows = '';
     rows += row('국민연금', a.premiums.pension, b.premiums.pension, d.pension, '4.75% → 5.0%');
     rows += row('건강보험', a.premiums.health, b.premiums.health, d.health, '3.595% 동결');
     rows += row('장기요양보험', a.premiums.ltci, b.premiums.ltci, d.ltci, '0.9448% → 0.9994%');
     rows += row('고용보험', a.premiums.employment, b.premiums.employment, d.employment, empNote);
-    rows += row('소득세', a.monthlyIncomeTax, b.monthlyIncomeTax, b.monthlyIncomeTax - a.monthlyIncomeTax, '근로소득세 근사치');
+    rows += row('소득세', a.monthlyIncomeTax, b.monthlyIncomeTax, b.monthlyIncomeTax - a.monthlyIncomeTax, '지급월 간이세액표 기준 추정');
     rows += row('지방소득세', a.monthlyLocalTax, b.monthlyLocalTax, b.monthlyLocalTax - a.monthlyLocalTax, '소득세의 10%');
     rows += '<tr class="is-total"><th scope="row">4대보험 합계</th><td>' + esc(won(a.premiums.total)) + '</td><td>' + esc(won(b.premiums.total)) + '</td>' + diffCell(d.premiums) + '</tr>';
     rows += '<tr class="is-total"><th scope="row">월 공제 합계</th><td>' + esc(won(a.monthlyDeduction)) + '</td><td>' + esc(won(b.monthlyDeduction)) + '</td>' + diffCell(b.monthlyDeduction - a.monthlyDeduction) + '</tr>';
@@ -191,66 +213,43 @@
       row('주휴수당 (1주 8시간)', mw.weeklyAllowance2026, mw.weeklyAllowance2027, mw.weeklyAllowance2027 - mw.weeklyAllowance2026);
   }
 
-  function salaryCopyText(r) {
-    var a = r.y2026, b = r.y2027, d = r.diff;
-    var lines = [];
-    lines.push('[2027 달라지는 제도 · 내 월급 변화]');
-    lines.push('세전 월급: ' + won(b.monthlyGross) + (b.mealAllowance > 0 ? ' (식대 비과세 ' + won(b.mealAllowance) + ' 적용)' : ''));
-    lines.push('부양가족 ' + b.tax.dependents + '명(본인 포함) · 자녀 ' + b.tax.children + '명');
-    lines.push('2026년: 월 실수령 ' + won(a.monthlyNet) + ' (4대보험 ' + won(a.premiums.total) + ' + 소득세·지방소득세 ' + won(a.monthlyIncomeTax + a.monthlyLocalTax) + ')');
-    lines.push('2027년: 월 실수령 ' + won(b.monthlyNet) + ' (4대보험 ' + won(b.premiums.total) + ' + 소득세·지방소득세 ' + won(b.monthlyIncomeTax + b.monthlyLocalTax) + ')');
-    lines.push('변화: 월 ' + signedWon(d.net) + ' / 연 ' + signedWon(d.annualNet));
-    lines.push('  - 국민연금 ' + signedWon(d.pension) + ' (4.75% → 5.0%)');
-    lines.push('  - 건강보험 ' + signedWon(d.health) + ' (3.595% 동결)');
-    lines.push('  - 장기요양 ' + signedWon(d.ltci) + ' (0.9448% → 0.9994%)');
-    lines.push('  - 고용보험 ' + signedWon(d.employment) + (d.employmentProposed ? ' (2.0% 개정안 반영·미확정)' : ' (현행 0.9% 기준)'));
-    lines.push('  - 소득세·지방소득세 ' + signedWon(d.incomeTax) + ' (보험료 소득공제 증가)');
-    lines.push('최저임금: 2026년 시간급 10,320원 → 2027년 10,700원 (월 209시간 2,156,880원 → 2,236,300원, +79,420원)');
-    lines.push('출처: 최저임금 고시 제2026-60호 · 국민연금법 부칙(법률 제20903호) · 보건복지부(2026. 9. 8. / 12. 22.)');
-    lines.push('※ 실제 급여명세서는 회사 규정·간이세액표·부양가족에 따라 달라질 수 있습니다.');
-    return lines.join('\n');
-  }
-
   function renderSalary() {
-    var o = readSalary();
-    if (!(o.monthlyGross > 0) || o.monthlyGross > 1000000000) {
-      setTag('sal-verdict', '입력 확인', 'bad');
-      setText('sal-detail', '월 세전 급여를 1원 이상 입력하세요.');
-      setText('sal-next', '–');
-      setText('sal-note', '');
-      ['sal-net26', 'sal-net27', 'sal-net-diff', 'sal-annual-diff'].forEach(function (id) { setText(id, '–'); });
-      setHTML('sal-rows', '<tr><td colspan="4">월 세전 급여를 입력하면 2026년과 2027년 공제·실수령액을 비교합니다.</td></tr>');
-      var box0 = $('sal-copy-text'); if (box0) box0.value = '';
-      renderHourly();
-      return null;
-    }
-
-    var r = C.compareSalary(o);
-    var a = r.y2026, b = r.y2027, d = r.diff;
-
-    if (d.net < 0) setTag('sal-verdict', '월 ' + signedWon(d.net), 'bad');
-    else if (d.net > 0) setTag('sal-verdict', '월 ' + signedWon(d.net), 'good');
-    else setTag('sal-verdict', '변화 없음', 'good');
-
-    setText('sal-detail', '2026년 월 실수령 ' + won(a.monthlyNet) + ' → 2027년 ' + won(b.monthlyNet) +
-      ' · 4대보험 ' + signedWon(d.premiums) + ' ' + (d.incomeTax !== 0 ? '· 소득세 ' + signedWon(d.incomeTax) : ''));
-    setText('sal-next', '월 ' + signedWon(d.net) + ' · 연 ' + signedWon(d.annualNet) +
-      ' (4대보험 연 ' + signedWon(d.annualPremiums) + ')');
-    var note = '국민연금 4.75% → 5.0% · 건강보험 3.595% 동결 · 장기요양 0.9448% → 0.9994%' +
-      (d.employmentProposed ? ' · 고용보험 1.0% 개정안 반영(미확정)' : ' · 고용보험 0.9% 현행');
-    if (r.mealApplied > 0) note += ' · 비과세 식대 ' + won(r.mealApplied) + ' 적용';
-    if (r.belowMinWage2027) note += ' · 입력 월급이 2027년 최저임금 월 환산액(' + won(r.minWageMonthly2027) + ')보다 낮습니다';
-    setText('sal-note', note);
-
-    setText('sal-net26', won(a.monthlyNet));
-    setText('sal-net27', won(b.monthlyNet));
-    setText('sal-net-diff', signedWon(d.net));
-    setText('sal-annual-diff', signedWon(d.annualNet));
-    setHTML('sal-rows', salaryRowsHtml(r));
-
-    var box = $('sal-copy-text');
-    if (box) box.value = salaryCopyText(r);
+    const o=readSalary();
+    let r;
     renderHourly();
+    try {
+      if(!(o.monthlyGross>0)||o.monthlyGross>100000000) throw Error();
+      r=C.compareSalary(o);
+    } catch(e) {
+      setTag('sal-verdict','입력 확인','bad');
+      setText('sal-detail','월급은 1원~1억원의 정수로, 월·연 자녀 수는 각각 본인을 제외한 가족 수 이내로 입력하세요. 연금 신고소득은 비우거나 0 이상의 정수로 입력하세요.');
+      ['sal-net26','sal-net27','sal-net-diff','sal-annual-diff','sal-next','sal-note','sal-annual'].forEach(id=>setText(id,'–'));
+      setHTML('sal-rows',''); $('sal-copy-text').value='';return null;
+    }
+    const a=r.y2026,b=r.y2027,d=r.diff;
+    const label=o.month+'월 지급 가정 · '+Math.round(o.withholding*100)+'% 원천징수';
+    const assumptions=(d.employmentProposed?'2027년 고용 1.0% 의결안':'2027년 고용 0.9% 종전 가정')+
+      (o.employmentCovered?' · 가입 가정':' · 양년 고용보험 제외')+
+      ' · 2027년 간이세액표와 건보 한도는 종전 기준 가정 · 2027년 7~12월 연금 한도 미확인, 6월 기준 이월 추정';
+    const caution=(b.premiums.coverageReview?' · 월 80만원 미만은 가입·예외 확인':'')+
+      (r.belowMinWage2027?' · 209시간 환산액 미만, 근로시간과 산입임금 확인':'');
+    setTag('sal-verdict',o.month+'월 '+signedWon(d.net),d.net<0?'bad':'good');
+    setText('sal-detail',label+' · 2026년 '+won(a.monthlyNet)+' → 2027년 '+won(b.monthlyNet));
+    setText('sal-next','연간 입금액 차이 '+signedWon(b.annualCashNet-a.annualCashNet)+' · 정산 후 연간 차이 추정 '+signedWon(d.annualNet));
+    setText('sal-note',assumptions+caution);
+    setText('sal-net26',won(a.monthlyNet)); setText('sal-net27',won(b.monthlyNet));
+    setText('sal-net-diff',signedWon(d.net));setText('sal-annual-diff',signedWon(d.annualNet));
+    setHTML('sal-rows',salaryRowsHtml(r));
+    const data=[
+      ['보험료 합계',x=>x.annualPremiums],['원천징수 합계',x=>x.annualWithheld],
+      ['정산 전 입금 합계',x=>x.annualCashNet],['결정세액 추정(국세)',x=>x.tax.determined],
+      ['지방세 추정',x=>x.tax.localTax],['추가 납부(+) / 환급(−)',x=>x.settlementDue],
+      ['정산 후 순액 추정',x=>x.annualNet]];
+    setHTML('sal-annual',data.map(([k,fn])=>'<tr><th scope="row">'+k+'</th><td>'+won(fn(a))+'</td><td>'+won(fn(b))+'</td></tr>').join(''));
+    $('sal-copy-text').value=['2026 → 2027 · 세전 '+won(b.monthlyGross)+' · 비과세 식대 '+won(b.mealAllowance),
+      label,assumptions+caution,...[a,b].map(x=>x.year+'년 가족 '+x.tax.dependents+'명, 월/연 자녀 '+x.monthlyChildren+'/'+x.tax.children+'명 · 연금기준 '+won(x.premiums.pensionBase)+' · 월 보험료 '+won(x.premiums.total)+' · 월 원천세(지방세 포함) '+won(x.monthlyIncomeTax+x.monthlyLocalTax)+' · 월 입금 '+won(x.monthlyNet)),
+      '월 차이 '+signedWon(d.net),...data.map(([k,fn])=>k+' '+won(fn(a))+' → '+won(fn(b))),
+      '정산 후 연간 차이 추정 '+signedWon(d.annualNet),'동일 급여 12회, 일부 공제만 적용한 참고값입니다.'].join('\n');
     return r;
   }
 
@@ -275,7 +274,7 @@
     setText('sal-hourly-detail', '2027년 최저임금 10,700원 대비 ' + signedWon(h.diff) +
       ' (' + (h.ok ? '+' : '') + pct(h.rate, 2) + ') · 월 209시간 기준 ' + won(h.monthly) + ' vs 최저임금 월 환산 ' + won(h.monthlyMin));
     setText('sal-hourly-monthly', '월 환산 차이 ' + signedWon(h.monthlyDiff) +
-      (h.ok ? ' — 최저임금 이상입니다.' : ' — 2027년 최저임금 미달이므로 시정이 필요합니다.'));
+      (h.ok ? ' — 최저임금 이상입니다.' : ' — 산입임금과 적용 조건을 확인하세요.'));
     return h;
   }
 
@@ -317,13 +316,14 @@
     var on = !!chkState.checked[c.id];
     var memo = chkState.memo[c.id] || '';
     var badge = '<span class="status-badge is-' + esc(c.statusKind) + '">' + esc(c.status) + '</span>';
+    const ref= document.documentElement.dataset.host==='toss'?esc(c.source.name):'<a href="'+esc(c.source.url)+'" target="_blank" rel="noopener nofollow">'+esc(c.source.name)+'</a>';
     return '<article class="chg-card' + (on ? ' is-checked' : '') + '" data-id="' + esc(c.id) + '">' +
       '<div class="chg-head"><label class="chg-check"><input type="checkbox" class="chk-box" data-id="' + esc(c.id) + '"' + (on ? ' checked' : '') + '> <span>확인</span></label>' +
       badge + '<span class="chg-cat">' + esc(c.cat) + '</span><span class="chg-date">' + esc(c.dateLabel) + '</span></div>' +
       '<h3 class="chg-title">' + esc(c.title) + '</h3>' +
       '<p class="chg-change"><span class="chg-before">2026 · ' + esc(c.before) + '</span><span class="chg-arrow">→</span><span class="chg-after">2027 · ' + esc(c.after) + '</span></p>' +
       '<p class="chg-summary">' + esc(c.summary) + '</p>' +
-      '<p class="chg-meta"><span class="chg-tags">' + esc(tagLabels(c.tags)) + '</span> · <a href="' + esc(c.source.url) + '" target="_blank" rel="noopener nofollow">출처: ' + esc(c.source.name) + '</a></p>' +
+      '<p class="chg-meta"><span class="chg-tags">' + esc(tagLabels(c.tags)) + '</span> · 출처 '+ref+'</p>' +
       '<input type="text" class="chk-memo" data-id="' + esc(c.id) + '" maxlength="200" placeholder="메모 (예: 1월 급여명세서와 비교)" value="' + esc(memo) + '" aria-label="' + esc(c.title) + ' 메모">' +
       '</article>';
   }
@@ -447,10 +447,10 @@
     if (panelVisible('panel-salary')) {
       var r = renderSalary();
       if (r) {
-        AIT('salary', '내 월급 2026 → 2027 비교', won(r.y2027.monthlyGross) + ' → 월 ' + signedWon(r.diff.net), [
+        AIT('salary', '내 월급 2026 → 2027 비교', r.y2027.month + '월 추정 · ' + (r.diff.employmentProposed?'의결안 ':'종전 ') + signedWon(r.diff.net), [
           { label: '2027년 월 실수령액', value: r.y2027.monthlyNet, format: 'won', better: 'higher' },
           { label: '월 변화', value: r.diff.net, format: 'won', better: 'higher' },
-          { label: '연 변화', value: r.diff.annualNet, format: 'won', better: 'higher' }
+          { label: '정산 후 연 변화 추정', value: r.diff.annualNet, format: 'won', better: 'higher' }
         ]);
       }
     }
@@ -461,11 +461,18 @@
         { label: '확인', value: countChecked(list), format: 'count' }
       ]);
     }
+    if (panelVisible('panel-timeline') && touched.timeline) {
+      var counts = C.countByStatus(C.CHANGES);
+      AIT('timeline', '2027 시행 일정', '제도 ' + counts.total + '건 중 확정 ' + counts.ok + '건', [
+        { label: '확정', value: counts.ok, format: 'count' },
+        { label: '추가 확인', value: counts.total - counts.ok, format: 'count' }
+      ]);
+    }
   }
 
   /* ------------------------------------------------------------ 입력 연결 */
 
-  ['sal-gross', 'sal-dependents', 'sal-children', 'sal-meal', 'sal-proposed'].forEach(function (id) {
+  ['sal-gross', 'sal-dependents', 'sal-children', 'sal-meal', 'sal-proposed',...extras.map(k=>'sal-'+k)].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     var on = function () { touched.salary = true; saveSalaryInputs(); renderAll(); };
@@ -499,6 +506,7 @@
     var btn = $('sal-reset');
     if (!btn) return;
     btn.addEventListener('click', function () {
+      extras.forEach(k=>{const e=$('sal-'+k);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value='';});
       if ($('sal-gross')) $('sal-gross').value = SALARY_DEFAULTS.gross;
       if ($('sal-meal')) $('sal-meal').checked = SALARY_DEFAULTS.meal;
       if ($('sal-dependents')) $('sal-dependents').value = SALARY_DEFAULTS.dependents;
@@ -506,7 +514,8 @@
       if ($('sal-proposed')) $('sal-proposed').checked = SALARY_DEFAULTS.proposed;
       if ($('sal-hourly')) $('sal-hourly').value = SALARY_DEFAULTS.hourly;
       touched.salary = true;
-      saveSalaryInputs();
+      setText('sal-age-notice', '');
+      saveSalaryInputs(true);
       renderAll();
     });
   })();
