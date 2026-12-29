@@ -1,8 +1,8 @@
-"""계산기 '다음 행동' CTA와 전세 키트 랜딩 페이지 회귀 점검.
+"""계산기 '다음 행동' CTA와 전세 가이드 페이지 회귀 점검.
 
 - 7개 계산기 페이지 모두 결과 아래 CTA 블록과 광고·제휴 안내 문구를 유지하는지
 - 제휴(추적) 링크에 rel="sponsored"가 붙어 있고, 빈 껍데기 링크가 없는지
-- 키트 랜딩 페이지가 실제 동작하는 신청 링크를 갖고 있는지
+- 전세 가이드 페이지(/kit/jeonse-safety/)가 실제 동작하는 링크와 안내를 갖고 있는지
 를 표준 라이브러리만으로 확인한다.
 """
 import re
@@ -16,7 +16,6 @@ TOOLS = ['jeonse-calc', 'salary-calc', 'cheongyak-calc', 'loan-refinance-calc',
 KIT = REPO / 'kit' / 'jeonse-safety' / 'index.html'
 CSS = REPO / 'assets' / 'css' / 'next-step.css'
 AFFILIATE_HOSTS = ('poery.me', 'tenping.kr')
-FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfYUPBRjEP9FaOMKkGsTRjec4lCZxWYBZSazAcH_IdszMoO2Q/viewform'
 
 
 class LinkParser(HTMLParser):
@@ -134,20 +133,26 @@ class NextStepTests(unittest.TestCase):
 
 class KitLandingTests(unittest.TestCase):
     def test_kit_page_exists_and_is_linked_from_calculator(self):
-        self.assertTrue(KIT.exists(), '키트 랜딩 페이지가 없음')
+        self.assertTrue(KIT.exists(), '전세 가이드 페이지가 없음')
         raw = KIT.read_text(encoding='utf-8')
         self.assertIn('permalink: /kit/jeonse-safety/', raw)
         self.assertIn('<link rel="canonical" href="https://dkdleljh.github.io/kit/jeonse-safety/">', raw)
         jeonse = (REPO / 'tools' / 'jeonse-calc' / 'index.html').read_text(encoding='utf-8')
         self.assertIn('https://dkdleljh.github.io/kit/jeonse-safety/', jeonse)
 
-    def test_kit_page_has_working_next_action(self):
+    def test_kit_page_is_a_full_guide_with_working_links(self):
         raw = KIT.read_text(encoding='utf-8')
-        self.assertIn(FORM_URL, raw)
-        self.assertIn('출시 알림', raw)
-        self.assertIn('5,900', raw)
-        self.assertIn('광고·제휴 링크 안내', raw)
+        for section in ('가계약 전 확인 5단계', '등기부등본 보는 법', '건축물대장 보는 법',
+                        'HUG 전세보증금반환보증', '필수 특약 7종', '잔금일 체크리스트',
+                        '전세대출 비교', '사고가 났을 때', '자주 묻는 질문'):
+            with self.subTest(section=section):
+                self.assertIn(section, raw)
+        self.assertIn('https://dkdleljh.github.io/tools/jeonse-calc/', raw)
+        self.assertIn('https://dkdleljh.github.io/guide/', raw)
+        self.assertIn('https://dkdleljh.github.io/privacy/', raw)
         self.assertNotIn('example.com', raw)
+        self.assertNotIn('출시 준비 중', raw)
+        self.assertNotIn('출시 알림', raw)
 
 
 if __name__ == '__main__':

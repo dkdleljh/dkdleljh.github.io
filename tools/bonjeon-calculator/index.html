@@ -15,6 +15,31 @@ permalink: /tools/bonjeon-calculator/
     <script type="module" crossorigin src="/tools/bonjeon-calculator/assets/index-PKzHQoni.js"></script>
     <link rel="stylesheet" crossorigin href="/tools/bonjeon-calculator/assets/index-De503BmT.css">
     <link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
+    <meta name="description" content="이용권·구독료·물건값이 본전을 넘었는지 회당 단가로 계산하는 무료 본전 계산기입니다. 총 지출과 사용 횟수로 회당 단가, 손익분기 횟수, 목표 단가까지 필요한 횟수를 계산합니다. 입력값은 브라우저 안에서만 처리합니다." />
+    <link rel="canonical" href="https://dkdleljh.github.io/tools/bonjeon-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="본전 계산기 — 이용권·구독료·물건값 회당 단가와 손익분기" />
+    <meta property="og:description" content="총 지출과 사용 횟수만 넣으면 회당 단가와 손익분기 횟수를 계산합니다. 이용권, 구독, 물건값의 본전 시점을 확인하세요." />
+    <meta property="og:url" content="https://dkdleljh.github.io/tools/bonjeon-calculator/" />
+    <meta property="og:site_name" content="Zenith Tools" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+    <style>
+      .bonjeon-about{max-width:560px;margin:0 auto;padding:28px 24px 40px;color:#191f28;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:#fff;word-break:keep-all}
+      .bonjeon-about h2{margin:28px 0 10px;font-size:1.15rem;line-height:1.4}
+      .bonjeon-about h2:first-child{margin-top:0}
+      .bonjeon-about p{margin:0 0 12px}
+      .bonjeon-about ul,.bonjeon-about ol{margin:0 0 12px;padding-left:20px}
+      .bonjeon-about li{margin:4px 0}
+      .bonjeon-about table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.92rem}
+      .bonjeon-about th,.bonjeon-about td{padding:8px 10px;border-bottom:1px solid #e5e8eb;text-align:left;vertical-align:top}
+      .bonjeon-about th{background:#f7f8fa;font-weight:700}
+      .bonjeon-about .bonjeon-fine{font-size:.82rem;color:#6b7684}
+      .bonjeon-about a{color:#2471ee}
+      @media (max-width:420px){.bonjeon-about{padding:24px 16px 32px}}
+    </style>
   </head>
   <body>
     <div id="root"></div>
@@ -50,6 +75,49 @@ permalink: /tools/bonjeon-calculator/
         });
       })();
     </script>
+
+    <section class="bonjeon-about" aria-labelledby="bonjeon-about-title">
+      <h2 id="bonjeon-about-title">본전 계산기 — 이용권·구독료·물건값의 회당 단가와 손익분기</h2>
+      <p>이용권을 끊었는데 몇 번 써야 본전인지, 비싼 물건을 샀는데 몇 번 써야 값어치를 하는지 헷갈릴 때가 있습니다. 본전 계산기는 <strong>총 지출</strong>과 <strong>사용 횟수</strong>만 넣으면 <strong>회당 단가</strong>와 <strong>손익분기 횟수</strong>를 바로 보여 줍니다. 회원가입도 앱 설치도 필요 없고, 입력한 값은 브라우저 안에서만 계산됩니다.</p>
+
+      <h2>이 계산기가 답하는 세 가지</h2>
+      <ul>
+        <li><strong>회당 단가</strong> — 총 지출 ÷ 사용 횟수. 이용권을 몇 번 썼는지로 실제 한 번의 값이 얼마인지 계산합니다.</li>
+        <li><strong>손익분기 횟수</strong> — 총 지출 ÷ 한 번 이용 가격(일일권·단건 결제). 몇 번 넘게 쓰면 정기권이 이득인지 알려 줍니다.</li>
+        <li><strong>목표 단가까지 필요한 횟수</strong> — 총 지출 ÷ 목표 회당 단가. "한 번에 1,000원 이하로 쓰고 싶다"면 몇 번 더 써야 하는지 계산합니다.</li>
+      </ul>
+
+      <h2>계산 예시</h2>
+      <table>
+        <thead><tr><th scope="col">상황</th><th scope="col">계산</th><th scope="col">결과</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">30만원짜리 6개월권, 한 달 4회 · 6개월 24회 사용</th><td>300,000 ÷ 24</td><td>회당 12,500원 · 일일권 15,000원이면 20회부터 본전</td></tr>
+          <tr><th scope="row">12만원 운동화, 100번 신음</th><td>120,000 ÷ 100</td><td>회당 1,200원 · 목표 1,000원까지 20회 더</td></tr>
+          <tr><th scope="row">월 12,000원 구독, 월 8회 이용</th><td>12,000 ÷ 8</td><td>회당 1,500원</td></tr>
+        </tbody>
+      </table>
+      <p>예시는 저장되지 않습니다. 내 금액과 횟수로 바꿔 확인할 수 있습니다.</p>
+
+      <h2>이용권을 쓸지 고민될 때 확인할 순서</h2>
+      <ol>
+        <li>실제로 <strong>한 달에 몇 번</strong> 쓸지 솔직하게 적습니다. 쓰고 싶은 횟수가 아니라 지난달 실제 이용 횟수를 기준으로 넣으세요.</li>
+        <li>대체 수단의 <strong>한 번 가격</strong>(일일권·단건 결제)을 함께 넣어 손익분기 횟수를 확인합니다.</li>
+        <li>6개월·1년권은 <strong>기간 내 총 사용 횟수</strong>로 환산해 회당 단가를 비교합니다.</li>
+        <li>비교 차액은 실제 현금 절약액이 아니라 참고값입니다. 이용하지 못한 날의 비용도 함께 생각하세요.</li>
+      </ol>
+
+      <h2>자주 묻는 질문</h2>
+      <h3>손익분기 횟수는 어떻게 계산되나요?</h3>
+      <p>정기권 가격을 단건 가격으로 나눈 값입니다. 예를 들어 30만원 이용권의 1회 이용 가격이 15,000원이면 300,000 ÷ 15,000 = 20회. 20회를 넘겨 쓰면 정기권이 이득입니다.</p>
+      <h3>구독료도 계산할 수 있나요?</h3>
+      <p>네. 한 달 구독료를 총 지출로, 한 달 이용 횟수를 사용 횟수로 넣으면 회당 단가가 나옵니다. 연 구독이라면 12개월 이용 횟수로 환산하세요.</p>
+      <h3>입력한 금액이 저장되거나 전송되나요?</h3>
+      <p>아니요. 모든 계산은 브라우저 안에서만 처리되고 서버로 보내지 않습니다.</p>
+      <h3>토스 앱에서도 쓸 수 있나요?</h3>
+      <p>네. 같은 계산을 <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">앱인토스 미니앱 '본전 계산기'</a>로 토스 앱에서 설치 없이 할 수 있습니다.</p>
+
+      <p class="bonjeon-fine">이 계산기는 공개된 가격과 입력값으로 만든 참고값입니다. 실제 결제 조건과 환불 규정은 판매처 안내를 확인하세요. · <a href="https://dkdleljh.github.io/tools/">도구 전체 목록</a> · <a href="https://dkdleljh.github.io/guide/">가이드</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a></p>
+    </section>
     <footer style="padding:12px;text-align:center;font:12px system-ui,sans-serif"><a href="https://photo-memories-widget-privacy.jb-jct01.chatgpt.site/bonjeon-calculator/privacy/">개인정보처리방침</a> · <a href="./THIRD_PARTY_NOTICES.txt">오픈소스 라이선스</a></footer>
   </body>
 </html>

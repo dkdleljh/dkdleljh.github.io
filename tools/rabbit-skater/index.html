@@ -4,13 +4,24 @@ title: Rabbit Skater — endless rabbit wheel-runner
 permalink: /tools/rabbit-skater/
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#12181f">
-  <meta name="description" content="Rabbit Skater — free endless rabbit wheel-runner with combos, fever and daily missions.">
-  <title>Rabbit Skater</title>
+  <meta name="description" content="Rabbit Skater — 화면을 탭해 점프하고 코인을 모아 콤보와 피버를 이어가는 무료 무한 달리기 게임. 설치 없이 브라우저에서 바로 플레이하고, 일일 미션과 최고 기록은 이 기기에만 저장됩니다.">
+  <title>Rabbit Skater — 무료 무한 달리기 게임 (브라우저·Android) | Zenith</title>
+  <link rel="canonical" href="https://dkdleljh.github.io/tools/rabbit-skater/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rabbit Skater — 무료 무한 달리기 게임">
+  <meta property="og:description" content="탭해서 점프하고 코인을 모아 콤보·피버를 이어가는 무한 달리기 게임. 일일 미션과 최고 기록은 기기에만 저장됩니다.">
+  <meta property="og:url" content="https://dkdleljh.github.io/tools/rabbit-skater/">
+  <meta property="og:site_name" content="Zenith Tools">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -58,6 +69,63 @@ permalink: /tools/rabbit-skater/
     <div id="missions-list"></div>
   </section>
 </main>
+
+<section class="rs-about" lang="ko">
+  <div class="rs-about-inner">
+    <h1>Rabbit Skater — 브라우저에서 바로 하는 무한 달리기 게임</h1>
+    <p>Rabbit Skater는 화면을 탭해 점프하고 코인을 모아 콤보와 피버를 이어가는 무한 달리기(엔드리스 러너) 게임입니다. 설치도 회원가입도 필요 없고, 브라우저에서 바로 플레이할 수 있습니다. Android 앱 <strong>Rabbit Skater</strong>(Google Play)와 같은 콤보·피버·일일 미션 규칙(<code>rules.js</code>)을 그대로 쓰는 HTML5 웹 버전입니다.</p>
+
+    <h2>플레이 방법</h2>
+    <ul>
+      <li><strong>점프</strong>: 화면을 누르거나 탭합니다. 키보드는 <kbd>Space</kbd>·<kbd>↑</kbd>·<kbd>Enter</kbd>입니다.</li>
+      <li><strong>코인 모으기</strong>: 코인을 먹으면 콤보가 이어지고, 콤보가 쌓일수록 코인 가치가 올라갑니다.</li>
+      <li><strong>일일 미션</strong>: 매일 바뀌는 세 가지 미션(오늘 누적 거리, 한 판에 모은 코인, 피버 횟수)을 달성하고 보상을 받습니다.</li>
+      <li><strong>기록 저장</strong>: 최고 거리·보유 코인·미션 진행은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</li>
+    </ul>
+
+    <h2>콤보와 피버 규칙</h2>
+    <p>점수는 Android 앱과 같은 규칙으로 계산합니다.</p>
+    <ul>
+      <li><strong>콤보 유지 시간</strong> 2.0초 — 마지막 코인을 먹은 뒤 2.0초 안에 다음 코인을 먹어야 콤보가 이어집니다. 넘기면 콤보가 0으로 돌아갑니다.</li>
+      <li><strong>배율</strong> = 1 + ⌊콤보 ÷ 3⌋, 최대 5배.</li>
+      <li><strong>피버</strong> — 콤보 8에 도달하면 6.0초 동안 피버가 켜지고, 코인 가치가 2배가 됩니다.</li>
+      <li><strong>코인 가치</strong> = 배율 × (피버면 2), 최대 10.</li>
+    </ul>
+
+    <h2>일일 미션 보상</h2>
+    <p>미션은 매일(기기 시간 기준) 새로 정해집니다. 미션을 달성하면 <strong>받기</strong> 버튼으로 코인을 받을 수 있고, 받은 코인은 지갑에 쌓입니다.</p>
+    <ul>
+      <li>오늘 누적 거리 달리기 — 보상 40 + 목표 거리 ÷ 10 코인</li>
+      <li>한 판에 코인 모으기 — 보상 30 + 목표 코인 수 코인</li>
+      <li>오늘 피버 달성 — 보상 60 + 목표 횟수 × 10 코인</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>모바일에서도 되나요?</h3>
+    <p>네. 화면을 탭하면 점프합니다. 가로로 돌리면 화면이 좁은 기기에서도 카드와 미션 패널이 겹치지 않도록 배치가 바뀝니다.</p>
+    <h3>설치 없이 할 수 있나요?</h3>
+    <p>네. 이 페이지는 브라우저에서 바로 플레이하는 HTML5 버전입니다. Android 앱은 Google Play의 Dev.Zenith 개발자 페이지에서 받을 수 있습니다.</p>
+    <h3>기록이 다른 기기와 이어지나요?</h3>
+    <p>아니요. 기록과 코인은 이 브라우저에만 저장되므로 기기를 바꾸면 이어지지 않습니다. 브라우저 데이터를 지우면 함께 사라집니다.</p>
+    <h3>점수를 친구에게 공유할 수 있나요?</h3>
+    <p>결과 화면의 <strong>점수 공유</strong> 버튼을 누르면 거리·코인·최고 콤보가 담긴 링크를 공유할 수 있습니다. 친구가 그 링크로 들어오면 환영 안내가 표시됩니다.</p>
+
+    <h2>다른 게임과 도구</h2>
+    <ul>
+      <li><a href="/games/">Dev.Zenith Games 허브</a> — LUMEN LOOP·Bastion Core 비교와 공략</li>
+      <li><a href="/games/lumen-loop/">LUMEN LOOP</a> — 6분 오프라인 서바이버 라이트</li>
+      <li><a href="/games/bastion-core/">Bastion Core: Idle Tower</a> — 방치형 타워 디펜스</li>
+      <li><a href="/tools/">도구 전체 목록</a> · <a href="/guide/">가이드</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a></li>
+    </ul>
+
+    <hr class="rs-about-rule">
+
+    <div lang="en">
+      <h2>About Rabbit Skater (English)</h2>
+      <p>Rabbit Skater is a free endless runner you can play in the browser — no install, no account. Tap or click to jump, collect coins to keep the combo alive, and reach Fever to double coin value. The combo window is 2.0 seconds, Fever triggers at a combo of 8 for 6.0 seconds, and the multiplier is 1 + floor(combo / 3), capped at 5. Daily missions (distance, coins in one run, fever count) reset every local day. Your best distance, coin wallet and mission progress are stored only in this browser via <code>localStorage</code>. Keyboard: <kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>Enter</kbd>.</p>
+    </div>
+  </div>
+</section>
 <script type="module" src="game.js"></script>
 </body>
 </html>

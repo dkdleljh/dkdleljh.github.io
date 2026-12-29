@@ -13,6 +13,7 @@ image: /assets/img/og-card.png
 
 <div class="hero-links">
 <a class="hero-btn" href="{{ "/tools/" | relative_url }}">도구 전체 보기 →</a>
+<a class="hero-btn ghost" href="{{ "/guide/" | relative_url }}">가이드</a>
 <a class="hero-btn ghost" href="{{ "/projects/" | relative_url }}">프로젝트</a>
 <a class="hero-btn ghost" href="{{ "/about/" | relative_url }}">운영자 소개</a>
 <a class="hero-btn ghost" href="{{ "/en/" | relative_url }}" hreflang="en" lang="en">English</a>
@@ -35,6 +36,25 @@ image: /assets/img/og-card.png
 <p class="grid-note">새 계산기가 배포되면 이 목록에 자동으로 반영됩니다. 도구 전체 설명은 <a href="{{ "/tools/" | relative_url }}">도구 목록</a>에서 볼 수 있습니다.</p>
 
 <p class="grid-note">영문권 방문자를 위한 <a href="{{ "/en/" | relative_url }}" hreflang="en" lang="en"><b>English tools</b></a> 허브도 운영합니다. 첫 영문 도구는 회당 단가·본전 시점을 계산하는 <a href="{{ "/en/tools/cost-per-use/" | relative_url }}" hreflang="en" lang="en">Cost-Per-Use Calculator</a>입니다.</p>
+
+## 최신 가이드
+
+계산기가 숫자를 내면, 그 숫자가 왜 그렇게 나오는지가 궁금해집니다. 세금·노동·복지 제도의 기준과 계산 순서를 글로 풀어 정리한 가이드입니다.
+
+<div class="guide-grid">
+{%- for post in site.categories.guide limit: 6 %}
+<a class="guide-card" href="{{ post.url | relative_url }}">
+<span class="guide-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+<span class="guide-title">{{ post.title }}</span>
+<span class="guide-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 100 }}</span>
+</a>
+{%- endfor %}
+<a class="guide-card" href="{{ "/guide/" | relative_url }}">
+<span class="guide-date">전체 보기</span>
+<span class="guide-title">가이드 전체 목록 →</span>
+<span class="guide-desc">연봉·연말정산·청약·퇴직금·육아·실업급여·국민연금·전기요금·통상임금·2027년 제도 변화 가이드를 한곳에서 볼 수 있습니다.</span>
+</a>
+</div>
 
 ## 연관 채널
 

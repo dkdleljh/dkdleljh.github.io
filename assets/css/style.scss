@@ -210,6 +210,47 @@ a:hover { color: var(--accent); }
   background: #1b64da;
 }
 
+/* ---------- 가이드 목록 ---------- */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(15,23,42,0.12);
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none !important;
+  color: inherit;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.guide-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37,99,235,0.45);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.10);
+}
+.guide-date {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent2);
+}
+.guide-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #0f172a;
+}
+.guide-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
 /* ---------- 푸터 약관 링크 ---------- */
 .footer-legal {
   margin-top: 18px;
@@ -242,4 +283,7 @@ a:hover { color: var(--accent); }
   .toss-cta-hub-lead { color: #cbd5e1; }
   .footer-legal { border-top-color: rgba(148,163,184,0.2); }
   .footer-legal .footer-copy { color: #94a3b8; }
+  .guide-card { background: #111827; border-color: rgba(148,163,184,0.22); }
+  .guide-title { color: #e2e8f0; }
+  .guide-desc { color: #cbd5e1; }
 }

@@ -30,6 +30,7 @@ show_excerpts: true
 
 header_pages:
   - tools.md
+  - guide.md
   - projects.md
   - links.md
   - about.md

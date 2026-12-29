@@ -19,8 +19,8 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
   background: var(--window);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
@@ -30,8 +30,10 @@ html, body {
 }
 
 #app {
-  position: fixed;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--window);
 }
@@ -224,3 +226,30 @@ button.primary:active { background: #d86f3c; }
 .mission-row .sub { color: var(--accent); font-size: 0.9em; }
 .mission-row button { width: auto; min-width: 88px; margin: 0; padding: 8px 12px; font-size: 14px; }
 .mission-done { color: var(--accent); padding: 6px 0; font-size: 14px; }
+
+/* 게임 아래 읽을거리 안내 — 세로로 스크롤해서 볼 수 있다. */
+.rs-about {
+  background: #0f161d;
+  color: var(--text);
+  padding: 28px 18px 44px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.rs-about-inner { max-width: 760px; margin: 0 auto; }
+.rs-about h1 { font-size: clamp(20px, 4.4vw, 26px); line-height: 1.35; margin: 0 0 12px; }
+.rs-about h2 { font-size: 1.08rem; margin: 26px 0 8px; color: var(--accent); }
+.rs-about h3 { font-size: 0.98rem; margin: 16px 0 4px; }
+.rs-about p { margin: 0 0 12px; }
+.rs-about ul { margin: 0 0 12px; padding-left: 20px; }
+.rs-about li { margin: 4px 0; }
+.rs-about a { color: var(--accent); }
+.rs-about kbd {
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+.rs-about-rule { margin: 28px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
