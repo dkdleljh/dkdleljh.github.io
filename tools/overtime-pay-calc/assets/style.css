@@ -1231,3 +1231,10 @@ tr.is-total th, tr.is-total td { font-weight: 800; color: var(--ink); background
   .tab { flex: 1 1 auto; white-space: normal; line-height: 1.25; text-align: center; }
   .cards-table td::before { white-space: normal; }
 }
+
+[data-part][hidden] {display:none!important}
+#weeks, #weekStart, [data-new] {max-width:100%; min-width:0}
+#weeks {width:100%; text-align:left; font:inherit; line-height:1.6}
+#weekResult, #pay-limit {white-space:pre-line; overflow-wrap:anywhere; font-weight:650; line-height:1.7}
+.field {min-width:0}
+details > summary {cursor:pointer; padding-block:12px}

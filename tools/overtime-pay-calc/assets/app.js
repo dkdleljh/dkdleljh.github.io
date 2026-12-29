@@ -19,7 +19,34 @@
   function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
   function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
   function val(id) { var el = $(id); return el ? String(el.value) : ''; }
-  function numVal(id) { var n = Number(String(val(id)).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
+
+  function numVal(id) {
+    const el=$(id);
+    return el && el.value!=='' && !el.validity.badInput ? Number(el.value) : NaN;
+  }
+  function fixed(n) { return String(Number(n.toFixed(4))); }
+  function minimumText(m) {
+    if (m.ok===null) return '판정 보류 · 급여 연도와 최저임금 산입 월액을 별도로 확인하세요.';
+    return m.year+'년 산입 월액 '+won(m.amount)+' ÷ '+fixed(m.hours)+'시간 ≈ '+
+      m.hourly.toFixed(4)+'원/시간 · 기준 '+won(m.rate)+(m.ok?' 이상 추정':' 미달 가능')+
+      ' (최소 월액 약 '+won(Math.ceil(m.threshold-1e-7))+')';
+  }
+  function duration(m) { return Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''); }
+  function weekText(w) {
+    const titles = {unknown:'판정 보류 · 첫날과 완전한 7일 기록 필요',outside:'5인 미만 일반 민간 사업장 · 해당 한도 적용 제외',
+      review:'근무 형태·적용 제도 확인 필요',over:'입력 주 중 한도 초과',within:'입력한 주에 한해 시간 한도 이내'};
+    return [titles[w.status]].concat(w.rows.map(function(row) {
+      const prefix = (row.start||'기록')+' · ';
+      if (row.status==='unknown') return prefix+'자료 부족 또는 입력 오류';
+      return prefix+'실근로 '+duration(row.total)+' · 40시간 초과분 '+duration(row.statutory)+
+        (row.extra===null?($('kind').value==='part'?' · 소정 초과 미확인':''):' · 소정 초과 '+duration(row.extra))+
+        (row.excess?' · 한도 '+duration(row.excess)+' 초과':' · 한도 이내');
+    })).join('\n');
+  }
+  function gap(r) { return r.shortfall===null?'보류 · '+r.diffReason:won(r.shortfall); }
+  function dueText(r) {
+    return r.due?'보장 반영 추정액 · 연장 '+won(r.due.ot)+' / 야간 가산 '+won(r.due.night)+' / 휴일 '+won(r.due.holiday):'차액은 약정 확인 후 계산합니다.';
+  }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
   function setInputValue(id, v) { var el = $(id); if (el) el.value = v; }
 
@@ -99,12 +126,12 @@
   }
 
   function saveNormalInputs() {
-    var ok = lsSet(NORMAL_KEY, {
+    var ok = lsSet(NORMAL_KEY, Object.assign({}, lsGet(NORMAL_KEY, {}), {
       'tw-base': val('tw-base'), 'tw-fixed': val('tw-fixed'), 'tw-meal': val('tw-meal'),
       'tw-bonus': val('tw-bonus'), 'tw-minperf': val('tw-minperf'), 'tw-weekly': val('tw-weekly'),
       bonus: checked('tw-include-bonus'), meal: checked('tw-include-meal')
-    });
-    setText('tw-save-msg', ok ? '입력값을 이 브라우저(localStorage)에 저장했습니다. 다음에 열면 그대로 불러옵니다.' : '');
+    }));
+    setText('tw-save-msg', ok ? '기본 급여와 주 소정시간을 이 브라우저에 저장했습니다. 추가 조건은 다시 확인해 주세요.' : '');
   }
 
   function loadPayInputs() {
@@ -118,12 +145,12 @@
   }
 
   function savePayInputs() {
-    var ok = lsSet(PAY_KEY, {
+    var ok = lsSet(PAY_KEY, Object.assign({}, lsGet(PAY_KEY, {}), {
       'pay-ot': val('pay-ot'), 'pay-otnight': val('pay-otnight'), 'pay-nightonly': val('pay-nightonly'),
       'pay-holwithin': val('pay-holwithin'), 'pay-holover': val('pay-holover'), 'pay-holnight': val('pay-holnight'),
       'pay-paid': val('pay-paid'), five: checked('pay-five'), useBonus: checked('pay-use-bonus')
-    });
-    setText('pay-save-msg', ok ? '근로시간을 이 브라우저(localStorage)에 저장했습니다.' : '');
+    }));
+    setText('pay-save-msg', ok ? '월별 기본 입력만 저장했습니다. 주간 기록과 상세 확인 항목은 새로고침하면 지워집니다.' : '');
   }
 
   /* ------------------------------------------------------------ 탭 전환 */
@@ -189,7 +216,12 @@
       annualMinPerf: numVal('tw-minperf'),
       includeBonus: checked('tw-include-bonus'),
       includeMeal: checked('tw-include-meal'),
-      weeklyHours: numVal('tw-weekly') || 40
+
+      kind:val('kind')==='auto'?undefined:val('kind'),weeklyHours:numVal('tw-weekly'),dayHours:numVal('dayHours'),
+      comparatorDays4:numVal('peerDays'), comparatorWeekly:numVal('peerHours'),
+      extraPaidHours:numVal('extraPaid'), fivePlus:checked('pay-five'),
+      standardSystem:checked('standard'),year:numVal('year'),
+      eligibleMonthly:numVal('eligible'),minimumConfirmed:checked('mwConfirmed')
     };
   }
 
@@ -204,7 +236,7 @@
     rows += row('식대·고정 보조금', nw.mealApplied, nw.includeMeal ? (nw.mealAllowance > 0 ? '포함' : '입력 없음') : '제외 설정');
     rows += row('정기상여금 (연간 ÷ 12)', nw.includeBonus ? nw.annualBonus / 12 : 0, nw.includeBonus ? '2024.12.19 판결 — 통상임금 포함' : '제외 설정');
     rows += row('최소보장 성과급 (연간 ÷ 12)', nw.includeBonus ? nw.annualMinPerf / 12 : 0, nw.includeBonus ? '실적 무관 최소보장분' : '제외 설정');
-    rows += '<tr class="is-total"><th scope="row">월 통상임금</th><td data-label="금액 (월)">' + esc(won(nw.monthlyNormal)) + '</td><td data-label="비고">÷ ' + esc(num(nw.standardHours)) + '시간 = 시간급 ' + esc(won(nw.hourly)) + '</td></tr>';
+    rows += '<tr class="is-total"><th scope="row">월 통상임금</th><td data-label="금액 (월)">' + esc(won(nw.monthlyNormal)) + '</td><td data-label="비고">÷ ' + esc(fixed(nw.standardHours)) + '시간 = 시간급 ' + esc(won(nw.hourly)) + '</td></tr>';
     rows += row('정기상여 제외 시', nw.monthlyNormalNoBonus, '시간급 ' + won(nw.hourlyNoBonus));
     rows += row('정기상여 포함 효과', nw.bonusEffect.monthlyDiff, '시간급 ' + signedWon(nw.bonusEffect.hourlyDiff) + ' · 연장 1시간 ' + signedWon(nw.bonusEffect.overtimeOneHourDiff));
     return rows;
@@ -239,9 +271,11 @@
     lines.push('[통상임금 · 통상시급 계산]');
     lines.push('월 기본급 ' + won(nw.baseWage) + ' · 고정 수당 ' + won(nw.fixedAllowance) + ' · 식대·보조금 ' + won(nw.mealApplied));
     lines.push('정기상여금(연) ' + won(nw.annualBonus) + (nw.includeBonus ? ' · 통상임금 포함' : ' · 제외') + ' · 최소보장 성과급(연) ' + won(nw.annualMinPerf));
-    lines.push('주 소정근로 ' + hrs(nw.weeklyHours) + ' → 주휴 ' + hrs(nw.holidayHours) + ' · 월 기준시간 ' + num(nw.standardHours) + '시간');
+    lines.push('주 소정근로 ' + hrs(nw.weeklyHours) + ' → 주휴 ' + hrs(nw.holidayHours) + ' · 월 기준시간 ' + fixed(nw.standardHours) + '시간');
     lines.push('월 통상임금 ' + won(nw.monthlyNormal) + ' → 시간급 통상임금 ' + won(nw.hourly) + ' · 1일 통상임금 ' + won(nw.dailyNormal));
-    lines.push('2027 최저임금 10,700원 대비 ' + signedWon(nw.minWage.diff2027) + ' (' + (nw.minWage.diff2027 >= 0 ? '+' : '') + pct(nw.minWage.rate2027, 2) + ')');
+
+    lines.push(minimumText(nw.minWage));
+    lines.push('이하 배율은 5인 이상 일반 사업장 예시');
     lines.push('연장 1시간 ' + won(nw.perHour[0].amount) + ' · 연장+야간 1시간 ' + won(nw.perHour[2].amount) + ' · 휴일 8시간 초과 1시간 ' + won(nw.perHour[4].amount));
     if (nw.bonusEffect.monthlyDiff > 0) {
       lines.push('정기상여 포함 효과: 시간급 ' + won(nw.hourlyNoBonus) + ' → ' + won(nw.hourly) + ' (' + signedWon(nw.bonusEffect.hourlyDiff) + '), 연장 1시간 ' + signedWon(nw.bonusEffect.overtimeOneHourDiff));
@@ -257,7 +291,9 @@
 
     if (!nw.valid || !(o.baseWage > 0)) {
       setTag('tw-verdict', '입력 확인', 'bad');
-      setText('tw-detail', '월 기본급을 1원 이상 입력하세요.');
+
+      setText('tw-detail','기본급과 근무 형태를 확인하세요. 주 40시간 미만은 유형을 선택하고 일반 근무는 주 시간 ÷ 일 시간이 정수인지 확인하세요.');
+      setText('pay-tw-ref','①탭 입력을 확인하세요.');
       setText('tw-next', '–');
       setText('tw-note', '');
       ['tw-monthly', 'tw-hourly', 'tw-daily', 'tw-hours'].forEach(function (id) { setText(id, '–'); });
@@ -265,17 +301,12 @@
       setHTML('tw-perhour-rows', '');
       var box0 = $('tw-copy-text'); if (box0) box0.value = '';
       setTag('tw-minwage-verdict', '–', '');
-      setText('tw-minwage-detail', '시간급 통상임금을 2027년 최저임금 10,700원과 비교합니다.');
+
+      setText('tw-minwage-detail','근무 형태와 임금 입력 확인');
       return null;
     }
-
-    if (nw.minWage.ok2027) {
-      setTag('tw-verdict', nw.minWage.diff2027 === 0 ? '2027 최저임금과 같음' : '최저임금 이상 (+' + won(nw.minWage.diff2027) + ')', 'good');
-    } else {
-      setTag('tw-verdict', '최저임금 미달 (-' + won(Math.abs(nw.minWage.diff2027)) + ')', 'bad');
-    }
-
-    setText('tw-detail', '월 통상임금 ' + won(nw.monthlyNormal) + ' ÷ ' + num(nw.standardHours) + '시간 = 시간급 ' + won(nw.hourly) +
+    setTag('tw-verdict','통상임금 추정','');
+    setText('tw-detail', '고정 근무 예시 · 월 통상임금 ' + won(nw.monthlyNormal) + ' ÷ ' + fixed(nw.standardHours) + '시간 = 시간급 ' + won(nw.hourly) +
       ' · 1일 통상임금 ' + won(nw.dailyNormal) + ' · 주휴수당 ' + won(nw.weeklyHolidayPay));
     if (nw.bonusEffect.monthlyDiff > 0) {
       setText('tw-next', '정기상여금 포함 효과: 시간급 ' + won(nw.hourlyNoBonus) + ' → ' + won(nw.hourly) + ' (' + signedWon(nw.bonusEffect.hourlyDiff) +
@@ -284,35 +315,26 @@
       setText('tw-next', '연장 1시간 ' + won(nw.perHour[0].amount) + ' · 연장+야간 1시간 ' + won(nw.perHour[2].amount) +
         ' · 휴일 8시간 초과 1시간 ' + won(nw.perHour[4].amount));
     }
-    setText('tw-note', '주 ' + hrs(nw.weeklyHours) + ' → 주휴 ' + hrs(nw.holidayHours) + ' · 월 기준시간 ' + num(nw.standardHours) +
-      '시간(' + nw.hoursRaw.toFixed(2) + ' 반올림) · 시간급은 소수점을 유지해 곱하고 항목별 원 단위 반올림');
 
+    setText('tw-note','개근 가정 · 월 기준시간 '+fixed(nw.standardHours)+'시간 · 5인 이상 일반 근무 배율 예시 · 원 단위 표시');
     setText('tw-monthly', won(nw.monthlyNormal));
     setText('tw-hourly', won(nw.hourly));
     setText('tw-daily', won(nw.dailyNormal));
-    setText('tw-hours', num(nw.standardHours) + '시간');
+    setText('tw-hours', fixed(nw.standardHours) + '시간');
 
     setHTML('tw-rows', normalRowsHtml(nw));
     setHTML('tw-perhour-rows', perHourRowsHtml(nw));
     setHTML('tw-minwage-rows', minWageRowsHtml());
 
-    if (nw.minWage.ok2027) {
-      setTag('tw-minwage-verdict', nw.minWage.diff2027 === 0 ? '최저임금과 같음' : '최저임금 이상 (+' + won(nw.minWage.diff2027) + ')', 'good');
-    } else {
-      setTag('tw-minwage-verdict', '최저임금 미달 (-' + won(Math.abs(nw.minWage.diff2027)) + ')', 'bad');
-    }
-    var mwDetail = '2027년 최저임금 10,700원 대비 ' + signedWon(nw.minWage.diff2027) + ' (' + (nw.minWage.ok2027 ? '+' : '') + pct(nw.minWage.rate2027, 2) + ')' +
-      ' · 2026년 최저임금 10,320원 대비 ' + signedWon(nw.minWage.diff2026);
-    if (nw.minWage.monthlyFullTime) {
-      mwDetail += ' · 월 환산 ' + won(nw.monthlyNormal) + ' vs 2027 최저임금 월 2,236,300원 (' + signedWon(nw.minWage.monthlyMinDiff) + ')';
-    }
-    setText('tw-minwage-detail', mwDetail);
 
+    const m = nw.minWage;
+    setTag('tw-minwage-verdict',m.ok===null?'확인 필요':m.ok?'기준 이상 추정':'미달 가능',m.ok===null?'':m.ok?'good':'bad');
+    setText('tw-minwage-detail',minimumText(m));
     var box = $('tw-copy-text');
     if (box) box.value = normalCopyText(nw);
 
     // ②탭·③탭이 이 통상임금을 쓰므로 함께 갱신한다
-    setText('pay-tw-ref', '①탭 통상임금 기준: 월 ' + won(nw.monthlyNormal) + ' · 시간급 ' + won(nw.hourly) + ' · 월 기준시간 ' + num(nw.standardHours) + '시간' +
+    setText('pay-tw-ref', '①탭 통상임금 기준: 월 ' + won(nw.monthlyNormal) + ' · 시간급 ' + won(nw.hourly) + ' · 월 기준시간 ' + fixed(nw.standardHours) + '시간' +
       (nw.includeBonus ? ' (정기상여 포함)' : ' (정기상여 제외)'));
     renderRates();
     return nw;
@@ -332,6 +354,12 @@
     o.holidayOverHours = numVal('pay-holover');
     o.holidayNightHours = numVal('pay-holnight');
     o.paidFixedAllowance = numVal('pay-paid');
+
+    o.weeks=C.parseWeeks(val('weekStart'),val('weeks'),o.kind==='part');
+    o.paidByType={ot:numVal('paidOT'),night:numVal('paidNight'),holiday:numVal('paidHoliday')};
+    o.guaranteedOT=numVal('gOT');
+    o.guaranteedNight=numVal('gNight');
+    o.agreementConfirmed=checked('agreement');
     return o;
   }
 
@@ -341,9 +369,10 @@
       var mult = l.key === 'nightOnly' || l.key === 'holidayNight' ? '+' + l.mult + '배' : l.mult.toFixed(2).replace(/0$/, '') + '배';
       html += '<tr><th scope="row">' + esc(l.label) + '</th><td data-label="시간">' + esc(hrs(l.hours)) + '</td><td data-label="배율">' + esc(mult) + '</td><td data-label="금액">' + esc(won(l.amount)) + '</td></tr>';
     });
-    html += '<tr class="is-total"><th scope="row">법정 가산수당 합계</th><td data-label="시간">' + esc(hrs(r.totalHours)) + '</td><td data-label="배율">–</td><td data-label="금액">' + esc(won(r.total)) + '</td></tr>';
+    html += '<tr class="is-total"><th scope="row">실근로 수당 추정 합계</th><td data-label="시간">' + esc(hrs(r.totalHours)) + '</td><td data-label="배율">–</td><td data-label="금액">' + esc(won(r.total)) + '</td></tr>';
     html += '<tr><th scope="row">이미 받은 고정 연장·야간·휴일수당</th><td data-label="시간">–</td><td data-label="배율">–</td><td data-label="금액">' + esc(won(r.paidFixed)) + '</td></tr>';
-    html += '<tr class="is-total"><th scope="row">추가로 받아야 할 차액</th><td data-label="시간">–</td><td data-label="배율">–</td><td data-label="금액">' + (r.shortfall > 0 ? esc(won(r.shortfall)) : '0원' + (r.overpaid > 0 ? ' (고정수당이 ' + won(r.overpaid) + ' 많음)' : '')) + '</td></tr>';
+
+    html+='<tr><th scope="row">항목별 추정 차액</th><td colspan="3">'+esc(gap(r))+'</td></tr>';
     return html;
   }
 
@@ -351,14 +380,14 @@
     var nw = r.normalWage;
     var lines = [];
     lines.push('[통상임금 기준 연장·야간·휴일수당 정산]');
-    lines.push('통상시급 ' + won(nw.hourly) + ' (월 통상임금 ' + won(nw.monthlyNormal) + ' ÷ ' + num(nw.standardHours) + '시간) · ' + (r.fivePlus ? '상시 5인 이상(제56조 가산)' : '상시 5인 미만(가산 없음)'));
+    lines.push('통상시급 ' + won(nw.hourly) + ' (월 통상임금 ' + won(nw.monthlyNormal) + ' ÷ ' + fixed(nw.standardHours) + '시간) · ' + (r.fivePlus ? '상시 5인 이상(제56조 가산)' : '상시 5인 미만(가산 없음)'));
     lines.push('연장 ' + hrs(r.otDay) + ' · 연장 중 야간 ' + hrs(r.otNight) + ' · 야간(소정 내) ' + hrs(r.nightOnly) + ' · 휴일 8시간 이내 ' + hrs(r.holWithin) + ' · 휴일 8시간 초과 ' + hrs(r.holOver) + ' · 휴일 야간 ' + hrs(r.holNight));
     r.lines.forEach(function (l) {
       if (l.hours > 0) lines.push('  - ' + l.label + ' ' + hrs(l.hours) + ' × ' + l.mult + ' = ' + won(l.amount));
     });
-    lines.push('법정 가산수당 합계: ' + won(r.total) + ' (연 환산 ' + won(r.annual) + ')');
-    lines.push('이미 받은 고정수당: ' + won(r.paidFixed) + ' → 추가로 받아야 할 차액: ' + won(r.shortfall) + (r.overpaid > 0 ? ' (고정수당이 ' + won(r.overpaid) + ' 많음)' : ''));
-    lines.push('주평균 연장근로 ' + hrs(r.weeklyOvertime) + ' (한도 12시간 ' + (r.weeklyLimitOk ? '이내' : '초과 ' + hrs(r.weeklyOvertimeExcess)) + ')');
+    lines.push('실근로 수당 추정 합계: ' + won(r.total) + ' (연 환산 ' + won(r.annual) + ')');
+
+    lines.push('기지급 합계 '+won(r.paidFixed)+' · 항목별 추정 차액 '+gap(r), dueText(r),weekText(r.week));
     lines.push('출처: 근로기준법 제56조 · 제53조 · 대법원 2024.12.19 선고 2020다247190 전원합의체 · 대법원 2010.5.13 선고 2008다6052');
     lines.push('※ 참고용 계산입니다. 실제 정산은 급여명세서·취업규칙·실근로시간에 따라 달라질 수 있습니다.');
     return lines.join('\n');
@@ -369,46 +398,35 @@
     var r = C.settle(o);
     var nw = r.normalWage;
 
-    if (!nw.valid || !(o.baseWage > 0)) {
-      setTag('pay-verdict', '①탭 확인', 'bad');
-      setText('pay-detail', '①탭에서 월 기본급을 먼저 입력하세요.');
+
+    setText('pay-limit',weekText(r.week));
+    setText('weekResult',weekText(r.week));
+    setText('pay-tw-ref',nw.valid?'정산 기준 통상시급 '+won(nw.hourly)+' · 주간 한도는 별도 입력':'①탭 임금과 근무 형태 확인');
+    if (!r.valid || !(o.baseWage>0)) {
+      setTag('pay-verdict','정산 보류','bad');
+      setText('pay-detail',r.reason || '기본급을 확인하세요.');
       setText('pay-next', '–');
       setText('pay-note', '');
       ['pay-total', 'pay-annual', 'pay-paid-out', 'pay-shortfall'].forEach(function (id) { setText(id, '–'); });
-      setHTML('pay-rows', '<tr><td colspan="4">①탭에서 월 기본급을 입력하면 항목별 가산수당을 계산합니다.</td></tr>');
-      setText('pay-limit', '–');
+
+      setHTML('pay-rows','');
       var box0 = $('pay-copy-text'); if (box0) box0.value = '';
       return null;
     }
 
-    if (r.total === 0) {
-      setTag('pay-verdict', '근로시간 0', 'good');
-    } else if (r.shortfall > 0) {
-      setTag('pay-verdict', '차액 ' + won(r.shortfall) + ' 더 받아야', 'bad');
-    } else {
-      setTag('pay-verdict', '고정수당으로 충당됨', 'good');
-    }
 
-    setText('pay-detail', '법정 가산수당 ' + won(r.total) + ' − 이미 받은 고정수당 ' + won(r.paidFixed) +
-      (r.shortfall > 0 ? ' = 차액 ' + won(r.shortfall) : (r.overpaid > 0 ? ' (고정수당이 ' + won(r.overpaid) + ' 많음)' : ' = 차액 없음')));
-    setText('pay-next', '연 환산 ' + won(r.annual) + ' · 주평균 연장 ' + hrs(r.weeklyOvertime) + ' (한도 12시간 ' +
-      (r.weeklyLimitOk ? '이내' : '초과 ' + hrs(r.weeklyOvertimeExcess)) + ')');
+    setTag('pay-verdict',r.shortfall===null?'차액 보류':'추정 차액 '+gap(r),r.shortfall>0?'bad':'');
+    setText('pay-detail',dueText(r));
+    setText('pay-next','연 환산 '+won(r.annual)+' · '+weekText(r.week).split('\n')[0]);
     setText('pay-note', (r.fivePlus ? '상시 5인 이상 — 연장 1.5배 · 야간 +0.5배 · 휴일 1.5/2.0배' : '상시 5인 미만 — 제56조 가산 없음(실근로 1.0배)') +
       ' · 통상시급 ' + won(nw.hourly));
 
     setText('pay-total', won(r.total));
     setText('pay-annual', won(r.annual));
     setText('pay-paid-out', won(r.paidFixed));
-    setText('pay-shortfall', r.shortfall > 0 ? won(r.shortfall) : '0원');
 
-    setHTML('pay-rows', payRowsHtml(r));
-
-    if (r.weeklyLimitOk) {
-      setText('pay-limit', '주평균 연장근로 ' + hrs(r.weeklyOvertime) + ' — 주 12시간 한도 이내입니다.');
-    } else {
-      setText('pay-limit', '주평균 연장근로 ' + hrs(r.weeklyOvertime) + ' — 주 12시간 한도를 ' + hrs(r.weeklyOvertimeExcess) + ' 초과했습니다.');
-    }
-
+    setText('pay-shortfall',r.shortfall===null?'확인 필요':won(r.shortfall));
+    setHTML('pay-rows',payRowsHtml(r));
     var box = $('pay-copy-text');
     if (box) box.value = payCopyText(r);
     return r;
@@ -454,23 +472,25 @@
     setHTML('rates-rows', ratesRowsHtml(nw));
     setHTML('rates-minwage-rows', ratesMinWageRowsHtml());
 
-    var leave = C.annualLeavePay(Object.assign({}, readNormal(), { unusedLeaveDays: numVal('leave-days') }));
-    var dayEl = $('leave-daypay');
-    if (dayEl) dayEl.value = leave.valid ? won(leave.oneDayPay) : '–';
-    if (!leave.valid) {
-      setText('leave-amount', '–');
-      setText('leave-detail', '①탭에서 월 기본급을 먼저 입력하세요.');
-    } else {
-      setText('leave-amount', won(leave.amount));
-      setText('leave-detail', '1일 통상임금 ' + won(leave.oneDayPay) + ' (시간급 × ' + hrs(leave.dailyHours) + ') × 미사용 ' + leave.days + '일 = ' + won(leave.amount));
-    }
+
+    const o=Object.assign(readNormal(),{unusedLeaveDays:numVal('leave-days'),
+      unusedLeaveHours:numVal('unusedHours'),leaveBasis:val('basis'),averageDaily:numVal('average'),
+      leaveStatus:val('leaveStatus')});
+    const leave=C.annualLeavePay(o);
+    const grant=C.partGrant(numVal('peerLeave'),o.weeklyHours,o.comparatorWeekly);
+    setText('partGrant',o.fivePlus && o.kind==='part' && nw.valid && grant!==null?
+      '단시간 총 부여 예시 '+grant+'시간 · 사용분 차감 전':'');
+    setInputValue('leave-daypay',leave.valid?won(leave.oneDayPay):'–');
+    setText('leave-amount',leave.valid?won(leave.amount):'–');
+    setText('leave-detail',leave.valid?(o.leaveBasis==='average'?'평균임금(통상임금 하한)':'통상임금')+
+      ' · '+(o.kind==='part'?fixed(leave.hours)+'시간':leave.days+'일')+' · 최종 금액만 반올림':leave.reason);
   }
 
   var clState = { checked: {} };
 
   function loadChecklist() {
     var saved = lsGet(CHECK_KEY, null);
-    if (saved && saved.checked && typeof saved.checked === 'object') clState.checked = saved.checked;
+    if (saved && saved.checked && typeof saved.checked === 'object') clState = saved;
   }
 
   function saveChecklist() {
@@ -573,12 +593,17 @@
     }
     if (panelVisible('panel-pay')) {
       var r = renderPay();
-      if (r) {
-        AIT('pay', '연장·야간·휴일수당 정산', '법정수당 ' + won(r.total) + ' · 차액 ' + won(r.shortfall), [
-          { label: '법정 가산수당', value: r.total, format: 'won', better: 'higher' },
-          { label: '추가로 받아야 할 차액', value: r.shortfall, format: 'won', better: 'higher' },
+
+      if (r && r.shortfall!==null) {
+        AIT('pay', '연장·야간·휴일수당 정산', '실근로 추정액 ' + won(r.total) + ' · 차액 ' + won(r.shortfall), [
+          { label: '실근로 수당 추정', value: r.total, format: 'won', better: 'higher' },
+          { label: '항목별 추정 차액', value: r.shortfall, format: 'won', better: 'higher' },
           { label: '연 환산', value: r.annual, format: 'won', better: 'higher' }
         ]);
+
+      } else if (r) {
+        AIT('pay','실근로 수당 추정','월 '+won(r.total)+' · 차액 확인 필요',[
+          {label:'월 추정액',value:r.total,format:'won',better:'higher'}]);
       }
     }
     if (panelVisible('panel-rates')) {
@@ -593,10 +618,33 @@
 
   /* ------------------------------------------------------------ 입력 연결 */
 
+
+  function resetFields(group) {
+    document.querySelectorAll('[data-new="'+group+'"]').forEach(el=>{
+      if (el.type==='checkbox') el.checked=el.defaultChecked;
+      else if (el.tagName==='SELECT') el.selectedIndex=0;
+      else el.value=el.defaultValue;
+    });
+  }
+  function syncFields() {
+    const part=val('kind')==='part';
+    document.querySelectorAll('[data-part]').forEach(el=>el.hidden=(el.dataset.part==='yes')!==part);
+    $('leave-days').disabled=part;
+    $('average').disabled=val('basis')!=='average';
+  }
+  document.querySelectorAll('[data-new]').forEach(el=>{
+    el.addEventListener('input',()=>{
+      if (['standard','eligible','year','kind','dayHours','peerDays','peerHours'].includes(el.id)) $('mwConfirmed').checked=false;
+      if (['standard','paidOT','paidNight','paidHoliday','gOT','gNight','kind'].includes(el.id)) $('agreement').checked=false;
+      if (el.id==='kind') $('leaveStatus').selectedIndex=0;
+      syncFields();
+      renderAll();
+    });
+  });
   ['tw-base', 'tw-fixed', 'tw-meal', 'tw-bonus', 'tw-minperf', 'tw-weekly', 'tw-include-bonus', 'tw-include-meal'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    var on = function () { touched.normal = true; saveNormalInputs(); renderAll(); };
+    var on = function () { $('mwConfirmed').checked=false; touched.normal = true; saveNormalInputs(); renderAll(); };
     el.addEventListener('input', on);
     el.addEventListener('change', on);
   });
@@ -604,7 +652,7 @@
   ['pay-ot', 'pay-otnight', 'pay-nightonly', 'pay-holwithin', 'pay-holover', 'pay-holnight', 'pay-paid', 'pay-five', 'pay-use-bonus'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    var on = function () { touched.pay = true; savePayInputs(); renderAll(); };
+    var on = function () { if (['pay-paid','pay-five'].includes(id)) $('agreement').checked=false; touched.pay = true; savePayInputs(); renderAll(); };
     el.addEventListener('input', on);
     el.addEventListener('change', on);
   });
@@ -624,6 +672,10 @@
         if (!raw) return;
         var set;
         try { set = JSON.parse(raw); } catch (e) { return; }
+
+        resetFields('normal');
+        $('kind').value=Number(set['tw-weekly'])<40?'part':'regular';
+        $('weeks').value=''; $('agreement').checked=false; resetFields('leave'); syncFields();
         Object.keys(set).forEach(function (id) { setInputValue(id, String(set[id])); });
         touched.normal = true;
         saveNormalInputs();
@@ -641,6 +693,8 @@
         else if (k === 'meal') { if ($('tw-include-meal')) $('tw-include-meal').checked = NORMAL_DEFAULTS.meal; }
         else setInputValue(k, NORMAL_DEFAULTS[k]);
       });
+
+      resetFields('normal'); $('weeks').value=''; $('agreement').checked=false; resetFields('leave'); syncFields();
       touched.normal = true;
       saveNormalInputs();
       renderAll();
@@ -656,6 +710,8 @@
         else if (k === 'useBonus') { if ($('pay-use-bonus')) $('pay-use-bonus').checked = PAY_DEFAULTS.useBonus; }
         else setInputValue(k, PAY_DEFAULTS[k]);
       });
+
+      resetFields('pay');
       touched.pay = true;
       savePayInputs();
       renderAll();
@@ -669,6 +725,8 @@
   loadNormalInputs();
   loadPayInputs();
   loadChecklist();
+
+  syncFields();
   renderAll();
   syncTabFromHash();
   try { window.addEventListener('hashchange', syncTabFromHash); } catch (e) { /* 무시 */ }

@@ -1,21 +1,7 @@
-/*!
- * 통상임금 · 연장·야간·휴일수당 계산기 — 순수 계산 엔진 (DOM 없음, Node/quickjs 테스트 가능)
- *
- * 기준 (2026-12-29 확인, 공식 출처·판례만 사용):
- *  - 근로기준법 제50조(1주 40시간·1일 8시간), 제53조(1주 12시간 연장 한도), 제56조(연장·야간·휴일 가산)
- *      연장 1.5배 · 야간(22:00~06:00) 0.5배 추가 · 휴일 8시간 이내 1.5배 · 휴일 8시간 초과 2.0배
- *      상시 5인 이상 사업장에 적용(제11조, 시행령 제7조 별표 1) — 5인 미만은 가산 의무 없음
- *  - 통상임금: 근로기준법 시행령 제6조 — 정기적·일률적으로 소정근로의 대가로 지급하기로 정한 임금
- *      대법원 2024. 12. 19. 선고 2020다247190 전원합의체 판결: '고정성' 요건 폐기.
- *      재직조건·근무일수 조건(소정근로일 이내)이 붙어도 통상임금 해당, 정기상여금 포함,
- *      근무실적과 무관한 최소보장 성과급은 포함(순수 성과급은 제외). 2024. 12. 19. 이후 산정분부터 적용.
- *  - 월 통상임금 산정 기준시간 수 = (주 소정근로시간 + 유급 주휴시간) × 365 ÷ 7 ÷ 12
- *      주 40시간이면 208.57 → 실무·최저임금 월 환산 기준 209시간
- *  - 최저임금: 2026년 10,320원(월 2,156,880원) → 2027년 10,700원(월 2,236,300원, 209시간)
- *      고용노동부고시 제2026-60호 (2026. 8. 5.)
- *  - 포괄임금제: 약정한 고정 연장·야간·휴일수당이 실제 근로에 대한 법정수당에 미달하면
- *      미달분 지급 의무(대법원 2010. 5. 13. 선고 2008다6052 등). 보장시간 합의가 있으면
- *      보장시간 기준(대법원 2026. 4. 30. 선고 2025다219757).
+/*! OvertimePayCalc v2 | 2026-12-29 | 일반 성인 월급제 추정, 입력 단위는 원과 시간.
+ * 한도와 가산수당을 별도로 계산한다. 예외제도와 불확실한 사실은 수치로 추정하지 않는다.
+ * 근기법 §§2,18,50,53,55,56,60,61, 시행령 §6 별표1·2, 기간제법 §6,
+ * 최저임금법 §6·시행령 §5·시행규칙 §2, 대법원 2020도15393, 2020다247190, 2025다219757.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) { module.exports = factory(); }
@@ -72,34 +58,94 @@
     return (num(v) * 100).toFixed(d) + '%';
   }
   function formatHours(n) {
-    var v = Math.round(num(n) * 10) / 10;
-    return (v % 1 === 0 ? String(v) : v.toFixed(1)) + '시간';
+    var v = Math.round(num(n) * 10000) / 10000;
+    return String(v) + '시간';
   }
 
   /* ------------------------------------------------------- 주휴·기준시간 */
 
-  // 1주 유급주휴시간: 주 15시간 이상이면 (주 소정근로 ÷ 40) × 8, 최대 8시간
-  function weeklyHolidayHours(weeklyHours) {
-    var w = clamp(num(weeklyHours), 0, WEEKLY_LEGAL);
-    if (w < 15) return 0;
-    return Math.min(8, (w / WEEKLY_LEGAL) * 8);
+  function range(n, max) { return Number.isFinite(n) && n >= 0 && n <= max; }
+  function cash(n) { return Number.isSafeInteger(n) && range(n, 1e12); }
+  function fallback(n, v) { return n === undefined ? v : n; }
+  function schedule(o) {
+    const w = fallback(o.weeklyHours, 40);
+    const kind = o.kind || (w === 40 ? 'regular' : 'unknown');
+    const part = kind === 'part';
+    const days = fallback(o.comparatorDays4, 20);
+    const peer = fallback(o.comparatorWeekly, 40);
+    const day = part ? w * 4 / days : fallback(o.dayHours, w === 40 ? 8 : null);
+    const paid = w < 15 ? 0 : day; // 고정 주간 근무·개근·주휴 1일 가정
+    const extra = fallback(o.extraPaidHours, 0);
+    const valid = (part || kind === 'regular') && range(w,40) && w > 0 &&
+      range(day,8) && day > 0 && day <= w && (part || (w/day<=7 && Math.abs(w/day-Math.round(w/day))<1e-7)) && range(extra, 128) &&
+      (!part || (Number.isInteger(days) && days >= 4 && days <= 28 &&
+      range(peer,40) && peer > w && peer*4 <= days*8));
+    const minHours = w === 40 && paid === 8 ? 209 : (w+paid)*WEEK_AVG;
+    const hoursRaw = (w+paid+extra)*WEEK_AVG;
+    return {valid, part, w, day, paid, minHours, hoursRaw, peer,
+      hours: extra === 0 ? minHours : hoursRaw};
   }
 
-  // 월 통상임금 산정 기준시간 수 (소수 그대로). 주 40시간 → 208.57…
-  function standardHoursRaw(weeklyHours) {
-    var w = clamp(num(weeklyHours), 1, WEEKLY_LEGAL);
-    return (w + weeklyHolidayHours(w)) * WEEK_AVG;
+  // 기존 단일 인수 API는 비교대상 주 5일·개근 예시만 제공한다.
+  function weeklyHolidayHours(w) { return w < 15 ? 0 : dailyHoursOf(w); }
+  function dailyHoursOf(w) { return range(w,40) ? w/5 : NaN; }
+  function standardHoursRaw(w) { return (w + weeklyHolidayHours(w))*WEEK_AVG; }
+  function standardHours(w) { return w === 40 ? 209 : standardHoursRaw(w); }
+
+  function minimum(o) {
+    const s = schedule(o);
+    const year = o.year;
+    const amount = o.eligibleMonthly;
+    if (o.standardSystem===false || !s.valid || ![2026,2027].includes(year) || !cash(amount) || o.minimumConfirmed !== true)
+      return {status:'unknown',ok:null,ok2026:null,ok2027:null};
+    const rate = MIN_WAGE[year].hourly;
+    const threshold = s.minHours * rate;
+    const ok = amount >= threshold - 1e-7; // 환산 오차만 흡수
+    return {year,rate,amount,threshold,hours:s.minHours, hourly:amount/s.minHours,
+      status:ok?'atOrAbove':'below',ok,ok2026:year===2026?ok:null,ok2027:year===2027?ok:null};
   }
 
-  // 실무·고시 기준으로 반올림한 정수 시간(주 40시간 → 209시간)
-  function standardHours(weeklyHours) {
-    return Math.round(standardHoursRaw(weeklyHours));
+  // 연속한 7일 전체만 입력한다. 휴일은 별도 열, 야간은 양쪽 실근로에 이미 포함.
+  function minutes(v) {
+    if (typeof v !== 'string') return NaN;
+    const match = /^(\d{1,3})(?::([0-5]\d))?$/.exec(v);
+    return match ? Number(match[1])*60 + Number(match[2] || 0) : NaN;
   }
-
-  // 1일 소정근로시간(주 5일 근무 가정)
-  function dailyHoursOf(weeklyHours) {
-    var w = clamp(num(weeklyHours), 1, WEEKLY_LEGAL);
-    return Math.min(DAILY_HOURS, w / 5);
+  function parseWeeks(first, raw, part) {
+    if (!raw || !raw.trim()) return [];
+    const stamp = Date.parse(first+'T00:00:00Z');
+    const good = /^\d{4}-\d{2}-\d{2}$/.test(first) && Number.isFinite(stamp) &&
+      new Date(stamp).toISOString().slice(0,10) === first;
+    const rows = raw.trimEnd().split(/\r?\n/);
+    if (!good || rows.length>6) return [{complete:false}];
+    return rows.map(function(row,i) {
+      const fields = row.trim().split(/\s+/);
+      return {start:new Date(stamp+604800000*i).toISOString().slice(0,10),
+        complete:fields.length===(part?3:2), regular:minutes(fields[0]),
+        holiday:minutes(fields[1]), extra:minutes(fields[2])};
+    });
+  }
+  function weekCheck(o) {
+    const s = schedule(o);
+    const empty = status => ({status,rows:[],ok:null});
+    if (o.fivePlus===false) return empty('outside');
+    if (o.fivePlus!==true || o.standardSystem!==true || !s.valid) return empty('review');
+    if (!Array.isArray(o.weeks) || !o.weeks.length) return empty('unknown');
+    const rows = o.weeks.map(function (w) {
+      const valid = x => Number.isInteger(x) && range(x,10080);
+      if (!w || w.complete!==true || !valid(w.regular) || !valid(w.holiday) ||
+          w.regular+w.holiday>10080) return {status:'unknown',start:w && w.start};
+      const total = w.regular+w.holiday;
+      const statutory = Math.max(0,total-2400);
+      const extra = s.part ? w.extra : 0;
+      const missing = s.part && (!valid(extra) || extra>total || extra+1e-7<total-s.w*60);
+      const excess = Math.max(0,statutory-720,missing?0:extra-720);
+      return {start:w.start,total,statutory,extra:s.part&&!missing?extra:null,excess,
+        status:excess?'over':missing?'unknown':'within'};
+    });
+    const status = rows.some(r=>r.status==='over')?'over':
+      rows.some(r=>r.status==='unknown')?'unknown':'within';
+    return {rows,status,ok:status==='unknown'?null:status==='within'};
   }
 
   /* ------------------------------------------------------- 통상임금 */
@@ -120,37 +166,25 @@
     var annualMinPerf = Math.max(0, num(o.annualMinPerf));
     var includeBonus = o.includeBonus !== false;
     var includeMeal = o.includeMeal !== false;
-    var weekly = clamp(num(o.weeklyHours) || WEEKLY_LEGAL, 1, WEEKLY_LEGAL);
 
+    const s = schedule(o);
+    const weekly = s.w;
     var bonusMonthly = includeBonus ? (annualBonus + annualMinPerf) / 12 : 0;
     var mealApplied = includeMeal ? meal : 0;
     var monthly = base + fixed + mealApplied + bonusMonthly;
     var monthlyNoBonus = base + fixed + mealApplied;
 
-    var hoursRaw = standardHoursRaw(weekly);
-    var hours = Math.round(hoursRaw);
-    var holidayHours = weeklyHolidayHours(weekly);
-    var dailyHours = dailyHoursOf(weekly);
 
-    var monthlyRounded = Math.round(monthly);
-    var monthlyNoBonusRounded = Math.round(monthlyNoBonus);
-    var valid = monthlyRounded > 0;
-    var hourlyRaw = valid && hours > 0 ? monthlyRounded / hours : 0;
-    var hourly = Math.round(hourlyRaw);
-    var dailyNormal = Math.round(hourlyRaw * dailyHours);
-
-    var hourlyNoBonusRaw = monthlyNoBonusRounded > 0 && hours > 0 ? monthlyNoBonusRounded / hours : 0;
-    var hourlyNoBonus = Math.round(hourlyNoBonusRaw);
-
-    var mw2027 = MIN_WAGE[2027].hourly;
-    var mw2026 = MIN_WAGE[2026].hourly;
-    var diff2027 = hourly - mw2027;
-    var diff2026 = hourly - mw2026;
-    // 월 환산 비교는 주 40시간(209시간) 근무자에게만 의미가 있다
-    var monthlyFullTime = weekly >= WEEKLY_LEGAL;
-    var monthlyMinDiff = monthlyFullTime ? monthly - MIN_WAGE[2027].monthly : 0;
-
-    // 1시간당 가산수당 기준액
+    const {hoursRaw,hours,paid:holidayHours,day:dailyHours} = s;
+    const monthlyRounded = Math.round(monthly);
+    const monthlyNoBonusRounded = Math.round(monthlyNoBonus);
+    const valid = s.valid && base>0 && monthly>0 && ['baseWage','fixedAllowance','mealAllowance','annualBonus','annualMinPerf']
+      .every(k=>cash(fallback(o[k],0)));
+    const hourlyRaw = valid ? monthly / hours : 0;
+    const hourly = Math.round(hourlyRaw);
+    const dailyNormal = Math.round(hourlyRaw*dailyHours);
+    const hourlyNoBonusRaw = valid ? monthlyNoBonus / hours : 0;
+    const hourlyNoBonus = Math.round(hourlyNoBonusRaw);
     var perHour = [
       { key: 'overtime', label: '연장근로', mult: RATES.overtime, extra: 0.5, amount: Math.round(hourlyRaw * RATES.overtime) },
       { key: 'nightOnly', label: '야간근로 (소정근로 내)', mult: RATES.nightOnlyExtra, extra: 0.5, amount: Math.round(hourlyRaw * RATES.nightOnlyExtra) },
@@ -172,15 +206,8 @@
       hourlyRaw: hourlyRaw, hourly: hourly, hourlyNoBonusRaw: hourlyNoBonusRaw, hourlyNoBonus: hourlyNoBonus,
       dailyNormal: dailyNormal,
       weeklyHolidayPay: Math.round(hourlyRaw * holidayHours),
-      minWage: {
-        hourly2027: mw2027, hourly2026: mw2026,
-        diff2027: diff2027, diff2026: diff2026,
-        rate2027: mw2027 ? diff2027 / mw2027 : 0,
-        ok2026: diff2026 >= 0, ok2027: diff2027 >= 0,
-        monthlyFullTime: monthlyFullTime,
-        monthlyMinDiff: monthlyMinDiff,
-        monthlyMin2027: MIN_WAGE[2027].monthly
-      },
+
+      minWage: minimum(o),
       bonusEffect: {
         hourlyDiff: hourly - hourlyNoBonus,
         dailyDiff: Math.round(hourlyRaw * dailyHours) - Math.round(hourlyNoBonusRaw * dailyHours),
@@ -208,17 +235,19 @@
     var fivePlus = o.fivePlus !== false;
     var R = fivePlus ? RATES : RATES_SMALL;
 
-    var otDay = Math.max(0, num(o.overtimeHours));
-    var otNight = Math.max(0, num(o.overtimeNightHours));
-    var nightOnly = Math.max(0, num(o.nightOnlyHours));
-    var holWithin = Math.max(0, num(o.holidayWithinHours));
-    var holOver = Math.max(0, num(o.holidayOverHours));
-    var holNight = Math.max(0, num(o.holidayNightHours));
-    var paidFixed = Math.max(0, num(o.paidFixedAllowance));
 
-    // 휴일 야간은 휴일근로 시간 안에 포함된 값이므로 휴일 시간을 넘지 않게 제한
-    holNight = Math.min(holNight, holWithin + holOver);
-
+    const week = weekCheck(o);
+    const fields = ['overtimeHours','overtimeNightHours','nightOnlyHours','holidayWithinHours','holidayOverHours','holidayNightHours'];
+    const [otDay, otNight, nightOnly, holWithin, holOver, holNight] = fields.map(k=>fallback(o[k],0));
+    const paidFixed = fallback(o.paidFixedAllowance,0);
+    const fail = reason => ({valid:false,reason,normalWage:nw,week,weeklyLimitOk:week.ok,
+      total:null,shortfall:null,covered:null,lines:[]});
+    if (!nw.valid || !nw.baseWage) return fail('①탭의 임금·근무 형태·기준시간을 확인하세요.');
+    if (o.standardSystem===false) return fail('특례·변형 근무의 수당은 별도 검토하세요.');
+    if (!fields.every(k=>range(fallback(o[k],0),744)) || !cash(paidFixed) ||
+        otDay+otNight+nightOnly+holWithin+holOver>744 ||
+        holNight>holWithin+holOver || holOver>Math.floor(holWithin/8)*16)
+      return fail('시간과 기지급액을 확인하세요. 휴일별 첫 8시간과 초과분을 나누고 야간은 그중 일부만 입력하세요.');
     var hourlyRaw = nw.hourlyRaw;
     var lines = [
       { key: 'overtime', label: '연장근로', hours: otDay, mult: R.overtime, rate: R.overtime,
@@ -236,17 +265,29 @@
     ];
 
     var totalHours = otDay + otNight + nightOnly + holWithin + holOver;
-    var total = 0;
-    lines.forEach(function (l) { total += l.amount; });
 
-    // 연장근로(휴일 제외)의 주 평균 시간 → 주 12시간 한도 점검
-    var weeklyOvertime = (otDay + otNight) / WEEK_AVG;
-    var weeklyOvertimeExcess = Math.max(0, weeklyOvertime - WEEKLY_OT_LIMIT);
-
-    var shortfall = fivePlus ? Math.max(0, total - paidFixed) : Math.max(0, total - paidFixed);
-    var overpaid = Math.max(0, paidFixed - total);
-
+    const totalRaw = lines.reduce((sum,l)=>sum+hourlyRaw*l.hours*l.mult,0);
+    const total = Math.round(totalRaw);
+    // 항목별 약정이 확인된 때에 한해 연장 본체(야간 중 연장 포함)와 야간 가산을 분리.
+    const gOT = fallback(o.guaranteedOT,0), gNight = fallback(o.guaranteedNight,0);
+    const paid = o.paidByType;
+    const alloc = paid && [paid.ot,paid.night,paid.holiday].every(cash) &&
+       paid.ot+paid.night+paid.holiday===paidFixed;
+    const comparable = typeof o.fivePlus==='boolean' && o.standardSystem===true && o.agreementConfirmed===true && alloc && range(gOT,744) &&
+      range(gNight,744) && (fivePlus || (!gOT && !gNight)) &&
+      !(o.kind==='part' && (holWithin+holOver)>0);
+    const due = comparable ? {
+      ot:hourlyRaw*R.overtime*Math.max(otDay+otNight,gOT),
+      night:hourlyRaw*R.nightOnlyExtra*Math.max(otNight+nightOnly+holNight,gNight),
+      holiday:hourlyRaw*(R.holidayWithin*holWithin+R.holidayOver*holOver)
+    } : null;
+    const shortfall = comparable ? Math.round(Object.keys(due).reduce((sum,k)=>
+      sum+Math.max(0,due[k]-paid[k]),0)) : null;
+    const diffReason = comparable ? '' : (o.kind==='part' && holWithin+holOver>0) ?
+      '단시간 휴일·초과 중첩 검토' : '약정·보장시간과 기지급 항목 합계 확인';
     return {
+      valid:true,week,weeklyLimitOk:week.ok,weeklyLimitHours:12,
+      shortfall,covered:comparable?shortfall===0:null,paidFixed,due,diffReason,
       normalWage: nw,
       fivePlus: fivePlus,
       rates: R,
@@ -256,35 +297,34 @@
       totalHours: totalHours,
       total: total,
       annual: total * 12,
-      paidFixed: paidFixed,
-      shortfall: shortfall,
-      overpaid: overpaid,
-      covered: total > 0 && paidFixed >= total,
-      weeklyOvertime: weeklyOvertime,
-      weeklyOvertimeExcess: weeklyOvertimeExcess,
-      weeklyLimitOk: weeklyOvertime <= WEEKLY_OT_LIMIT + 1e-9,
-      weeklyLimitHours: WEEKLY_OT_LIMIT
+
     };
   }
 
-  /* ------------------------------------------------------- 연차수당 */
-
+  function partGrant(days, weekly, peer) {
+    if (!range(days,365) || !Number.isFinite(weekly) || !Number.isFinite(peer) || !(weekly>=15 && weekly<peer && peer<=40)) return null;
+    return Math.ceil(days*weekly*8/peer-1e-10);
+  }
   function annualLeavePay(o) {
-    o = o || {};
-    var nw = normalWage(o);
-    var days = clamp(num(o.unusedLeaveDays), 0, 60);
-    var oneDay = Math.round(nw.hourlyRaw * nw.dailyHours);
-    return {
-      valid: nw.valid,
-      days: days,
-      dailyHours: nw.dailyHours,
-      oneDayPay: oneDay,
-      amount: Math.round(oneDay * days)
-    };
+    const s = schedule(o), nw = normalWage(o);
+    function hold(reason) { return {valid:false,amount:null,reason}; }
+    if (o.fivePlus===false || (s.valid && s.w<15))
+      return hold('법정 연차 적용 제외 추정 · 별도 약정 확인');
+    if (!s.valid || o.fivePlus!==true || o.standardSystem!==true)
+      return hold('근무 형태와 법정 연차 적용 여부 확인');
+    if (o.leaveStatus==='exempt') return hold('적법한 사용촉진으로 보상 면제된 분은 제외 · 약정 확인');
+    if (o.leaveStatus!=='payable') return hold('발생·시효·소멸 또는 퇴직·사용촉진·지급 기준월 확인 필요');
+    const days = o.unusedLeaveDays;
+    const hours = s.part ? o.unusedLeaveHours : days*s.day;
+    if (s.part ? !range(hours,8760) : !range(days,1095)) return hold('미사용 잔량 확인');
+    let daily;
+    if (o.leaveBasis==='average' && !s.part && cash(o.averageDaily) && o.averageDaily>0 && nw.valid)
+      daily = Math.max(o.averageDaily,nw.hourlyRaw*s.day);
+    else if (o.leaveBasis==='ordinary' && nw.valid) daily = nw.hourlyRaw*s.day;
+    else return hold('①탭 임금·평균임금 확인 · 단시간 평균임금 약정은 별도 검토');
+    return {valid:true,days:s.part?null:days,hours,dailyHours:s.day,oneDayPay:Math.round(daily),
+      amount:Math.round(s.part?hours*nw.hourlyRaw:days*daily)};
   }
-
-  /* ------------------------------------------------------- 최저임금 비교표 */
-
   function minWageTable() {
     return [
       { year: 2026, hourly: MIN_WAGE[2026].hourly, daily: MIN_WAGE[2026].daily, monthly: MIN_WAGE[2026].monthly,
@@ -304,10 +344,10 @@
     { item: '월 기본급', include: true, note: '소정근로의 대가로 매달 정해진 금액' },
     { item: '직책·기술·근속·위험·교대 수당', include: true, note: '매월 정기·일률적으로 지급하면 포함' },
     { item: '식대·교통보조비 등 매월 고정 보조금', include: true, note: '고정 월정액이면 포함(사안별 판단 — 회사 규정 확인)' },
-    { item: '정기상여금 (재직조건·근무일수 조건 포함)', include: true, note: '대법원 2024.12.19 전원합의체 — 고정성 폐기, 조건이 붙어도 포함' },
+    { item: '정기상여금 (재직조건·근무일수 조건 포함)', include: true, note: '대법원 2024.12.19 전원합의체 — 고정성 폐기, 소정근로 대가·정기성·일률성 충족 시 포함' },
     { item: '최소보장 성과급', include: true, note: '근무실적과 무관하게 최소 지급하기로 정한 금액만' },
     { item: '실적 연동 성과급', include: false, note: '업무성과·평가 결과에 따라 달라지면 제외' },
-    { item: '연장·야간·휴일수당, 주휴수당', include: false, note: '통상임금으로 계산되는 법정수당이지 통상임금이 아님' },
+    { item: '연장·야간·휴일수당, 주휴수당', include: false, note: '월급에 포함된 주휴분 유지, 별도 산출액 중복 가산 금지' },
     { item: '출장비·실비변상, 경조금', include: false, note: '실제 비용 보전이거나 일시·변동 지급' },
     { item: '퇴직금, 복리후생 성격의 일시금', include: false, note: '소정근로 대가가 아닌 금품' }
   ];
@@ -318,7 +358,7 @@
     { id: 'bonus', text: '정기상여금·최소보장 성과급이 통상임금에 들어가는지 따져 봤다.' },
     { id: 'recalc', text: '통상임금(시급)으로 연장·야간·휴일수당을 다시 계산해 급여명세서와 비교했다.' },
     { id: 'fixed', text: '포괄임금(고정 연장·야간·휴일수당)이면 실제 법정수당과 차액을 확인했다.' },
-    { id: 'annual', text: '미사용 연차수당이 1일 통상임금 기준으로 지급됐는지 확인했다.' },
+    { id: 'annual', text: '미사용 연차수당이 취업규칙상 기준에 따라 지급됐는지 확인했다.' },
     { id: 'limit', text: '주 연장근로가 12시간을 넘지 않는지, 실제 근로시간 기록을 남기고 있다.' },
     { id: 'claim', text: '미지급액이 있으면 임금채권 소멸시효(3년) 안에 노무사·고용노동부 상담(1350)을 받아 봤다.' }
   ];
@@ -326,6 +366,8 @@
   /* ------------------------------------------------------- API */
 
   var api = {
+
+    minimum: minimum, weekCheck: weekCheck, parseWeeks: parseWeeks, partGrant: partGrant,
     WEEK_AVG: WEEK_AVG,
     DAILY_HOURS: DAILY_HOURS,
     WEEKLY_OT_LIMIT: WEEKLY_OT_LIMIT,
