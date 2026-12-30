@@ -1,0 +1,776 @@
+---
+layout: null
+title: 해외여행 면세 한도 · 환율·카드 수수료 계산기 (관세청 2026 $800·주류 2L·담배 200개비·향수 100ml)
+permalink: /tools/travel-duty-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>해외여행 면세 한도 · 환율·카드 수수료 계산기 (관세청 2026 $800·주류 2L·담배 200개비·향수 100ml)</title>
+<meta name="description" content="관세청 2026년 현행 기준(기본 면세 $800, 술 2L·$400, 담배 200개비, 향수 100ml)으로 해외여행 면세 한도와 예상 관세를 계산합니다. 간이세율(15~47%)·자진신고 30% 감면(최대 20만원)·미신고 가산세 40%/60% 비교, 환전·해외결제 카드·트래블카드·DCC(원화결제) 수수료 비교, 국가별 팁·면세 체크리스트까지 한 화면에서 확인하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/travel-duty-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="해외여행 면세 한도 · 환율·카드 수수료 계산기 (관세청 2026 $800·주류 2L·담배 200개비·향수 100ml)">
+<meta property="og:description" content="기본 면세 $800·술 2L/$400·담배 200개비·향수 100ml. 초과 물품 관세와 자진신고 30% 감면 vs 미신고 가산세 40%, 환전·카드·DCC 수수료 비교까지 계산합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/travel-duty-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 해외여행 면세 한도 · 환율·카드 수수료 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="해외여행 면세 한도 · 환율·카드 수수료 계산기 (관세청 2026 $800·주류 2L·담배 200개비·향수 100ml)">
+<meta name="twitter:description" content="기본 면세 $800·술 2L/$400·담배 200개비·향수 100ml, 초과 시 예상 관세와 자진신고 감면, 환전·카드·DCC 수수료까지 계산합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261230-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M10 12h12v9a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-9zm2-3v3m8-3v3' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "해외여행 면세 한도 · 환율·카드 수수료 계산기",
+  "url": "https://dkdleljh.github.io/tools/travel-duty-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "관세청 2026년 현행 기준(기본 면세 $800, 술 2L·$400, 담배 200개비, 향수 100ml)으로 해외여행 면세 한도와 예상 관세를 계산하고, 간이세율·자진신고 30% 감면·미신고 가산세, 환전·해외결제 카드·DCC 수수료를 비교하는 무료 계산기입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "해외여행 면세 한도 · 환율·카드 수수료 계산기", "item": "https://dkdleljh.github.io/tools/travel-duty-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "해외여행 면세 한도는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 현행 관세법 시행규칙 제48조와 관세청 고시에 따르면 여행자 1명당 기본 면세 범위는 각 물품의 과세가격 합계 기준 미화 800달러 이하입니다. 이와 별도로 술(전체 용량 2리터 이하이고 총 가격 미화 400달러 이하), 담배(궐련 200개비, 엽궐련 50개비, 궐련형 전자담배 200개비, 니코틴용액 20ml, 기타유형 110g, 그 밖의 담배 250g 중 한 종류), 향수 100ml까지 관세가 면제됩니다. 술·담배·향수는 기본 면세 800달러와 별도로 계산하며, 만 19세 미만(출생연도 기준)은 술·담배 면세가 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "술은 몇 병까지 면세되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2025년 3월 21일 관세법 시행규칙 개정으로 주류의 병수 제한은 폐지되었습니다. 지금은 병 수와 관계없이 전체 용량이 2리터 이하이고 총 가격이 미화 400달러 이하이면 면세됩니다. 다만 면세 범위를 넘으면 병 단위로 면세 범위 안의 술만 면세되고, 나머지 병은 그 병의 전체 취득가격에 대해 과세됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "담배 면세 한도는 몇 개비인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "궐련 200개비(1보루), 엽궐련 50개비, 궐련형 전자담배 200개비, 전자담배 니코틴용액 20ml, 기타유형 전자담배 110g, 그 밖의 담배 250g입니다. 두 종류 이상의 담배를 반입하면 한 종류에 한정해 면세되므로, 궐련과 궐련형 전자담배를 함께 가져오면 한 종류만 면세됩니다. 만 19세 미만은 담배 면세가 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 한도를 넘으면 관세는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신고한 금액을 미화로 환산해 미화 800달러를 공제한 뒤, 나머지 금액을 원화로 환산하고 해당 물품의 간이세율을 적용합니다(관세청 고시 제25조·제26조). 관세법 시행령 별표 2 간이세율은 일반 물품 15%, 의류·신발·가죽·섬유 제품 18%, 모피 19%, 녹용 21%, 오락용품 47%, 고급 시계·가방과 보석·귀금속은 개별소비세 과세 기준을 넘으면 정액 + 45% 구간입니다. 간이세율은 관세와 부가가치세 등을 하나로 합친 세율입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "자진신고하면 얼마나 감면되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "관세법 제96조 제2항에 따라 여행자가 휴대품을 자진신고하면 해당 물품에 부과될 관세(간이세율 적용 물품은 간이세율로 산출한 세액)의 30%를 1인당 최대 20만원까지 경감받을 수 있습니다. 주류·담배처럼 간이세율이 아닌 품목은 순수 관세의 30%만 감면 대상입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "신고하지 않으면 가산세가 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "여행자나 승무원이 휴대품을 신고하지 않아 과세되면 납부할 세액(관세와 내국세 포함)의 40%가 가산세로 부과됩니다. 입국일을 기준으로 2년 이내에 2회 이상 신고하지 않아 가산세를 징수한 경우에는 60%가 부과됩니다(관세법 제241조 제5항 제1호, 시행령 제247조 제4항)." }
+    },
+    {
+      "@type": "Question",
+      "name": "주류와 담배는 간이세율이 적용되지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "관세법 시행령 별표 2 제4호는 주류와 담배를 간이세율 15% 적용 대상에서 제외합니다. 주류는 관세율(위스키 20%, 와인 15% 등)에 주세(증류주 72%, 과실주·청주 30%, 맥주 L당 885.7원), 교육세(주세의 30% 또는 10%), 부가가치세 10%가 차례로 붙습니다. 담배는 관세 40%에 개별소비세·담배소비세(종량)·지방교육세(담배소비세의 43.99%)·부가가치세 10%가 붙습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "환전과 해외결제 카드, DCC 중 무엇이 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "해외에서 원화로 결제하는 DCC(동적통화변환)는 환율에 통상 3~5%의 마크업이 붙어 가장 불리합니다. 결제할 때는 항상 현지 통화를 선택하세요. 일반 해외결제 카드는 국제브랜드 수수료(약 0.8%)와 카드사 수수료(약 0.2~0.5%)가 붙고, 수수료 면제 트래블카드(트래블월렛·트래블로그 등)와 현금 환전(우대율 적용)이 더 유리할 수 있습니다. 실제 수수료율은 카드사 약관에 따라 다르므로 이 계산기에서 직접 수정해 비교하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "면세점에서 산 물품도 800달러 한도에 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 출국장·시내 면세점에서 구매한 물품과 입국장 인도장에서 받은 내국물품 모두 해외에서 취득한 물품과 합산해 미화 800달러 기본 면세 범위에 포함됩니다. 800달러를 넘으면 입국장 인도장·보세판매장 내국물품, 고세율 품목 순서로 공제합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 한도는 가족이 합쳐서 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "면세 한도는 여행자 1명당 적용됩니다. 다만 2명 이상의 동반가족이 미화 800달러를 초과하는 물품 1개 또는 1세트를 휴대반입하면 1명이 반입한 것으로 보아 과세합니다. 동반가족은 대표자 1명이 일괄 신고할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입국 시 반드시 신고해야 하는 물품은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "해외에서 취득한 물품의 전체 취득가격 합계가 미화 800달러를 초과하는 물품, 1인당 면세기준을 초과하는 술·담배·향수, 판매·사업 목적 물품, 총포·마약류·농림축수산물·동식물·위조품 등은 세관에 자진신고해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 정보는 저장되거나 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "모든 계산은 입력값을 서버로 보내지 않고 브라우저 안에서만 처리합니다. 체크리스트와 여행 장바구니는 이 기기의 브라우저 저장소(localStorage)에만 저장되며 외부로 전송되지 않습니다." }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=9"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">해외여행 면세 한도 · 환율·카드 수수료 · 관세청 2026 기준 $800 · 술 2L/$400 · 담배 200개비 · 향수 100ml · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <aside class="policy-notice" role="note" aria-label="공공기관 미대표 안내">
+    <strong>안내 · 비공식 참고용 계산기</strong>
+    <p>이 계산기는 <b>관세청·기획재정부 등 정부 기관을 대표하지 않으며, 공식 서비스가 아닌 비공식 참고용 계산기</b>입니다. 관세법 시행규칙 제48조, 여행자 및 승무원 휴대품 통관에 관한 고시(관세청고시 제2026-16호), 관세법 제96조·제241조, 관세법 시행령 별표 2(간이세율)로 확인한 2026년 현행 기준을 사용했습니다. 실제 세액은 통관 시점 환율·품목 분류·세관 판단에 따라 달라질 수 있으므로, 정확한 금액은 관세청 여행자 휴대품 예상세액 조회와 세관 고지서로 확인하세요. 공식 출처 링크는 페이지 아래 <a href="#official-sources">공식 출처</a>에서 바로 열 수 있습니다.</p>
+  </aside>
+
+  <section class="hero">
+    <p class="eyebrow">해외여행 면세 한도 · 환율·카드 수수료 · DCC 비교 · 국가별 체크리스트</p>
+    <h1>면세 한도 $800, 내 장바구니는 얼마나 세금이 붙을까?</h1>
+    <p class="lede">관세청 2026년 현행 기준(<b>기본 면세 $800</b>, <b>술 2L·$400</b>, <b>담배 200개비</b>, <b>향수 100ml</b>)으로 <b>면세 한도와 예상 관세</b>를 계산하고, <b>자진신고 30% 감면(최대 20만원) vs 미신고 가산세 40%/60%</b>, <b>현금 환전·일반 카드·트래블카드·DCC(원화결제)</b> 수수료, <b>국가별 팁·면세 체크리스트</b>까지 한 화면에서 확인하세요.</p>
+    <ul class="hero-facts">
+      <li><b>기본 면세 $800</b> — 여행자 1명당 물품 과세가격 합계 기준 (관세법 시행규칙 제48조②)</li>
+      <li><b>술 2L 이하 · $400 이하</b> — 병수 제한 폐지(2025.3.21.), 초과 시 병 단위로 면세·과세 구분</li>
+      <li><b>담배 200개비</b>·궐련형 전자담배 200개비·니코틴용액 20ml·향수 100ml — 한 종류만 면세, 19세 미만은 술·담배 면세 없음</li>
+      <li><b>간이세율</b> — 일반 15% · 의류·신발 18% · 모피 19% · 녹용 21% · 고급시계·가방·보석 45% 구간 · 오락용품 47% (시행령 별표 2)</li>
+      <li><b>자진신고 감면</b> — 관세의 30%, 1인당 최대 20만원 · <b>미신고 가산세</b> 납부세액의 40%(2년 내 2회 이상 60%)</li>
+      <li><b>DCC(원화결제)</b> — 환율에 통상 3~5% 가산. 해외 결제는 항상 현지 통화 선택</li>
+    </ul>
+    <p class="app-link">여행 준비를 이어서 확인하세요 — <a href="https://tripbyzenith.tistory.com/entry/travel-medicine-carry-rule-2026"><b>해외여행 상비약 반입 기준 2026</b></a>, <a href="https://tripbyzenith.tistory.com/"><b>tripbyzenith 여행 블로그</b></a>, <a href="https://dkdleljh.github.io/tools/bonjeon-calculator/"><b>본전 계산기</b></a>, <a href="https://byzenith.tistory.com/"><b>byzenith 블로그</b></a>에서 이어서 확인하세요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-duty" aria-controls="panel-duty" aria-selected="true">① 면세 한도·예상 관세</button>
+    <button class="tab" role="tab" id="tab-fx" aria-controls="panel-fx" aria-selected="false" tabindex="-1">② 환전·카드·DCC 비교</button>
+    <button class="tab" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">③ 국가별 팁·체크리스트</button>
+  </div>
+
+  <!-- ============================================ 1. 면세 한도·예상 관세 -->
+  <section class="panel" id="panel-duty" role="tabpanel" aria-labelledby="tab-duty">
+
+    <div class="card">
+      <h2>면세 계산 조건</h2>
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="td-usd">관세 환율 (원 / 1달러)</label>
+          <input id="td-usd" type="number" inputmode="decimal" min="500" max="3000" step="1" value="1330" autocomplete="off">
+          <p class="hint">관세청은 매주 화요일 고시환율을 적용합니다. 2026-12-30 시장 환율은 약 1,331.56원 — 통관 시점 고시환율로 바꿔 입력하세요.</p>
+        </div>
+        <div class="field">
+          <label>연령 조건</label>
+          <label class="chk-inline"><input id="td-adult" type="checkbox" checked> 만 19세 이상 (출생연도 기준)</label>
+          <p class="hint">만 19세 미만은 술·담배 면세가 없어 전액 과세됩니다.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;font-size:0.95rem;">일반 물품 (기본 면세 $800 대상 · 술·담배·향수 제외)</h3>
+      <div id="td-items"></div>
+      <div class="add-item-row">
+        <select id="td-add-cat" aria-label="추가할 물품 분류"></select>
+        <button type="button" id="td-add-item" class="btn-ghost">+ 물품 추가</button>
+      </div>
+      <p class="hint">분류를 고르면 관세법 시행령 별표 2 간이세율이 적용됩니다. 합계가 $800을 넘으면 <b>고세율 품목부터</b> $800을 공제합니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>술 · 담배 · 향수 (별도 면세)</h2>
+      <p class="hint">술·담배·향수는 기본 면세 $800과 <b>따로</b> 면세 한도가 적용됩니다. 한도를 넘으면 해당 수량·병에 대해 별도 세율(관세·주세·개별소비세·소비세·부가세)로 계산합니다.</p>
+      <div class="pf-grid is-4" style="margin-top:12px;">
+        <div class="field">
+          <label for="td-alc-kind">술 종류</label>
+          <select id="td-alc-kind">
+            <option value="">없음</option>
+            <option value="whisky" selected>위스키</option>
+            <option value="brandy">브랜디·꼬냑</option>
+            <option value="spirits">보드카·럼·진</option>
+            <option value="soju">소주·고량주</option>
+            <option value="wine">와인·사케 (과실주·청주)</option>
+            <option value="beer">맥주</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="td-alc-ml">병당 용량 (ml)</label>
+          <input id="td-alc-ml" type="number" inputmode="numeric" min="0" max="5000" step="10" value="700" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="td-alc-price">병당 가격 ($)</label>
+          <input id="td-alc-price" type="number" inputmode="decimal" min="0" step="1" value="300" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="td-alc-bottles">병 수</label>
+          <input id="td-alc-bottles" type="number" inputmode="numeric" min="0" max="30" step="1" value="1" autocomplete="off">
+        </div>
+      </div>
+      <div class="pf-grid is-3" style="margin-top:12px;">
+        <div class="field">
+          <label for="td-tob-kind">담배 종류</label>
+          <select id="td-tob-kind">
+            <option value="" selected>없음</option>
+            <option value="cigarette">궐련 (일반 담배 · 200개비)</option>
+            <option value="heated">궐련형 전자담배 스틱 (200개비)</option>
+            <option value="liquid">액상형 전자담배 니코틴용액 (20ml)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="td-tob-count">수량 (개비 / ml)</label>
+          <input id="td-tob-count" type="number" inputmode="numeric" min="0" max="2000" step="10" value="0" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="td-tob-price">전체 가격 ($)</label>
+          <input id="td-tob-price" type="number" inputmode="decimal" min="0" step="1" value="0" autocomplete="off">
+        </div>
+      </div>
+      <div class="pf-grid is-3" style="margin-top:12px;">
+        <div class="field">
+          <label for="td-perf-ml">향수 병당 용량 (ml)</label>
+          <input id="td-perf-ml" type="number" inputmode="numeric" min="0" max="500" step="5" value="50" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="td-perf-price">향수 병당 가격 ($)</label>
+          <input id="td-perf-price" type="number" inputmode="decimal" min="0" step="1" value="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="td-perf-bottles">향수 병 수</label>
+          <input id="td-perf-bottles" type="number" inputmode="numeric" min="0" max="20" step="1" value="1" autocomplete="off">
+        </div>
+      </div>
+      <div class="kwh-chips" role="group" aria-label="면세 시나리오 빠른 선택">
+        <button type="button" class="preset-chip kwh-chip" data-set='{"td-usd":"1330","td-alc-kind":"whisky","td-alc-ml":"700","td-alc-price":"300","td-alc-bottles":"1","td-tob-kind":"","td-tob-count":"0","td-tob-price":"0","td-perf-ml":"50","td-perf-price":"80","td-perf-bottles":"1"}'>기본: 의류 $400 + 잡화 $450 · 위스키 1병 · 향수 1병</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"td-usd":"1330","td-alc-kind":"whisky","td-alc-ml":"700","td-alc-price":"180","td-alc-bottles":"3","td-tob-kind":"","td-tob-count":"0","td-tob-price":"0","td-perf-ml":"50","td-perf-price":"80","td-perf-bottles":"1"}'>위스키 700ml 3병($180) — 2L 초과</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"td-usd":"1330","td-alc-kind":"wine","td-alc-ml":"750","td-alc-price":"120","td-alc-bottles":"1","td-tob-kind":"cigarette","td-tob-count":"400","td-tob-price":"70","td-perf-ml":"100","td-perf-price":"200","td-perf-bottles":"1"}'>담배 2보루 + 향수 100ml · 와인 1병</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"td-usd":"1330","td-alc-kind":"","td-alc-ml":"700","td-alc-price":"0","td-alc-bottles":"0","td-tob-kind":"","td-tob-count":"0","td-tob-price":"0","td-perf-ml":"50","td-perf-price":"0","td-perf-bottles":"0"}'>술·담배·향수 없음 (물품만)</button>
+      </div>
+      <p class="hint">예시: 2026년 12월 기준 1달러 1,330원 가정. 술 주세율은 주세법 제8조(증류주 72%·과실주/청주 30%·맥주 L당 885.7원, 2026.12.31. 이전 반출·수입신고 맥주는 80% 708.6원/L), 담배는 관세 40% + 개별소비세·담배소비세·지방교육세(43.99%)·부가가치세 10%입니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>면세 한도 · 예상 관세</h2>
+        <span class="tag" id="td-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="td-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="td-next">–</p>
+      <p class="next-date" id="td-warn"></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>일반 물품 취득가 합계</small>
+          <strong id="td-total-usd">–</strong>
+          <small>기본 면세 $800 대상</small>
+        </div>
+        <div class="stat">
+          <small>기본 면세 잔여</small>
+          <strong id="td-allow-left">–</strong>
+          <small>$800에서 일반 물품 기준</small>
+        </div>
+        <div class="stat">
+          <small>과세 대상</small>
+          <strong id="td-taxable">–</strong>
+          <small>$800 초과분 · 원화 환산</small>
+        </div>
+        <div class="stat">
+          <small>자진신고 예상 납부액</small>
+          <strong id="td-declared">–</strong>
+          <small>관세 30% 감면 반영</small>
+        </div>
+      </div>
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>자진신고 감면액</small>
+          <strong id="td-discount">–</strong>
+          <small>관세 30% · 최대 20만원</small>
+        </div>
+        <div class="stat">
+          <small>미신고 시 총 납부액</small>
+          <strong id="td-undeclared">–</strong>
+          <small>가산세 40% 포함</small>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>품목별 면세·과세 계산 내역</caption>
+          <thead>
+            <tr><th scope="col">품목</th><th scope="col">취득가</th><th scope="col">면세 공제</th><th scope="col">과세가</th><th scope="col">세율</th><th scope="col">세액</th></tr>
+          </thead>
+          <tbody id="td-rows">
+            <tr><td colspan="6">물품을 추가하면 계산 내역을 보여 줍니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>자진신고 vs 미신고 가산세 비교</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">세액</th><th scope="col">감면·가산세</th><th scope="col">최종 납부액</th><th scope="col">근거</th></tr>
+          </thead>
+          <tbody id="td-compare-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>결과 요약 복사</h3>
+      <textarea id="td-copy-text" class="dl-text" rows="12" readonly aria-label="해외여행 면세 한도 계산 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="td-copy" class="btn-primary">결과 복사</button>
+        <button type="button" id="td-reset" class="btn-ghost">기본값으로</button>
+        <span class="copy-status" id="td-copy-status"></span>
+      </div>
+      <p class="hint" id="td-save-msg" role="status"></p>
+    </div>
+
+    <div class="notes">
+      <h2>이 계산기가 가정한 것 · 빠진 것</h2>
+      <div class="callout">
+        <h3>가정</h3>
+        <ul>
+          <li>기본 면세는 여행자 1명당 물품 과세가격 합계 미화 800달러이며, 술·담배·향수는 별도 면세로 계산했습니다.</li>
+          <li>일반 물품은 $800 공제 시 고세율 품목(별표 2 순서)부터 공제했습니다. 과세가격이 남는 품목에만 간이세율을 적용했습니다.</li>
+          <li>고급 시계·가방(1,923,000원 초과분)과 보석·귀금속(4,808,000원 초과분)은 별표 2 제1호의 정액 + 45% 구간을 적용했습니다.</li>
+          <li>술은 병 단위로 2L·$400 안에 들어가는 병 조합 중 세금 절감이 큰 조합을 면세로 두었습니다. 주류 세율은 2026년 기준 대표 세율입니다.</li>
+          <li>자진신고 감면은 관세(간이세율 산출 세액 포함)의 30%, 최대 20만원을 1인 기준으로 적용했습니다.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>빠진 것 · 주의</h3>
+        <ul>
+          <li>통관 시점의 관세환율·품목 번호(HS)·원산지·협정관세에 따라 실제 세액이 달라질 수 있습니다.</li>
+          <li>맥주 주세는 2026년 12월 31일 이전 반출·수입신고분 80%(708.6원/L)입니다. 이 계산기는 885.7원/L 기준입니다.</li>
+          <li>여러 종류의 담배를 반입하는 경우 한 종류만 면세되는데, 이 계산기는 한 종류 입력만 지원합니다.</li>
+          <li>승용자동차·고급가구·고급융단 등 간이세율 적용 제외 품목은 품목별 기본세율로 따로 과세됩니다.</li>
+          <li>입국장 인도장·보세판매장 내국물품 구매 수량 공제, 동반가족 일괄신고, 농림축산물 면세 한도(10만원·품목당 5kg 등)는 반영하지 않았습니다.</li>
+          <li>이 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 세액은 관세청 여행자 휴대품 예상세액 조회와 세관(125)에서 확인하세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="duty"></div>
+  </section>
+
+  <!-- ============================================ 2. 환전·카드·DCC -->
+  <section class="panel" id="panel-fx" role="tabpanel" aria-labelledby="tab-fx" hidden>
+
+    <div class="card">
+      <h2>환전·해외결제 비교 조건</h2>
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="fx-currency">현지 통화</label>
+          <select id="fx-currency" autocomplete="off"></select>
+          <p class="hint">기준 환율은 <span id="fx-rate-date">2026-12-30</span> <span id="fx-rate-source">open.er-api.com 시장 참고 환율</span>입니다. 직접 수정하세요.</p>
+        </div>
+        <div class="field">
+          <label for="fx-amount">현지 결제 금액</label>
+          <input id="fx-amount" type="number" inputmode="decimal" min="0" step="1" value="100000" autocomplete="off">
+          <p class="hint">그 나라 돈으로 계산할 금액(예: 일본 100,000엔).</p>
+        </div>
+        <div class="field">
+          <label for="fx-rate">기준 환율 (원 / <span id="fx-rate-unit">100JPY</span>)</label>
+          <input id="fx-rate" type="number" inputmode="decimal" min="0" step="0.01" value="818.35" autocomplete="off">
+          <p class="hint">통화를 바꾸면 참고 환율이 자동으로 채워지고, 직접 수정해도 됩니다.</p>
+        </div>
+      </div>
+      <div class="pf-grid is-4">
+        <div class="field">
+          <label for="fx-cash-spread">현금 환전 스프레드 (%)</label>
+          <input id="fx-cash-spread" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="1.5" autocomplete="off">
+          <p class="hint">은행 현찰 살 때 스프레드 예시(달러 기준 1.5%).</p>
+        </div>
+        <div class="field">
+          <label for="fx-cash-prefer">환전 우대율 (%)</label>
+          <input id="fx-cash-prefer" type="number" inputmode="numeric" min="0" max="100" step="5" value="50" autocomplete="off">
+          <p class="hint">우대율만큼 스프레드를 깎습니다.</p>
+        </div>
+        <div class="field">
+          <label for="fx-brand">국제브랜드 수수료 (%)</label>
+          <input id="fx-brand" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.8" autocomplete="off">
+          <p class="hint">Visa·Mastercard 등 국제브랜드 수수료 예시.</p>
+        </div>
+        <div class="field">
+          <label for="fx-issuer">카드사 수수료 (%)</label>
+          <input id="fx-issuer" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.3" autocomplete="off">
+          <p class="hint">카드사 해외서비스 수수료 예시.</p>
+        </div>
+      </div>
+      <div class="pf-grid is-4">
+        <div class="field">
+          <label for="fx-travel">트래블카드 수수료 (%)</label>
+          <input id="fx-travel" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0" autocomplete="off">
+          <p class="hint">트래블월렛·트래블로그 등 환전·해외결제 수수료 면제 프리셋(0%). 실제 약관 확인.</p>
+        </div>
+        <div class="field">
+          <label for="fx-dcc">DCC(원화결제) 가산율 (%)</label>
+          <input id="fx-dcc" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="3" autocomplete="off">
+          <p class="hint">현지 통화 대신 원화로 결제할 때 붙는 환율 마크업(통상 3~5%).</p>
+        </div>
+      </div>
+      <div class="kwh-chips" role="group" aria-label="수수료 빠른 선택">
+        <button type="button" class="preset-chip kwh-chip" data-set='{"fx-cash-spread":"1.5","fx-cash-prefer":"50","fx-brand":"0.8","fx-issuer":"0.3","fx-travel":"0","fx-dcc":"3"}'>기본: 현금 우대 50% · 일반 카드 1.1% · 트래블 0% · DCC 3%</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"fx-cash-spread":"1.75","fx-cash-prefer":"0","fx-brand":"0.8","fx-issuer":"0.3","fx-travel":"0","fx-dcc":"3"}'>우대 없는 현금 환전 + 일반 카드</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"fx-cash-spread":"1.5","fx-cash-prefer":"70","fx-brand":"0.8","fx-issuer":"0.2","fx-travel":"0.5","fx-dcc":"5"}'>DCC 5% · 트래블카드 0.5% 수수료</button>
+      </div>
+      <p class="hint">환율·수수료는 결제 시점과 카드사 약관에 따라 달라집니다. 해외 결제 화면에서 <b>원화(KRW)를 선택하면 DCC가 적용</b>되므로, 항상 <b>현지 통화</b>를 선택하세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>환전·카드·DCC 수수료 비교</h2>
+        <span class="tag" id="fx-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="fx-detail">값을 입력하면 계산됩니다.</span></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>기준 원화 환산</small>
+          <strong id="fx-base">–</strong>
+          <small>현지 금액 × 기준 환율</small>
+        </div>
+        <div class="stat">
+          <small>가장 유리한 결제액</small>
+          <strong id="fx-best">–</strong>
+          <small id="fx-best-name">–</small>
+        </div>
+        <div class="stat">
+          <small>DCC(원화결제) 추가 손실</small>
+          <strong id="fx-dcc-extra">–</strong>
+          <small>최저 수단 대비</small>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>결제 수단별 원화 결제액 · 수수료 · 최저 대비 차이</caption>
+          <thead>
+            <tr><th scope="col">결제 수단</th><th scope="col">원화 결제액</th><th scope="col">수수료율</th><th scope="col">기준 대비</th><th scope="col">최저 대비</th><th scope="col">산식</th></tr>
+          </thead>
+          <tbody id="fx-rows">
+            <tr><td colspan="6">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>결과 요약 복사</h3>
+      <textarea id="fx-copy-text" class="dl-text" rows="10" readonly aria-label="환전·카드·DCC 비교 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="fx-copy" class="btn-primary">결과 복사</button>
+        <button type="button" id="fx-reset" class="btn-ghost">기본값으로</button>
+        <span class="copy-status" id="fx-copy-status"></span>
+      </div>
+      <p class="hint" id="fx-save-msg" role="status"></p>
+    </div>
+
+    <div class="notes">
+      <h2>환전·카드 수수료 기준과 주의</h2>
+      <div class="callout">
+        <h3>결제 수단별 구조</h3>
+        <ul>
+          <li><b>현금 환전</b>: 시중은행 현찰 살 때 환율에는 스프레드가 붙고, 환전 우대율을 적용하면 실효 스프레드가 줄어듭니다.</li>
+          <li><b>일반 해외결제 카드</b>: 국제브랜드(Visa·Mastercard 등) 수수료와 카드사 해외서비스 수수료가 원화 결제액에 가산됩니다.</li>
+          <li><b>트래블카드</b>: 트래블월렛·트래블로그 등 환전·해외결제 수수료 면제 카드. 통화별 환전 한도·약관이 다르므로 확인이 필요합니다.</li>
+          <li><b>DCC(원화결제)</b>: 현지 통화 대신 원화로 청구하는 방식으로 환율에 마크업이 붙습니다. 해외 가맹점 결제 시 <b>현지 통화를 선택</b>하면 피할 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>빠진 것 · 주의</h3>
+        <ul>
+          <li>환율은 2026-12-30 시장 참고 환율이며, 실제 카드 결제는 카드사·국제브랜드 결제 시점 환율이 적용됩니다.</li>
+          <li>해외 ATM 인출 수수료, 카드 해외 이용 수수료 면제 조건(전월 실적 등), 트래블카드 충전 수수료는 반영하지 않았습니다.</li>
+          <li>환전 우대율은 은행·고객 등급·통화에 따라 달라집니다. 실제 적용 수수료율을 직접 입력해 비교하세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="fx"></div>
+  </section>
+
+  <!-- ============================================ 3. 국가별 팁·체크리스트 -->
+  <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+
+    <div class="card">
+      <h2>국가별 여행 팁</h2>
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="ck-country">여행 국가</label>
+          <select id="ck-country" autocomplete="off"></select>
+          <p class="hint">팁 문화·카드·부가세 환급은 참고용입니다. 최신 정보는 각국 공식 안내를 확인하세요.</p>
+        </div>
+      </div>
+      <div class="country-facts" id="ck-country-info"></div>
+    </div>
+
+    <div class="card">
+      <h2>면세 기준 요약표 (2026년 현행)</h2>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>관세청 여행자 휴대품 면세 범위 · 1인당</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">면세 범위</th><th scope="col">근거 · 비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">기본 면세</th><td data-label="면세 범위">미화 $800 이하</td><td data-label="근거">관세법 시행규칙 제48조② · 물품 과세가격 합계, 술·담배·향수 제외</td></tr>
+            <tr><th scope="row">술</th><td data-label="면세 범위">전체 2L 이하 · 총 $400 이하</td><td data-label="근거">병수 제한 폐지(2025.3.21.) · 초과 시 병 단위 부분 면세</td></tr>
+            <tr><th scope="row">담배</th><td data-label="면세 범위">궐련 200개비 · 엽궐련 50개비 · 궐련형 200개비 · 니코틴용액 20ml · 기타 110g · 그 밖의 담배 250g</td><td data-label="근거">두 종류 이상 반입 시 한 종류만 면세</td></tr>
+            <tr><th scope="row">향수</th><td data-label="면세 범위">100ml 이하</td><td data-label="근거">100g·3.4oz 등 준하는 부피·중량 포함</td></tr>
+            <tr><th scope="row">연령</th><td data-label="면세 범위">만 19세 이상(출생연도 기준)</td><td data-label="근거">19세 미만은 술·담배 면세 없음</td></tr>
+            <tr><th scope="row">간이세율</th><td data-label="면세 범위">15% · 18% · 19% · 21% · 47% · 45% 구간</td><td data-label="근거">관세법 시행령 별표 2 · 주류·담배 제외</td></tr>
+            <tr><th scope="row">자진신고 감면</th><td data-label="면세 범위">관세의 30% · 최대 20만원</td><td data-label="근거">관세법 제96조②</td></tr>
+            <tr><th scope="row">미신고 가산세</th><td data-label="면세 범위">납부세액의 40% · 반복 60%</td><td data-label="근거">관세법 제241조⑤ · 2년 내 2회 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>내 면세 체크리스트</h2>
+      <p class="hint">체크 상태는 이 기기의 브라우저에만 저장됩니다(localStorage). <b id="ck-progress">0 / 18 완료</b> · <span id="ck-save-msg" role="status"></span></p>
+      <ul class="check-list" id="ck-list"></ul>
+      <div class="copy-row">
+        <button type="button" id="ck-reset" class="btn-ghost">체크리스트 초기화</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>내 여행 장바구니 · 예산 ($800 한도)</h2>
+      <p class="hint">구매 예정 물품을 달러($)로 담아 두면 $800 기본면세 잔여 한도와 원화 예상 금액을 보여 줍니다. 이 기기에만 저장됩니다.</p>
+      <div class="cart-add">
+        <div class="field cart-name">
+          <label for="ck-item-name">물품 이름</label>
+          <input id="ck-item-name" type="text" placeholder="예: 시내면세점 가방" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="ck-item-usd">가격 ($)</label>
+          <input id="ck-item-usd" type="number" inputmode="decimal" min="0" step="1" placeholder="0" autocomplete="off">
+        </div>
+        <button type="button" id="ck-add" class="btn-primary">장바구니에 추가</button>
+      </div>
+      <p class="hint" id="ck-cart-msg" role="status"></p>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>장바구니 — $800 기본면세 기준</caption>
+          <thead>
+            <tr><th scope="col">물품</th><th scope="col">가격 ($)</th><th scope="col">삭제</th></tr>
+          </thead>
+          <tbody id="ck-cart-rows">
+            <tr><td colspan="3">아직 담은 물품이 없습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>장바구니 합계</small>
+          <strong id="ck-cart-total-usd">$0.00</strong>
+          <small>일반 물품 기준</small>
+        </div>
+        <div class="stat">
+          <small>원화 환산</small>
+          <strong id="ck-cart-total-krw">0원</strong>
+          <small>1달러 = 1,330원 가정</small>
+        </div>
+        <div class="stat">
+          <small>$800 한도</small>
+          <strong id="ck-cart-left">잔여 $800.00</strong>
+          <small>초과분은 관세 대상</small>
+        </div>
+      </div>
+      <div class="copy-row">
+        <button type="button" id="ck-cart-clear" class="btn-ghost">장바구니 비우기</button>
+      </div>
+    </div>
+
+    <div data-ait-retention="check"></div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="notes" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>해외여행 면세 한도는 얼마인가요?</summary>
+      <p>2026년 현행 <b>관세법 시행규칙 제48조</b>와 <b>여행자 및 승무원 휴대품 통관에 관한 고시(관세청고시 제2026-16호)</b>에 따르면 여행자 1명당 기본 면세 범위는 각 물품의 과세가격 합계 기준 <b>미화 800달러 이하</b>입니다. 이와 별도로 <b>술(2L 이하·$400 이하)</b>, <b>담배(궐련 200개비 등 한 종류)</b>, <b>향수 100ml</b>까지 관세가 면제됩니다. 술·담배·향수는 기본 면세 $800과 별도로 계산하며, 만 19세 미만(출생연도 기준)은 술·담배 면세가 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>술은 몇 병까지 면세되나요?</summary>
+      <p>2025년 3월 21일 관세법 시행규칙 개정으로 <b>주류 병수 제한은 폐지</b>되었습니다. 지금은 병 수와 관계없이 <b>전체 용량 2L 이하이고 총 가격 미화 400달러 이하</b>이면 면세됩니다. 다만 면세 범위를 넘으면 병 단위로 면세 범위 안의 술만 면세되고, 나머지 병은 그 병의 <b>전체 취득가격</b>에 과세됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>담배 면세 한도는 몇 개비인가요?</summary>
+      <p><b>궐련 200개비(1보루)</b>, 엽궐련 50개비, 궐련형 전자담배 200개비, 전자담배 니코틴용액 20ml, 기타유형 전자담배 110g, 그 밖의 담배 250g입니다. <b>두 종류 이상의 담배를 반입하면 한 종류에 한정해 면세</b>되므로 궐련과 궐련형 전자담배를 함께 가져오면 한 종류만 면세됩니다. 만 19세 미만은 담배 면세가 없습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>면세 한도를 넘으면 관세는 어떻게 계산하나요?</summary>
+      <p>신고한 금액을 미화로 환산해 <b>미화 800달러를 공제</b>한 뒤, 나머지 금액을 원화로 환산하고 해당 물품의 <b>간이세율</b>을 적용합니다(고시 제25조·제26조). <b>관세법 시행령 별표 2</b> 간이세율은 일반 물품 15%, 의류·신발·가죽·섬유 제품 18%, 모피 19%, 녹용 21%, 오락용품 47%, 고급 시계·가방과 보석·귀금속은 개별소비세 과세 기준을 넘으면 정액 + 45% 구간입니다. 간이세율은 관세와 부가가치세 등을 하나로 합친 세율입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>자진신고하면 얼마나 감면되나요?</summary>
+      <p><b>관세법 제96조 제2항</b>에 따라 여행자가 휴대품을 자진신고하면 해당 물품에 부과될 관세(간이세율 적용 물품은 간이세율로 산출한 세액)의 <b>30%를 1인당 최대 20만원까지</b> 경감받을 수 있습니다. 주류·담배처럼 간이세율이 아닌 품목은 <b>순수 관세의 30%</b>만 감면 대상입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>신고하지 않으면 가산세가 얼마인가요?</summary>
+      <p>여행자나 승무원이 휴대품을 신고하지 않아 과세되면 납부할 세액(관세와 내국세 포함)의 <b>40%</b>가 가산세로 부과됩니다. 입국일을 기준으로 <b>2년 이내에 2회 이상</b> 신고하지 않아 가산세를 징수한 경우에는 <b>60%</b>가 부과됩니다(관세법 제241조 제5항 제1호, 시행령 제247조 제4항).</p>
+    </details>
+    <details class="faq">
+      <summary>주류와 담배는 간이세율이 적용되지 않나요?</summary>
+      <p>관세법 시행령 별표 2 제4호는 <b>주류와 담배를 간이세율 15% 적용 대상에서 제외</b>합니다. 주류는 관세율(위스키 20%, 와인 15% 등)에 주세(증류주 72%, 과실주·청주 30%, 맥주 L당 885.7원), 교육세(주세의 30% 또는 10%), 부가가치세 10%가 차례로 붙습니다. 담배는 관세 40%에 개별소비세·담배소비세(종량)·지방교육세(담배소비세의 43.99%)·부가가치세 10%가 붙습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>환전과 해외결제 카드, DCC 중 무엇이 유리한가요?</summary>
+      <p>해외에서 원화로 결제하는 <b>DCC(동적통화변환)</b>는 환율에 통상 3~5%의 마크업이 붙어 가장 불리합니다. 결제할 때는 항상 <b>현지 통화를 선택</b>하세요. 일반 해외결제 카드는 국제브랜드 수수료(약 0.8%)와 카드사 수수료(약 0.2~0.5%)가 붙고, 수수료 면제 트래블카드(트래블월렛·트래블로그 등)와 현금 환전(우대율 적용)이 더 유리할 수 있습니다. 실제 수수료율은 카드사 약관에 따라 다르므로 이 계산기에서 직접 수정해 비교하세요.</p>
+    </details>
+    <details class="faq">
+      <summary>면세점에서 산 물품도 800달러 한도에 포함되나요?</summary>
+      <p>네. 출국장·시내 면세점에서 구매한 물품과 입국장 인도장에서 받은 내국물품 모두 해외에서 취득한 물품과 합산해 <b>미화 800달러 기본 면세 범위</b>에 포함됩니다. 800달러를 넘으면 입국장 인도장·보세판매장 내국물품, 고세율 품목 순서로 공제합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>면세 한도는 가족이 합쳐서 계산하나요?</summary>
+      <p>면세 한도는 <b>여행자 1명당</b> 적용됩니다. 다만 2명 이상의 동반가족이 미화 800달러를 초과하는 물품 1개 또는 1세트를 휴대반입하면 1명이 반입한 것으로 보아 과세합니다. 동반가족은 대표자 1명이 일괄 신고할 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입국 시 반드시 신고해야 하는 물품은 무엇인가요?</summary>
+      <p>해외에서 취득한 물품의 전체 취득가격 합계가 <b>미화 800달러를 초과</b>하는 물품, 1인당 면세기준을 초과하는 술·담배·향수, 판매·사업 목적 물품, 총포·마약류·농림축수산물·동식물·위조품 등은 세관에 자진신고해야 합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입력한 정보는 저장되거나 전송되나요?</summary>
+      <p>모든 계산은 입력값을 서버로 보내지 않고 브라우저 안에서만 처리합니다. 체크리스트와 여행 장바구니는 이 기기의 브라우저 저장소(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
+    </details>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">면세·환전 계산을 마쳤다면, 이어서 확인해 보세요</h2>
+    <p class="ns-lead">여행 상비약 반입 기준과 여행 블로그, 본전 계산기까지 한 번에 챙겨 보세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://tripbyzenith.tistory.com/entry/travel-medicine-carry-rule-2026">
+        <span class="ns-badge">여행 준비</span>
+        <span class="ns-title">해외여행 상비약 반입 기준 2026</span>
+        <span class="ns-desc">6병·3개월 허용과 금지 성분, 일본 반입 기준을 정리한 오늘의 여행 블로그 글입니다.</span>
+        <span class="ns-go">글 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://tripbyzenith.tistory.com/">
+        <span class="ns-badge">여행 블로그</span>
+        <span class="ns-title">tripbyzenith.tistory.com</span>
+        <span class="ns-desc">DCC·해외결제, eSIM·로밍, 항공 마일리지, 면세 한도 등 해외여행 준비 이야기를 정리합니다.</span>
+        <span class="ns-go">글 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="ns-badge">본전 계산기</span>
+        <span class="ns-title">본전 계산기</span>
+        <span class="ns-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://byzenith.tistory.com/">
+        <span class="ns-badge">생활 금융 블로그</span>
+        <span class="ns-title">byzenith.tistory.com</span>
+        <span class="ns-desc">세금·카드·정부지원금·환전·해외결제 등 생활 금융 이야기를 글로 정리합니다.</span>
+        <span class="ns-go">글 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/year-end-tax-calc/">
+        <span class="related-title">연말정산 카드 소득공제 · 환급 계산기</span>
+        <span class="related-desc">신용카드·체크카드·대중교통·문화체육 소득공제와 예상 환급액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
+        <span class="related-title">2027 연차 · 황금연휴 휴가 설계기</span>
+        <span class="related-desc">연차 N일을 붙여 가장 길게 쉬는 방법과 2027 공휴일 달력을 정리합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 · 4대보험 계산기</span>
+        <span class="related-desc">4대보험·소득세를 빼고 월 실수령액과 연봉 인상 효과를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/changes-2027-calc/">
+        <span class="related-title">2027 달라지는 제도 · 내 지갑 변화 계산기</span>
+        <span class="related-desc">2027년 최저임금·국민연금 10%·건강보험 변경으로 월 실수령액이 얼마나 바뀌는지 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tripbyzenith.tistory.com/">
+        <span class="related-title">여행 블로그 (tripbyzenith)</span>
+        <span class="related-desc">DCC·해외결제·eSIM·로밍·면세 한도 등 해외여행 준비 이야기를 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그 (byzenith)</span>
+        <span class="related-desc">세금·카드·정부지원금·생활 금융 이야기를 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <h3 id="official-sources">공식 출처 (원문 확인)</h3>
+    <ul>
+      <li>국가법령정보센터 — 「관세법 시행규칙」 제48조(관세가 면제되는 여행자 휴대품 등) [시행 2026.7.31., 재정경제부령 제42호] — <a href="https://www.law.go.kr/법령/관세법시행규칙" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「관세법」 제96조(여행자 휴대품 및 이사물품 등의 감면)·제241조(수출·수입 또는 반송의 신고) [시행 2026.10.2., 법률 제21490호] — <a href="https://www.law.go.kr/법령/관세법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「관세법 시행령」 별표 2(간이세율)·제247조(가산세율) [시행 2026.12.15., 대통령령 제36941호] — <a href="https://www.law.go.kr/법령/관세법시행령" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>국가법령정보센터 — 「여행자 및 승무원 휴대품 통관에 관한 고시」 [시행 2026.4.1., 관세청고시 제2026-16호] (제18조·제19조 면세범위, 제25조 세액계산, 제26조 간이세율) — <a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000276768" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>관세청 — 여행자 휴대품 통관(면세범위·주류 2L/$400·담배 200개비·향수 100ml) — <a href="https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&amp;mi=2837" rel="noopener nofollow" target="_blank">customs.go.kr</a></li>
+      <li>관세청 — 여행자 휴대품 예상세액 조회서비스(자진신고 감면 30%·20만원 한도, 미신고 가산세 40%/60%) — <a href="https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do" rel="noopener nofollow" target="_blank">customs.go.kr</a></li>
+      <li>관세청 인천공항본부세관 — 주요품목 간이세율표 — <a href="https://www2.customs.go.kr/incheon_airport/cm/cntnts/cntntsView.do?cntntsId=6920&amp;mi=12714" rel="noopener nofollow" target="_blank">customs.go.kr</a></li>
+      <li>국가법령정보센터 — 「주세법」 제8조(주류의 과세표준 및 세율)·「교육세법」 제3조·「부가가치세법」 제29조·「지방세법」 제52조·제151조(담배소비세·지방교육세) — <a href="https://www.law.go.kr/법령/주세법" rel="noopener nofollow" target="_blank">law.go.kr</a></li>
+      <li>법제처 찾기 쉬운 생활법령정보 — 면세점 이용(자진신고 혜택·가산세·간이세율) — <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=9&amp;csmfldSeq=715&amp;itrfldNo=2&amp;itritmNo=1&amp;itrrlNo=1&amp;lang=ko" rel="noopener nofollow" target="_blank">easylaw.go.kr</a></li>
+      <li>관세청 고객지원센터 — 주류 반입 문의 답변(2025-04-28, 병수 제한 폐지·2L·$400) — <a href="https://www.customs.go.kr/kcs/ad/crmcc/selectBoardView.do?cnslAcapSrno=3512601&amp;mi=6827" rel="noopener nofollow" target="_blank">customs.go.kr</a></li>
+    </ul>
+    <h3>기준 정리 (2026-12-30 확인)</h3>
+    <ul>
+      <li><b>기본 면세</b>: 여행자 1명당 미화 800달러 이하 (관세법 시행규칙 제48조②, 고시 제18조①)</li>
+      <li><b>술</b>: 전체 용량 2L 이하 · 총 가격 $400 이하 · 병수 제한 폐지(2025.3.21.) · 만 19세 미만 면세 없음</li>
+      <li><b>담배</b>: 궐련 200개비, 엽궐련 50개비, 궐련형 전자담배 200개비, 니코틴용액 20ml, 기타유형 110g, 그 밖의 담배 250g — 두 종류 이상은 한 종류만</li>
+      <li><b>향수</b>: 100ml 이하 (100g·3.4oz 등 준하는 부피·중량 포함)</li>
+      <li><b>간이세율</b>: 일반 15% · 의류·신발·가죽·섬유 18% · 모피 19% · 녹용 21% · 오락용품 47% · 고급 시계·가방(1,923,000원 초과분 45% 구간) · 보석·귀금속(4,808,000원 초과분 45% 구간). 주류·담배·승용차·고급가구·고급융단 등은 간이세율 제외</li>
+      <li><b>자진신고 감면</b>: 관세(간이세율 산출 세액 포함)의 30%, 1인당 최대 20만원 (관세법 제96조②)</li>
+      <li><b>미신고 가산세</b>: 납부세액(관세+내국세)의 40%, 2년 내 2회 이상 반복 시 60% (관세법 제241조⑤, 시행령 제247조④)</li>
+      <li><b>주류 세율</b>: 관세(위스키 20%·와인 15% 등) + 주세(증류주 72%·과실주/청주 30%·맥주 L당 885.7원) + 교육세(주세의 30%·10%) + 부가가치세 10%</li>
+      <li><b>담배 세율</b>: 관세 40% + 개별소비세(궐련 20개비당 594원 등) + 담배소비세(궐련 20개비당 1,007원 등) + 지방교육세(담배소비세의 43.99%) + 부가가치세 10%</li>
+      <li><b>환율 기준</b>: 2026-12-30 00:02 UTC open.er-api.com 시장 참고 환율(1달러 1,331.56원·100엔 818.35원 등). 관세청 고시환율·카드 결제 환율과 다를 수 있어 직접 수정</li>
+    </ul>
+    <p class="fine">이 계산기는 관세청·기획재정부 등 정부 기관을 대표하지 않으며, 공식 서비스와 제휴·승인 관계가 없는 비공식 참고용 계산기입니다. 기준은 2026년 12월 30일에 확인한 관세법·시행령·시행규칙, 여행자 및 승무원 휴대품 통관에 관한 고시, 관세청 안내입니다. 통관 시점 환율·품목 분류·원산지·협정관세·세관 판단에 따라 실제 세액과 다를 수 있으며, 환율·카드 수수료는 예시입니다. 정확한 세액은 관세청 여행자 휴대품 예상세액 조회와 세관(125)에서 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다(체크리스트·장바구니는 이 기기에만 저장).</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+    <span class="foot-note">이 계산기는 관세청·기획재정부 등 정부 기관을 대표하지 않으며, 공식 서비스가 아닌 비공식 참고용 계산기입니다. 계산 결과는 참고용이며, 실제 세액은 관세청 여행자 휴대품 예상세액 조회와 세관(125)으로 확인하세요.</span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20261230-1"></script>
+<script src="assets/app.js?v=20261230-1"></script>
+</body>
+</html>
