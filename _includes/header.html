@@ -1,0 +1,15 @@
+<header class="site-header" role="banner">
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="메뉴 열기 및 닫기" aria-controls="main-links">
+      <label for="nav-trigger"><span class="menu-icon" aria-hidden="true">☰</span></label>
+      <div class="trigger" id="main-links">
+        {% for path in site.header_pages %}
+          {% assign item = site.pages | where: 'path', path | first %}
+          {% if item.title %}<a class="page-link" href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>{% endif %}
+        {% endfor %}
+      </div>
+    </nav>
+  </div>
+</header>

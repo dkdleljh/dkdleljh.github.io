@@ -8,11 +8,14 @@
   <link rel="alternate" hreflang="x-default" href="https://dkdleljh.github.io/">
   {%- endif -%}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
-  <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}?v=20261219">
+  <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}?v=20261230a">
   {%- feed_meta -%}
   {%- if jekyll.environment == 'production' -%}
-  <script defer src="/assets/zenith_analytics.js?v=9"></script>
+  <script defer src="/assets/zenith_analytics.js?v=10"></script>
   {%- endif -%}
+  {%- assign section = page.url | split: '/' | shift | first -%}
+  {%- unless section == 'privacy' or section == 'links' or section == 'terms' -%}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+  {%- endunless -%}
   {%- include head-custom.html -%}
 </head>

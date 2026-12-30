@@ -107,7 +107,7 @@ class GamePageTests(unittest.TestCase):
             with self.subTest(page=rel):
                 raw, page = parse(rel)
                 self.assertIn('adsbygoogle.js?client=ca-pub-9544791777233942', raw)
-                self.assertIn('/assets/zenith_analytics.js?v=9', raw)
+                self.assertIn('/assets/zenith_analytics.js?v=10', raw)
                 self.assertIn('/assets/css/games.css', raw)
                 for asset in page.assets:
                     if asset.startswith('/'):

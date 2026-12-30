@@ -287,3 +287,34 @@ a:hover { color: var(--accent); }
   .guide-title { color: #e2e8f0; }
   .guide-desc { color: #cbd5e1; }
 }
+
+/* Keep horizontal scrolling local to data tables, including without JS. */
+.guide-table { max-width: 100%; overflow-x: auto; margin: 0 0 1.5rem; }
+.guide-table table { min-width: 100%; width: auto; margin: 0; }
+.guide-table th, .guide-table td { min-width: 5em; word-break: keep-all; }
+.post-content p, .post-content li { overflow-wrap: anywhere; }
+.post-meta, .footer-col-wrapper, blockquote, .footer-legal .footer-copy { color: #475569; }
+.toss-cta-hub-chip, .toss-cta-hub-btn, .toss-cta-hub-btn:hover { background: #174faf; }
+.guide-table:focus-visible, .site-nav input:focus-visible + label, a:focus-visible {
+  outline: 3px solid #195bc2; outline-offset: 2px;
+}
+@media screen and (max-width: 600px) {
+  .site-nav input.nav-trigger { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .site-nav label[for="nav-trigger"], .site-nav .menu-icon { width: 44px; height: 44px; }
+  .site-nav .menu-icon { padding: 0; line-height: 44px; font-size: 24px; }
+  .site-nav .page-link { padding: 10px 14px; }
+}
+@media (prefers-color-scheme: dark) {
+  .guide-date, .tool-card .tool-badge, .tool-order, .tool-go, .channel-kind { color: #bfdbfe; }
+  .channel-card, .channel-card:hover { background: #1e293b; }
+  .grid-note { color: #475569; }
+}
+
+/* Long repository names and package IDs must wrap at narrow widths. */
+.project-entry, .post-content h2, .post-content code { overflow-wrap: anywhere; }
+.post-content > table { table-layout: fixed; width: 100%; }
+.post-content > table td, .post-content > table th {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: normal;
+}

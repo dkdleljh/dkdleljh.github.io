@@ -6,7 +6,7 @@ permalink: /links/
 
 <span class="chip">Si Vis Pacem, Para Bellum.</span>
 
-# 온라인 명함
+## 온라인 명함
 
 안녕하세요. **Zenith**입니다.
 

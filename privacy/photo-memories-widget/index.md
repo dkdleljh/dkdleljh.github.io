@@ -6,7 +6,7 @@ description: Privacy policy and support page for Photo Memories Widget (com.devb
 image: /assets/img/og-card.png
 ---
 
-# Your photos. Your home screen.
+## Your photos. Your home screen.
 
 Photo Memories Widget keeps the moments you choose in native Android widgets. This page explains how your information is handled and how to get help.
 

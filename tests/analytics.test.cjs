@@ -9,7 +9,7 @@ const SENSITIVE = ['/tools/national-pension-calc/','/tools/overtime-pay-calc/','
   '/en/tools/en-severance/','/en/tools/en-freelance/']
 function boot(pathname, {allow, gpc, blocked, noindex}={}) {
  const scripts=[], controls={}, listeners={}, storage={}, cookieWrites=[], timers=[]
- const make=tag=>({tag, style:{}, scrollIntoView(){}, append(){}, prepend(){}, setAttribute(){}, replaceChildren(){},
+ const make=tag=>({tag, style:{}, scrollIntoView(){}, append(){}, prepend(){}, setAttribute(k,v){this[k]=v}, replaceChildren(){},
    addEventListener(k,f){ if(tag==='button') controls[this.textContent]=f }})
  const document={body:make('body'),head:{append(x){scripts.push(x)}},createElement:make,querySelector:()=>noindex,
    addEventListener(k,f){listeners[k]=f},removeEventListener(k){delete listeners[k]}}
@@ -19,7 +19,7 @@ function boot(pathname, {allow, gpc, blocked, noindex}={}) {
  function XHR(){ this.url='' }
  XHR.prototype.open=function(m,u){ this.url=String(u) }
  XHR.prototype.send=function(){ xhrLog.push(this.url) }
- const window={addEventListener(k,f){listeners['window:'+k]=f},XMLHttpRequest:XHR}
+ const window={fetch:async input=>String(input.url||input),addEventListener(k,f){listeners['window:'+k]=f},XMLHttpRequest:XHR}
  const location={hostname:'dkdleljh.github.io',origin:'https://dkdleljh.github.io',pathname,search:'?salary=SECRET',hash:'#SECRET'}
  const localStorage={setItem(k,v){if(blocked)throw Error();storage[k]=v},getItem(k){if(blocked)throw Error();return storage[k]}}
  const nav={globalPrivacyControl:gpc,sendBeacon(u){beaconLog.push(String(u));return true}}
@@ -163,4 +163,28 @@ test('calculator tabs count as calc_submit (throttled)',()=>{
  a.click('HUG 보증보험','tab')
  assert.deepEqual(a.q().filter(args=>args[0]==='event').map(args=>args[1]),['calc_submit'])
  assert.deepEqual(a.cq().at(-1),['event','calc_submit'])
+})
+
+test('withdrawal between XHR open and send also blocks fetch with a Request URL',async()=>{
+ const a=boot('/tools/jeonse-calc/',{allow:true})
+ const x=new a.window.XMLHttpRequest()
+ const url='https://q.clarity.ms/collect'
+ x.open('POST',url)
+ assert.equal(a.document.body['data-clarity-mask'],'true')
+ a.controls['방문 분석 설정 · 허용'](); a.controls['거부']()
+ x.send('data')
+ assert.deepEqual(a.xhrLog,[])
+ await assert.rejects(a.window.fetch({url}),/Analytics disabled/)
+ await assert.rejects(a.window.fetch(url),/Analytics disabled/)
+ assert.equal(await a.window.fetch('https://example.org/collect'),'https://example.org/collect')
+ x.open('GET','/local'); x.send()
+ assert.deepEqual(a.xhrLog,['/local'])
+ a.controls['방문 분석 설정 · 꺼짐']();a.controls['허용']()
+ assert.equal(await a.window.fetch(url),url)
+})
+test('GPC takes priority over saved consent for previously opened transports',()=>{
+ const a=boot('/',{allow:true,gpc:true})
+ a.xhr('https://q.clarity.ms/collect');a.beacon('https://q.clarity.ms/collect')
+ assert.deepEqual(a.xhrLog,[]);assert.deepEqual(a.beaconLog,[])
+ assert.deepEqual(a.srcs(),[])
 })

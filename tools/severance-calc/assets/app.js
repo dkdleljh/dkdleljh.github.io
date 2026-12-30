@@ -99,7 +99,7 @@
   function syncTabFromHash() {
     var h = String(location.hash || '').replace('#', '');
     var idx = TAB_IDS.indexOf(h);
-    if (idx > 0 && tabs[idx] && tabs[idx].getAttribute('aria-selected') !== 'true') {
+    if (idx >= 0 && tabs[idx] && tabs[idx].getAttribute('aria-selected') !== 'true') {
       selectTab(idx, false);
     }
   }

@@ -248,14 +248,29 @@
     var sub = $('hug-verdict-sub');
     verdict.className = 'verdict';
 
-    if (r.eligible) {
+    // When the two published denominators disagree, do not issue a verdict.
+    var low = input.price * 54 / 100;
+    var high = input.price * 60 / 100;
+    var conflict = input.price > 0 && input.seniorDebt > low && input.seniorDebt <= high;
+    var missing = input.price <= 0 || input.deposit <= 0 || !$('hug-senior').value.trim();
+    if (missing) {
+      main.textContent = '주택가격·보증금·선순위채권을 입력하세요';
+      sub.textContent = '선순위채권이 없으면 0을 입력하세요.';
+    } else if (input.detachedMulti) {
+      main.textContent = '가입 판단 보류 · 다른 세입자와 공실 자료 필요';
+      sub.textContent = '이 계산기는 단독·다중·다가구의 선순위 보증금과 최우선변제금을 구분할 수 없습니다.';
+    } else if (conflict) {
+      main.textContent = '가입 판단 보류 · 선순위채권 기준 확인 필요';
+      sub.textContent = '주택가액의 60%는 ' + C.formatKorean(low) +
+        ', 주택가격의 60%는 ' + C.formatKorean(high) + '입니다. 신청일의 적용 기준을 HUG에 확인하세요.';
+    } else if (r.eligible) {
       verdict.classList.add('is-good');
-      main.textContent = 'HUG 가입 요건을 충족합니다';
+      main.textContent = '입력 조건 예시 충족 · 실제 가입은 HUG 심사 필요';
       sub.textContent = '보증한도 ' + C.formatKorean(r.limit) + ' · 예상 보증료 ' + C.formatWon(r.fee) +
         ' (' + r.months + '개월 기준, 월 ' + C.formatKorean(r.monthlyFee) + ')';
     } else {
       verdict.classList.add('is-bad');
-      main.textContent = '이 조건으로는 가입이 어렵습니다';
+      main.textContent = '입력 조건 예시 미충족 · HUG 기준 별도 확인';
       sub.textContent = r.problems[0] + (r.problems.length > 1 ? ' 외 ' + (r.problems.length - 1) + '건' : '');
     }
 
@@ -275,11 +290,12 @@
       ok: r.houseValue > 0 && input.seniorDebt <= r.houseValue * 0.6,
       html: '선순위채권 ' + C.formatKorean(input.seniorDebt) + ' — 주택가액의 60% 이내'
     });
-    if (input.detachedMulti) {
-      checks.push({
-        ok: r.houseValue > 0 && (input.seniorDebt + r.convertedDeposit) <= r.houseValue * 0.8,
-        html: '단독·다가구: 선순위채권과 다른 세입자 보증금 합계 — 주택가액의 80% 이내'
-      });
+    // Other tenants and vacant units are not modelled. Do not show pass/fail checks.
+    if (input.detachedMulti || conflict || missing) {
+      $('hug-checks').replaceChildren();
+      ['limit','ratio','rate','fee'].forEach(function (key) { $('hug-' + key).textContent = '–'; });
+      ['ratio-tier','rate-note','fee-month','fee-detail'].forEach(function (key) { $('hug-' + key).textContent = ''; });
+      return;
     }
     $('hug-checks').innerHTML = checks.map(function (c) {
       return '<li class="' + (c.ok ? 'ok' : 'no') + '">' + c.html + '</li>';

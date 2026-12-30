@@ -60,6 +60,9 @@
   }
   function startClarity() {
     if (!useClarity || navigator.globalPrivacyControl === true) return;
+    if (path.includes('/tools/') && path !== '/tools/') {
+      document.body.setAttribute('data-clarity-mask', 'true');
+    }
     loadClarity();
     // Consent V2: the site uses analytics only (no advertising storage).
     if (clarityGranted !== true) signalClarity(true);
@@ -93,7 +96,7 @@
       cookie_domain:location.hostname,cookie_prefix:'zenith',cookie_expires:15552000,cookie_update:false,
       page_referrer:'', page_title:path, page_location:location.origin + path});
     const send = name => {
-      if (allowed !== true) return;
+      if (allowed !== true || navigator.globalPrivacyControl === true) return;
       tag('event', name, {send_to:id,page_location:location.origin + path,page_title:path,page_referrer:''});
       if (useClarity) clarity('event', name);
     };
@@ -136,7 +139,7 @@
     }
   }
   function set(value, persist = true) {
-    allowed = value === true;
+    allowed = value === true && navigator.globalPrivacyControl !== true;
     if (persist) try { localStorage.setItem(key, JSON.stringify({allow:allowed, until: Date.now()+15552000000})); } catch (_) {}
     if (allowed) {
       startGa();
@@ -157,10 +160,10 @@
   function show(event) {
     container.replaceChildren();
     const noteText = useClarity
-      ? (en ? 'Allow Google Analytics and Microsoft Clarity to measure visits and tool use? Form values, results and personal screens are masked. This choice is stored for 180 days (Clarity cookies can last up to 1 year). You can change it at any time below. '
-            : '방문 통계와 계산기 사용 여부를 Google Analytics와 Microsoft Clarity로 측정할까요? 입력값과 결과, 개인 화면 내용은 가려서 수집하며, 이 선택은 180일간 저장됩니다(Clarity 쿠키는 최대 1년). 아래에서 언제든 변경할 수 있습니다. ')
-      : (en ? 'Allow Google Analytics to measure visits and calculator use? This pay, severance or tax calculator never loads Microsoft Clarity session recording. Form values and results are not collected. This choice is stored for 180 days. You can change it at any time below. '
-            : '방문 통계와 계산기 사용 여부를 Google Analytics로 측정할까요? 이 페이지는 급여·건강보험·세무 계산기로 화면 녹화(Microsoft Clarity)를 불러오지 않습니다. 입력값과 결과는 수집하지 않으며, 이 선택은 180일간 저장됩니다. 아래에서 언제든 변경할 수 있습니다. ');
+      ? (en ? 'Allow Google Analytics and Microsoft Clarity to measure visits and tool use? On calculators, masking is enabled for page text. Ad settings are separate. This choice is stored for 180 days (Clarity cookies can last up to 1 year). You can change it at any time below. '
+            : '방문 통계와 계산기 사용 여부를 Google Analytics와 Microsoft Clarity로 측정할까요? 계산기 화면의 글자는 가리도록 설정합니다. 맞춤 광고 설정은 별도입니다. 이 선택은 180일간 저장됩니다(Clarity 쿠키는 최대 1년). 아래에서 언제든 변경할 수 있습니다. ')
+      : (en ? 'Allow Google Analytics to measure visits and calculator use? This calculator never loads Microsoft Clarity session recording. Form values and results are not collected. This choice is stored for 180 days. You can change it at any time below. '
+            : '방문 통계와 계산기 사용 여부를 Google Analytics로 측정할까요? 이 페이지는 화면 녹화(Microsoft Clarity)를 불러오지 않습니다. 입력값과 결과는 수집하지 않으며, 이 선택은 180일간 저장됩니다. 아래에서 언제든 변경할 수 있습니다. ');
     const note = el('span', noteText);
     const a = el('a', en ? 'Privacy' : '개인정보처리방침', 'text-decoration:underline;color:#304b99');
     a.href = '/privacy/';
@@ -179,16 +182,25 @@
       const m = String(url).match(/^(?:https?:)?\/\/([^\/?#]+)/i);
       return !!m && /(^|\.)clarity\.ms$/i.test(m[1].split(':')[0]);
     };
-    const blocked = url => allowed !== true && isClarity(url);
+    const blocked = url => (allowed !== true || navigator.globalPrivacyControl === true) && isClarity(url);
+    if (typeof window.fetch === 'function') {
+      const originalFetch = window.fetch;
+      window.fetch = function (input) {
+        if (blocked(input && input.url || input)) {
+          return Promise.reject(new TypeError('Analytics disabled'));
+        }
+        return originalFetch.apply(this, arguments);
+      };
+    }
     const XHR = window.XMLHttpRequest;
     if (XHR && XHR.prototype) {
       const open = XHR.prototype.open, send = XHR.prototype.send;
       XHR.prototype.open = function (method, url) {
-        this.__zenithClarityBlock = blocked(url);
+        this.__zenithClarityURL = String(url);
         return open.apply(this, arguments);
       };
       XHR.prototype.send = function () {
-        if (this.__zenithClarityBlock) return;
+        if (blocked(this.__zenithClarityURL)) return;
         return send.apply(this, arguments);
       };
     }

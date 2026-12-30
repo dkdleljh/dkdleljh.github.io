@@ -577,6 +577,7 @@ function bindEvents() {
     else if (state === 'ready') startRun();
   });
   window.addEventListener('keydown', (event) => {
+    if (event.target.closest?.('a, button, input, textarea, select, .rs-about')) return;
     if (event.code === 'Space' || event.code === 'ArrowUp' || event.code === 'Enter') {
       event.preventDefault();
       if (state === 'running') jump();

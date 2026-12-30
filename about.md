@@ -8,7 +8,7 @@ image: /assets/img/og-card.png
 
 <img src="/assets/img/avatar.svg" alt="avatar" width="120" height="120" style="border-radius:24px;" />
 
-# Zenith
+## Zenith
 
 **Si Vis Pacem, Para Bellum.**
 
@@ -63,3 +63,9 @@ image: /assets/img/og-card.png
 - 링크 모음: [/links/]({{ "/links/" | relative_url }})
 - 프로젝트: [/projects/]({{ "/projects/" | relative_url }})
 - 개인정보처리방침: [/privacy/]({{ "/privacy/" | relative_url }}) · 이용약관: [/terms/]({{ "/terms/" | relative_url }})
+
+## 계산 예시와 정정 요청
+
+가이드 작성과 사이트 관리는 Zenith가 맡습니다. 글에 표시한 적용 연도와 근거 문서를 먼저 확인해 주세요. 가정한 근로시간이나 세율, 금액 절사 단위가 다르면 같은 연봉이나 사용량으로도 결과가 달라집니다. 계산기 결과는 기관의 자격 결정이나 고지서를 대신할 수 없습니다.
+
+오류가 의심되면 [운영자에게 정정 요청](mailto:dev.zenith.official@gmail.com)으로 글 주소, 해당 문장, 적용일과 비교한 공식 문서의 링크를 보내 주세요. 비교에는 가상 숫자를 사용하고 주민등록번호, 실제 급여명세서와 계약서 원본은 보내지 마세요.
