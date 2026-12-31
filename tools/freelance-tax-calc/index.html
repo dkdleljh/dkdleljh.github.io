@@ -1,6 +1,6 @@
 ---
 layout: null
-title: 3.3% 원천징수 계산기 · 프리랜서 종합소득세 환급 (2026)
+title: 원천징수 계산기 · 프리랜서 종합소득세 정산 (2026·2027 지급분)
 permalink: /tools/freelance-tax-calc/
 ---
 <!DOCTYPE html>
@@ -10,25 +10,25 @@ permalink: /tools/freelance-tax-calc/
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<title>3.3% 원천징수 계산기 · 프리랜서 종합소득세 환급 (2026)</title>
-<meta name="description" content="3.3% 원천징수 실수령액과 5월 종합소득세 환급·추가납부액을 단순경비율·기준경비율·장부 경비로 계산합니다. 같은 총보수에서 사업소득(프리랜서)과 근로소득(4대보험 직장인)의 세후 실수령·퇴직금을 비교하고, 부업·N잡 합산 소득세까지 한 화면에서 확인합니다.">
+<title>원천징수 계산기 · 프리랜서 종합소득세 정산 (2026·2027 지급분)</title>
+<meta name="description" content="원천징수 실수령액과 5월 종합소득세 환급·추가납부액을 단순경비율·기준경비율·장부 경비로 계산합니다. 같은 총보수에서 사업소득(프리랜서)과 근로소득(4대보험 직장인)의 세후 실수령·퇴직금을 비교하고, 부업·N잡 합산 소득세까지 한 화면에서 확인합니다.">
 <link rel="canonical" href="https://dkdleljh.github.io/tools/freelance-tax-calc/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="3.3% 원천징수 계산기 · 프리랜서 종합소득세 환급">
-<meta property="og:description" content="계약금액에서 3.3%를 떼고 남는 돈과 5월에 돌려받을(더 낼) 세금을 단순·기준경비율로 계산합니다. 사업소득 vs 근로소득, 부업 합산 종합소득세까지.">
+<meta property="og:title" content="원천징수 계산기 · 프리랜서 종합소득세 환급">
+<meta property="og:description" content="계약금액에서 원천징수 후 남는 돈과 5월에 돌려받을(더 낼) 세금을 단순·기준경비율로 계산합니다. 사업소득 vs 근로소득, 부업 합산 종합소득세까지.">
 <meta property="og:url" content="https://dkdleljh.github.io/tools/freelance-tax-calc/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Zenith Tools">
 <meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Zenith 도구 허브 — 3.3% 원천징수·프리랜서 세금 계산기">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 원천징수·프리랜서 세금 계산기">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="3.3% 원천징수 계산기 · 프리랜서 종합소득세 환급">
-<meta name="twitter:description" content="3.3% 실수령액과 5월 종합소득세 정산, 사업소득 vs 근로소득, 부업 합산 세금을 2026년 기준으로 계산합니다.">
+<meta name="twitter:title" content="원천징수 계산기 · 프리랜서 종합소득세 환급">
+<meta name="twitter:description" content="실수령액과 5월 종합소득세 정산, 사업소득 vs 근로소득, 부업 합산 세금을 계산합니다. 원천징수는 2026·2027년 지급일 기준입니다.">
 <meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261214">
+<link rel="stylesheet" href="assets/style.css?v=20261231w">
 <link rel="stylesheet" href="../../assets/css/next-step.css?v=20261214">
 <link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 21V11h14v10' stroke='%2359d1c8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%2359d1c8'/%3E%3C/svg%3E">
@@ -36,12 +36,12 @@ permalink: /tools/freelance-tax-calc/
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "3.3% 원천징수 계산기 · 프리랜서 종합소득세 환급",
+  "name": "원천징수 계산기 · 프리랜서 종합소득세 환급",
   "url": "https://dkdleljh.github.io/tools/freelance-tax-calc/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko",
-  "description": "계약금액에서 3.3%(소득세 3%+지방소득세 0.3%)를 뗀 실수령액과, 단순경비율·기준경비율·장부 경비를 반영한 5월 종합소득세 환급·추가납부액을 계산합니다. 같은 총보수에서 사업소득과 근로소득의 세후 실수령·4대보험·퇴직금을 비교하고, 근로소득에 부업 사업소득을 합산한 종합소득세까지 보여 줍니다.",
+  "description": "계약금액에서 국세와 지방세 원천징수 후 실수령액과, 단순경비율·기준경비율·장부 경비를 반영한 5월 종합소득세 환급·추가납부액을 계산합니다. 같은 총보수에서 사업소득과 근로소득의 세후 실수령·4대보험·퇴직금을 비교하고, 근로소득에 부업 사업소득을 합산한 종합소득세까지 보여 줍니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
 }
@@ -53,7 +53,7 @@ permalink: /tools/freelance-tax-calc/
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
     { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
-    { "@type": "ListItem", "position": 3, "name": "3.3% 원천징수·프리랜서 세금 계산기", "item": "https://dkdleljh.github.io/tools/freelance-tax-calc/" }
+    { "@type": "ListItem", "position": 3, "name": "원천징수·프리랜서 세금 계산기", "item": "https://dkdleljh.github.io/tools/freelance-tax-calc/" }
   ]
 }
 </script>
@@ -64,18 +64,18 @@ permalink: /tools/freelance-tax-calc/
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "3.3% 원천징수는 무슨 세금인가요?",
+      "name": "원천징수는 무슨 세금인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "사업소득을 지급하는 쪽이 프리랜서 대금에서 소득세 3%와 지방소득세 0.3%를 미리 떼어 국가에 내는 돈입니다. 합쳐서 3.3%이고, 1,000만원 계약이면 33만원을 떼고 967만원을 받습니다. 이 돈은 최종 세금이 아니라 5월 종합소득세 신고 때 미리 낸 세금(기납부세액)으로 정산됩니다."
+        "text": "일반 원천징수 대상은 2026년 지급분 3.3%, 2027년 1월 1일 이후 지급분 2.2%입니다. 법정 예외는 3.3% 또는 22%입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "3.3%만 떼면 세금이 끝나나요?",
+      "name": "원천징수로 세금이 끝나나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "아닙니다. 사업소득이 있으면 이듬해 5월 1일부터 31일까지 종합소득세를 신고해야 합니다. 3.3%는 소득세 3%를 미리 낸 것이라, 소득이 적거나 경비가 많으면 환급되고, 소득이 크면 누진세율(6~45%)이 적용되어 추가로 낼 수 있습니다. 신고하지 않으면 무신고 가산세가 붙습니다."
+        "text": "원천징수는 선납입니다. 결정세액에서 기납부액을 뺀 차이가 양수면 추가납부, 음수면 환급입니다. 연말정산으로 신고가 면제되는 경우도 있습니다."
       }
     },
     {
@@ -99,7 +99,7 @@ permalink: /tools/freelance-tax-calc/
       "name": "왜 5월에 세금을 더 내야 하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "3.3%는 소득세 3%만 미리 낸 것이라 실제 세율과 차이가 나기 때문입니다. 과세표준이 1,400만원을 넘으면 15%, 5,000만원을 넘으면 24% 구간이 적용되고, 여기에 지방소득세 10%가 붙습니다. 반대로 소득이 적거나 부양가족·노란우산공제·국민연금 납부액이 많으면 3.3%보다 실제 세금이 적어 환급됩니다."
+        "text": "원천징수는 선납입니다. 결정세액에서 기납부액을 뺀 차이가 양수면 추가납부, 음수면 환급입니다. 연말정산으로 신고가 면제되는 경우도 있습니다."
       }
     },
     {
@@ -115,7 +115,7 @@ permalink: /tools/freelance-tax-calc/
       "name": "부업 소득이 있으면 회사에 알려지나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "회사에 소득 내역이 통보되지는 않습니다. 다만 직장가입자도 부업 사업소득금액이 연 2,000만원을 넘으면 건강보험료가 보수외소득 기준으로 추가 부과되고, 국세청에는 3.3% 원천징수 내역이 남아 5월 종합소득세 신고 대상이 됩니다. 회사의 겸업 금지 규정과 근로계약상 겸업 신고 의무는 별도로 확인하세요."
+        "text": "회사에 소득 내역이 통보되지는 않습니다. 다만 직장가입자도 부업 사업소득금액이 연 2,000만원을 넘으면 건강보험료가 보수외소득 기준으로 추가 부과되고, 국세청에는 원천징수 내역이 남아 5월 종합소득세 신고 대상이 됩니다. 회사의 겸업 금지 규정과 근로계약상 겸업 신고 의무는 별도로 확인하세요."
       }
     },
     {
@@ -144,11 +144,11 @@ permalink: /tools/freelance-tax-calc/
 <main id="main" class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">3.3% 원천징수 · 종합소득세 · N잡</p>
-    <h1>3.3% 떼고, 5월에 얼마 돌려받을까</h1>
-    <p class="lede">계약금액에서 <b>3.3%(소득세 3% + 지방소득세 0.3%)</b>를 뗀 실수령액을 구하고, <b>단순경비율·기준경비율·장부 경비</b>를 반영해 5월 종합소득세로 돌려받을지 더 낼지를 계산합니다. 같은 총보수에서 <b>사업소득(프리랜서)과 근로소득(4대보험 직장인)</b>의 세후 실수령을 나란히 놓고, <b>부업·N잡 합산</b>으로 5월에 추납할 금액까지 한 화면에서 확인하세요.</p>
+    <p class="eyebrow">원천징수 · 종합소득세 · N잡</p>
+    <h1>프리랜서 실수령액과 5월 정산</h1>
+    <p class="lede">일반 원천징수 대상은 2026년 지급분 3.3%, 2027년 1월 1일 이후 지급분 2.2%입니다. 법정 예외는 3.3% 또는 22%입니다. 세전 계약금액과 실수령액을 오가며 계산하고 연간 정산액을 확인하세요.</p>
     <ul class="hero-facts">
-      <li>3.3% = 소득세 <b>3%</b> + 지방소득세 <b>0.3%</b></li>
+      <li>지방소득세는 원천징수 소득세의 10%</li>
       <li>단순경비율 <b>인적용역 940***</b> · 2026년 4대보험 요율</li>
       <li>종합소득세 <b>6~45%</b> + 지방소득세 10%</li>
     </ul>
@@ -157,18 +157,36 @@ permalink: /tools/freelance-tax-calc/
 
   <aside class="toss-cta" aria-label="토스 미니앱 바로 열기">
     <span class="toss-cta-chip">앱인토스 미니앱</span>
-    <p class="toss-cta-text"><b>3.3% 프리랜서 세금</b> — 토스 앱에서 설치 없이 3.3% 원천징수 실수령액과 5월 종합소득세 정산액을 계산합니다.</p>
+    <p class="toss-cta-text"><b>프리랜서 세금</b> — 토스 앱에서 설치 없이 원천징수 실수령액과 5월 종합소득세 정산액을 계산합니다.</p>
     <a class="toss-cta-btn" href="https://tossminiapp.com/d/freelance-tax-calc" target="_blank" rel="noopener">토스 앱에서 바로 열기 →</a>
   </aside>
 
+  <section class="pay-box" id="pay-policy" aria-labelledby="pay-heading">
+    <h2 id="pay-heading">지급 기준 · 단건과 연간 기본값</h2>
+    <div class="pay-grid">
+      <label>실제 지급일 (한국 기준)<input id="pay-date" type="date" min="2026-01-01" max="2027-12-31"></label>
+      <label>거주자 사업소득 구분<select id="pay-kind"></select></label>
+    </div>
+    <output id="pay-rate" aria-live="polite"></output>
+    <p id="pay-restored" hidden>기존 저장값 · 지급일 확인 필요</p>
+    <details><summary>적용 대상과 예외 · 연간 계산 가정</summary>
+      <p>국내 원천징수의무자가 거주자에게 지급하는 대상 사업소득 기준입니다. 미확인·비거주자·조세조약·근로·기타소득은 자동 산출하지 않습니다. 원천징수 제외·지급자 의무 없음은 원천징수만 0원입니다.</p>
+      <p>3.3%는 시행령상 의료보건, 독립 보험모집, 방문판매·후원방문판매, 사업장 없이 일반 소비자에게 음료품을 배달하는 독립 계약판매의 요건을 충족하는 대가에 적용합니다. 일반 배달과 구분하세요. 22%는 외국인 직업운동가의 해당 프로스포츠구단 계약분입니다.</p>
+      <p>소득세법 제127·129·144조와 법률 제22151호 부칙 제16조, 지방세법 제103조의13 기준입니다. 지방세는 국세의 10%입니다. 2026 일반은 기존 원 단위와 근사 역산을 유지합니다. 계속·반복 인적용역은 국세 1천원 미만도 원천징수하며, 해당 의료보건 용역은 국세 1천원 미만이면 징수하지 않는 것으로 봅니다. 그 외에는 건별 세목별 10원 미만을 버린 추정입니다. 영수증이 우선합니다.</p>
+      <p>지급일은 원천징수에만 반영합니다. 연간 계산은 기존 2026년 가정과 2025년 경비율을 사용합니다. 업종별 경비가 다르면 실제 장부 경비 합계를 사용하세요. 건별 내역과 실납부 입력은 새로고침하면 사라집니다.</p>
+    </details>
+  </section>
   <div class="tabs" role="tablist" aria-label="계산기 선택">
-    <button class="tab" role="tab" id="tab-withholding" aria-controls="panel-withholding" aria-selected="true">3.3% 실수령·정산</button>
+    <button class="tab" role="tab" id="tab-withholding" aria-controls="panel-withholding" aria-selected="true">실수령·정산</button>
     <button class="tab" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">사업소득 vs 근로소득</button>
     <button class="tab" role="tab" id="tab-sidejob" aria-controls="panel-sidejob" aria-selected="false" tabindex="-1">부업·N잡 합산</button>
   </div>
 
-  <!-- ============================================ 1. 3.3% 실수령·정산 -->
+  <!-- ============================================ 1. 실수령·정산 -->
   <section class="panel" id="panel-withholding" role="tabpanel" aria-labelledby="tab-withholding">
+    <div class="pay-warning" role="alert" id="wt-error"></div>
+    <details class="pay-box" id="wt-book"></details>
+    <div id="wt-audit" class="pay-audit" aria-live="polite"></div>
 
     <div class="cards2">
       <fieldset class="card card-jeonse">
@@ -176,7 +194,7 @@ permalink: /tools/freelance-tax-calc/
         <div class="field">
           <label for="wt-income">연간 계약금액 (세전 수입) <span class="unit">원</span></label>
           <input id="wt-income" type="text" inputmode="numeric" autocomplete="off" value="40,000,000" data-money>
-          <p class="hint">1년 동안 받은 프리랜서 대금 합계입니다. 3.3%는 이 금액에서 뗍니다.</p>
+          <p class="hint">1년 동안 받은 프리랜서 대금 합계입니다. 지급일과 유형이 다르면 건별로 입력하세요.</p>
         </div>
         <div class="field">
           <label for="wt-mode">경비 계산 방식</label>
@@ -261,11 +279,11 @@ permalink: /tools/freelance-tax-calc/
         </label>
         <p class="hint">프리랜서가 지역가입자로 국민연금(기준소득월액의 9.5%)을 내면 그 금액이 소득공제됩니다. 켜면 소득금액 기준으로 자동 추정합니다.</p>
         <div class="notes" style="margin-top: 14px;">
-          <h3>3.3%의 구조</h3>
+          <h3>지급일별 원천징수</h3>
           <ul class="plain">
-            <li><b>소득세 3%</b> — 사업소득 원천징수</li>
-            <li><b>지방소득세 0.3%</b> — 소득세의 10%</li>
-            <li>합계 <b>3.3%</b> · 실수령 96.7%</li>
+            <li>일반 국세 3% → 2027년 지급분 2%</li>
+            <li><b>지방소득세</b> — 소득세의 10%</li>
+            <li>적격 예외는 별도 세율 적용</li>
             <li>5월 종합소득세 신고 때 <b>기납부세액</b>으로 정산</li>
           </ul>
         </div>
@@ -278,25 +296,26 @@ permalink: /tools/freelance-tax-calc/
     </div>
     <p class="example-note">예시 값(수입 4,000만원 · 컴퓨터프로그래머 단순경비율 64.1% · 본인 공제만)으로 계산해 두었습니다. 본인 숫자로 바꾸면 바로 갱신됩니다.</p>
 
+      <div class="callout">
+        <h3>실수령액에서 계약금액 역산 · 상단 단건 기준</h3>
+        <p><label for="wt-net-target">받고 싶은 실수령액(원천징수 차감 후)</label>
+          <input id="wt-net-target" type="text" inputmode="numeric" autocomplete="off" value="3,000,000" data-money> 원</p>
+        <p class="fine" id="wt-reverse">–</p>
+      </div>
     <div class="results" aria-live="polite">
       <div class="verdict is-good" id="wt-verdict">
         <strong id="wt-verdict-title">계산 중</strong>
-        <span id="wt-verdict-sub">값을 입력하면 3.3% 실수령과 5월 정산이 표시됩니다.</span>
+        <span id="wt-verdict-sub">값을 입력하면 실수령과 5월 정산이 표시됩니다.</span>
       </div>
 
       <div class="stat-grid">
-        <div class="stat"><span>3.3% 원천징수</span><strong id="wt-withhold">–</strong><small id="wt-withhold-note">–</small></div>
-        <div class="stat"><span>1차 실수령 (3.3% 차감)</span><strong id="wt-net">–</strong><small id="wt-net-note">–</small></div>
+        <div class="stat"><span>원천징수</span><strong id="wt-withhold">–</strong><small id="wt-withhold-note">–</small></div>
+        <div class="stat"><span>1차 실수령 (원천징수 차감)</span><strong id="wt-net">–</strong><small id="wt-net-note">–</small></div>
         <div class="stat"><span>5월 종합소득세 정산</span><strong id="wt-settle">–</strong><small id="wt-settle-note">–</small></div>
         <div class="stat"><span>연 최종 현금 (경비 추정 반영)</span><strong id="wt-final">–</strong><small id="wt-final-note">–</small></div>
       </div>
 
-      <div class="callout">
-        <h3>실수령액에서 계약금액 역산</h3>
-        <p><label for="wt-net-target">받고 싶은 실수령액(3.3% 차감 후)</label>
-          <input id="wt-net-target" type="text" inputmode="numeric" autocomplete="off" value="3,000,000" data-money> 원</p>
-        <p class="fine" id="wt-reverse">–</p>
-      </div>
+
 
       <div class="table-wrap">
         <table class="breakdown">
@@ -336,7 +355,7 @@ permalink: /tools/freelance-tax-calc/
         <div>
           <h3>계산에 포함</h3>
           <ul>
-            <li>3.3% 원천징수(소득세 3% + 지방소득세 0.3%)</li>
+            <li>원천징수(국세와 지방세)</li>
             <li>단순경비율 — 수입 4,000만원 초과분은 초과율</li>
             <li>기준경비율 + 주요경비, 배율 한도(2.8·3.4배)</li>
             <li>기본공제·국민연금·노란우산공제</li>
@@ -383,6 +402,7 @@ permalink: /tools/freelance-tax-calc/
 
   <!-- ============================================ 2. 사업소득 vs 근로소득 -->
   <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="pay-warning" role="alert" id="vs-error"></div>
 
     <div class="cards2">
       <fieldset class="card card-jeonse">
@@ -506,7 +526,7 @@ permalink: /tools/freelance-tax-calc/
         <p id="vs-tip">값을 입력하면 안내가 표시됩니다.</p>
       </div>
 
-      <p class="result-links">결과 화면 더 보기 — <a href="#withholding">3.3% 정산 계산</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://dkdleljh.github.io/tools/severance-calc/">퇴직금·연차수당 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+      <p class="result-links">결과 화면 더 보기 — <a href="#withholding">세금 정산 계산</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://dkdleljh.github.io/tools/severance-calc/">퇴직금·연차수당 계산기</a> · <a href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
     </div>
 
     <div class="notes">
@@ -529,7 +549,7 @@ permalink: /tools/freelance-tax-calc/
             <li>국민연금 9.5% 전액 본인 부담(지역가입자)</li>
             <li>건강보험 7.19% + 장기요양 전액 본인 부담</li>
             <li>퇴직금 없음 · 고용보험 없음</li>
-            <li>3.3% 원천징수 후 5월 종합소득세 신고</li>
+            <li>원천징수 후 5월 종합소득세 신고</li>
             <li>필요경비 인정 · 노란우산공제</li>
           </ul>
         </div>
@@ -551,7 +571,7 @@ permalink: /tools/freelance-tax-calc/
             <tr><th scope="row">장기요양</th><td>건강보험료 × 13.14%</td><td>건강보험료 × 13.14%</td></tr>
             <tr><th scope="row">고용보험</th><td>보수월액 × 0.9%</td><td>없음</td></tr>
             <tr><th scope="row">퇴직금</th><td>연 임금의 1/12 적립</td><td>없음</td></tr>
-            <tr><th scope="row">세금 정산</th><td>연말정산</td><td>3.3% 원천징수 + 5월 종합소득세</td></tr>
+            <tr><th scope="row">세금 정산</th><td>연말정산</td><td>원천징수 + 5월 종합소득세</td></tr>
           </tbody>
         </table>
       </div>
@@ -561,6 +581,9 @@ permalink: /tools/freelance-tax-calc/
 
   <!-- ============================================ 3. 부업·N잡 합산 -->
   <section class="panel" id="panel-sidejob" role="tabpanel" aria-labelledby="tab-sidejob" hidden>
+    <div class="pay-warning" role="alert" id="nj-error"></div>
+    <details class="pay-box" id="nj-book"></details>
+    <div id="nj-audit" class="pay-audit" aria-live="polite"></div>
 
     <div class="cards2">
       <fieldset class="card card-jeonse">
@@ -571,9 +594,9 @@ permalink: /tools/freelance-tax-calc/
           <p class="hint">회사에서 받는 총급여입니다. 연말정산으로 이미 세금을 낸 상태로 봅니다.</p>
         </div>
         <div class="field">
-          <label for="nj-side">부업 3.3% 수입 (연) <span class="unit">원</span></label>
+          <label for="nj-side">부업 사업 수입 (연) <span class="unit">원</span></label>
           <input id="nj-side" type="text" inputmode="numeric" autocomplete="off" value="10,000,000" data-money>
-          <p class="hint">프리랜서·외주·강의 등 3.3%를 떼고 받은 금액의 세전 합계입니다.</p>
+          <p class="hint">프리랜서·외주·강의 등 사업소득의 세전 합계입니다.</p>
         </div>
         <div class="field">
           <label for="nj-dependents">부양가족 수 (본인 포함) <span class="unit">명</span></label>
@@ -681,7 +704,7 @@ permalink: /tools/freelance-tax-calc/
         <p id="nj-tip">값을 입력하면 안내가 표시됩니다.</p>
       </div>
 
-      <p class="result-links">결과 화면 더 보기 — <a href="#withholding">3.3% 정산 계산</a> · <a href="#compare">사업소득 vs 근로소득</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://dkdleljh.github.io/tools/isa-pension-calc/">ISA·연금 절세 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
+      <p class="result-links">결과 화면 더 보기 — <a href="#withholding">세금 정산 계산</a> · <a href="#compare">사업소득 vs 근로소득</a> · <a href="https://dkdleljh.github.io/tools/salary-calc/">연봉 실수령액 계산기</a> · <a href="https://dkdleljh.github.io/tools/isa-pension-calc/">ISA·연금 절세 계산기</a> · <a href="https://byzenith.tistory.com/">블로그</a></p>
     </div>
 
     <div class="notes">
@@ -693,7 +716,7 @@ permalink: /tools/freelance-tax-calc/
             <li>근로소득 — 총급여에서 근로소득공제를 뺀 금액</li>
             <li>사업소득 — 부업 수입에서 필요경비를 뺀 금액</li>
             <li>두 소득을 더해 하나의 누진세율 적용</li>
-            <li>3.3%는 사업소득의 선납세액</li>
+            <li>원천징수액은 사업소득의 선납세액</li>
           </ul>
         </div>
         <div>
@@ -722,11 +745,11 @@ permalink: /tools/freelance-tax-calc/
             <tr><th scope="row">2. 소득공제</th><td>기본공제(1명 150만) + 국민연금 + 보험료 특별소득공제(건강·장기요양·고용보험) + 노란우산</td></tr>
             <tr><th scope="row">3. 세율</th><td>과세표준 × 6~45% 누진세율</td></tr>
             <tr><th scope="row">4. 세액공제</th><td>근로소득세액공제(근로소득 몫) + 자녀세액공제</td></tr>
-            <tr><th scope="row">5. 정산</th><td>결정세액 + 지방소득세 − 기납부(연말정산 + 3.3%)</td></tr>
+            <tr><th scope="row">5. 정산</th><td>결정세액 + 지방소득세 − 기납부(근로 + 사업 + 기타 예납)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="fine">기납부세액은 ①회사 연말정산으로 낸 근로소득세와 ②부업 대금에서 떼인 3.3%입니다. 이 둘을 합쳐 최종 세액과 비교해 차액을 5월에 냅니다.</p>
+      <p class="fine">근로 연말정산 후 세액, 사업 원천징수액, 별도 예납액을 한 번씩만 반영합니다.</p>
     </section>
   </section>
 
@@ -735,7 +758,7 @@ permalink: /tools/freelance-tax-calc/
   <section class="next-step" aria-labelledby="ns-title">
     <p class="ns-eyebrow">다음 행동</p>
     <h2 id="ns-title">세금을 줄였다면, 남은 돈을 굴릴 차례입니다</h2>
-    <p class="ns-lead">3.3% 원천징수와 5월 종합소득세까지 계산했다면 다음은 절세 계좌입니다. 소득 종류와 한도에 따라 환급액이 달라집니다.</p>
+    <p class="ns-lead">원천징수와 5월 종합소득세까지 계산했다면 다음은 절세 계좌입니다. 소득 종류와 한도에 따라 환급액이 달라집니다.</p>
     <div class="ns-grid">
       <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/isa-pension-calc/">
         <span class="ns-badge">이어서 계산</span>
@@ -861,7 +884,7 @@ permalink: /tools/freelance-tax-calc/
       </a>
       <a class="related-card" href="https://byzenith.tistory.com/">
         <span class="related-title">블로그</span>
-        <span class="related-desc">3.3% 원천징수, 경비율, 5월 종합소득세처럼 돈이 걸린 세금 이야기를 글로 정리합니다.</span>
+        <span class="related-desc">원천징수, 경비율, 5월 종합소득세처럼 돈이 걸린 세금 이야기를 글로 정리합니다.</span>
         <span class="related-go">글 보기 →</span>
       </a>
     </div>
@@ -896,7 +919,7 @@ permalink: /tools/freelance-tax-calc/
 </div>
 -->
 
-<script src="assets/calc.js?v=20261214"></script>
-<script src="assets/app.js?v=20261230a"></script>
+<script src="assets/calc.js?v=20261231w"></script>
+<script src="assets/app.js?v=20261231w"></script>
 </body>
 </html>

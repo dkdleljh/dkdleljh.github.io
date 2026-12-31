@@ -15,7 +15,7 @@ image: /assets/img/og-card.png
 <a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/bonjeon-calculator" target="_blank" rel="noopener">본전 계산기<span>열기 →</span></a>
 <a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/salary-net-pay" target="_blank" rel="noopener">연봉 실수령액<span>열기 →</span></a>
 <a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/zenith-severance-open" target="_blank" rel="noopener">퇴직금·연차수당<span>열기 →</span></a>
-<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/freelance-tax-calc" target="_blank" rel="noopener">3.3% 프리랜서 세금<span>열기 →</span></a>
+<a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/freelance-tax-calc" target="_blank" rel="noopener">프리랜서 세금<span>열기 →</span></a>
 <a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/zenith-alba-pay" target="_blank" rel="noopener">주휴수당·알바 급여<span>열기 →</span></a>
 <a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/nhis-dependent-calc" target="_blank" rel="noopener">건강보험 피부양자<span>열기 →</span></a>
 <a class="toss-cta-hub-btn" href="https://tossminiapp.com/d/rider-pass-calc" target="_blank" rel="noopener">라이더 패스<span>열기 →</span></a>

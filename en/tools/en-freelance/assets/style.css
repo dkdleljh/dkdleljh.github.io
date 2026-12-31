@@ -1,5 +1,5 @@
 /* =========================================================================
-   Korea 3.3% Freelancer Tax Calculator (English)
+   Korea Freelancer Tax Calculator (English)
    Standalone page: no framework, no external font, works offline.
    ========================================================================= */
 
@@ -840,3 +840,29 @@ table.breakdown {
   .breakdown th, .breakdown td, .mini-table th, .mini-table td { padding: 8px 6px; }
   .breakdown caption, .mini-table caption { font-size: 12px; }
 }
+
+/* Payment context and receipt reconciliation */
+.pay-box {
+  background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  padding:clamp(14px,3vw,22px); margin:16px 0; color:var(--ink);
+  font-size:14px; line-height:1.65; overflow-wrap:anywhere; min-width:0;
+}
+.pay-box h2,.pay-box p {margin:0 0 10px}
+.pay-box h2 {font-size:1.12rem}
+.pay-box summary {cursor:pointer; font-weight:700}
+.pay-box[open] summary {margin-bottom:10px}
+.pay-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+.pay-box label {display:block;min-width:0;margin:0;font-size:14px;color:var(--ink)}
+.pay-box input,.pay-box select {
+  display:block;box-sizing:border-box;min-width:0;width:100%;max-width:100%;
+  margin:4px 0 8px;padding:10px 8px;min-height:44px;color:var(--ink);background:var(--surface-2);
+  font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:9px;text-align:left;
+}
+.pay-box output,.pay-audit:not(:empty),.pay-warning:not(:empty) {
+  display:block;padding:12px;margin:10px 0;background:var(--brand-soft);color:var(--ink);
+  border-radius:9px;font-weight:600;line-height:1.65;overflow-wrap:anywhere;font-size:14px;
+}
+.pay-warning:not(:empty) {color:var(--bad);border:1px solid currentColor}
+.pay-pair,.pay-row {margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
+.pay-box [hidden],.panel.pay-error .results,.panel.pay-error #fr-net-note,.panel.pay-error #fr-net-result {display:none!important}
+.pay-box button {min-height:44px}
