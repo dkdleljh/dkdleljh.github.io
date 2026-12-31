@@ -8,7 +8,7 @@ import re
 import unittest
 from pathlib import Path
 
-import quickjs
+from travel_duty_js import Context
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "travel-duty-calc"
@@ -118,7 +118,7 @@ _CUR = {"ctx": None}
 
 
 def boot(values=None, panel="duty", hash_value=None, adult=True, ls=None):
-    ctx = quickjs.Context()
+    ctx = Context()
     ctx.eval(HARNESS.replace("__CHIPS__", json.dumps(CHIPS, ensure_ascii=False)))
     if ls:
         ctx.eval("Object.assign(lsStore, %s);" % json.dumps(ls, ensure_ascii=False))

@@ -3,12 +3,12 @@ import json
 import unittest
 from pathlib import Path
 
-import quickjs
+from travel_duty_js import Context, JSException
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "travel-duty-calc"
 
-CTX = quickjs.Context()
+CTX = Context()
 CTX.eval((TOOL / "assets" / "calc.js").read_text(encoding="utf-8"))
 CTX.eval("var __T = TravelDutyCalc;")
 
@@ -160,7 +160,7 @@ class GeneralCalcTests(unittest.TestCase):
         self.assertAlmostEqual(g["taxKrw"], expected)
 
     def test_quantity_and_empty_rows(self):
-        with self.assertRaisesRegex(quickjs.JSException, 'RangeError'):
+        with self.assertRaisesRegex(JSException, 'RangeError'):
             call('generalCalc([{"category":"general","priceUsd":100,"qty":0}],1330)')
         g = call("generalCalc(%s, 1330)" % src([
             {"category": "general", "priceUsd": 100, "qty": 10},
@@ -364,7 +364,7 @@ class FxCompareTests(unittest.TestCase):
         self.assertEqual(r["best"]["key"], "card")
 
     def test_zero_amount(self):
-        with self.assertRaisesRegex(quickjs.JSException, 'RangeError'):
+        with self.assertRaisesRegex(JSException, 'RangeError'):
             call("fxCompare(%s)" % src({"currency": "JPY", "amount": 0, "rateKrw": 818.35}))
 
 
