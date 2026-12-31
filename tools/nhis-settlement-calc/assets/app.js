@@ -17,7 +17,19 @@
   function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
   function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
   function val(id) { var el = $(id); return el ? String(el.value) : ''; }
-  function numVal(id) { var n = Number(String(val(id)).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
+  function numVal(id) { return val(id).trim() === '' ? NaN : Number(val(id)); }
+  function nextWon(r) { return r.nextMonthly ? won(r.nextMonthly.workerTotal) : '요율 미등록'; }
+  function netText(n) {
+    if (n===null) return '산출 보류';
+    return n<0 ? '순환급 '+won(-n) : n>0 ? '순공제 '+won(n) : '0원';
+  }
+  function incomePeriod(r) {
+    return r.billingYear+'년 '+r.billingMonth+'월 부과 · 일반소득 '+r.incomeYear+'년 / 연금 '+r.pensionYear+'년';
+  }
+  var retireText='', raiseText='';
+  function syncSummary() {
+    setInputValue('rt-copy-text',[retireText,raiseText].filter(Boolean).join('\n\n'));
+  }
   function checked(id) { var el = $(id); return !!(el && el.checked); }
   function setInputValue(id, v) { var el = $(id); if (el) el.value = v; }
   function setChecked(id, v) { var el = $(id); if (el) el.checked = !!v; }
@@ -51,7 +63,11 @@
   }
 
   /* 앱인토스 포팅 훅: 사이트에서는 window.ZenithAIT·ZenithTrack이 없으므로 아무 일도 하지 않는다. */
-  var touched = { settle: false, raise: false, extra: false };
+  var activeCalculation = '';
+  function recalc(key,render) {
+    activeCalculation=key;
+    try { render(); } finally { activeCalculation=''; }
+  }
   function AIT(slot, title, headline, metrics) {
     try {
       if (window.ZenithAIT && window.ZenithAIT.capture) {
@@ -73,14 +89,14 @@
     'st-prev-wage': '3000000', 'st-paid-health': '1294200', 'st-paid-ltci': '170040', 'st-installments': '1'
   };
   var RT_DEFAULTS = {
-    'rt-year': '2026', 'rt-pay': '33000000', 'rt-work-months': '6', 'rt-charge-months': '6', 'rt-prev-wage': '5000000'
+    'rt-paid-health':'0','rt-paid-ltci':'0','rt-balance':'0','rt-year': '2026', 'rt-pay': '33000000', 'rt-work-months': '6', 'rt-charge-months': '6', 'rt-prev-wage': '5000000'
   };
   var RS_DEFAULTS = {
     'rs-year': '2026', 'rs-monthly': '3000000', 'rs-prev-wage': '2800000', 'rs-raise-rate': '5',
     'rs-change-month': '4', 'rs-bonus': '0'
   };
   var EX_DEFAULTS = {
-    'ex-year': '2026', 'ex-interest': '0', 'ex-dividend': '0', 'ex-business': '30000000',
+    'ex-month':'11','ex-year': '2026', 'ex-interest': '0', 'ex-dividend': '0', 'ex-business': '30000000',
     'ex-other': '0', 'ex-wage': '0', 'ex-pension': '0'
   };
 
@@ -105,11 +121,12 @@
     lines.push('[건강보험료 정산 · 연말정산 계산 결과]');
     lines.push('귀속연도: ' + r.year + '년 (정산 반영: ' + (r.year + 1) + '년 4월)');
     lines.push('연간 보수총액 ' + won(numVal('st-pay')) + ' ÷ 근무월수 ' + numVal('st-work-months') + '개월 = 재산정 월 보수월액 ' + won(Math.round(r.wageMonthly)));
-    lines.push('새 월 보험료(근로자): 건강보험료 ' + won(r.nextMonthly.healthWorker) + ' + 장기요양보험료 ' + won(r.nextMonthly.ltciWorker) + ' = ' + won(r.nextMonthly.workerTotal));
+    lines.push(r.year+'년 재산정 월 보험료 '+won(r.annualMonthly.workerTotal));
+    lines.push(r.billingYear+'년 4월 통상분 '+nextWon(r)+(r.nextMonthly?' (건강 '+won(r.nextMonthly.healthWorker)+' + 요양 '+won(r.nextMonthly.ltciWorker)+')':''));
     lines.push('정산금(근로자 부담): ' + signedWon(r.diff.worker) + ' (건강보험료 ' + signedWon(r.diff.health) + ' · 장기요양보험료 ' + signedWon(r.diff.ltci) + ')');
-    lines.push('4월 급여 실부담 예상: ' + won(r.aprilBurden) + (r.kind === 'add' ? ' (4월 보험료 ' + won(r.nextMonthly.workerTotal) + ' + 정산 1회차 ' + won(r.installment.rows.length ? r.installment.rows[0].amount : r.diff.worker) + ')' : ''));
+    lines.push('4월 동시 정산 가정 · '+netText(r.aprilBurden)+(r.aprilAdjustment===null?'':' (정산 반영 '+signedWon(r.aprilAdjustment)+')'));
     if (r.kind === 'add') {
-      lines.push('분할납부: ' + (r.installment.eligible ? r.installment.count + '회 신청 가능 (본인 부담 10,080원 이상)' : '대상 아님 (10,080원 미만 · 일시납)'));
+      lines.push(!r.nextMonthly?'분할 기준 미등록':r.installment.eligible?'회사 신청 가정 · '+r.installment.count+'회 예상':'일시납 예상');
       if (r.installment.eligible && r.installment.rows.length) {
         lines.push('회차별 납부: ' + r.installment.rows.map(function (row) { return row.no + '회차(' + row.label + ') ' + won(row.amount); }).join(' / '));
       }
@@ -129,7 +146,7 @@
       setText('st-detail', r.warnings[0] || '값을 입력하면 계산됩니다.');
       setText('st-warn', '');
       setText('st-wage', '–'); setText('st-monthly-worker', '–'); setText('st-diff', '–'); setText('st-april', '–');
-      setText('st-wage-caption', '–'); setText('st-year-label', String(r.year));
+      setText('st-wage-caption', '–'); setText('st-year-label', String(r.year||'–'));
       ['st-health-total', 'st-health-worker', 'st-health-employer', 'st-ltci-total', 'st-ltci-worker', 'st-ltci-employer', 'st-total-total', 'st-total-worker', 'st-total-employer'].forEach(function (id) { setText(id, '–'); });
       setHTML('st-diff-rows', '<tr><td colspan="4">값을 입력하면 계산합니다.</td></tr>');
       setHTML('st-schedule-rows', '<tr><td colspan="4">값을 입력하면 계산합니다.</td></tr>');
@@ -137,13 +154,13 @@
       setInputValue('st-copy-text', '');
       return;
     }
-    var nm = r.nextMonthly;
+    var nm = r.annualMonthly;
     setText('st-wage', won(Math.round(r.wageMonthly)));
-    setText('st-monthly-worker', won(nm.workerTotal));
+    setText('st-monthly-worker', nextWon(r));
     setText('st-diff', signedWon(r.diff.worker));
-    setText('st-april', won(r.aprilBurden));
+    setText('st-april', netText(r.aprilBurden));
     setText('st-wage-caption', won(Math.round(r.wageMonthly)) + (nm.capped === 'max' ? ' — 상한 적용' : (nm.capped === 'min' ? ' — 하한 적용' : '')));
-    setText('st-year-label', String(r.year));
+    setText('st-year-label', String(r.year||'–'));
     setText('st-health-total', won(nm.healthTotal));
     setText('st-health-worker', won(nm.healthWorker));
     setText('st-health-employer', won(nm.healthEmployer));
@@ -157,7 +174,7 @@
     var diffRows = [
       { label: '재산정 보험료 (× ' + numVal('st-charge-months') + '개월)', h: r.newAnnual.healthWorker, l: r.newAnnual.ltciWorker },
       { label: '기납부 보험료', h: r.paid.health, l: r.paid.ltci },
-      { label: (r.diff.worker >= 0 ? '차액 (추가 납부)' : '차액 (환급)'), h: r.diff.health, l: r.diff.ltci, strong: true }
+      { label: (r.diff.worker === 0 ? '차액 없음' : r.diff.worker > 0 ? '차액 (추가 납부)' : '차액 (환급)'), h: r.diff.health, l: r.diff.ltci, strong: true }
     ];
     setHTML('st-diff-rows', diffRows.map(function (row) {
       return '<tr' + (row.strong ? ' class="is-next"' : '') + '><th scope="row">' + esc(row.label) + '</th>' +
@@ -166,10 +183,12 @@
         '<td data-label="합계">' + signedWon(row.h + row.l) + '</td></tr>';
     }).join(''));
 
-    /* 회차별 납부표 */
-    if (r.kind === 'add') {
+    if (!r.nextMonthly) {
+      setHTML('st-schedule-rows','<tr><td colspan="4">차액 '+signedWon(r.diff.worker)+' · 부과연도 기준 미등록</td></tr>');
+      setText('st-schedule-note','4월 순액과 분할표는 기준 등록 후 계산합니다.');
+    } else if (r.kind === 'add') {
       var eligible = r.installment.eligible;
-      var rows = eligible && r.installment.rows.length ? r.installment.rows : [{ no: 1, label: '4월', month: 4, nextYear: false, amount: r.diff.worker }];
+      var rows = r.installment.rows;
       var cumulative = 0;
       setHTML('st-schedule-rows', rows.map(function (row) {
         cumulative += row.amount;
@@ -181,7 +200,7 @@
       } else if (r.installment.count === 1) {
         setText('st-schedule-note', '본인 부담 정산액이 10,080원 이상이면 최대 12회까지 분할할 수 있습니다(회사가 공단에 신청). 지금은 일시납(1회)으로 계산했습니다.');
       } else {
-        setText('st-schedule-note', r.installment.count + '회 분할납부 — 회차별 균등분할(10원 미만은 1회차 합산). 회사가 4월 보험료 납부기한까지 공단에 신청해야 합니다.');
+        setText('st-schedule-note', r.installment.count + '회 예상 · 10원 단위 균등분의 잔액은 첫 회에 더했습니다. 회사가 고지된 납부기한까지 신청하며 실제 배분은 고지서가 우선합니다.');
       }
     } else if (r.kind === 'refund') {
       setHTML('st-schedule-rows', '<tr><td colspan="4">환급 예상 ' + won(Math.abs(r.diff.worker)) + ' — 회사가 공단에서 반환받아 근로자와 정산합니다. 분할납부 대상이 아닙니다.</td></tr>');
@@ -196,6 +215,8 @@
     if (r.kind === 'add') detail += '기납부 ' + won(r.paid.worker) + ' 대비 ' + won(r.diff.worker) + ' 추가 납부.';
     else if (r.kind === 'refund') detail += '기납부 ' + won(r.paid.worker) + ' 대비 ' + won(Math.abs(r.diff.worker)) + ' 환급 예상.';
     else detail += '기납부 ' + won(r.paid.worker) + '과 같아 정산금이 없습니다.';
+    detail+= ' '+r.year+'년 귀속 / '+r.billingYear+'년 4월 통상분 '+nextWon(r);
+    if(r.nextMonthly) detail+=' · 정산 반영 '+signedWon(r.aprilAdjustment)+' → '+netText(r.aprilBurden);
     setText('st-detail', detail);
 
     if (r.kind === 'add') {
@@ -211,10 +232,10 @@
     if (nm.capped === 'min') warns.push('보수월액이 낮아 월 보험료 하한(' + won(nm.healthTotal) + ')이 적용되었습니다.');
     setText('st-warn', warns.join(' '));
     setInputValue('st-copy-text', settleCopyText(r));
-    if (touched.settle) {
+    if (activeCalculation==='st' && r.nextMonthly) {
       AIT('settle', '건강보험료 연말정산', '정산금 ' + signedWon(r.diff.worker), [
         { label: '정산금 (근로자)', value: r.diff.worker, format: 'won', better: 'lower' },
-        { label: '새 월 보험료 (근로자)', value: nm.workerTotal, format: 'won', better: 'lower' }
+        { label: '새 월 보험료 (근로자)', value: r.nextMonthly.workerTotal, format: 'won', better: 'lower' }
       ]);
     }
   }
@@ -223,11 +244,13 @@
 
   function renderRetire() {
     var r = C.settlement({
-      year: val('rt-year'), payTotal: numVal('rt-pay'), workMonths: numVal('rt-work-months'),
-      chargeMonths: numVal('rt-charge-months'), paidMode: 'wage', prevWage: numVal('rt-prev-wage'), installments: 1
+      mode:'retire', year: val('rt-year'), payTotal: numVal('rt-pay'), workMonths: numVal('rt-work-months'),
+      chargeMonths: numVal('rt-charge-months'), paidMode: checked('rt-direct')?'total':'wage', prevWage: numVal('rt-prev-wage'),
+      paidHealth:numVal('rt-paid-health'),paidLtci:numVal('rt-paid-ltci'),
+      outstanding:numVal('rt-balance'), continuePlan:checked('rt-continue')
     });
     if (!r.valid) {
-      setTag('rt-verdict', '–', '');
+      retireText=''; syncSummary(); setTag('rt-verdict', '–', '');
       setText('rt-detail', r.warnings[0] || '값을 입력하면 계산됩니다.');
       setText('rt-wage', '–'); setText('rt-worker', '–'); setText('rt-health', '–'); setText('rt-ltci', '–');
       setHTML('rt-rows', '<tr><td colspan="4">값을 입력하면 계산합니다.</td></tr>');
@@ -240,7 +263,7 @@
     var rows = [
       { label: '재산정 보험료 (× ' + numVal('rt-charge-months') + '개월)', h: r.newAnnual.healthWorker, l: r.newAnnual.ltciWorker },
       { label: '기납부 보험료', h: r.paid.health, l: r.paid.ltci },
-      { label: (r.diff.worker >= 0 ? '퇴직정산금 (추가 납부)' : '퇴직정산금 (환급)'), h: r.diff.health, l: r.diff.ltci, strong: true }
+      { label: (r.diff.worker === 0 ? '차액 없음' : r.diff.worker > 0 ? '퇴직정산금 (추가 납부)' : '퇴직정산금 (환급)'), h: r.diff.health, l: r.diff.ltci, strong: true }
     ];
     setHTML('rt-rows', rows.map(function (row) {
       return '<tr' + (row.strong ? ' class="is-next"' : '') + '><th scope="row">' + esc(row.label) + '</th>' +
@@ -251,9 +274,13 @@
     if (r.kind === 'add') setTag('rt-verdict', '퇴직정산 · 추가 납부', 'bad');
     else if (r.kind === 'refund') setTag('rt-verdict', '퇴직정산 · 환급', 'good');
     else setTag('rt-verdict', '정산 없음', '');
-    setText('rt-detail', '퇴직 연도 보수총액 ' + won(numVal('rt-pay')) + ' ÷ ' + numVal('rt-work-months') + '개월 = 월 ' + won(Math.round(r.wageMonthly)) +
-      ' → 근로자 월 보험료 ' + won(r.nextMonthly.workerTotal) + ' × ' + numVal('rt-charge-months') + '개월 − 기납부 ' + won(r.paid.worker) + ' = ' + signedWon(r.diff.worker));
-    if (touched.raise) {
+    retireText='[퇴직정산 · '+r.year+'년] 월 '+won(r.wageMonthly)+' 기준 근로자 보험료 '+won(r.annualMonthly.workerTotal)+
+      ' × '+numVal('rt-charge-months')+'개월 − 기납부 '+won(r.paid.worker)+' = '+signedWon(r.diff.worker)+
+      ' (건강 '+signedWon(r.diff.health)+' / 요양 '+signedWon(r.diff.ltci)+')';
+    if(r.retirement.outstanding) retireText+=' · 기존 분할 잔액 '+won(r.retirement.outstanding)+
+      (r.retirement.continued?' 계속 분할 가정':' 최초 고지 합산 가정')+' → 이번 '+netText(r.retirement.dueNow);
+    setText('rt-detail',retireText+' '+r.warnings.join(' ')); syncSummary();
+    if (activeCalculation==='rt') {
       AIT('raise', '퇴직정산', '퇴직정산금 ' + signedWon(r.diff.worker), [
         { label: '퇴직정산금 (근로자)', value: r.diff.worker, format: 'won', better: 'lower' }
       ]);
@@ -271,7 +298,7 @@
   function renderRaise() {
     var r = C.raiseSim(readRaiseInput());
     if (!r.valid) {
-      setTag('rs-verdict', '–', '');
+      raiseText=''; syncSummary(); setTag('rs-verdict', '–', '');
       setText('rs-detail', r.warnings[0] || '값을 입력하면 계산됩니다.');
       setText('rs-pay-year', '–'); setText('rs-settle-a', '–'); setText('rs-settle-b', '–'); setText('rs-next-monthly', '–');
       setHTML('rs-rows', '<tr><td colspan="3">값을 입력하면 계산합니다.</td></tr>');
@@ -282,58 +309,43 @@
     setText('rs-pay-year', won(Math.round(r.payTotal)));
     setText('rs-settle-a', signedWon(r.settleA));
     setText('rs-settle-b', signedWon(r.settleB));
-    setText('rs-next-monthly', won(r.nextMonthly.workerTotal));
+    setText('rs-next-monthly', nextWon(r));
     var rows = [
       ['귀속연도 예상 보수총액', won(Math.round(r.payTotal)), won(Math.round(r.payTotal))],
       ['올해 적용 보수월액', won(numVal('rs-prev-wage')) + ' (12개월)', r.monthsAtCur > 0 ? won(numVal('rs-prev-wage')) + ' (' + r.monthsAtCur + '개월) + ' + won(Math.round(r.raisedMonthlyPay)) + ' (' + r.monthsAtRaised + '개월)' : won(Math.round(r.raisedMonthlyPay)) + ' (12개월)'],
       ['연간 기납부 보험료 (근로자)', won(r.paidA), won(r.paidB)],
       ['내년 4월 정산 (근로자)', signedWon(r.settleA), signedWon(r.settleB)],
       ['인상 반영 월 추가 부담 (근로자)', '0원', (r.monthlyDelta >= 0 ? '+' : '') + won(r.monthlyDelta) + ' × ' + r.monthsAtRaised + '개월'],
-      ['4월 이후 새 월 보험료 (근로자)', won(r.nextMonthly.workerTotal), won(r.nextMonthly.workerTotal)],
-      ['4월 급여 실부담 예상', won(r.aprilA), won(r.aprilB)]
+      [r.billingYear+'년 4월 통상분', nextWon(r), nextWon(r)],
+      ['4월 순액 (일시 정산)', netText(r.aprilA), netText(r.aprilB)]
     ];
     setHTML('rs-rows', rows.map(function (row) {
       return '<tr><th scope="row">' + esc(row[0]) + '</th><td data-label="A안">' + esc(row[1]) + '</td><td data-label="B안">' + esc(row[2]) + '</td></tr>';
     }).join(''));
 
-    if (r.settleA <= 0 && r.settleB <= 0) {
-      setTag('rs-verdict', r.settleA < 0 ? '정산 환급 예상' : '정산 없음', r.settleA < 0 ? 'good' : '');
-    } else if (r.settleA > 0 && r.settleB >= 0 && r.settleB < r.settleA) {
-      setTag('rs-verdict', '변경 신청 시 정산 ' + won(r.settleA - r.settleB) + ' 감소', 'good');
-    } else {
-      setTag('rs-verdict', '4월 추가 납부 예상', 'bad');
-    }
-    setText('rs-detail', '연간 보수총액 ' + won(Math.round(r.payTotal)) + ' ÷ 12개월 = 새 보수월액 ' + won(Math.round(r.newWageMonthly)) +
-      ' → 새 월 보험료(근로자) ' + won(r.nextMonthly.workerTotal) + ' (기존 ' + won(r.baseMonthly.workerTotal) + ').');
-
-    var advice;
-    if (r.settleA > 0) {
-      advice = 'A안(변경 신청 안 함)은 내년 4월에 ' + won(r.settleA) + '을 한 번에 냅니다' + (r.eligibleA ? '(10,080원 이상이라 12회 분할 신청 가능)' : '(10,080원 미만이라 분할 대상 아님)') + '. ';
-      if (r.monthsAtRaised > 0) {
-        advice += 'B안(변경 신청)은 ' + r.changeMonth + '월부터 매달 ' + won(Math.abs(r.monthlyDelta)) + '씩 ' + r.monthsAtRaised + '개월 더 내고 4월 정산은 ' + signedWon(r.settleB) + '으로 줄어듭니다. ';
-      }
-      advice += '두 안의 1년 총 부담은 같고 납부 시점만 달라지므로, 4월 목돈이 부담되면 변경 신청이 유리합니다. 상시 100명 이상 사업장은 변경 신청이 의무입니다(14일 이전 변경 → 당월 15일까지, 15일 이후 → 다음 달 15일까지).';
-    } else if (r.settleA < 0) {
-      advice = '이번 조건에서는 4월 정산이 ' + won(Math.abs(r.settleA)) + ' 환급으로 끝나 변경 신청의 이점이 없습니다. 인상·성과급이 없었다면 정산금이 0원입니다.';
-    } else {
-      advice = '보수 변화가 없어 정산금이 0원입니다. 기존 보수월액과 실제 월 보수만 같으면 4월 정산은 생기지 않습니다.';
-    }
-    setText('rs-advice', advice);
-    setText('rs-note', 'A안·B안의 1년 총 부담은 정산으로 맞춰지므로 사실상 같습니다. 차이는 4월에 목돈으로 내는지, 남은 달에 나눠 내는지입니다. 인상 후 보수월액이 기존보다 낮아지면(감봉) 반대 방향으로 정산됩니다.');
-    if (touched.raise) {
+    setTag('rs-verdict','A '+signedWon(r.settleA)+' / B '+signedWon(r.settleB),'');
+    raiseText='[연봉 시뮬레이션 · '+r.year+'년] 연간 '+won(r.payTotal)+' ÷ 12 → 월 '+won(r.newWageMonthly)+
+      ' · 재산정 보험료 '+won(r.annualMonthly.workerTotal)+' · '+r.billingYear+'년 4월 통상분 '+nextWon(r)+
+      '\n일시 정산 가정 · A '+signedWon(r.settleA)+' → '+netText(r.aprilA)+' / B '+signedWon(r.settleB)+' → '+netText(r.aprilB);
+    setText('rs-detail',raiseText+' '+r.warnings.join(' ')); syncSummary();
+    setText('rs-advice','B안은 '+r.changeMonth+'월부터 '+r.monthsAtRaised+'개월간 월 '+signedWon(r.monthlyDelta)+
+      ' 변동합니다. 정산 전 누적 차이는 '+signedWon(r.extraPaidDuringYear)+'입니다.');
+    setText('rs-note','연중 기존 보수월액이 일정하고 B안은 변경 월부터 반영된다고 가정합니다. 양쪽 모두 정산 후 귀속연도 부담은 '+won(r.newAnnualWorker)+'입니다.'+
+      (r.eligibleA||r.eligibleB?' 회사의 분할 신청 가능성은 연말정산 탭에서 확인하세요.':''));
+    if (activeCalculation==='rs' && r.nextMonthly) {
       AIT('raise', '연봉 인상·성과급', '4월 정산 ' + signedWon(r.settleA), [
         { label: '4월 정산 예상 (근로자)', value: r.settleA, format: 'won', better: 'lower' },
         { label: '4월 이후 월 보험료 (근로자)', value: r.nextMonthly.workerTotal, format: 'won', better: 'lower' }
       ]);
     }
-    return { r: r, retire: null, touchedFlag: touched.raise };
+    return { r: r, retire: null, touchedFlag: activeCalculation==='rs' };
   }
 
   /* --------------------------------------------- ③ 보수 외 소득·체크리스트 */
 
   function readExtraInput() {
     return {
-      year: val('ex-year'), interest: numVal('ex-interest'), dividend: numVal('ex-dividend'),
+      billingYear: val('ex-year'), billingMonth:numVal('ex-month'), interest: numVal('ex-interest'), dividend: numVal('ex-dividend'),
       business: numVal('ex-business'), other: numVal('ex-other'), wageExtra: numVal('ex-wage'),
       pension: numVal('ex-pension'), financeTaxed: checked('ex-finance-taxed')
     };
@@ -342,11 +354,11 @@
   function extraCopyText(r) {
     var lines = [];
     lines.push('[보수 외 소득월액보험료 계산 결과]');
-    lines.push('귀속연도: ' + r.year + '년');
+    lines.push(incomePeriod(r));
     lines.push('합산 보수 외 소득: ' + won(r.total) + ' · 2,000만원 초과분: ' + won(r.over));
     lines.push('보수 외 소득월액: ' + won(Math.round(r.incomeMonthly)));
     lines.push('월 보험료(본인 전액): 건강보험료 ' + won(r.health) + ' + 장기요양보험료 ' + won(r.ltci) + ' = ' + won(r.monthlyTotal));
-    lines.push('연간 예상: ' + won(r.annual));
+    lines.push('동일 조건 12개월 환산: ' + won(r.annual));
     if (r.financeExcluded > 0) lines.push('분리과세 이자·배당 ' + won(r.financeExcluded) + '은 1,000만원 이하라 합산에서 제외');
     lines.push('(참고용 · 국민건강보험공단 공식 고지액과 다를 수 있음)');
     return lines.join('\n');
@@ -354,6 +366,12 @@
 
   function renderExtra() {
     var r = C.outsideIncome(readExtraInput());
+    if(!r.inputValid){
+      ['ex-total','ex-over','ex-monthly','ex-health','ex-ltci','ex-month-total','ex-annual'].forEach(function(k){setText(k,'–');});
+      setHTML('ex-rows','');setText('ex-warn','');setText('ex-period','');setTag('ex-verdict','입력 확인','');
+      setText('ex-detail',r.warnings[0]);setInputValue('ex-copy-text','');return;
+    }
+    setText('ex-period',incomePeriod(r)+' 자료를 입력하세요.');
     setText('ex-total', won(r.total));
     setText('ex-over', won(r.over));
     setText('ex-monthly', won(Math.round(r.incomeMonthly)));
@@ -363,7 +381,7 @@
     setText('ex-annual', won(r.annual));
 
     setHTML('ex-rows', r.items.map(function (it) {
-      return '<tr><th scope="row">' + esc(it.label) + '</th>' +
+      return '<tr><th scope="row">' + esc(it.label+' · '+it.sourceYear+'년') + '</th>' +
         '<td data-label="연간 소득금액">' + won(it.amount) + '</td>' +
         '<td data-label="초과분 안분액">' + won(it.excessShare) + '</td>' +
         '<td data-label="평가율">' + Math.round(it.evalRate * 100) + '%</td>' +
@@ -375,17 +393,17 @@
       setText('ex-detail', '합산 보수 외 소득 ' + won(r.total) + '이 연 2,000만원 이하라 보수 외 소득월액보험료가 없습니다.');
     } else {
       setTag('ex-verdict', '부과 대상 · 월 ' + won(r.monthlyTotal), 'bad');
-      setText('ex-detail', '합산 ' + won(r.total) + ' − 2,000만원 = 초과분 ' + won(r.over) + ' ÷ 12 = 월 ' + won(r.monthlyExcess) + '을 소득 종류 비중으로 안분·평가 → 소득월액 ' + won(Math.round(r.incomeMonthly)) + ' × 7.19% = 월 ' + won(r.monthlyTotal) + ' (본인 전액 부담).');
+      setText('ex-detail', '합산 ' + won(r.total) + ' − 2,000만원 = 초과분 ' + won(r.over) + ' ÷ 12 = 월 ' + won(r.monthlyExcess) + '을 소득 종류 비중으로 안분·평가 → 소득월액 ' + won(Math.round(r.incomeMonthly)) + ' × 7.19% → 건강 ' + won(r.health)+' + 장기요양 '+won(r.ltci)+' = 월 ' + won(r.monthlyTotal) + ' (본인 전액 부담).');
     }
     var warns = [];
     if (r.financeExcluded > 0) warns.push('분리과세 이자·배당 ' + won(r.financeExcluded) + '은 합계 1,000만원 이하라 합산에서 제외했습니다.');
     if (r.capped) warns.push('소득월액보험료 상한(' + won(r.capApplied) + ')이 적용되었습니다.');
     setText('ex-warn', warns.join(' '));
     setInputValue('ex-copy-text', extraCopyText(r));
-    if (touched.extra) {
+    if (activeCalculation==='ex') {
       AIT('extra', '보수 외 소득월액보험료', r.valid ? '월 ' + won(r.monthlyTotal) : '부과 대상 아님', [
         { label: '월 보험료 (본인 전액)', value: r.monthlyTotal, format: 'won', better: 'lower' },
-        { label: '연간 예상', value: r.annual, format: 'won', better: 'lower' }
+        { label: '동일 조건 12개월 환산', value: r.annual, format: 'won', better: 'lower' }
       ]);
     }
   }
@@ -471,7 +489,7 @@
     btn.addEventListener('click', function () {
       var box = $(boxId);
       if (!box) return;
-      box.value = box.value || '';
+      if(!box.value){setText(statusId,'복사할 결과가 없습니다.');return;}
       var ok = false;
       var legacy = function () {
         try {
@@ -499,7 +517,7 @@
       if (ok) {
         try {
           if (window.zenithTrackCopy) window.zenithTrackCopy();
-          if (window.ZenithTrack && window.ZenithTrack.calcComplete) window.ZenithTrack.calcComplete(slot);
+
         } catch (e3) { /* 무시 */ }
       }
     });
@@ -511,15 +529,25 @@
     'st-prev-wage', 'st-paid-health', 'st-paid-ltci', 'st-installments'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    var on = function () { touched.settle = true; renderSettle(); };
+    var lastInput=null;
+    var on = function (ev) {
+      var signature=val(id)+'/'+checked(id);
+      if(ev.type==='change' && lastInput===signature){lastInput=null;return;}
+      lastInput=ev.type==='input'?signature:null;
+      recalc('st',renderSettle); };
     el.addEventListener('input', on);
     el.addEventListener('change', on);
   });
 
-  ['rt-year', 'rt-pay', 'rt-work-months', 'rt-charge-months', 'rt-prev-wage'].forEach(function (id) {
+  ['rt-direct','rt-paid-health','rt-paid-ltci','rt-balance','rt-continue','rt-year', 'rt-pay', 'rt-work-months', 'rt-charge-months', 'rt-prev-wage'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    var on = function () { touched.raise = true; renderRetire(); };
+    var lastInput=null;
+    var on = function (ev) {
+      var signature=val(id)+'/'+checked(id);
+      if(ev.type==='change' && lastInput===signature){lastInput=null;return;}
+      lastInput=ev.type==='input'?signature:null;
+      recalc('rt',renderRetire); };
     el.addEventListener('input', on);
     el.addEventListener('change', on);
   });
@@ -527,15 +555,25 @@
   ['rs-year', 'rs-monthly', 'rs-prev-wage', 'rs-raise-rate', 'rs-change-month', 'rs-bonus'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    var on = function () { touched.raise = true; renderRaise(); };
+    var lastInput=null;
+    var on = function (ev) {
+      var signature=val(id)+'/'+checked(id);
+      if(ev.type==='change' && lastInput===signature){lastInput=null;return;}
+      lastInput=ev.type==='input'?signature:null;
+      recalc('rs',renderRaise); };
     el.addEventListener('input', on);
     el.addEventListener('change', on);
   });
 
-  ['ex-year', 'ex-interest', 'ex-dividend', 'ex-business', 'ex-other', 'ex-wage', 'ex-pension', 'ex-finance-taxed'].forEach(function (id) {
+  ['ex-month','ex-year', 'ex-interest', 'ex-dividend', 'ex-business', 'ex-other', 'ex-wage', 'ex-pension', 'ex-finance-taxed'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    var on = function () { touched.extra = true; renderExtra(); };
+    var lastInput=null;
+    var on = function (ev) {
+      var signature=val(id)+'/'+checked(id);
+      if(ev.type==='change' && lastInput===signature){lastInput=null;return;}
+      lastInput=ev.type==='input'?signature:null;
+      recalc('ex',renderExtra); };
     el.addEventListener('input', on);
     el.addEventListener('change', on);
   });
@@ -551,7 +589,6 @@
       if (li && li.classList && li.classList.toggle) li.classList.toggle('is-done', !!t.checked);
       setText('ck-progress', ckDoneCount() + ' / ' + C.CHECKLIST.length + ' 완료');
       saveChecklist();
-      touched.extra = true;
       AIT('extra', '정산 체크리스트', '체크리스트 ' + ckDoneCount() + ' / ' + C.CHECKLIST.length,
         [{ label: '완료 항목', value: ckDoneCount(), format: 'count', better: 'higher' }]);
     });
@@ -561,7 +598,7 @@
     TABS.forEach(function (key) {
       var tab = $('tab-' + key);
       if (!tab) return;
-      tab.addEventListener('click', function () { touched[key] = true; showTab(key); renderAll(); });
+      tab.addEventListener('click', function () { showTab(key); renderAll(); });
       tab.addEventListener('keydown', function (ev) {
         if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
         var idx = TABS.indexOf(key);
@@ -583,13 +620,12 @@
         if (!raw) return;
         var set;
         try { set = JSON.parse(raw); } catch (e) { return; }
+        if(set['st-prev-wage']) {setChecked('st-paid-wage',true);setChecked('st-paid-total',false);}
+        if(set['rt-prev-wage']) {setChecked('rt-direct',false);setChecked('rt-continue',false);setInputValue('rt-balance',0);}
+        if(set['ex-year']) {setChecked('ex-finance-taxed',true);setInputValue('ex-month',11);}
         Object.keys(set).forEach(function (id) { setInputValue(id, String(set[id])); });
-        Object.keys(set).forEach(function (id) {
-          if (id.indexOf('st-') === 0) touched.settle = true;
-          else if (id.indexOf('rt-') === 0 || id.indexOf('rs-') === 0) touched.raise = true;
-          else if (id.indexOf('ex-') === 0) touched.extra = true;
-        });
-        renderAll();
+        var key=Object.keys(set)[0].slice(0,2);
+        recalc(key,renderAll);
       });
     });
   })();
@@ -601,7 +637,6 @@
       Object.keys(ST_DEFAULTS).forEach(function (k) { setInputValue(k, ST_DEFAULTS[k]); });
       setChecked('st-paid-wage', true);
       setChecked('st-paid-total', false);
-      touched.settle = true;
       renderSettle();
     });
   })();
@@ -610,9 +645,9 @@
     var btn = $('rt-reset');
     if (!btn) return;
     btn.addEventListener('click', function () {
+      setChecked('rt-direct',false); setChecked('rt-continue',false);
       Object.keys(RT_DEFAULTS).forEach(function (k) { setInputValue(k, RT_DEFAULTS[k]); });
       Object.keys(RS_DEFAULTS).forEach(function (k) { setInputValue(k, RS_DEFAULTS[k]); });
-      touched.raise = true;
       renderRetire();
       renderRaise();
     });
@@ -624,7 +659,6 @@
     btn.addEventListener('click', function () {
       Object.keys(EX_DEFAULTS).forEach(function (k) { setInputValue(k, EX_DEFAULTS[k]); });
       setChecked('ex-finance-taxed', true);
-      touched.extra = true;
       renderExtra();
     });
   })();
@@ -646,9 +680,7 @@
 
   /* 초기화 */
   if ($('st-paid-wage') && $('st-paid-wage').checked === undefined) $('st-paid-wage').checked = true;
-  renderRetire();
   renderChecklist();
-  renderAll();
   syncTabFromHash();
   try { window.addEventListener('hashchange', syncTabFromHash); } catch (e) { /* 무시 */ }
 
