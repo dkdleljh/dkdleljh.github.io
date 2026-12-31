@@ -14,7 +14,7 @@ TOOLS = ['jeonse-calc', 'salary-calc', 'cheongyak-calc', 'loan-refinance-calc',
          'isa-pension-calc', 'severance-calc', 'freelance-tax-calc', 'alba-pay-calc',
          'nhis-dependent-calc', 'rider-pass-calc', 'unemployment-calc',
          'health-checkup-calc', 'kica-grade-calc', 'parental-leave-calc', 'baby-benefit-calc',
-         'car-tax-calc', 'year-end-tax-calc', 'annual-leave-calc', 'electricity-bill-calc', 'ev-charge-calc', 'changes-2027-calc', 'overtime-pay-calc', 'national-pension-calc', 'travel-duty-calc']
+         'car-tax-calc', 'year-end-tax-calc', 'annual-leave-calc', 'electricity-bill-calc', 'ev-charge-calc', 'changes-2027-calc', 'overtime-pay-calc', 'national-pension-calc', 'travel-duty-calc', 'nhis-settlement-calc']
 
 
 class PageParser(HTMLParser):

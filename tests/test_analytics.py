@@ -29,7 +29,7 @@ GRANT = {'ad_Storage': 'denied', 'analytics_Storage': 'granted'}
 DENY = {'ad_Storage': 'denied', 'analytics_Storage': 'denied'}
 
 SENSITIVE = [
-    '/tools/national-pension-calc/', '/tools/overtime-pay-calc/', '/tools/salary-calc/', '/tools/nhis-dependent-calc/', '/tools/severance-calc/',
+    '/tools/nhis-settlement-calc/', '/tools/national-pension-calc/', '/tools/overtime-pay-calc/', '/tools/salary-calc/', '/tools/nhis-dependent-calc/', '/tools/severance-calc/',
     '/tools/unemployment-calc/', '/tools/freelance-tax-calc/', '/tools/health-checkup-calc/', '/tools/parental-leave-calc/', '/tools/year-end-tax-calc/',
     '/en/tools/en-salary/', '/en/tools/en-severance/', '/en/tools/en-freelance/',
 ]
