@@ -74,6 +74,7 @@ Dev.Zenith가 직접 만들고 직접 플레이하는 Android 게임 두 편입�
 - [통상임금 수당 (토스 미니앱)](https://tossminiapp.com/d/zenith-overtime-pay) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 통상임금·통상시급과 연장·야간·휴일 가산수당, 포괄임금 차액을 바로 계산합니다
 - [정보통신기술자 등급 (토스 미니앱)](https://tossminiapp.com/d/kica-grade-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 기술자·감리원 등급과 승급 시점을 바로 계산합니다
 - [건강보험 피부양자 (토스 미니앱)](https://tossminiapp.com/d/nhis-dependent-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 같은 계산을 바로 할 수 있습니다
+- [건강보험료 정산 (토스 미니앱)](https://tossminiapp.com/d/nhis-settlement-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 4월 연말정산 추가납부·환급액과 12회 분할납부 회차표, 퇴직정산을 바로 계산합니다
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가와 남은 횟수로 계산
 
 ## English tools
