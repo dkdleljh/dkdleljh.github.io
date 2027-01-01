@@ -53,7 +53,7 @@ image: /assets/img/og-card.png
 | Loan Refinance Break-Even Calculator | `com.devbyzenith.en.loanrefinance` |
 | Compound Interest & FIRE Calculator | `com.devbyzenith.en.compoundfire` |
 
-계산기 서른네 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 서른세 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
+계산기 서른네 앱은 **같은 방식으로 동작하고 같은 정보를 다룹니다.** 아래 1~9항은 서른네 앱 모두에 적용되며, 라이더 패스 계산기는 광고가 없다는 점만 다릅니다(아래 안내). **게임 앱 Rabbit Skater와 바스티온 코어는 계산기와 처리 내용이 달라 10항·11항에 따로 적었습니다**(광고·분석·결제가 포함됩니다).
 
 > **유료·무광고 앱 — 라이더 패스 계산기 (`com.devbyzenith.riderpass`)**
 >
