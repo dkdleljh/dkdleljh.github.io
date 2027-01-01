@@ -241,8 +241,8 @@
     } else {
       note = '평균임금의 60%(' + won(r.sixtyRaw) + ')를 그대로 적용했습니다. 상한 ' + won(r.dailyCap) + '·하한 ' + won(r.floorDaily) + ' 사이입니다.';
     }
-    if (r.floorVsCap > 0) {
-      note += ' 2027년 이직자는 하한액이 상한액보다 높아지는 역전이 있어 시행령 개정 결과를 확인해야 합니다.';
+    if (String(r.year) === '2027') {
+      note += ' 이직일 기준으로 최저시급 × 8 × 1.374의 60%를 상한으로 적용합니다. 원 미만은 버린 추정액입니다.';
     }
     setText('bn-note', note);
 

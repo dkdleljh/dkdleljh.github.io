@@ -89,9 +89,6 @@
     try {
       if (history.replaceState) history.replaceState(null, '', '#' + TAB_IDS[index]);
     } catch (e) { /* file:// 등에서 막히면 주소만 그대로 둡니다 */ }
-    if (window.ZenithTrack && window.ZenithTrack.calcComplete) {
-      try { window.ZenithTrack.calcComplete(TAB_IDS[index]); } catch (e2) { /* 무시 */ }
-    }
   }
 
   tabs.forEach(function (tab, i) {

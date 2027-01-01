@@ -4,11 +4,11 @@
  * 화면과 분리된 순수 함수 모음입니다. 브라우저에서는 window.NhisDep,
  * 테스트(Node/quickjs)에서는 module.exports로 같은 객체를 노출합니다.
  *
- * 기준 (2026년 12월 확인)
- *  - 건강보험료율 7.19%, 노인장기요양보험료율 0.9448%(건강보험료의 13.14%)
- *    (보건복지부 2025.8.28. 건정심 결정 · 2025.11.4. 장기요양위원회 의결)
- *  - 지역가입자 재산보험료부과점수당 금액 211.5원, 월 보험료 하한 20,160원 · 상한 4,591,740원
- *    (「월별 건강보험료액의 상한과 하한에 관한 고시」 보건복지부고시 제2025-222호, 2026.1.1. 시행)
+ * 기준 (2027년 1월 확인)
+ *  - 건강보험료율 7.19%, 노인장기요양보험료율 0.9994%(건강보험료의 약 13.90%)
+ *    (국민건강보험공단 2027년도 보험료율 안내)
+ *  - 지역가입자 재산보험료부과점수당 금액 211.5원, 월 보험료 하한 20,160원 · 상한 4,715,790원
+ *    (「월별 건강보험료액의 상한과 하한에 관한 고시」 보건복지부고시 제2026-280호, 2027.1.1. 시행)
  *  - 지역가입자 소득월액: 이자·배당·사업·기타소득 100%, 근로·연금소득 50%,
  *    이자·배당은 합계 1,000만원 이하이면 제외 (「국민건강보험법 시행규칙」 제44조)
  *  - 소득월액 28만원 이하이면 하한액을 보험료율로 나눈 값을 소득월액으로 본다(같은 조 제3항)
@@ -18,7 +18,7 @@
  *  - 임의계속가입: 「국민건강보험법」 제110조, 시행령 제77조, 시행규칙 제62조·제63조
  *  - 임의계속가입자 보험료: 최근 12개월 평균 보수월액 × 7.19%에서 50%를 경감한 뒤
  *    보수 외 소득월액보험료를 더한다(「보험료 경감고시」 제9조, 보건복지부고시 제2025-221호,
- *    2026.1.1. 시행). 장기요양보험료는 경감이 끝난 건강보험료에 13.14%를 곱해 산정한다
+ *    2026.1.1. 시행). 장기요양보험료는 경감이 끝난 건강보험료에 약 13.90%를 곱해 산정한다
  *    (「국민건강보험법」 제73조, 경감 적용 후 건강보험료 기준 — 공단 상담실무 기준).
  */
 (function (root, factory) {
@@ -35,14 +35,14 @@
   /* ------------------------------------------------------------- 기준값 */
 
   var BASIS = {
-    year: 2026,
+    year: 2027,
     healthRate: 0.0719,          // 건강보험료율 7.19%
-    ltciRate: 0.009448,          // 노인장기요양보험료율 0.9448%
-    ltciOfHealth: 0.009448 / 0.0719, // 장기요양보험료 = 건강보험료 × 13.14%(정확값)
+    ltciRate: 0.009994,          // 노인장기요양보험료율 0.9994%
+    ltciOfHealth: 0.1390, // 장기요양보험료 = 건강보험료 × 약 13.90%
     pointValue: 211.5,           // 재산보험료부과점수당 금액
     minPremium: 20160,           // 지역가입자·직장가입자 보수월액보험료 월 하한
-    maxPremium: 4591740,         // 지역가입자 월별 보험료액 상한
-    maxWorkplacePremium: 9183480, // 직장가입자 보수월액보험료 상한
+    maxPremium: 4715790,         // 지역가입자 월별 보험료액 상한
+    maxWorkplacePremium: 9431580, // 직장가입자 보수월액보험료 상한
     incomeFloorMonthly: 280000,  // 소득월액 28만원 이하 → 하한 기준
     interestExemptCap: 10000000, // 이자·배당 합계 1,000만원 이하이면 소득월액에서 제외
     propertyBaseDeduction: 100000000, // 재산 기본공제 1억원
@@ -191,13 +191,14 @@
 
   /* ----------------------------------------------- 지역가입자 월 보험료 */
 
+  function floor10(v) { return Math.floor(v / 10 + 1e-8) * 10; }
   function regionalPremium(input) {
     var inc = incomeMonthly(input && input.income);
     var prop = propertyScore(input && input.property);
 
     var raw = inc.premium + prop.premium;
-    var health = clamp(raw, BASIS.minPremium, BASIS.maxPremium);
-    var ltci = round(health * BASIS.ltciOfHealth);
+    var health = clamp(floor10(raw), BASIS.minPremium, BASIS.maxPremium);
+    var ltci = floor10(health * BASIS.ltciOfHealth);
 
     return {
       income: inc,
@@ -345,23 +346,23 @@
    * 건강보험료 = (최근 12개월 평균 보수월액 × 7.19% × 50%) + 보수 외 소득월액보험료.
    * 50% 경감은 「보험료 경감고시」 제9조에 따라 임의계속가입자에게 자동 적용되고,
    * 경감은 보수월액분에만 붙는다(보수 외 소득월액보험료는 경감 대상이 아니다).
-   * 노인장기요양보험료는 경감이 끝난 건강보험료 × 13.14%로 함께 낮아진다.
+   * 노인장기요양보험료는 경감이 끝난 건강보험료 × 약 13.90%로 함께 낮아진다.
    */
   function arbitraryPremium(input) {
     var a = input || {};
     var avgPay = Math.max(0, num(a.avgPay));
     var extra = Math.max(0, num(a.extraMonthlyIncome));
 
-    var payPremiumFull = round(avgPay * BASIS.healthRate);
-    var payPremium = round(payPremiumFull * BASIS.arbitraryDiscountRate);
+    var payPremiumFull = avgPay > 0 ? clamp(floor10(avgPay * BASIS.healthRate), BASIS.minPremium, BASIS.maxWorkplacePremium) : 0;
+    var payPremium = floor10(payPremiumFull * BASIS.arbitraryDiscountRate);
     var discount = payPremiumFull - payPremium;
-    var extraPremium = round(extra * BASIS.healthRate);
-    var health = clamp(payPremium + extraPremium, BASIS.minPremium, BASIS.maxWorkplacePremium);
-    var ltci = round(health * BASIS.ltciOfHealth);
+    var extraPremium = Math.min(BASIS.maxPremium, floor10(extra * BASIS.healthRate));
+    var health = payPremium + extraPremium;
+    var ltci = floor10(health * BASIS.ltciOfHealth);
 
     // 직장 재직 중 본인이 부담하던 금액(보수월액보험료의 절반 + 그 장기요양보험료)
-    var employeeOnly = round(avgPay * BASIS.healthRate / 2);
-    var employeeOnlyLtci = round(employeeOnly * BASIS.ltciOfHealth);
+    var employeeOnly = floor10(payPremiumFull / 2);
+    var employeeOnlyLtci = floor10(employeeOnly * BASIS.ltciOfHealth);
 
     return {
       avgPay: avgPay,

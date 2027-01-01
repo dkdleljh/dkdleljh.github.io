@@ -1,16 +1,16 @@
 /*!
- * 주휴수당 · 2026 최저임금 · 알바 실수령 계산기 — 계산 엔진
+ * 주휴수당 · 2027 최저임금 · 알바 실수령 계산기 — 계산 엔진
  *
  * 화면과 분리된 순수 함수 모음입니다. 브라우저에서는 window.AlbaPay,
  * 테스트(Node/quickjs)에서는 module.exports로 같은 객체를 노출합니다.
  *
  * 기준
- *  - 2026년 적용 최저임금: 시급 10,320원 (고용노동부 고시 제2025-47호)
- *    일급 82,560원(8시간), 월 환산 2,156,880원(주 40시간, 월 209시간)
+ *  - 2027년 적용 최저임금: 시급 10,700원 (고용노동부 고시 제2026-60호)
+ *    일급 85,600원(8시간), 월 환산 2,236,300원(주 40시간, 월 209시간)
  *  - 주휴수당: 근로기준법 제55조 제1항, 시행령 제30조 제1항
  *    (4주 평균 1주 소정근로 15시간 이상 + 소정근로일 개근)
- *  - 2026년 4대보험 근로자 부담: 국민연금 4.75%, 건강보험 3.595%,
- *    장기요양 0.9448%(건강보험료의 13.14%), 고용보험 0.9%
+ *  - 2027년 4대보험 근로자 부담: 국민연금 5%, 건강보험 3.595%,
+ *    장기요양 0.9994%(건강보험료의 약 13.90%), 고용보험 0.9%
  */
 (function (root, factory) {
   var api = factory();
@@ -26,17 +26,17 @@
   /* ------------------------------------------------------------- 기준값 */
 
   var MIN_WAGE = {
-    year: 2026,
-    hourly: 10320,
+    year: 2027,
+    hourly: 10700,
     dailyHours: 8,
     monthlyHours: 209,
-    notice: '고용노동부 고시 제2025-47호'
+    notice: '고용노동부 고시 제2026-60호'
   };
 
   var RATES = {
-    pensionEmployee: 0.0475,   // 국민연금 9.5% 중 근로자 절반
+    pensionEmployee: 0.05,   // 국민연금 10% 중 근로자 절반
     healthEmployee: 0.03595,   // 건강보험 7.19% 중 근로자 절반
-    ltciOfHealth: 0.1314,      // 장기요양보험료 = 건강보험료 × 13.14% (0.9448%)
+    ltciOfHealth: 0.1390,      // 장기요양보험료 = 건강보험료 × 약 13.90% (0.9994%)
     employmentEmployee: 0.009, // 고용보험 1.8% 중 근로자 절반
     localIncomeTax: 0.10,
     dailyIncomeTax: 0.06,      // 일용근로소득 기본세율 6%
@@ -96,7 +96,7 @@
 
   function round(v) { return Math.round(num(v)); }
 
-  /* ----------------------------------------------------- 2026 최저임금 */
+  /* ----------------------------------------------------- 2027 최저임금 */
 
   /**
    * 최저임금 기본값. 수습 감액(1년 이상 계약 + 수습 3개월 이내)은 10% 감액.
@@ -152,6 +152,7 @@
       reason = '주 15시간 이상 + 소정근로일 개근으로 주휴수당이 발생합니다.';
     }
 
+    if (o.holidayIncluded && eligible && attended && weekly > 0) hourly = hourly * weekly / (weekly + holidayHours);
     var weeklyPay = eligible && attended ? int(holidayHours * hourly) : 0;
     var monthlyPay = eligible && attended ? int(holidayHours * hourly * MONTH_WEEKS) : 0;
     var workMonthlyPay = int(weekly * hourly * MONTH_WEEKS);
@@ -161,7 +162,7 @@
       hourlyWage: hourly,
       weeklyHours: weekly,
       refWeeklyHours: ref,
-      holidayHours: eligible ? holidayHours : 0,
+      holidayHours: eligible && attended ? holidayHours : 0,
       eligible: eligible,
       attended: attended,
       paid: eligible && attended,
@@ -170,7 +171,7 @@
       monthlyPay: monthlyPay,
       monthlyWorkPay: workMonthlyPay,
       monthlyGross: workMonthlyPay + monthlyPay,
-      monthlyTotalHours: Math.round((weekly + (eligible ? holidayHours : 0)) * MONTH_WEEKS * 10) / 10,
+      monthlyTotalHours: Math.round((weekly + (eligible && attended ? holidayHours : 0)) * MONTH_WEEKS * 10) / 10,
       holidayShare: workMonthlyPay + monthlyPay > 0 ? monthlyPay / (workMonthlyPay + monthlyPay) : 0,
       monthlyHolidayHours: Math.round(monthlyHolidayHours * 10) / 10
     };
@@ -187,18 +188,18 @@
     var weekly = Math.max(0, num(o.weeklyHours));
     var ref = num(o.refWeeklyHours) > 0 ? num(o.refWeeklyHours) : 40;
     var base = minimumWage(!!o.probation);
-    var holidayHours = holidayHoursOf(weekly, ref);
+    var holidayHours = o.attended === false ? 0 : holidayHoursOf(weekly, ref);
     var included = !!o.holidayIncluded;
 
     // 주휴 포함 지급이면 실제 근로시간으로 환산한 시급이 기준이 된다.
     var effectiveHourly = included && weekly > 0
-      ? hourly * (weekly + holidayHours) / weekly
+      ? hourly * weekly / (weekly + holidayHours)
       : hourly;
     var compareTarget = included ? effectiveHourly : hourly;
     var shortPerHour = Math.max(0, base.hourly - compareTarget);
-    var weeklyShort = int(shortPerHour * weekly);
+    var weeklyShort = int(shortPerHour * (weekly + holidayHours));
     var monthlyShort = int(shortPerHour * (weekly + holidayHours) * MONTH_WEEKS);
-    var compliant = shortPerHour <= 0.5; // 원 단위 반올림 오차 허용
+    var compliant = shortPerHour < 1e-7;
 
     return {
       legalHourly: base.hourly,
@@ -213,8 +214,8 @@
       monthlyShort: compliant ? 0 : monthlyShort,
       annualShort: compliant ? 0 : monthlyShort * 12,
       message: compliant
-        ? '2026년 최저임금 이상입니다.'
-        : '2026년 최저임금에 ' + (Math.round(shortPerHour * 10) / 10) + '원 부족합니다.'
+        ? '2027년 최저임금 이상입니다.'
+        : '2027년 최저임금에 ' + (Math.round(shortPerHour * 10) / 10) + '원 부족합니다.'
     };
   }
 
@@ -270,7 +271,7 @@
 
   /**
    * 연간 근로소득세 (연말정산 구조 근사)
-   * 요율·공제는 2026년 귀속 기준. 실제 원천징수는 간이세액표에 따라 달라진다.
+   * 요율·공제는 2027년 귀속 기준. 실제 원천징수는 간이세액표에 따라 달라진다.
    */
   function incomeTax(o) {
     o = o || {};
@@ -372,13 +373,13 @@
 
     var pensionBase = 0;
     var pension = 0;
-    if (elig.pension) {
+    if (elig.pension && gross > 0) {
       pensionBase = clamp(Math.floor(gross / 1000) * 1000,
         LIMITS.pensionMinBase, LIMITS.pensionMaxBase);
       pension = int(pensionBase * RATES.pensionEmployee);
     }
-    var health = elig.health ? int(gross * RATES.healthEmployee) : 0;
-    var ltci = elig.health ? int(health * RATES.ltciOfHealth) : 0;
+    var health = elig.health && gross > 0 ? clamp(int(gross * RATES.healthEmployee / 10) * 10, 10080, 4715790) : 0;
+    var ltci = elig.health ? int(health * RATES.ltciOfHealth / 10) * 10 : 0;
     var employment = elig.employment ? int(gross * RATES.employmentEmployee) : 0;
 
     var tax = incomeTax({
@@ -453,6 +454,19 @@
   }
 
   /** 3.3% 사업소득 원천징수 방식 */
+  // Preserve the 2026 API. The UI uses freelancePayment for ordinary personal services.
+  function freelancePayment(o) {
+    o = o || {};
+    if (Number(o.year) === 2026) return freelance33(o);
+    var gross = int(Math.max(0, num(o.monthlyGross)));
+    var incomeTax = Math.floor(gross * 2 / 1000) * 10;
+    var localTax = Math.floor(incomeTax / 100) * 10;
+    var deduction = incomeTax + localTax;
+    return { method: "freelance", monthlyGross: gross, incomeTax: incomeTax, localTax: localTax,
+      deduction: deduction, net: gross - deduction, annualNet: (gross - deduction) * 12,
+      deductionRate: gross ? deduction / gross : 0 };
+  }
+
   function freelance33(o) {
     o = o || {};
     var gross = Math.max(0, num(o.monthlyGross));
@@ -558,6 +572,7 @@
     netPayEmployee: netPayEmployee,
     dailyWorker: dailyWorker,
     freelance33: freelance33,
+    freelancePayment: freelancePayment,
     premiumPay: premiumPay,
     holidayTable: holidayTable
   };

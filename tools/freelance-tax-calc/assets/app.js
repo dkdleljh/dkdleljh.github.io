@@ -1,5 +1,5 @@
 /*!
- * 3.3% 원천징수 · 프리랜서 종합소득세 계산기 — 화면 조작
+ * 원천징수 · 프리랜서 종합소득세 계산기 — 화면 조작
  * 계산은 assets/calc.js, 여기서는 입력 처리와 결과 표시만 담당합니다.
  */
 (function () {
@@ -7,6 +7,195 @@
 
   var C = window.FreelanceTax;
   if (!C) { return; }
+
+  // New receipt details deliberately stay in memory.
+  var en = !!window.FreelanceTaxEn;
+  function t(ko, english) { return en ? english : ko; }
+  var types = [
+    ['general','일반 인적용역 · 계속·반복','Recurring personal services'],
+    ['medical','시행령상 적격 의료보건','Qualifying medical services'],
+    ['insurance','독립 보험모집 실적수당','Insurance commissions'],
+    ['door','방문판매 실적수당','Door-to-door commissions'],
+    ['sponsored','후원방문판매 후원수당','Sponsored sales commissions'],
+    ['beverage','음료품 계약배달 판매수당','Beverage route commissions'],
+    ['athlete','외국인 직업운동가 · 프로구단 계약','Foreign pro athlete under club contract'],
+    ['excluded','원천징수 제외 사업소득','Excluded business receipt'],
+    ['noAgent','지급자에게 징수 의무 없음','Payer has no duty'],
+    ['review','미확인·비거주자·근로·기타소득','Unsure, nonresident, wage or other income']
+  ];
+  var options = types.map(function (v) { return '<option value="' + v[0] + '">' + v[en ? 2 : 1] + '</option>'; }).join('');
+  var policy = $('pay-policy');
+  var payPanels = en ? { wt: 'year' } : { wt: 'withholding', nj: 'sidejob' };
+  function today() {
+    var day = new Date(Date.now() + 32400000).toISOString().slice(0,10);
+    return /^202[67]-/.test(day) ? day : '';
+  }
+  function defaults(old) {
+    $('pay-date').value = old ? '2026-12-31' : today();
+    $('pay-kind').value = 'general';
+    $('pay-restored').hidden = !old;
+  }
+  function basis() { return { paymentDate: $('pay-date').value, category: $('pay-kind').value }; }
+  function describe(x) {
+    var p = C.paymentRule(x);
+    return p.paymentDate + ' · ' + types.find(function (v) { return v[0] === x.category; })[en ? 2 : 1] + ' · ' + p.combined + '%';
+  }
+  function showRate() {
+    var p = basis(), example = C.withholding(1000000,p);
+    $('pay-rate').textContent = describe(p) + t('  |  100만원 지급 시 ', '  |  ₩1M pays ') + won(example.net);
+  }
+  function field(key, title) {
+    return '<label>' + title + '<input type="text" inputmode="numeric" autocomplete="off" placeholder="—" data-key="' + key + '"></label>';
+  }
+  function pairHTML(k, title) {
+    return '<div class="pay-pair"><b>' + title + '</b><div class="pay-grid">' + field(k+'N',t('소득세','National')) + field(k+'L',t('지방소득세','Local')) + '</div></div>';
+  }
+  function by(root, key) { return root.querySelector('[data-key="' + key + '"]'); }
+  function number(s) {
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)) throw new RangeError('amount');
+    var n = Number(s.replace(/,/g,''));
+    if (n > 1000000000000) throw new RangeError('amount');
+    return n;
+  }
+  function pair(root, k) {
+    var a = by(root,k+'N').value.trim(), b = by(root,k+'L').value.trim();
+    if (!a && !b) return undefined;
+    if (!a || !b) throw new RangeError('pair');
+    return { incomeTax: number(a), localTax: number(b) };
+  }
+  function addRow(box) {
+    var row = document.createElement('div');
+    row.className = 'pay-row';
+    row.innerHTML = '<div class="pay-grid"><label>' + t('실제 지급일','Paid on') +
+      '<input type="date" min="2026-01-01" max="2027-12-31" data-key="date"></label><label>' +
+      t('소득 구분','Category') + '<select data-key="kind">' + options + '</select></label></div>' +
+      field('gross',t('세전 지급액','Gross KRW')) + pairHTML('row',t('실제 원천징수액 · 선택','Actual withheld · optional')) +
+      '<output></output><button type="button" class="btn-ghost" data-remove>' + t('이 건 삭제','Remove') + '</button>';
+    by(row,'date').value = basis().paymentDate;
+    by(row,'kind').value = basis().category;
+    box.querySelector('.pay-list').appendChild(row);
+    by(row,'gross').focus();
+  }
+  function makeBook(k) {
+    var box = $(k+'-book');
+    box.innerHTML = '<summary>' + t('지급 건별 계산 · 실제 기납부세액 입력','Itemize payments and enter actual tax credits') + '</summary>' +
+      '<p>' + t('하나의 신고 귀속연도에 속한 건만 입력하세요. 지급일은 세율만 정합니다. 단일 추정은 연액을 1회 지급으로 가정합니다. 국세·지방세를 모두 비우면 추정하고 0은 실제 0원으로 반영합니다. 단위는 원입니다.',
+      'Use one filing year. Payment dates only select rates. The simple estimate treats revenue as one payment. Leave both tax fields blank for estimates or enter both, including zeros. Amounts in KRW.') + '</p>' +
+      '<label>' + t('사업소득 원천징수','Business withholding') + '<select data-key="mode"><option value="simple">' +
+      t('기본 지급일·구분 또는 실제 연간 합계','Default rule or actual yearly total') + '</option><option value="rows">' +
+      t('건별 입력 · 합계는 연 수입과 일치','Itemize to match annual revenue') + '</option></select></label>' +
+      '<div class="pay-simple">' + pairHTML('business',t('사업 원천징수 실액 · 추정 대체','Actual business tax replaces estimate')) + '</div>' +
+      '<div class="pay-mixed" hidden><div class="pay-list"></div><button type="button" class="btn-ghost" data-add>' +
+      t('＋ 지급 건 추가','＋ Add payment') + '</button></div>' +
+      (en ? field('salary','Optional annual salary (taxable KRW)') : '') +
+      (k === 'nj' || en ? pairHTML('wage', t('근로 연말정산 후 결정세액 · 월 공제와 중복 금지','Wage tax after year-end adjustment, once only')) : '') +
+      pairHTML('other',t('별도 중간예납 등 · 위 금액 제외','Other prepayments only, excluding the above'));
+    box.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-add')) addRow(box);
+      else if (e.target.hasAttribute('data-remove')) e.target.closest('.pay-row').remove();
+      else return;
+      refresh(k);
+    });
+    box.addEventListener('input', function (e) { if (e.target.tagName !== 'SELECT') refresh(k); });
+    box.addEventListener('change', function (e) {
+      if (e.target === by(box,'mode')) {
+        var mixed = e.target.value === 'rows';
+        box.querySelector('.pay-mixed').hidden = !mixed;
+        box.querySelector('.pay-simple').hidden = mixed;
+        if (mixed && !box.querySelector('.pay-row')) addRow(box);
+      }
+      if (e.target.tagName === 'SELECT') refresh(k);
+    });
+  }
+  function annual(k) {
+    var box = $(k+'-book'), out = {};
+    if (by(box,'mode').value === 'rows') {
+      var rows = box.querySelectorAll('.pay-row');
+      box.querySelectorAll('output').forEach(function (el) { el.textContent = ''; });
+      out.payments = Array.from(rows, function (r) {
+        var x = { paymentDate: by(r,'date').value, category: by(r,'kind').value,
+          gross: number(by(r,'gross').value.trim()), actual: pair(r,'row') };
+        var w = C.annualWithholding(x.gross, { payments: [x] });
+        r.querySelector('output').textContent = describe(x) + (x.actual ? t(' 실액 ', ' actual ') : t(' 추정 ', ' est. ')) + won(w.total);
+        return x;
+      });
+    } else {
+      out = basis();
+      out.actualBusiness = pair(box,'business');
+    }
+    out.otherPaid = pair(box,'other');
+    if (k === 'nj') out.actualEmployee = pair(box,'wage');
+    return out;
+  }
+  function explain(k, data, result) {
+    var b = result.settlement;
+    var src = data.payments ? t('건별 ', 'Itemized ') + data.payments.length + t('건 · 실액 ', ' · actual ') +
+      data.payments.filter(function (p) { return p.actual; }).length :
+      data.actualBusiness ? t('사업 실액', 'Business actual') : describe(data) + t(' 추정',' estimate');
+    var business = result.withheld || result.withheldSide;
+    var wage = result.withheldSide ? (data.actualEmployee ? t(' · 근로 실액 ', ' · wage actual ') : t(' · 근로 추정 ', ' · wage estimate ')) + won(b.employee) : '';
+    var summary = src + ' ' + won(business.total) + wage + t(' · 별도 예납 ', ' · other ') + won(b.other) +
+      t(' | 총 기납부 ', ' | prepaid ') + won(b.total) + t(' (국세 ', ' (national ') + won(b.national) +
+      t(' / 지방 ', ' / local ') + won(b.local) + t(') | 정산 국세 ', ') | due national ') + signed(b.nationalDue) +
+      t(' / 지방 ', ' / local ') + signed(b.localDue) + t(' (+납부, −환급)', ' (+bill, −refund)');
+    $(k+'-audit').textContent = summary;
+    return summary;
+  }
+  function guard(k, run) {
+    var id = k === 'inv' ? 'invoice' : k === 'vs' ? 'compare' : payPanels[k];
+    var panel = $('panel-' + id), msg = $(k+'-error');
+    if ($(k+'-audit')) $(k+'-audit').textContent = '';
+    msg.textContent = '';
+    panel.classList.remove('pay-error');
+    try {
+      showRate();
+      run();
+    } catch (e) {
+      if (!(e instanceof RangeError)) throw e;
+      if ($(k+'-audit')) $(k+'-audit').textContent = '';
+      var errors = {
+        date: t('2026~2027년 유효한 지급일을 입력하세요.','Enter a valid 2026 or 2027 payment date.'),
+        scope: t('구분을 확인하세요. 비거주자·조세조약·근로·기타소득은 별도 검토 대상입니다.','Review scope. Nonresidents, treaties, wages and other income need separate rules.'),
+        pair: t('국세와 지방세를 모두 입력하세요. 0원도 가능합니다.','Enter both tax fields, including zeros.'),
+        sum: t('건별 세전 합계와 연간 사업 수입이 달라요.','Payment sum must equal gross annual business revenue.'),
+        cap: t('세금 합계가 지급액 또는 한도를 넘습니다.','Tax exceeds the payment or limit.'),
+        mixed: t('지급 건을 추가하세요.','Add at least one payment.'),
+        range: t('역산한 계약액이 한도를 넘습니다.','Gross contract exceeds the limit.')
+      };
+      msg.textContent = errors[e.message] || t('0~1조 원 사이의 정수 금액을 입력하세요.','Enter whole KRW between 0 and 1 trillion.');
+      panel.classList.add('pay-error');
+      try { C.paymentRule(basis()); } catch (_) { $('pay-rate').textContent = msg.textContent; }
+    }
+    $(en ? 'btn-copy' : 'wt-copy').disabled = !!document.querySelector('.pay-error');
+  }
+  function refresh(k) {
+    if (en) { save(); renderYear(); }
+    else if (k === 'wt') renderWithholding();
+    else renderSideJob();
+  }
+  function resetBooks() {
+    defaults(false);
+    Object.keys(payPanels).forEach(function (k) {
+      var node = $(k+'-book');
+      node.replaceWith(node.cloneNode(false));
+      $(k+'-book').open = false;
+      makeBook(k);
+    });
+  }
+  function initBooks(old) {
+    $('pay-kind').innerHTML = options;
+    defaults(old);
+    if (en && old === 'confirm') {
+      $('pay-date').value = '';
+      $('pay-restored').textContent = 'Saved base amounts only. Confirm the date, category and credits before reusing results.';
+    }
+    Object.keys(payPanels).forEach(makeBook);
+    policy.addEventListener('change', function () {
+      $('pay-restored').hidden = true;
+      if (en) save();
+      renderAll();
+    });
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -139,7 +328,7 @@
     $(ids.standard).value = String(preset.standard);
   }
 
-  /* ============================================ 1. 3.3% 실수령·정산 */
+  /* ============================================ 1. 실수령·정산 */
 
   function withholdingInputs() {
     return {
@@ -161,30 +350,37 @@
   var lastWithholding = null;
 
   function renderWithholding() {
-    var input = withholdingInputs();
+    $('wt-reverse').textContent = '';
+    lastWithholding = null;
+    guard('wt', renderWithholdingValid);
+  }
+  function renderWithholdingValid() {
+    var input = Object.assign(withholdingInputs(), annual('wt'));
+    var rev = C.contractFromNet(price('wt-net-target'), basis());
     var r = C.freelancePlan(input);
     lastWithholding = r;
+    explain('wt',input,r);
 
     var verdict = $('wt-verdict');
     var title = $('wt-verdict-title');
     var sub = $('wt-verdict-sub');
 
-    if (input.income <= 0) {
+    if (input.income <= 0 && !r.prepaid) {
       setClass(verdict, 'verdict is-same');
       setText(title, '계약금액을 넣어 주세요');
-      setText(sub, '연간 수입을 넣으면 3.3% 실수령과 5월 정산이 계산됩니다.');
+      setText(sub, '연간 수입을 넣으면 실수령과 5월 정산이 계산됩니다.');
     } else if (r.extra < 0) {
       setClass(verdict, 'verdict is-good');
       setText(title, '5월에 ' + won(-r.extra) + ' 환급 예상');
-      setText(sub, '3.3%로 ' + won(r.withheld.total) + '을 냈지만 결정세액은 ' + won(r.tax.totalTax) + '입니다.');
+      setText(sub, '기납부액 ' + won(r.prepaid) + '을 냈지만 결정세액은 ' + won(r.tax.totalTax) + '입니다.');
     } else if (r.extra > 0) {
       setClass(verdict, 'verdict is-bad');
       setText(title, '5월에 ' + won(r.extra) + ' 추가납부 예상');
-      setText(sub, '3.3%는 소득세 3% 선납이라, 결정세액 ' + won(r.tax.totalTax) + '와 차이가 납니다.');
+      setText(sub, '기납부액이 부족합니다. 결정세액 ' + won(r.tax.totalTax) + '와 차이가 납니다.');
     } else {
       setClass(verdict, 'verdict is-same');
       setText(title, '5월 정산은 0원');
-      setText(sub, '원천징수한 3.3%와 결정세액이 같습니다.');
+      setText(sub, '기납부액과 결정세액이 같습니다.');
     }
 
     setText($('wt-withhold'), won(r.withheld.total));
@@ -192,13 +388,11 @@
     setText($('wt-net'), won(r.withheld.net));
     setText($('wt-net-note'), '월 ' + won(r.withheld.net / 12));
     setText($('wt-settle'), signed(r.extra));
-    setText($('wt-settle-note'), '기납부 ' + won(r.withheld.total) + ' vs 결정 ' + won(r.tax.totalTax));
+    setText($('wt-settle-note'), '기납부 ' + won(r.prepaid) + ' vs 결정 ' + won(r.tax.totalTax));
     setText($('wt-final'), won(r.netAnnual));
     setText($('wt-final-note'), '월 ' + won(r.netAnnual / 12) + (r.pension.annual ? ' · 국민연금 ' + won(r.pension.annual) + ' 반영' : ''));
 
-    var target = price('wt-net-target');
-    var rev = C.contractFromNet(target);
-    setText($('wt-reverse'), '실수령 ' + won(rev.requestedNet) + '을 받으려면 계약금액 ' + n0(rev.contract) + '원입니다. 3.3%로 ' + won(rev.contract - rev.net) + '이 빠지고 실제 입금은 ' + won(rev.net) + '입니다.');
+    setText($('wt-reverse'), describe(basis()) + ' · 목표 ' + won(rev.requestedNet) + ' → 계약 ' + won(rev.contract) + ' · 공제 ' + won(rev.contract - rev.net) + ' · 입금 ' + won(rev.net) + (rev.net !== rev.requestedNet ? ' (2026 근사 역산)' : ''));
 
     var rows = [
       ['수입금액 (연)', r.income],
@@ -214,7 +408,7 @@
       ['결정세액 (국세)', r.tax.determined],
       ['지방소득세 (10%)', r.tax.localTax],
       ['총 결정세액', r.tax.totalTax],
-      ['기납부 3.3%', r.withheld.total],
+      ['기납부 합계', r.prepaid],
       ['5월 정산 (추납 + / 환급 −)', r.extra]
     ];
     setHTML($('wt-breakdown'), rows.map(function (row) {
@@ -226,14 +420,14 @@
     var detail = [];
     detail.push('수입 ' + won(r.income) + '에서 ' + r.plan.label + '로 경비 ' + won(r.plan.expense) + '을 인정받아 소득금액은 ' + won(r.businessIncome) + '입니다.');
     detail.push('여기에 기본공제 ' + won(r.tax.basicDeduction) + (r.tax.pensionDeduction ? ', 국민연금 공제 ' + won(r.tax.pensionDeduction) : '') + (r.tax.yellowFund ? ', 노란우산공제 ' + won(r.tax.yellowFund) : '') + '을 빼 과세표준 ' + won(r.tax.taxBase) + ', 산출세액 ' + won(r.tax.grossTax) + '이 나왔습니다.');
-    detail.push('표준·자녀 세액공제 ' + won(r.tax.credits) + '을 빼고 지방소득세 10%를 더해 총 결정세액은 ' + won(r.tax.totalTax) + '입니다. 여기서 미리 낸 3.3% ' + won(r.withheld.total) + '을 빼면 5월에 ' + (r.extra >= 0 ? won(r.extra) + '을 더 내야' : won(-r.extra) + '을 돌려받') + '습니다.');
+    detail.push('표준·자녀 세액공제 ' + won(r.tax.credits) + '을 빼고 지방소득세 10%를 더해 총 결정세액은 ' + won(r.tax.totalTax) + '입니다. 여기서 기납부액 ' + won(r.prepaid) + '을 빼면 5월에 ' + (r.extra >= 0 ? won(r.extra) + '을 더 내야' : won(-r.extra) + '을 돌려받') + '습니다.');
     if (!r.plan.simpleEligible && r.plan.mode === 'simple') {
       detail.push('수입이 7,500만원 이상이라 단순경비율 대상이 아닙니다. 기준경비율이나 장부 경비를 적용해 보세요.');
     }
     setText($('wt-detail'), detail.join(' '));
 
     var tips = [];
-    tips.push('사업소득이 있으면 금액과 관계없이 이듬해 5월 1~31일 종합소득세를 신고해야 합니다. 3.3%를 뗐다고 신고가 끝나는 것은 아닙니다.');
+    tips.push('사업소득은 원칙적으로 이듬해 5월에 신고합니다. 연말정산 등 신고 예외를 확인하세요.');
     tips.push('경비율은 업종과 수입에 따라 달라지므로, 신고 직전 국세청 홈택스의 업종코드별 경비율 조회로 확인하세요.');
     if (r.tax.children > 0) {
       tips.push('자녀세액공제는 2026년 귀속분부터 9세 이상 자녀부터 적용됩니다. 8세 이하 자녀는 공제 대상이 아닙니다.');
@@ -265,7 +459,7 @@
         pensionDeduction: chosen.pension.annual,
         yellowFund: input.yellowFund
       });
-      var diff = tax.totalTax - chosen.withheld.total;
+      var diff = tax.totalTax - chosen.prepaid;
       return {
         label: m.label,
         expense: tax.expense,
@@ -305,7 +499,11 @@
   var lastCompare = null;
 
   function renderCompare() {
-    var input = compareInputs();
+    lastCompare = null;
+    guard('vs', renderCompareValid);
+  }
+  function renderCompareValid() {
+    var input = Object.assign(compareInputs(), basis());
     var r = C.compareEmployment(input);
     lastCompare = r;
     var emp = r.employee;
@@ -397,15 +595,20 @@
   var lastSideJob = null;
 
   function renderSideJob() {
-    var input = sideJobInputs();
+    lastSideJob = null;
+    guard('nj', renderSideJobValid);
+  }
+  function renderSideJobValid() {
+    var input = Object.assign(sideJobInputs(), annual('nj'));
     var r = C.sideJobPlan(input);
     lastSideJob = r;
+    explain('nj',input,r);
 
     var verdict = $('nj-verdict');
     var title = $('nj-verdict-title');
     var sub = $('nj-verdict-sub');
 
-    if (input.sideIncome <= 0 && input.salary <= 0) {
+    if (input.sideIncome <= 0 && input.salary <= 0 && !r.prepaid) {
       setClass(verdict, 'verdict is-same');
       setText(title, '급여와 부업 수입을 넣어 주세요');
       setText(sub, '두 소득을 합산해 5월에 낼 세금을 계산합니다.');
@@ -432,7 +635,7 @@
     setText($('nj-diff'), signed(r.diff));
     setText($('nj-diff-note'), '기납부 ' + won(r.prepaid) + ' 대비');
 
-    setText($('nj-prepaid'), '기납부 ' + won(r.prepaid) + ' = 연말정산 ' + won(r.prepaidEmployee) + ' + 3.3% ' + won(r.withheldSide.total));
+    setText($('nj-prepaid'), '기납부 ' + won(r.prepaid) + ' = 연말정산 ' + won(r.prepaidEmployee) + ' + 사업 ' + won(r.withheldSide.total) + ' + 기타 예납 ' + won(r.settlement.other));
     setText($('nj-prepaid-note'), '최종 결정세액 ' + won(r.finalTotal) + '에서 기납부를 빼면 5월에 ' + (r.diff >= 0 ? won(r.diff) + '을 더 냅니다' : won(-r.diff) + '을 돌려받습니다') + '. 지방소득세 포함 금액입니다.');
 
     var rows = [
@@ -452,7 +655,8 @@
       ['지방소득세 (10%)', r.localTax],
       ['총 결정세액', r.finalTotal],
       ['기납부 (연말정산)', r.prepaidEmployee],
-      ['기납부 (부업 3.3%)', r.withheldSide.total],
+      ['기납부 (부업)', r.withheldSide.total],
+      ['별도 예납', r.settlement.other],
       ['5월 추가납부 (+)/환급 (−)', r.diff]
     ];
     setHTML($('nj-table'), rows.map(function (row) {
@@ -474,7 +678,7 @@
     setText($('nj-detail'), detail.join(' '));
 
     var tips = [];
-    tips.push('부업 사업소득은 3.3%를 뗐어도 5월 종합소득세 신고 대상입니다. 신고하지 않으면 무신고 가산세가 붙을 수 있습니다.');
+    tips.push('근로·사업소득 합산 신고 대상 여부와 연말정산 예외를 확인하세요.');
     tips.push('부양가족 공제는 이미 회사 연말정산에서 받았습니다. 5월에 같은 공제를 또 받을 수는 없으므로, 추가 공제가 있으면 그때 조정합니다.');
     if (r.diff > 0) {
       tips.push('추가납부액이 크면 5월 신고 전에 노란우산공제·연금계좌 납입으로 과세표준을 줄일 수 있는지 확인해 보세요.');
@@ -528,6 +732,7 @@
   };
 
   function resetAll() {
+    resetBooks();
     Object.keys(DEFAULTS).forEach(function (id) {
       var el = $(id);
       if (el) el.value = DEFAULTS[id];
@@ -539,16 +744,20 @@
   }
 
   function copySummary() {
-    var lines = ['[3.3% 원천징수·프리랜서 세금 계산기]'];
-    if (lastWithholding && lastWithholding.income > 0) {
+    if ($('wt-copy').disabled) return;
+    var lines = ['[원천징수·프리랜서 세금 계산기]'];
+    lines.push($('wt-reverse').textContent);
+    if (lastWithholding && (lastWithholding.income > 0 || lastWithholding.prepaid > 0)) {
       var w = lastWithholding;
-      lines.push('3.3% 원천징수 ' + won(w.withheld.total) + ' · 실수령 ' + won(w.withheld.net));
+      lines.push($('wt-audit').textContent);
+      lines.push('원천징수 ' + won(w.withheld.total) + ' · 실수령 ' + won(w.withheld.net));
       lines.push('5월 정산: ' + (w.extra >= 0 ? won(w.extra) + ' 추가납부' : won(-w.extra) + ' 환급') + ' (결정세액 ' + won(w.tax.totalTax) + ')');
     }
     if (lastCompare && lastCompare.grossAnnual > 0) {
       lines.push('같은 총보수 비교: 세후 차이 ' + signed(lastCompare.netDiff) + ' · 프리랜서 필요 계약금액 ' + won(lastCompare.requiredContract));
     }
-    if (lastSideJob && (lastSideJob.salary > 0 || lastSideJob.sideIncome > 0)) {
+    if (lastSideJob && (lastSideJob.salary > 0 || lastSideJob.sideIncome > 0 || lastSideJob.prepaid > 0)) {
+      lines.push($('nj-audit').textContent);
       lines.push('부업 합산: 5월 ' + (lastSideJob.diff >= 0 ? won(lastSideJob.diff) + ' 추가납부' : won(-lastSideJob.diff) + ' 환급'));
     }
     var text = lines.join('\n');
@@ -577,6 +786,7 @@
     renderSideJob();
   }
 
+  initBooks(false);
   MODE_PANELS.forEach(syncModeBlocks);
   renderAll();
   syncTabFromHash();

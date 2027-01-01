@@ -1,5 +1,5 @@
 /*!
- * 주휴수당 · 2026 최저임금 · 알바 실수령 계산기 — 화면 조작
+ * 주휴수당 · 2027 최저임금 · 알바 실수령 계산기 — 화면 조작
  * 계산은 assets/calc.js, 여기서는 입력 처리와 결과 표시만 담당합니다.
  */
 (function () {
@@ -117,6 +117,7 @@
       hourlyWage: wage,
       weeklyHours: week,
       refWeeklyHours: ref,
+      holidayIncluded: checked('hw-included'),
       attended: checked('hw-attend')
     });
 
@@ -131,6 +132,7 @@
       hourlyWage: wage,
       weeklyHours: week,
       refWeeklyHours: ref,
+      attended: checked('hw-attend'),
       probation: checked('hw-probation'),
       holidayIncluded: checked('hw-included')
     });
@@ -141,14 +143,14 @@
       status.className = 'tag ' + (check.compliant ? 'tag-good' : 'tag-bad');
     }
     var detail = [];
-    detail.push('2026년 최저임금은 시급 <b>' + won(check.legalHourly) + '</b>입니다' +
+    detail.push('2027년 최저임금은 시급 <b>' + won(check.legalHourly) + '</b>입니다' +
       (check.probation ? ' (수습 10% 감액 적용)' : '') + '.');
     if (check.holidayIncluded) {
-      detail.push('주휴수당 포함 지급이라 실제 근로시간으로 환산한 시급은 <b>' +
+      detail.push('주휴수당을 분리한 기본시급은 <b>' +
         won(check.effectiveHourly) + '</b>입니다.');
     }
     if (check.compliant) {
-      detail.push('계약 시급이 기준을 넘어 최저임금 위반 소지가 없습니다.');
+      detail.push('입력한 조건에서 기본시급이 최저임금 이상입니다.');
     } else {
       detail.push('시급이 <b>' + won(check.shortPerHour) + '</b> 부족합니다. 한 달 기준 <b>' +
         won(check.monthlyShort) + '</b>, 1년이면 <b>' + won(check.annualShort) + '</b>을 덜 받는 셈입니다.');
@@ -156,7 +158,7 @@
     }
     setHTML('hw-min-detail', detail.join(' '));
 
-    var rows = C.holidayTable(wage, ref).map(function (row) {
+    var rows = C.holidayTable(r.hourlyWage, ref).map(function (row) {
       return '<tr><th scope="row">주 ' + row.weeklyHours + '시간</th>' +
         '<td>' + (row.eligible ? row.holidayHours + '시간' : '발생 없음') + '</td>' +
         '<td>' + won(row.weeklyPay) + '</td>' +
@@ -196,9 +198,9 @@
       net = r.net;
 
       rows = [
-        ['국민연금 (4.75%)', r.pension],
+        ['국민연금 (5%)', r.pension],
         ['건강보험 (3.595%)', r.health],
-        ['장기요양 (건강보험료의 13.14%)', r.ltci],
+        ['장기요양 (건강보험료의 약 13.90%)', r.ltci],
         ['고용보험 (0.9%)', r.employment],
         ['소득세 (연말정산 기준 월할)', r.incomeTax],
         ['지방소득세 (소득세의 10%)', r.localTax]
@@ -248,20 +250,20 @@
       setHTML('np-memo', '일용근로소득은 1일 ' + won(150000) + '을 공제한 뒤 6%를 떼고, 소득세가 1,000원 미만이면 징수하지 않습니다. 한 달 8일 이상 일하면 국민연금·건강보험 가입 대상이 될 수 있습니다.');
       note = '일용근로자는 1일 단위로 고용계약이 끝나는 형태입니다. 같은 사업장에서 계속 일하면 일반 근로자로 신고해야 합니다.';
     } else {
-      var f = C.freelance33({ monthlyGross: monthlyGross });
+      var f = C.freelancePayment({ monthlyGross: monthlyGross });
       gross = f.monthlyGross;
       totalDeduction = f.deduction;
       net = f.net;
       rows = [
-        ['소득세 3%', f.incomeTax],
-        ['지방소득세 0.3%', f.localTax]
+        ['소득세 2%', f.incomeTax],
+        ['지방소득세 0.2%', f.localTax]
       ].map(function (row) {
         return '<tr><th scope="row">' + esc(row[0]) + '</th><td>' + won(row[1]) + '</td></tr>';
       }).join('');
-      head = '3.3% 원천징수 내역';
-      setHTML('np-elig-body', '<tr><th scope="row">4대보험</th><td><span class="tag tag-bad">사업소득이라 없음</span></td></tr>');
-      setHTML('np-memo', '3.3%는 사업소득 원천징수입니다. 실제로는 근로자인데 3.3%로 처리하면 4대보험·퇴직금·주휴수당이 빠지고, 5월에 종합소득세 신고도 직접 해야 합니다.');
-      note = '3.3% 처리된 근로자는 근로자성 판단을 통해 근로자로 인정받을 수 있습니다. 급여명세서와 업무 지시 관계를 남겨 두세요.';
+      head = '2.2% 원천징수 내역';
+      setHTML('np-elig-body', '<tr><th scope="row">4대보험</th><td><span class="tag tag-bad">별도 산정</span></td></tr>');
+      setHTML('np-memo', '2027년 지급 일반 인적용역 사업소득을 월 1회 지급하는 경우입니다. 법정 예외와 근로소득에는 적용하지 마세요.');
+      note = '2.2% 처리된 근로자는 근로자성 판단을 통해 근로자로 인정받을 수 있습니다. 급여명세서와 업무 지시 관계를 남겨 두세요.';
     }
 
     setText('np-gross', won(gross));

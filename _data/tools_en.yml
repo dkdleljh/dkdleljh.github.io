@@ -65,7 +65,7 @@
     - "Raise comparison"
     - "Saved in your browser"
   icon: "💵"
-  updated: "2026-12-14"
+  updated: "2026-12-31"
   status: live
   note: ""
 
@@ -106,12 +106,12 @@
 - order: 6
   id: en-freelance
   group: korea
-  name: "Korea 3.3% Freelancer Tax Calculator"
-  short_name: "Freelancer 3.3%"
+  name: "Korea Freelancer Tax Calculator"
+  short_name: "Freelancer tax"
   url: "/en/tools/en-freelance/"
-  summary: "What a Korean freelance or teaching contract really pays: the 3.3% on each invoice, the expense rate for your work, and the May refund."
+  summary: "What a Korean freelance or teaching contract really pays: withholding by payment date, the expense rate for your work, and the May refund."
   badges:
-    - "3.3% withholding"
+    - "2026–27 withholding"
     - "Expense rate by work"
     - "Regional insurance"
     - "May refund"

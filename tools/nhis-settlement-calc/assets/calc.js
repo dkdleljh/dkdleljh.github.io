@@ -16,7 +16,7 @@
  *    월 보험료는 10원 미만 절사, 장기요양보험료도 10원 미만 절사(공단 산정 방식)
  *  - 분할납부(시행령 제39조④, 2026.9.15. 개정·2026.10.1. 시행): 추가징수금액 중 근로자 부담분이
  *    보수월액보험료 하한액(본인 부담 10,080원) 이상이면 사용자 신청으로 12회 이내 분할
- *    (회차별 균등분할, 10원 미만 금액은 1회차에 합산)
+ *    (회차별 균등분할, 시뮬레이션에서는 분할 잔액을 첫 회에 합산)
  *  - 보수 외 소득월액보험료(법 제71조·시행령 제41조·시행규칙 제44조):
  *    연간 보수 외 소득이 2,000만원을 넘으면 {(합계 − 2,000만원) ÷ 12}를 소득 종류별 비중으로 안분해
  *    이자·배당·사업·기타 100%, 근로·연금 50%를 곱한 소득월액 × 7.19% (본인 전액 부담, 상한 4,591,740원/4,715,790원)
@@ -75,8 +75,8 @@
     { when: '3월 말', what: '직원별 추가·환급액이 담긴 연말정산 산출내역서가 사업장에 도착' },
     { when: '4월', what: '정산분이 4월분 보험료 고지에 합산, 새 보수월액 적용(4월~다음 해 3월)' },
     { when: '4~5월 급여', what: '당월 공제 사업장은 4월 급여, 익월 공제 사업장은 5월 급여에서 공제·환급' },
-    { when: '4월 납부기한까지', what: '분할납부를 원하면 사용자가 공단에 신청(자동이체 사업장은 2영업일 전)' },
-    { when: '11월분~다음 해 10월분', what: '보수 외 소득월액보험료에 전년도 소득 반영(연금은 전년도)' }
+    { when: '4월 납부기한까지', what: '분할납부를 원하면 사용자가 공단에 신청(자동이체 일정은 별도 확인)' },
+    { when: '11월분~다음 해 10월분', what: '일반 소득은 11월, 연금은 1월에 전년도 자료 반영' }
   ];
 
   /* 정산 체크리스트 (12항목) */
@@ -87,7 +87,7 @@
     { id: 'ck-april', group: '4월 정산', text: '4월 급여명세서의 건강보험료·장기요양보험료 공제액이 평소와 달라진 이유를 확인했다' },
     { id: 'ck-calc', group: '4월 정산', text: '이 계산기로 예상 정산금(추가납부 또는 환급)을 미리 계산해 두었다' },
     { id: 'ck-install', group: '4월 정산', text: '추가 납부액(본인 부담 10,080원 이상)이면 회사에 12회 이내 분할납부 신청을 요청했다' },
-    { id: 'ck-deadline', group: '4월 정산', text: '분할납부는 4월 보험료 납부기한까지(자동이체 사업장은 2영업일 전) 신청해야 함을 안다' },
+    { id: 'ck-deadline', group: '4월 정산', text: '분할납부는 고지된 정산보험료 납부기한까지(자동이체 일정은 별도 확인) 신청해야 함을 안다' },
     { id: 'ck-change', group: '보수월액 변경', text: '연봉 인상·성과급이 컸다면 보수월액 변경 신청(14일 이전 → 당월 15일까지)을 검토했다' },
     { id: 'ck-withhold', group: '보수월액 변경', text: '상시 100명 이상 사업장은 보수 변경 시 공단에 보수월액 변경 신청을 해야 함을 확인했다' },
     { id: 'ck-nextmonth', group: '보수월액 변경', text: '새 보수월액이 적용된 4월분 보험료(급여 공제)가 얼마인지 확인했다' },
@@ -113,11 +113,11 @@
   }
 
   function normalizeYear(v) {
-    var y = Math.round(num(v));
-    return YEARS[y] ? y : 2026;
+    var y = Number(v);
+    return Object.prototype.hasOwnProperty.call(YEARS,y) ? y : null;
   }
 
-  function yearInfo(v) { return YEARS[normalizeYear(v)]; }
+  function yearInfo(v) { return YEARS[normalizeYear(v)] || null; }
 
   function formatNumber(v) {
     var n = Math.round(num(v));
@@ -143,363 +143,153 @@
     return String(man).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '만원';
   }
 
-  /* ------------------------------------------------------- 월 보험료 산정 */
-
-  /**
-   * 보수월액 하나에 대한 월 보험료(건강보험·장기요양보험, 가입자·사용자 부담).
-   * - 건강보험료(전체) = floor10(보수월액 × 7.19%), 상한·하한 적용
-   * - 근로자 몫 = 전체 ÷ 2 (50%, 원 단위), 사용자 몫 = 나머지
-   * - 장기요양보험료(전체) = floor10(건강보험료 × 13.14%/13.90%), 근로자 몫 = floor10(근로자 건강보험료 × 비율)
-   */
+  // 정수 원과 월수를 검증한다. 누락된 연도를 다른 연도로 대체하지 않는다.
+  function read(v, def) {
+    if (v === undefined) return def;
+    if (typeof v === 'number') return v;
+    if (typeof v !== 'string' || !/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(v.trim())) return NaN;
+    return Number(v.replace(/,/g,''));
+  }
+  function ok(v, min, max) {
+    return Number.isSafeInteger(v) && v >= min && v <= max;
+  }
+  function money(v) { return ok(v,0,Math.floor(Number.MAX_SAFE_INTEGER / 12)); }
+  function fail(message) { return {valid:false, inputValid:false, warnings:[message]}; }
+  function tens(n,d) { return Number(BigInt(n) / (BigInt(d)*10n))*10; }
+  function care(h,y) { return tens(h*Math.round(y.ltciOfHealth*10000),10000); }
+  // 일반 근로자 50:50. 가입자 지분에서 10원 미만을 버리고 양측 금액을 합산한다.
   function monthlyPremium(wageMonthly, yearKey) {
-    var y = yearInfo(yearKey);
-    var wage = Math.max(0, num(wageMonthly));
-    var raw = wage * y.healthRate;
-    var healthTotal = floor10(raw);
-    var capped = 'none';
-    if (healthTotal > y.wageCapPremium) { healthTotal = y.wageCapPremium; capped = 'max'; }
-    if (healthTotal < y.minPremium) { healthTotal = y.minPremium; capped = 'min'; }
-    var healthWorker = Math.round(healthTotal / 2);
-    var healthEmployer = healthTotal - healthWorker;
-    var ltciTotal = floor10(healthTotal * y.ltciOfHealth);
-    var ltciWorker = floor10(healthWorker * y.ltciOfHealth);
-    var ltciEmployer = ltciTotal - ltciWorker;
-    var workerTotal = healthWorker + ltciWorker;
-    var employerTotal = healthEmployer + ltciEmployer;
-    return {
-      year: y.year,
-      wageMonthly: wage,
-      healthTotal: healthTotal,
-      healthWorker: healthWorker,
-      healthEmployer: healthEmployer,
-      ltciTotal: ltciTotal,
-      ltciWorker: ltciWorker,
-      ltciEmployer: ltciEmployer,
-      workerTotal: workerTotal,
-      employerTotal: employerTotal,
-      total: healthTotal + ltciTotal,
-      capped: capped,
-      effectiveWorkerRate: wage > 0 ? workerTotal / wage : 0
-    };
+    var y=yearInfo(yearKey), w=Math.floor(read(wageMonthly));
+    if (!y || !money(w)) return null;
+    var rate=Math.round(y.healthRate*10000);
+    var raw=tens(BigInt(w)*BigInt(rate),20000);
+    var h=clamp(raw,y.minEmployeePremium,y.wageCapPremium/2);
+    var l=care(h,y), sum=h+l;
+    return {year:y.year,wageMonthly:w,healthTotal:h*2,healthWorker:h,healthEmployer:h,
+      ltciTotal:l*2,ltciWorker:l,ltciEmployer:l,workerTotal:sum,employerTotal:sum,total:sum*2,
+      capped:raw<h?'min':raw>h?'max':'none',effectiveWorkerRate:w?sum/w:0};
   }
 
-  /* --------------------------------------------------- 연말정산·퇴직정산 */
-
-  /**
-   * 보수월액보험료 정산(연말정산·퇴직정산 공통).
-   * input:
-   *   year         귀속연도(2026/2027)
-   *   payTotal     귀속연도에 받은 보수총액(비과세 제외)
-   *   workMonths   근무월수(보수를 받은 기간의 개월 수, 1일이라도 근무해 보수를 받은 달 포함)
-   *   chargeMonths 부과(정산)월수(보험료가 부과된 기간) — 기본 12
-   *   paidMode     'wage'(기존 보수월액으로 계산) | 'total'(기납부액 직접 입력)
-   *   prevWage     기존 월 보수월액(paidMode=wage)
-   *   paidHealth   기납부 근로자 건강보험료 합계(paidMode=total)
-   *   paidLtci     기납부 근로자 장기요양보험료 합계(paidMode=total)
-   *   installments 분할 횟수(1~12, 추가납부일 때만)
-   */
+  // 신청 시 예상표. 원금은 반올림하지 않고 10원 단위 균등분의 잔액 전부를 첫 회에 배분한다.
+  function installmentPlan(amount,count,year) {
+    var a=read(amount), n=read(count,1);
+    if (!money(a)||!ok(n,1,BASIS.installmentMax)) throw new RangeError('정수 원과 1~12회만 허용');
+    if (!a) return {amount:0,count:1,base:0,remainder:0,rows:[]};
+    var base=tens(a,n), remainder=a-base*n, rows=[];
+    for(var k=0;k<n;k++){
+      var m=BASIS.settlementMonth-1+k, next=m>=12, month=m%12+1;
+      var yr=year==null?null:Number(year)+(next?1:0);
+      rows.push({no:k+1,year:yr,month:month,nextYear:next,
+        label:(yr?yr+'년 ':next?'다음 해 ':'')+month+'월',amount:base+(k===0?remainder:0)});
+    }
+    return {amount:a,count:n,rows:rows,base:base,remainder:remainder};
+  }
+  function kind(v){return v>0?'add':v<0?'refund':'none';}
   function settlement(input) {
-    var i = input || {};
-    var yKey = normalizeYear(i.year);
-    var y = YEARS[yKey];
-    var payTotal = Math.max(0, num(i.payTotal));
-    var workMonths = Math.max(0, num(i.workMonths));
-    var chargeMonths = i.chargeMonths === undefined || i.chargeMonths === null || i.chargeMonths === ''
-      ? 12 : Math.max(0, num(i.chargeMonths));
-    var paidMode = i.paidMode === 'total' ? 'total' : 'wage';
-    var warnings = [];
-    var empty = {
-      year: yKey, y: y, valid: false, warnings: warnings,
-      paidMode: paidMode, kind: 'none',
-      wageMonthly: 0, nextMonthly: monthlyPremium(0, yKey),
-      newAnnual: { healthWorker: 0, ltciWorker: 0, worker: 0, employer: 0, total: 0 },
-      paid: { health: 0, ltci: 0, worker: 0 },
-      diff: { health: 0, ltci: 0, worker: 0, employer: null },
-      installment: { eligible: false, minAmount: y.minEmployeePremium, max: BASIS.installmentMax, count: 1, rows: [] },
-      aprilBurden: 0, effectiveRate: 0
-    };
-    if (!(payTotal > 0)) { warnings.push('연간 보수총액을 입력하세요.'); empty.warnings = warnings; return empty; }
-    if (!(workMonths > 0)) { warnings.push('근무월수를 1개월 이상 입력하세요.'); empty.warnings = warnings; return empty; }
-    if (!(chargeMonths > 0)) { warnings.push('부과(정산)월수를 1개월 이상 입력하세요.'); empty.warnings = warnings; return empty; }
-    if (workMonths > 12) warnings.push('근무월수가 12개월을 넘습니다. 귀속연도 기준(1~12월)으로 다시 확인하세요.');
-    if (chargeMonths > workMonths) warnings.push('부과(정산)월수가 근무월수보다 큽니다. 입력값을 확인하세요.');
-
-    var wageMonthly = payTotal / workMonths;
-    var nextMonthly = monthlyPremium(wageMonthly, yKey);
-
-    var newHealthWorker = nextMonthly.healthWorker * chargeMonths;
-    var newLtciWorker = nextMonthly.ltciWorker * chargeMonths;
-    var newWorker = newHealthWorker + newLtciWorker;
-    var newEmployer = nextMonthly.employerTotal * chargeMonths;
-    var newTotal = nextMonthly.total * chargeMonths;
-
-    var prevMonthly = null;
-    var paidHealth = 0;
-    var paidLtci = 0;
-    if (paidMode === 'wage') {
-      var prevWage = Math.max(0, num(i.prevWage));
-      prevMonthly = monthlyPremium(prevWage, yKey);
-      paidHealth = prevMonthly.healthWorker * chargeMonths;
-      paidLtci = prevMonthly.ltciWorker * chargeMonths;
-    } else {
-      paidHealth = Math.max(0, num(i.paidHealth));
-      paidLtci = Math.max(0, num(i.paidLtci));
-    }
-    var paidWorker = paidHealth + paidLtci;
-
-    var diffHealth = newHealthWorker - paidHealth;
-    var diffLtci = newLtciWorker - paidLtci;
-    var diffWorker = diffHealth + diffLtci;
-    // 사용자 부담 정산(같은 방향): 기존 보수월액을 아는 경우에만 계산
-    var diffEmployer = null;
-    if (paidMode === 'wage' && prevMonthly) {
-      diffEmployer = (nextMonthly.employerTotal - prevMonthly.employerTotal) * chargeMonths;
-    }
-
-    var kind = diffWorker > 0 ? 'add' : (diffWorker < 0 ? 'refund' : 'none');
-
-    var count = Math.round(num(i.installments));
-    if (!(count >= 1)) count = 1;
-    count = clamp(count, 1, BASIS.installmentMax);
-
-    var eligible = diffWorker > 0 && diffWorker >= y.minEmployeePremium;
-    var plan = eligible ? installmentPlan(diffWorker, count) : { count: 1, rows: [], base: 0, remainder: 0, amount: 0 };
-    var firstInstallment = (kind === 'add' ? (plan.rows.length ? plan.rows[0].amount : diffWorker) : 0);
-    var aprilBurden = nextMonthly.workerTotal + firstInstallment;
-
-    return {
-      year: yKey,
-      y: y,
-      valid: true,
-      warnings: warnings,
-      paidMode: paidMode,
-      kind: kind,
-      wageMonthly: wageMonthly,
-      nextMonthly: nextMonthly,
-      prevMonthly: prevMonthly,
-      newAnnual: {
-        healthWorker: newHealthWorker,
-        ltciWorker: newLtciWorker,
-        worker: newWorker,
-        employer: nextMonthly.employerTotal * chargeMonths,
-        total: newTotal
-      },
-      paid: { health: paidHealth, ltci: paidLtci, worker: paidWorker },
-      diff: {
-        health: diffHealth,
-        ltci: diffLtci,
-        worker: diffWorker,
-        employer: diffEmployer
-      },
-      installment: {
-        eligible: eligible,
-        minAmount: y.minEmployeePremium,
-        max: BASIS.installmentMax,
-        count: count,
-        rows: plan.rows,
-        base: plan.base,
-        remainder: plan.remainder
-      },
-      aprilBurden: aprilBurden,
-      effectiveRate: payTotal > 0 ? newWorker / payTotal : 0
-    };
+    var i=input||{}, y=yearInfo(i.year), retire=i.mode==='retire';
+    if(!y) return fail('귀속연도의 요율이 등록되지 않았습니다.');
+    if(i.mode!==undefined && !retire && i.mode!=='annual') return fail('정산 유형을 확인하세요.');
+    var pay=read(i.payTotal), wm=read(i.workMonths), cm=read(i.chargeMonths,wm);
+    var n=read(i.installments,1), mode=i.paidMode===undefined?'wage':i.paidMode;
+    if(!money(pay)||!pay) return fail('보수총액을 양의 정수 원으로 입력하세요.');
+    if(!ok(wm,1,12)||!ok(cm,retire?0:1,wm)) return fail('근무월수는 1~12의 정수, 부과월수는 근무월수 이하로 입력하세요. 퇴직정산은 부과 0개월도 가능합니다.');
+    if(!retire&&!ok(n,1,12)) return fail('분할 횟수는 1~12회 정수입니다.');
+    var prev=null, ph, pl, pw=read(i.prevWage);
+    if(mode==='wage'){
+      if(cm && (!money(pw)||!pw)) return fail('기존 보수월액을 입력하거나 기납부액 직접 입력을 선택하세요.');
+      if(cm) prev=monthlyPremium(pw,y.year);
+      ph=prev?prev.healthWorker*cm:0;
+      pl=prev?prev.ltciWorker*cm:0;
+    } else if(mode==='total'){
+      ph=read(i.paidHealth); pl=read(i.paidLtci);
+      if(!money(ph)||!money(pl)) return fail('건강·장기요양 기납부액을 각각 0원 이상의 정수로 입력하세요.');
+    } else return fail('기납부액 입력 방식을 확인하세요.');
+    var outstanding=retire?read(i.outstanding,0):0;
+    if(!money(outstanding)) return fail('기존 분할 잔액을 0원 이상의 정수로 입력하세요.');
+    var wage=Math.floor(pay/wm), annual=monthlyPremium(wage,y.year);
+    var h=annual.healthWorker*cm,l=annual.ltciWorker*cm, diff=h+l-ph-pl;
+    var billingYear=retire?null:y.year+1, by=yearInfo(billingYear);
+    var next=by?monthlyPremium(wage,billingYear):null;
+    var eligible=!retire && diff>0 && (by?diff>=by.minEmployeePremium:null);
+    var plan=installmentPlan(retire?0:Math.max(0,diff),eligible?n:1,billingYear);
+    plan.eligible=eligible; plan.minAmount=by?by.minEmployeePremium:null;
+    plan.max=retire?1:by?BASIS.installmentMax:null;
+    if(!retire && !by) plan.rows=[];
+    var adjustment=next?(diff>0?plan.rows[0].amount:diff):null;
+    var net=next?next.workerTotal+adjustment:null;
+    var warnings=[];
+    if(!retire&&!by) warnings.push(billingYear+'년 요율·한도 미등록. 귀속연도 차액만 산출합니다.');
+    if(mode==='wage'&&cm) warnings.push('기존 보수월액이 부과기간 내내 같다는 가정입니다. 중간에 바뀌었다면 기납부액을 직접 입력하세요.');
+    if(retire&&!cm&&ph+pl) warnings.push('부과 0개월에 기납부액이 있습니다. 실제 귀속기간을 확인하세요.');
+    return {valid:true,inputValid:true,year:y.year,y:y,mode:retire?'retire':'annual',billingYear:billingYear,
+      warnings:warnings,paidMode:mode,kind:kind(diff),wageMonthly:wage,annualMonthly:annual,nextMonthly:next,prevMonthly:prev,
+      newAnnual:{healthWorker:h,ltciWorker:l,worker:h+l,employer:annual.employerTotal*cm,total:annual.total*cm},
+      paid:{health:ph,ltci:pl,worker:ph+pl},diff:{health:h-ph,ltci:l-pl,worker:diff,
+        employer:prev?(annual.employerTotal-prev.employerTotal)*cm:null},
+      installment:plan,aprilAdjustment:adjustment,aprilBurden:net,
+      aprilDeduction:net===null?null:Math.max(0,net),aprilRefund:net===null?null:Math.max(0,-net),
+      retirement:retire?{outstanding:outstanding,continued:i.continuePlan===true,
+        dueNow:diff+(i.continuePlan===true?0:outstanding),remaining:i.continuePlan===true?outstanding:0}:null,
+      effectiveRate:(h+l)/pay};
   }
 
-  /**
-   * 추가 납부 정산액을 count회로 나눈 회차별 납부표.
-   * 회차별 균등분할(10원 단위 절사), 10원 미만 금액은 1회차에 합산.
-   * 1회차는 4월, 12회차는 다음 해 3월.
-   */
-  function installmentPlan(amount, count) {
-    var amt = Math.max(0, Math.round(num(amount) / 10) * 10);
-    var n = clamp(Math.round(num(count)), 1, BASIS.installmentMax);
-    var base = Math.floor(amt / n / 10) * 10;
-    if (base < 0) base = 0;
-    var remainder = amt - base * n;
-    var rows = [];
-    for (var k = 1; k <= n; k++) {
-      var m = BASIS.settlementMonth + (k - 1); // 4, 5, ... 15
-      var monthLabel = ((m - 1) % 12) + 1;
-      rows.push({
-        no: k,
-        month: monthLabel,
-        nextYear: m > 12,
-        label: (m > 12 ? '다음 해 ' : '') + monthLabel + '월',
-        amount: base + (k === 1 ? remainder : 0)
-      });
-    }
-    return { count: n, rows: rows, base: base, remainder: remainder, amount: amt };
-  }
-
-  /* ---------------------------------------------- 연봉 인상·성과급 시뮬레이션 */
-
-  /**
-   * 올해 연봉 인상·성과급이 내년 4월 정산과 매달 보험료에 미치는 영향.
-   * input:
-   *   year        귀속연도(2026/2027)
-   *   curMonthly  현재 월 보수(비과세 제외)
-   *   prevWage    올해 적용 중인 보수월액(작년 보수 기준, 4월~다음 해 3월)
-   *   raiseRate   인상률(%) — changeMonth월부터 적용
-   *   changeMonth 인상 적용 월(1~12)
-   *   bonus       성과급·상여 등 연간 추가 보수(귀속연도 합산)
-   */
   function raiseSim(input) {
-    var i = input || {};
-    var yKey = normalizeYear(i.year);
-    var y = YEARS[yKey];
-    var curMonthly = Math.max(0, num(i.curMonthly));
-    var prevWage = Math.max(0, num(i.prevWage));
-    var raiseRate = num(i.raiseRate);
-    var changeMonth = clamp(Math.round(num(i.changeMonth) || 4), 1, 12);
-    var bonus = Math.max(0, num(i.bonus));
-    var warnings = [];
-    var empty = {
-      year: yKey, y: y, valid: false, warnings: warnings,
-      changeMonth: changeMonth, raisedMonthlyPay: 0, payTotal: 0,
-      newWageMonthly: 0, nextMonthly: monthlyPremium(0, yKey),
-      baseMonthly: monthlyPremium(0, yKey), raisedMonthly: monthlyPremium(0, yKey),
-      settleA: 0, settleB: 0, aprilA: 0, aprilB: 0,
-      monthlyDelta: 0, monthsAtRaised: 0, paidA: 0, paidB: 0,
-      newAnnualWorker: 0, eligibleA: false, eligibleB: false, kindA: 'none', kindB: 'none',
-      totalEqual: true, extraPaidDuringYear: 0
-    };
-    if (!(curMonthly > 0)) { warnings.push('현재 월 보수를 입력하세요.'); empty.warnings = warnings; return empty; }
-    if (!(prevWage > 0)) { warnings.push('올해 적용 중인 보수월액을 입력하세요.'); empty.warnings = warnings; return empty; }
-    if (raiseRate < -100) raiseRate = -100;
-
-    var raised = curMonthly * (1 + raiseRate / 100);
-    var monthsAtCur = changeMonth - 1;
-    var monthsAtRaised = 13 - changeMonth;
-    var payTotal = curMonthly * monthsAtCur + raised * monthsAtRaised + bonus;
-    if (!(payTotal > 0)) { warnings.push('보수총액이 0원입니다. 입력값을 확인하세요.'); empty.warnings = warnings; return empty; }
-
-    var newWageMonthly = payTotal / 12;
-    var nextMonthly = monthlyPremium(newWageMonthly, yKey);
-    var newAnnualWorker = nextMonthly.workerTotal * 12;
-
-    var baseMonthly = monthlyPremium(prevWage, yKey);
-    var raisedMonthly = monthlyPremium(raised, yKey);
-
-    // A안: 보수월액 변경 신청 안 함 → 연중 내내 기존 보수월액으로 납부
-    var paidA = baseMonthly.workerTotal * 12;
-    var settleA = newAnnualWorker - paidA;
-    // B안: 인상 적용 월부터 보수월액 변경 신청 → 그 달부터 인상 후 보수 기준
-    var paidB = baseMonthly.workerTotal * monthsAtCur + raisedMonthly.workerTotal * monthsAtRaised;
-    var settleB = newAnnualWorker - paidB;
-
-    var monthlyDelta = raisedMonthly.workerTotal - baseMonthly.workerTotal;
-
-    return {
-      year: yKey,
-      y: y,
-      valid: true,
-      warnings: warnings,
-      changeMonth: changeMonth,
-      monthsAtCur: monthsAtCur,
-      monthsAtRaised: monthsAtRaised,
-      raisedMonthlyPay: raised,
-      payTotal: payTotal,
-      newWageMonthly: newWageMonthly,
-      nextMonthly: nextMonthly,
-      baseMonthly: baseMonthly,
-      raisedMonthly: raisedMonthly,
-      newAnnualWorker: newAnnualWorker,
-      paidA: paidA,
-      paidB: paidB,
-      settleA: settleA,
-      settleB: settleB,
-      kindA: settleA > 0 ? 'add' : (settleA < 0 ? 'refund' : 'none'),
-      kindB: settleB > 0 ? 'add' : (settleB < 0 ? 'refund' : 'none'),
-      aprilA: nextMonthly.workerTotal + (settleA > 0 ? settleA : 0),
-      aprilB: nextMonthly.workerTotal + (settleB > 0 ? settleB : 0),
-      eligibleA: settleA >= y.minEmployeePremium,
-      eligibleB: settleB >= y.minEmployeePremium,
-      monthlyDelta: monthlyDelta,
-      extraPaidDuringYear: monthlyDelta * monthsAtRaised,
-      totalEqual: true
-    };
+    var i=input||{}, y=yearInfo(i.year), cur=read(i.curMonthly), pw=read(i.prevWage);
+    var rate=read(i.raiseRate,0), m=read(i.changeMonth,4), bonus=read(i.bonus,0);
+    if(!y) return fail('귀속연도의 요율이 등록되지 않았습니다.');
+    if(!money(cur)||!cur||!money(pw)||!pw||!money(bonus)) return fail('현재·기존 월 보수와 성과급을 확인하세요.');
+    if(!ok(m,1,12)||!Number.isFinite(rate)||rate<=-100) return fail('변경 월은 1~12, 인상률은 −100% 초과로 입력하세요.');
+    var raised=cur+Math.round(cur*rate/100), before=m-1, after=13-m;
+    var pay=cur*before+raised*after+bonus;
+    if(!money(raised)||!raised||!money(pay)) return fail('인상 후 월 보수와 연간 총액을 확인하세요.');
+    var base=monthlyPremium(pw,y.year), changed=monthlyPremium(raised,y.year);
+    function scenario(months){
+      return settlement({year:y.year,payTotal:pay,workMonths:12,chargeMonths:12,paidMode:'total',
+        paidHealth:base.healthWorker*(12-months)+changed.healthWorker*months,
+        paidLtci:base.ltciWorker*(12-months)+changed.ltciWorker*months,installments:i.installments});
+    }
+    var a=scenario(0), b=scenario(after);
+    if(!a.valid) return a;
+    var delta=changed.workerTotal-base.workerTotal;
+    return {valid:true,year:y.year,y:y,billingYear:a.billingYear,warnings:a.warnings,changeMonth:m,
+      monthsAtCur:before,monthsAtRaised:after,raisedMonthlyPay:raised,payTotal:pay,newWageMonthly:a.wageMonthly,
+      annualMonthly:a.annualMonthly,nextMonthly:a.nextMonthly,baseMonthly:base,raisedMonthly:changed,
+      newAnnualWorker:a.newAnnual.worker,paidA:a.paid.worker,paidB:b.paid.worker,settleA:a.diff.worker,settleB:b.diff.worker,
+      kindA:a.kind,kindB:b.kind,aprilA:a.aprilBurden,aprilB:b.aprilBurden,
+      eligibleA:a.installment.eligible,eligibleB:b.installment.eligible,planA:a.installment,planB:b.installment,
+      monthlyDelta:delta,extraPaidDuringYear:delta*after,
+      totalEqual:a.paid.worker+a.diff.worker===b.paid.worker+b.diff.worker};
   }
 
-  /* ------------------------------------------- 보수 외 소득월액보험료 */
-
-  /**
-   * input:
-   *   year          귀속연도(2026/2027)
-   *   interest, dividend, business, other, wageExtra, pension  (연간 소득금액)
-   *   financeTaxed  true면 국내 원천징수 분리과세 이자·배당 1,000만원 이하 제외 규칙 적용(기본 true)
-   */
+  // year는 기존 API와 호환되는 부과연도 별칭. 일반 소득과 연금의 자료연도는 별도로 반환한다.
   function outsideIncome(input) {
-    var i = input || {};
-    var yKey = normalizeYear(i.year);
-    var y = YEARS[yKey];
-    var interest = Math.max(0, num(i.interest));
-    var dividend = Math.max(0, num(i.dividend));
-    var business = Math.max(0, num(i.business));
-    var other = Math.max(0, num(i.other));
-    var wageExtra = Math.max(0, num(i.wageExtra));
-    var pension = Math.max(0, num(i.pension));
-    var financeTaxed = i.financeTaxed !== false;
-
-    var finance = interest + dividend;
-    var financeCounted = finance;
-    var financeExcluded = 0;
-    if (financeTaxed && finance <= BASIS.financeExemptCap) {
-      financeCounted = 0;
-      financeExcluded = finance;
-    }
-    var countedInterest = finance > 0 ? interest * (financeCounted / finance) : 0;
-    var countedDividend = finance > 0 ? dividend * (financeCounted / finance) : 0;
-
-    var items = [
-      { key: 'interest', label: '이자소득', amount: countedInterest, evalRate: BASIS.evalRates.interest },
-      { key: 'dividend', label: '배당소득', amount: countedDividend, evalRate: BASIS.evalRates.dividend },
-      { key: 'business', label: '사업소득 (임대 포함)', amount: business, evalRate: BASIS.evalRates.business },
-      { key: 'other', label: '기타소득', amount: other, evalRate: BASIS.evalRates.other },
-      { key: 'wageExtra', label: '보수 외 근로소득', amount: wageExtra, evalRate: BASIS.evalRates.wageExtra },
-      { key: 'pension', label: '연금소득', amount: pension, evalRate: BASIS.evalRates.pension }
-    ];
-
-    var total = countedInterest + countedDividend + business + other + wageExtra + pension;
-    var over = Math.max(0, total - BASIS.externalIncomeThreshold);
-    var monthlyExcess = over / 12;
-    var weightedAnnual = 0;
-    for (var k = 0; k < items.length; k++) {
-      var it = items[k];
-      var share = total > 0 ? over * (it.amount / total) : 0;
-      it.excessShare = share;
-      it.weighted = share * it.evalRate;
-      weightedAnnual += it.weighted;
-    }
-    var incomeMonthly = weightedAnnual / 12;
-    var healthRaw = floor10(incomeMonthly * y.healthRate);
-    var capped = healthRaw > y.incomeCapPremium;
-    var health = capped ? y.incomeCapPremium : healthRaw;
-    var ltci = floor10(health * y.ltciOfHealth);
-    var monthlyTotal = health + ltci;
-    var annual = monthlyTotal * 12;
-
-    return {
-      year: yKey,
-      y: y,
-      valid: total > BASIS.externalIncomeThreshold,
-      items: items,
-      finance: finance,
-      financeCounted: financeCounted,
-      financeExcluded: financeExcluded,
-      financeTaxed: financeTaxed,
-      total: total,
-      threshold: BASIS.externalIncomeThreshold,
-      over: over,
-      monthlyExcess: monthlyExcess,
-      incomeMonthly: incomeMonthly,
-      weightedAnnual: weightedAnnual,
-      health: health,
-      ltci: ltci,
-      monthlyTotal: monthlyTotal,
-      annual: annual,
-      capped: capped,
-      capApplied: y.incomeCapPremium
-    };
+    var i=input||{}, y=yearInfo(i.billingYear===undefined?i.year:i.billingYear), m=read(i.billingMonth,11);
+    if(!y||!ok(m,1,12)) return fail('지원되는 부과연도와 부과월을 선택하세요.');
+    var sy=y.year-(m<11?2:1), py=y.year-1;
+    if((i.incomeYear!==undefined&&read(i.incomeYear)!==sy)||(i.pensionYear!==undefined&&read(i.pensionYear)!==py))
+      return fail('선택한 부과월과 소득자료 연도가 맞지 않습니다.');
+    var keys=['interest','dividend','business','other','wageExtra','pension'];
+    var labels=['이자소득','배당소득','사업소득 (임대 포함)','기타소득','보수 외 근로소득','연금소득'];
+    var items=keys.map(function(key,k){return {key:key,label:labels[k],amount:read(i[key],0),
+      evalRate:BASIS.evalRates[key],sourceYear:key==='pension'?py:sy};});
+    if(items.some(function(it){return !money(it.amount);})) return fail('소득금액은 0원 이상의 정수로 입력하세요.');
+    var finance=items[0].amount+items[1].amount,taxed=i.financeTaxed!==false;
+    var excluded=taxed&&finance<=BASIS.financeExemptCap?finance:0;
+    if(excluded) items[0].amount=items[1].amount=0;
+    var total=0, twice=0;
+    items.forEach(function(it){total+=it.amount; twice+=it.amount*(2*it.evalRate);});
+    var over=Math.max(0,total-BASIS.externalIncomeThreshold);
+    items.forEach(function(it){it.excessShare=total?over*(it.amount/total):0;it.weighted=it.excessShare*it.evalRate;});
+    // 중간 안분 과정에서 반올림하지 않는다. BigInt는 내부 연산에만 사용한다.
+    var numr=BigInt(over)*BigInt(twice), den=BigInt(total||1)*24n;
+    var monthly=Number(numr)/Number(den);
+    var raw=tens(numr*BigInt(Math.round(y.healthRate*10000)),den*10000n);
+    var health=Math.min(raw,y.incomeCapPremium), ltci=care(health,y), sum=health+ltci;
+    return {valid:over>0,inputValid:true,liable:over>0,year:y.year,y:y,billingYear:y.year,billingMonth:m,
+      incomeYear:sy,pensionYear:py,items:items,finance:finance,financeCounted:finance-excluded,financeExcluded:excluded,
+      financeTaxed:taxed,total:total,threshold:BASIS.externalIncomeThreshold,over:over,monthlyExcess:over/12,
+      incomeMonthly:monthly,weightedAnnual:monthly*12,health:health,ltci:ltci,monthlyTotal:sum,
+      annual:sum*12,annualized:sum*12,capped:raw>health,capApplied:y.incomeCapPremium};
   }
 
   var api = {

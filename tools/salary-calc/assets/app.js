@@ -390,9 +390,9 @@
 
     var rows = [
       ['월 급여 (세전)', r.monthlyGross, '연봉 ÷ 12', false],
-      ['국민연금', r.pension, '기준소득월액의 4.75%', false],
+      ['국민연금', r.pension, '기준소득월액의 5%', false],
       ['건강보험', r.health, '보수월액의 3.595%', false],
-      ['장기요양보험', r.ltci, '건강보험료의 13.14%', false],
+      ['장기요양보험', r.ltci, '건강보험료의 약 13.90%', false],
       ['고용보험 (실업급여)', r.employment, '보수월액의 0.9%', false],
       ['고용안정·직업능력개발', r.stability, '보수월액의 ' + r.stabilityRate.toFixed(2) + '%', false],
       ['산재보험', r.industrial, '보수월액의 ' + r.industrialRate.toFixed(2) + '%', false],

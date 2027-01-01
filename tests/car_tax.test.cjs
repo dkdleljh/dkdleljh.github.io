@@ -84,3 +84,73 @@ test('6월·9월 공제는 제2기분을 기준으로 계산', () => {
   assert.equal(rows.find(r=>r.key==='jun').discount, 9500);
   assert.equal(rows.find(r=>r.key==='sep').discount, 4750);
 });
+
+test('적격 전기차 신차의 취득 연도별 한도와 감면 종료 후 재확인', () => {
+  const car = {kind: 'ev', price: 33000000};
+  assert.equal(calc.acquisition(car).year, 2027);
+  for (const [year, limit, due] of [
+    [2026, 1400000, 700000], [2027, 900000, 1200000],
+    [2028, 700000, 1400000], [2029, 700000, 1400000], [2030, 0, 2100000]
+  ]) {
+    const r = calc.acquisition({...car, year});
+    assert.deepEqual([r.base, r.tax, r.creditLimit, r.credit, r.final],
+      [30000000, 2100000, limit, limit, due]);
+    if (year === 2030) assert.match(r.creditReason, /재확인/);
+    assert.equal(calc.acquisition({...car, year, evEligible: false}).final, 2100000);
+  }
+});
+
+test('중고 전기차의 시가표준액 기준, 한도 직전·동일·초과 및 10원 절사', () => {
+  for (const [year, limit] of [[2026, 1400000], [2027, 900000], [2028, 700000], [2029, 700000]]) {
+    for (const delta of [-10, 0, 10]) {
+      const marketPrice = Math.ceil((limit + delta) * 100 / 7);
+      const r = calc.acquisition({type: 'used', kind: 'ev', price: 1000000, marketPrice, year});
+      assert.equal(r.base, marketPrice);
+      assert.equal(r.tax, limit + delta);
+      assert.equal(r.credit, Math.min(limit, r.tax));
+      assert.equal(r.final, Math.max(delta, 0));
+    }
+  }
+});
+
+test('고시 대상 선택과 연도 변경은 신차 비교표에 반영되고 다른 차종 감면과 독립', () => {
+  for (const year of [2026, 2027, 2028, 2029]) {
+    const grid = calc.acquisitionGrid({year});
+    const excluded = calc.acquisitionGrid({year, evEligible: false});
+    grid.forEach((row, i) => {
+      assert.equal(row.ev, calc.acquisition({kind: 'ev', price: row.price, year}).final);
+      assert.deepEqual(excluded[i], {...row, ev: row.normal});
+    });
+    const car = {year, price: 33000000, evEligible: false};
+    assert.equal(calc.acquisition({...car, kind: 'hydrogen'}).final, year <= 2027 ? 700000 : 2100000);
+    assert.equal(calc.acquisition({...car, kind: 'compact'}).final, year <= 2027 ? 450000 : 1200000);
+    assert.equal(calc.acquisition({...car, kind: 'hybrid'}).final, 2100000);
+  }
+});
+
+test('취득세 FAQ와 복사문, 실제 납부액, 공포 근거가 일치', () => {
+  const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(m => JSON.parse(m[1])).find(item => item['@type'] === 'FAQPage');
+  const answer = faq.mainEntity.find(item => item.name.includes('전기차 취득세')).acceptedAnswer.text;
+  assert.ok(html.includes('<p>' + answer + '</p>'));
+  assert.match(answer, /2027년 90만원.*2028~2029년 70만원/);
+  assert.match(html, /gwanbo\.go\.kr.*제22178호/);
+  assert.doesNotMatch(html, /국회에? 계류/);
+  const fields = {'aq-copy-text': {}, 'aq-final': {}, 'aq-note': {}};
+  for (const [id, value] of Object.entries({'acq-year': '2027', 'acq-kind': 'ev', 'acq-price': '33000000'})) {
+    fields[id] = {value, addEventListener() {}};
+  }
+  const document = {getElementById: id => fields[id], querySelectorAll: () => []};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'),
+    {window: {CarTaxCalc: calc}, document, location: {hash: ''}});
+  assert.equal(fields['aq-final'].textContent, '1,200,000원');
+  assert.match(fields['aq-copy-text'].value, /납부할 취득세: 1,200,000원/);
+  assert.match(fields['aq-note'].textContent, /90만원/);
+});
+
+test('소유분 자동차세의 6월 말과 7월 초 차령 경계 유지', () => {
+  for (const [regMonth, firstHalf, total] of [[6, 130000, 260000], [7, 143000, 273000]]) {
+    const r = calc.annualTax({cc: 2000, taxYear: 2027, regYear: 2016, regMonth});
+    assert.deepEqual([r.q1 + r.edu1, r.q2 + r.edu2, r.total], [firstHalf, 130000, total]);
+  }
+});

@@ -43,6 +43,7 @@
     maxAnnualLeave: 25,
     firstYearMonthlyMax: 11,
     minHourlyWage2026: 10320,
+    minHourlyWage2027: 10700,
     hoursPerWeekFull: 40,
     monthlyHoursFull: 209,
     dailyHoursFull: 8
@@ -432,7 +433,9 @@
       remainingDays: remaining,
       currentYearDays: current,
       dailyOrdinary: dailyOrd,
-      minDailyWage: RULES.minHourlyWage2026 * RULES.dailyHoursFull,
+      wageYear: end ? end.getUTCFullYear() : null,
+      minDailyWage: end && (end.getUTCFullYear() === 2026 || end.getUTCFullYear() === 2027)
+        ? roundWon(RULES["minHourlyWage" + end.getUTCFullYear()] * dailyHours(weekly)) : null,
       weeklyHours: weekly,
       monthlyHours: monthlyHours(weekly),
       fiveOrMore: fiveOrMore,

@@ -592,7 +592,6 @@
       if (ok) {
         try {
           if (window.zenithTrackCopy) window.zenithTrackCopy();
-          if (window.ZenithTrack && window.ZenithTrack.calcComplete) window.ZenithTrack.calcComplete(slot);
         } catch { /* 무시 */ }
       }
     });

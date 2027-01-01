@@ -375,9 +375,10 @@
       op.earlyIncomeOk = op.offset < 0 ? earnings <= b.aValue : null;
     });
 
-    var best = options.reduce(function (bestSoFar, op) {
+    // Compare only options available under the stated income assumption.
+    var best = options.filter(function (op) { return !op.earlyStop; }).reduce(function (bestSoFar, op) {
       return op.lifetime > bestSoFar.lifetime ? op : bestSoFar;
-    }, options[0]);
+    }, normal);
 
     var cumulativeAges = [60, 65, 70, 75, 80, 85, 90, 95, 100].filter(function (a) { return a >= p.earlyAge; });
     var columns = [-5, -3, 0, 3, 5].map(function (off) {
@@ -399,7 +400,7 @@
           offset: col.offset,
           months: months,
           amount: months * op.monthly,
-          active: ageMonths >= op.startAgeMonths
+          active: !op.earlyStop && ageMonths >= op.startAgeMonths
         };
       });
       return { age: age, ageLabel: '만 ' + age + '세', cells: cells };

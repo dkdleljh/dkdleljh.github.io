@@ -80,6 +80,8 @@ window.addEventListener = function (name, fn) { if (name === 'hashchange') windo
 window.__aitCaptures = [];
 window.ZenithAIT = { capture: function (payload) { window.__aitCaptures.push(payload); } };
 window.__tracks = [];
+window.__copies = 0;
+window.zenithTrackCopy = function () { window.__copies++; };
 window.ZenithTrack = { calcComplete: function (slot) { window.__tracks.push(slot); } };
 
 function set(map) { Object.keys(map).forEach(function (id) { get(id).value = map[id]; }); }
@@ -256,9 +258,11 @@ class DutyTabTests(unittest.TestCase):
 
     def test_copy_button(self):
         ctx = boot()
+        before = t(ctx, "window.__tracks.length")
         click("td-copy")
         self.assertEqual(t(ctx, "text('td-copy-status')"), "결과를 복사했습니다.")
-        self.assertEqual(t(ctx, "window.__tracks.slice(-1)[0]"), "duty")
+        self.assertEqual(t(ctx, "window.__copies"), 1)
+        self.assertEqual(t(ctx, "window.__tracks.length"), before)
 
     def test_zero_usd_rate_blocked(self):
         ctx = boot({"td-usd": "0"})
@@ -422,7 +426,7 @@ class StaticHtmlTests(unittest.TestCase):
     def test_required_assets_and_ids(self):
         for token in (
             "ca-pub-9544791777233942", "../../assets/zenith_analytics.js?v=",
-            "assets/style.css?v=20261231-1", "assets/calc.js?v=20261231-1", "assets/app.js?v=20261231-1",
+            "assets/style.css?v=20261231-1", "assets/calc.js?v=20261231-1", "assets/app.js?v=20270101c",
             'data-ait-retention="duty"', 'data-ait-retention="fx"', 'data-ait-retention="check"',
             "official-sources", "customs.go.kr", "law.go.kr", "tripbyzenith.tistory.com",
             "byzenith.tistory.com", "tools/bonjeon-calculator/",

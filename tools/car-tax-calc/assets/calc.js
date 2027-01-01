@@ -1,6 +1,6 @@
 /* =========================================================================
    자동차세 · 1월 연납 할인 · 전기차 세금 계산기 — 계산 엔진 (순수 함수)
-   근거(2026년 12월 현행):
+   근거(전기차 취득세는 2027년 1월 1일 시행 개정 반영):
    - 지방세법 [시행 2026. 7. 1.] 제127조(과세표준과 세율)
      · 비영업용 승용차: 1,000cc 이하 80원/cc, 1,600cc 이하 140원/cc, 1,600cc 초과 200원/cc
      · 차령 3년 이상: 각 기분세액 = A/2 − (A/2 × 5/100)(n−2), n은 12년 초과 시 12년
@@ -17,7 +17,7 @@
      7~12월이면 제1기분 = 과세연도 − 기산연도, 제2기분 = 과세연도 − 기산연도 + 1
    - 지방세법 제12조 제1항 제2호: 비영업용 승용차 취득세 7%, 경자동차 4%
      (자동차 취득세에는 지방교육세·농어촌특별세 없음 — 제150조 제1호)
-   - 지방세특례제한법 제66조④: 전기차 취득세 140만원 공제(2026. 12. 31.까지)
+   - 지방세특례제한법 제66조④, 법률 제22178호 부칙 제1조·제4조(2027.1.1 시행)
      같은 조 ⑤: 수소전기차 140만원 공제(2027. 12. 31.까지)
      같은 조 ③: 하이브리드 40만원 감면은 2024. 12. 31. 종료
      제67조①: 경형자동차 취득세 75만원 감면(2027. 12. 31.까지)
@@ -34,7 +34,7 @@
   /* ------------------------------------------------------------- 기준값 */
 
   var BASIS = {
-    year: 2026,
+    year: 2027,
     taxYearDefault: 2027,
     ccRates: [
       { max: 1000, rate: 80, label: '1,000cc 이하' },
@@ -55,8 +55,7 @@
     acq: {
       rateNormal: 0.07,
       rateCompact: 0.04,
-      evCredit: 1400000,
-      evCreditUntil: 2026,
+      evCreditByYear: { 2026: 1400000, 2027: 900000, 2028: 700000, 2029: 700000 },
       hydrogenCredit: 1400000,
       hydrogenCreditUntil: 2027,
       compactCredit: 750000,
@@ -337,7 +336,8 @@
    * - 신차: 과세표준 = 부가세 포함 가격 × 10/11 (부가가치세 제외, 원 미만 버림)
    * - 중고차: 과세표준 = max(취득가격, 시가표준액)
    * - 세율: 일반 승용 7% / 경차 4% (지방세법 제12조 제1항 제2호)
-   * - 감면: 전기 140만원(2026.12.31까지), 수소 140만원(2027.12.31까지),
+   * - 감면: 취득 당시 고시된 전기차는 납세의무 성립 연도별 한도 적용(미지정 시 적격 가정).
+   *         수소 140만원(2027.12.31까지),
    *         경차 75만원(2027.12.31까지), 하이브리드 종료(2024.12.31)
    */
   function acquisition(params) {
@@ -359,11 +359,15 @@
     var limit = 0;
     var creditReason;
     if (kind === 'ev') {
-      if (year <= BASIS.acq.evCreditUntil) {
-        limit = BASIS.acq.evCredit;
-        creditReason = '전기차 취득세 140만원 공제 (지방세특례제한법 제66조④, 2026.12.31까지)';
+      if (params.evEligible === false) {
+        creditReason = '취득일 현재 감면 대상 고시 차량이 아니므로 미적용';
+      } else if (year > 2029) {
+        creditReason = year + '년 전기차 감면은 법령 재확인 필요 · 감면 전 금액 표시';
       } else {
-        creditReason = '전기차 취득세 감면 일몰(2026.12.31) — 2027년 취득분은 미적용(연장안 국회 계류)';
+        // Preserve the pre-2027 calculation for legacy callers.
+        limit = BASIS.acq.evCreditByYear[Math.max(year, 2026)];
+        creditReason = year + '년 고시 대상 전기차 · 최대 ' + (limit / 10000) +
+          '만원 감면 (지방세특례제한법 제66조④)';
       }
     } else if (kind === 'hydrogen') {
       if (year <= BASIS.acq.hydrogenCreditUntil) {
@@ -404,7 +408,7 @@
       return {
         price: p,
         normal: acquisition({ type: 'new', kind: 'normal', price: p, year: year }).final,
-        ev: acquisition({ type: 'new', kind: 'ev', price: p, year: year }).final,
+        ev: acquisition({ type: 'new', kind: 'ev', price: p, year: year, evEligible: params.evEligible }).final,
         compact: acquisition({ type: 'new', kind: 'compact', price: p, year: year }).final
       };
     });

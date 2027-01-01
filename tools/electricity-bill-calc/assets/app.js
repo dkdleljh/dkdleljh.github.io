@@ -74,9 +74,6 @@
     try {
       if (history.replaceState) history.replaceState(null, '', '#' + TAB_IDS[index]);
     } catch (e) { /* file:// 등에서 막히면 주소만 그대로 둡니다 */ }
-    if (window.ZenithTrack && window.ZenithTrack.calcComplete) {
-      try { window.ZenithTrack.calcComplete(TAB_IDS[index]); } catch (e2) { /* 무시 */ }
-    }
   }
 
   tabs.forEach(function (tab, i) {
@@ -174,8 +171,8 @@
       var nt = r.nextTier;
       var jumpText = nt.nextTier === 3
         ? '슈퍼유저 단가 ' + r.superRate + '원/kWh가 붙습니다'
-        : '기본요금이 ' + num(r.base) + '→' + num(nt.nextBase) + '원으로 오르고, 1kWh만 넘겨도 청구액이 +' + num(nt.jumpCost) + '원';
-      setText('bill-next', nt.nextLabel + '(' + num(nt.boundary) + 'kWh)까지 ' + num(nt.remaining) + 'kWh 남음 — ' + jumpText);
+        : '기본요금이 ' + num(r.base) + '→' + num(nt.nextBase) + '원으로 오르고, 경계보다 1kWh 더 쓴 경우 예상 청구액 변동 ' + signedWon(nt.jumpCost);
+      setText('bill-next', nt.nextLabel + '(' + num(nt.boundary) + 'kWh 경계) ' + (nt.remaining === 0 ? '도달' : '까지 ' + num(nt.remaining) + 'kWh 남음') + ' — ' + jumpText);
       setText('bill-nextboundary', nt.remaining + 'kWh');
       var nbEl = $('bill-nextboundary-note');
       if (nbEl) nbEl.textContent = nt.nextLabel + ' ' + num(nt.boundary) + 'kWh 경계까지';

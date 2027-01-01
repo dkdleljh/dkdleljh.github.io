@@ -160,10 +160,10 @@ class EnglishEngineNumbersTests(unittest.TestCase):
             cwd=str(REPO), capture_output=True, text=True, check=True)
         return json.loads(out.stdout)
 
-    def test_salary_net_and_flat_rate(self):
+    def test_salary_net_and_flat_rate_2026(self):
         r = self.run_engine('en-salary', """
-            const t=X.takeHome({annualSalary:50000000,mealAllowance:200000,dependents:1,children:0});
-            const f=X.compareFlatRate({annualSalary:50000000,mealAllowance:200000,dependents:1,children:0});
+            const t=X.takeHome({year:2026,annualSalary:50000000,mealAllowance:200000,dependents:1,children:0});
+            const f=X.compareFlatRate({year:2026,annualSalary:50000000,mealAllowance:200000,dependents:1,children:0});
             console.log(JSON.stringify({net:Math.round(t.monthlyNet),tax:t.tax.totalTax,
               pension:t.premiums.pension,flat:Math.round(f.flat.monthlyNet),better:f.better}));""")
         self.assertEqual(r['net'], 3553752)

@@ -209,6 +209,7 @@
   /* ------------------------------------------- ② 조기·정상·연기 비교 */
 
   function timingRow(op, selectedOffset, life) {
+    if (op.earlyStop) return '<tr><th scope="row">' + esc(op.label) + '</th><td colspan="5">소득 기준 초과로 비교 제외</td></tr>';
     var cls = op.offset === selectedOffset ? ' class="is-next"' : '';
     return '<tr' + cls + '><th scope="row">' + esc(op.label) + '</th>' +
       '<td data-label="시작 나이">' + esc(op.startAgeText) + '</td>' +
@@ -223,12 +224,16 @@
     var lines = [];
     lines.push('[국민연금 조기·정상·연기 비교 — ' + t.year + '년 기준]');
     lines.push('· 출생연도 ' + t.birthYear + '년생: 정상 ' + t.normalAge + '세 / 조기 ' + t.earlyAge + '세~' + (t.normalAge - 1) + '세');
+    if (s.earlyStop) lines.push('· 선택한 조기 수령은 소득 기준 초과로 제외했습니다.');
+    else {
     lines.push('· 정상 수령 월 ' + won(t.normal.monthly) + ' → 선택: ' + s.label + ' · 월 ' + won(s.monthly) + ' (' + s.factorPercent.toFixed(1) + '%)');
     lines.push('· 손익분기: ' + s.breakEvenAgeText + ' (정상 수령과 누적액이 같아지는 나이)');
     lines.push('· 기대수명 ' + t.lifeYears + '세까지 누적 ' + won(s.lifetime) + ' (정상 대비 ' + signedWon(s.vsNormalLifetime) + ')');
+    }
     lines.push('· 이 기대수명에서 누적이 가장 큰 선택: ' + t.best.label + ' · ' + won(t.best.lifetime));
     for (var i = 0; i < t.options.length; i++) {
       var o = t.options[i];
+      if (o.earlyStop) continue;
       lines.push('  - ' + o.label + ': 월 ' + won(o.monthly) + ' · 손익분기 ' + (o.breakEvenAgeText === '–' ? '기준' : o.breakEvenAgeText) + ' · ' + t.lifeYears + '세 누적 ' + won(o.lifetime));
     }
     lines.push('※ 조기 1년 6%(월 0.5%) 감액 · 연기 1년 7.2%(월 0.6%) 증액, 모두 평생 적용. 물가상승·세금·건강보험료는 반영하지 않았습니다.');
@@ -246,6 +251,13 @@
     });
     var s = t.selected;
 
+    if (!benefit.eligible || !t.baseMonthly) {
+      setTag('tm-verdict', '수령액 비교 불가', 'warn');
+      setText('tm-detail', '가입기간이 10년 이상이고 예상 연금액이 있어야 비교할 수 있습니다.');
+      ['tm-next','tm-warn','tm-base','tm-selected','tm-factor','tm-breakeven','tm-lifetime-diff','tm-rows','tm-cum-rows'].forEach(function (id) { setText(id, ''); });
+      if ($('tm-copy-text')) $('tm-copy-text').value = '';
+      return t;
+    }
     if (offset < 0) setTag('tm-verdict', '조기 ' + (-offset) + '년 · 지급률 ' + s.factorPercent.toFixed(1) + '%', 'plan');
     else if (offset === 0) setTag('tm-verdict', '정상 수령 · 100%', 'ok');
     else setTag('tm-verdict', '연기 ' + offset + '년 · +' + (s.factorPercent - 100).toFixed(1) + '%', 'ok');
@@ -253,7 +265,7 @@
 
     setText('tm-detail', '정상 ' + t.normalAge + '세 월 ' + won(t.normal.monthly) + ' · 선택 시점 ' + s.startAgeText + '부터 월 ' + won(s.monthly) + ' · 손익분기 ' + (offset === 0 ? '기준(정상)' : s.breakEvenAgeText));
     setText('tm-next', '기대수명 ' + life + '세까지 누적 ' + won(s.lifetime) + ' (정상 대비 ' + signedWon(s.vsNormalLifetime) + ') · 최유리 ' + t.best.label + ' ' + won(t.best.lifetime));
-    setText('tm-warn', t.warnings.length ? t.warnings.join(' ') : '조기 수령은 소득이 A값(' + won(t.aValue) + ') 이하일 때 가능합니다. 정상 수령개시연령부터 5년 이내 소득 감액 기준은 A값+200만원(' + won(t.aValue + 2000000) + ')입니다.');
+    setText('tm-warn', (t.year === 2027 ? '2027년 A값은 2026년 수치로 가정합니다. ' : '') + (t.warnings.length ? t.warnings.join(' ') : '조기 수령은 소득이 A값(' + won(t.aValue) + ') 이하일 때 가능합니다. 정상 수령개시연령부터 5년 이내 소득 감액 기준은 A값+200만원(' + won(t.aValue + 2000000) + ')입니다.'));
 
     setText('tm-base', won(t.normal.monthly));
     setText('tm-selected', won(s.monthly));
@@ -261,6 +273,11 @@
     setText('tm-breakeven', offset === 0 ? '정상 수령 기준' : s.breakEvenAgeText);
     setText('tm-lifetime-diff', signedWon(s.vsNormalLifetime));
 
+    if (s.earlyStop) {
+      setText('tm-detail', '월평균 소득금액이 적용 A값을 초과해 조기 수령을 비교에서 제외했습니다.');
+      setText('tm-next', '비교 가능 시점 중 최대 누적액 · ' + t.best.label + ' ' + won(t.best.lifetime));
+      ['tm-selected','tm-factor','tm-breakeven','tm-lifetime-diff'].forEach(function (id) { setText(id, '–'); });
+    }
     setHTML('tm-rows', t.options.map(function (op) { return timingRow(op, offset, life); }).join(''));
     setHTML('tm-cum-rows', t.cumulative.map(function (row) {
       var cells = row.cells.map(function (c, idx) {
@@ -273,7 +290,7 @@
     var box = $('tm-copy-text');
     if (box) box.value = buildTimingCopy(t);
 
-    if (panelVisible('panel-timing')) {
+    if (!s.earlyStop && panelVisible('panel-timing')) {
       AIT('timing', '조기·연기연금 손익분기', s.label + ' 월 ' + won(s.monthly) + ' · 손익분기 ' + s.breakEvenAgeText, [
         { label: '선택 시점 월 연금', value: s.monthly, format: 'won', better: 'higher' },
         { label: '손익분기 나이', value: s.breakEvenAgeMonths || 0, format: 'months' },
@@ -449,10 +466,6 @@
       if (ok) {
         try {
           if (window.zenithTrackCopy) window.zenithTrackCopy();
-          if (window.ZenithTrack && window.ZenithTrack.calcComplete) {
-            var slot = boxId.indexOf('tm-') === 0 ? 'timing' : (boxId.indexOf('ex-') === 0 ? 'extra' : 'benefit');
-            window.ZenithTrack.calcComplete(slot);
-          }
         } catch (e3) { /* 무시 */ }
       }
     });

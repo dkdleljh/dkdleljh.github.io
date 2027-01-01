@@ -107,7 +107,7 @@ permalink: /tools/ev-charge-calc/
       "name": "전기차와 내연기관 차량의 구매 차액은 몇 년이면 회수되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "예를 들어 전기차 4,500만원(보조금 700만원·취득세 감면 등 일회성 혜택 140만원 반영)과 2,000cc 내연기관 3,200만원을 비교하면 구매 차액은 460만원입니다. 연 15,000km 기준 연료·충전비 절약 141.1만원에 자동차세 절약 39만원(1년차)을 더한 연 180.1만원이 절약되어 약 2.6년, 38,436km 주행에서 본전을 넘습니다."
+        "text": "2026년 취득 예시로 전기차 4,500만원(보조금 700만원·취득세 감면 등 일회성 혜택 140만원 반영)과 2,000cc 내연기관 3,200만원을 비교하면 구매 차액은 460만원입니다. 연 15,000km 기준 연료·충전비 절약 141.1만원에 자동차세 절약 39만원(1년차)을 더한 연 180.1만원이 절약되어 약 2.6년, 38,436km 주행에서 본전을 넘습니다."
       }
     },
     {
@@ -166,7 +166,7 @@ permalink: /tools/ev-charge-calc/
       <li>집 완속(주택용 저압 1단계 + 기후환경 9원 + 연료비조정 5원 + 부가세·기금) — 약 <b>151원/kWh</b> · 2단계 약 257.6원 · 3단계 약 362.1원</li>
       <li>예시 — 월 1,000km·전비 5km/kWh·평균 224.6원/kWh → 월 <b>44,915원</b> vs 휘발유 13km/L <b>138,984원</b> → 월 <b>94,069원</b> 절약</li>
       <li>64kWh 배터리 10%→80%(44.8kWh) — 완속 7kW <b>13,216원</b>(6시간 24분) · 급속 50kW <b>14,587원</b>(54분) · 급속 100kW <b>15,608원</b>(27분) · 초급속 200kW <b>17,611원</b>(13분)</li>
-      <li>구매 차액 예시 — 전기차 4,500만원·보조금 700만원 vs 내연차 3,200만원(2,000cc) → 약 <b>2.6년 · 38,436km</b>에서 본전</li>
+      <li>2026년 구매 차액 예시 — 전기차 4,500만원·보조금 700만원 vs 내연차 3,200만원(2,000cc) → 약 <b>2.6년 · 38,436km</b>에서 본전</li>
     </ul>
     <p class="app-link">전기요금은 <a href="https://dkdleljh.github.io/tools/electricity-bill-calc/"><b>전기요금 누진제·복지할인 계산기</b></a>, 자동차세·취득세는 <a href="https://dkdleljh.github.io/tools/car-tax-calc/"><b>자동차세·전기차 세금 계산기</b></a>, 자동차 구매 본전은 <a href="https://dkdleljh.github.io/tools/bonjeon-calculator/"><b>본전 계산기</b></a>에서 이어서 확인하세요.</p>
   </section>
@@ -611,7 +611,7 @@ permalink: /tools/ev-charge-calc/
           <input id="be-subsidy" type="number" inputmode="decimal" min="0" max="5000" step="10" value="700" autocomplete="off">
         </div>
         <div class="field">
-          <label for="be-benefit">기타 일회성 혜택 (만원, 취득세 감면 등)</label>
+          <label for="be-benefit">일회성 혜택 (만원, 2026년 예시)</label>
           <input id="be-benefit" type="number" inputmode="decimal" min="0" max="2000" step="10" value="140" autocomplete="off">
         </div>
       </div>
@@ -629,7 +629,7 @@ permalink: /tools/ev-charge-calc/
           <input id="be-engine-cc" type="number" inputmode="numeric" min="500" max="6000" step="10" value="2000" autocomplete="off">
         </div>
       </div>
-      <p class="hint">구매 차액 = (전기차 차량가 − 보조금) − 내연기관 차량가 − 일회성 혜택. 연료·충전비 절약은 <b>탭 1에서 입력한 전기차 km당 충전비와 비교차 km당 유류비</b>를 그대로 씁니다. 자동차세는 전기차 130,000원, 내연기관은 배기량별 세율(80·140·200원/cc)과 차령 경감(3년차부터 매년 5%, 12년 이상 50%)을 반영합니다.</p>
+      <p class="hint">일회성 혜택에는 <a href="https://dkdleljh.github.io/tools/car-tax-calc/#acq">취득세 계산기</a>에서 확인한 실제 감면액을 입력하세요. 구매 차액 = (전기차 차량가 − 보조금) − 내연기관 차량가 − 일회성 혜택. 연료·충전비 절약은 <b>탭 1에서 입력한 전기차 km당 충전비와 비교차 km당 유류비</b>를 그대로 씁니다. 자동차세는 전기차 130,000원, 내연기관은 배기량별 세율(80·140·200원/cc)과 차령 경감(3년차부터 매년 5%, 12년 이상 50%)을 반영합니다.</p>
     </div>
 
     <div class="verdict">
@@ -709,7 +709,7 @@ permalink: /tools/ev-charge-calc/
         <li><input class="chk-item" type="checkbox" id="chk-1"><label for="chk-1">집·직장에 완속 충전할 자리가 있다 (아파트는 공용 충전기·관리소 계약도 확인)<small>완속 295원(공공) vs 급속 325.6~393.1원 — 집·직장 충전 비중이 높을수록 유리합니다.</small></label></li>
         <li><input class="chk-item" type="checkbox" id="chk-2"><label for="chk-2">하루 평균 주행거리와 연 주행거리를 알고 있다<small>연 15,000km 이상이면 절약 회수가 빨라집니다.</small></label></li>
         <li><input class="chk-item" type="checkbox" id="chk-3"><label for="chk-3">거주 지자체의 전기차 보조금 공고와 예산 잔여분을 확인했다<small>2026년 국비 중·대형 580만·소형 530만원 상한 + 지자체 보조금(지역별 상이). 예산 소진 시 마감됩니다.</small></label></li>
-        <li><input class="chk-item" type="checkbox" id="chk-4"><label for="chk-4">취득세 감면(2026.12.31.까지 최대 140만원)과 의무운행기간 2년을 확인했다<small>보조금 수령 후 2년 내 매각하면 보조금을 환수합니다.</small></label></li>
+        <li><input class="chk-item" type="checkbox" id="chk-4"><label for="chk-4">취득 연도별 전기차 감면 한도(2026년 140만원, 2027년 90만원, 2028~2029년 70만원)과 의무운행기간 2년을 확인했다<small>보조금 수령 후 2년 내 매각하면 보조금을 환수합니다.</small></label></li>
         <li><input class="chk-item" type="checkbox" id="chk-5"><label for="chk-5">내연기관 차와 보험료·정비비 차이를 대략 알고 있다<small>이 계산기는 연료비·자동차세만 비교합니다. 보험료·감가상각은 별도로 확인하세요.</small></label></li>
         <li><input class="chk-item" type="checkbox" id="chk-6"><label for="chk-6">겨울철 전비 하락과 고속 주행 시 전비를 감안했다<small>전비가 5.0에서 4.0km/kWh로 떨어지면 충전비가 25% 오릅니다.</small></label></li>
         <li><input class="chk-item" type="checkbox" id="chk-7"><label for="chk-7">내가 자주 쓰는 충전 사업자의 회원 단가를 알고 있다<small>비회원 결제는 회원가보다 크게 비쌀 수 있습니다(예: GS차지비 470원, SK일렉링크 590원).</small></label></li>
@@ -747,7 +747,7 @@ permalink: /tools/ev-charge-calc/
           </ul>
         </div>
       </div>
-      <p class="fine">전기차 자동차세 130,000원은 지방세법 제127조 제1항 제3호(비영업용 승용 전기·수소 자동차 연 100,000원)와 같은 법 제151조(지방교육세 30%)에 따른 값이고, 배기량별 세율·차령 경감은 제127조 제1항 제1호·제2호에 따릅니다. 전기차 취득세 감면(최대 140만원)은 지방세특례제한법 제66조 제4항에 따라 2026년 12월 31일까지 적용됩니다.</p>
+      <p class="fine">전기차 자동차세 130,000원은 지방세법 제127조 제1항 제3호(비영업용 승용 전기·수소 자동차 연 100,000원)와 같은 법 제151조(지방교육세 30%)에 따른 값이고, 배기량별 세율·차령 경감은 제127조 제1항 제1호·제2호에 따릅니다. 지방세특례제한법 제66조 제4항에 따른 고시 대상 전기차 취득세 감면 한도는 2026년 140만원, 2027년 90만원, 2028~2029년 70만원입니다.</p>
     </div>
   </section>
 
@@ -775,7 +775,7 @@ permalink: /tools/ev-charge-calc/
     </details>
     <details class="faq">
       <summary>전기차와 내연기관 차량의 구매 차액은 몇 년이면 회수되나요?</summary>
-      <p>예를 들어 전기차 <b>4,500만원</b>(보조금 700만원·취득세 감면 등 일회성 혜택 140만원 반영)과 <b>2,000cc 내연기관 3,200만원</b>을 비교하면 구매 차액은 <b>460만원</b>입니다. 연 15,000km 기준 연료·충전비 절약 <b>141.1만원</b>에 자동차세 절약 <b>39만원</b>(1년차)을 더한 연 <b>180.1만원</b>이 절약되어 약 <b>2.6년, 38,436km</b> 주행에서 본전을 넘습니다. 10년 누적 순이익은 약 1,247.3만원입니다.</p>
+      <p>2026년 취득 예시로 전기차 <b>4,500만원</b>(보조금 700만원·취득세 감면 등 일회성 혜택 140만원 반영)과 <b>2,000cc 내연기관 3,200만원</b>을 비교하면 구매 차액은 <b>460만원</b>입니다. 연 15,000km 기준 연료·충전비 절약 <b>141.1만원</b>에 자동차세 절약 <b>39만원</b>(1년차)을 더한 연 <b>180.1만원</b>이 절약되어 약 <b>2.6년, 38,436km</b> 주행에서 본전을 넘습니다. 10년 누적 순이익은 약 1,247.3만원입니다.</p>
     </details>
     <details class="faq">
       <summary>전기차 자동차세는 얼마인가요?</summary>
@@ -854,7 +854,7 @@ permalink: /tools/ev-charge-calc/
       </a>
       <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
         <span class="related-title">연봉 실수령액 · 4대보험 계산기</span>
-        <span class="related-desc">2026년 요율로 4대보험·소득세를 빼고 월 실수령액을 계산합니다.</span>
+        <span class="related-desc">2027년 요율로 4대보험·소득세를 빼고 월 실수령액을 계산합니다.</span>
         <span class="related-go">계산해 보기 →</span>
       </a>
       <a class="related-card" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
@@ -907,6 +907,6 @@ permalink: /tools/ev-charge-calc/
 </footer>
 
 <script src="assets/calc.js?v=20261226-1"></script>
-<script src="assets/app.js?v=20261226-1"></script>
+<script src="assets/app.js?v=20270101c"></script>
 </body>
 </html>

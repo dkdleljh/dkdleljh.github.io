@@ -185,7 +185,7 @@
       + '<li>Annual leave days granted: <b>' + r.autoDays + '</b>. You entered ' + r.totalDays + '.</li>'
       + '<li>Monthly hours: ' + r.monthlyHours + ' h, daily ordinary wage ' + won(r.dailyOrdinary) + '.</li>'
       + '<li>This year\'s entitlement: ' + r.currentYearDays + ' days.</li>'
-      + '<li>The 2026 minimum daily wage is ' + won(r.minDailyWage) + ' for 8 hours.</li>');
+      + (r.minDailyWage ? '<li>' + r.wageYear + ' minimum for the estimated daily hours: ' + won(r.minDailyWage) + '.</li>' : ''));
   }
 
   function renderAll() {

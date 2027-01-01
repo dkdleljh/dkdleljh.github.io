@@ -42,11 +42,19 @@
   /* ------------------------------------------------------------- 기준값 */
 
   var BASIS = {
-    version: '2026-12-17',
+    version: '2027-01-01',
     // 이직일 기준 연도별 상·하한. 상한은 시행령 제68조 기초일액 상한 × 60%.
     years: {
+      // Enforcement Decree Art. 68, effective for separations from 2027-01-01.
+      '2027': {
+        label: '2027년 이직',
+        baseCap: 10700 * 8 * 1374 / 1000,
+        dailyCap: Math.floor(10700 * 8 * 1374 * 60 / 100000),
+        minHourlyWage: 10700,
+        dailyFloor8h: 68480
+      },
       '2026': {
-        label: '2026년 1월 1일 이후 이직',
+        label: '2026년 이직',
         baseCap: 113500,
         dailyCap: 68100,
         minHourlyWage: 10320,
@@ -102,8 +110,8 @@
       years: 3,
       months: 0,
       disabled: false,
-      year: '2026',
-      earlyDaily: 66048,
+      year: '2027',
+      earlyDaily: 68480,
       entitlementDays: 150,
       paidDays: 45,
       reemployMonths: 12,
@@ -145,7 +153,7 @@
   function pick(v, fallback) { return v === undefined || v === null || v === '' ? fallback : v; }
 
   function yearRules(year) {
-    return BASIS.years[String(year)] || BASIS.years['2026'];
+    return BASIS.years[String(year)] || BASIS.years['2027'];
   }
 
   function reasonOf(key) {
@@ -350,7 +358,7 @@
       daily = capDaily;
       applied = 'cap';
     } else {
-      daily = round(sixtyRaw);
+      daily = String(year) === "2027" ? Math.floor(sixtyRaw + 1e-8) : round(sixtyRaw);
       if (daily < floorDaily) {
         daily = floorDaily;
         applied = 'floor';

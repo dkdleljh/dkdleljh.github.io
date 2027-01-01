@@ -2,7 +2,7 @@
  * 연봉 실수령액 · 4대보험 계산기 — 계산 엔진
  * 순수 함수만 담는다. DOM에 의존하지 않으므로 그대로 테스트할 수 있다.
  *
- * 기준 (2026년 12월 확인)
+ * 2027년 상반기 기본값: 연금 10%, 건강 7.19%, 장기요양 0.9994%. 아래는 2026년 비교 기준.
  *  - 국민연금: 기준소득월액의 9.5%, 근로자 4.75% (2025년 연금개혁으로 2026년부터 매년 0.5%p씩 인상, 2033년 13%)
  *    기준소득월액 하한 41만원 · 상한 659만원 (2026년 7월분~2027년 6월분)
  *  - 건강보험: 보수월액의 7.19%, 근로자 3.595% (2026년 건강보험료율 7.19%)
@@ -51,6 +51,20 @@
     severanceRate: 1 / 12
   };
 
+  // January–June 2027 contribution limits. Keep legacy calls with year: 2026 reproducible.
+  var RATES_2027 = Object.assign({}, RATES_2026, {
+    pension: { total: 0.10, employee: 0.05, employer: 0.05, minBase: 410000, maxBase: 6590000 },
+    ltci: { rateOfHealth: 0.1390 }
+  });
+  function ratesFor(year) { return Number(year) === 2026 ? RATES_2026 : RATES_2027; }
+  function premium(value, year) {
+    return Number(year) === 2026 ? int(value) : int(value / 10) * 10;
+  }
+  function healthShare(taxable, rate, year) {
+    var raw = taxable * rate;
+    return Number(year) === 2026 || taxable <= 0 ? int(raw) : clamp(premium(raw, year), 10080, 4715790);
+  }
+
   var LIMITS_2026 = {
     mealNonTaxable: 200000,
     laborIncomeDeductionCap: 20000000,
@@ -96,21 +110,22 @@
   /** 국민연금 기준소득월액: 천원 미만 버림, 하한·상한 적용 */
   function pensionBase(monthlyTaxable) {
     var base = Math.floor(Math.max(0, num(monthlyTaxable)) / 1000) * 1000;
-    if (base <= 0) return 0;
+    if (num(monthlyTaxable) <= 0) return 0;
     return clamp(base, RATES_2026.pension.minBase, RATES_2026.pension.maxBase);
   }
 
   /**
    * 월 보수(비과세 제외) 기준 근로자 부담 4대보험료
-   * 건강보험·장기요양은 원 단위 절사(국민건강보험공단 산정 방식)
+   * 건강보험·장기요양은 2027년 10원 미만 절사
    */
-  function employeePremiums(monthlyTaxable) {
+  function employeePremiums(monthlyTaxable, year) {
+    var rates = ratesFor(year);
     var taxable = Math.max(0, num(monthlyTaxable));
     var pBase = pensionBase(taxable);
 
-    var pension = int(pBase * RATES_2026.pension.employee);
-    var health = int(taxable * RATES_2026.health.employee);
-    var ltci = int(health * RATES_2026.ltci.rateOfHealth);
+    var pension = int(pBase * rates.pension.employee);
+    var health = healthShare(taxable, rates.health.employee, year);
+    var ltci = premium(health * rates.ltci.rateOfHealth, year);
     var employment = int(taxable * RATES_2026.employment.employee);
 
     return {
@@ -275,7 +290,7 @@
     var withholding = num(o.withholding) || 1;
     if ([0.8, 1, 1.2].indexOf(withholding) < 0) withholding = 1;
 
-    var premiums = employeePremiums(taxableMonthly);
+    var premiums = employeePremiums(taxableMonthly, o.year);
     if (o.pensionExempt) {
       premiums.pension = 0;
       premiums.pensionBase = 0;
@@ -388,6 +403,7 @@
    * @param {object} o annualSalary, mealAllowance, industrialRate(%), stabilityRate(%)
    */
   function employerCost(o) {
+    var year = o && o.year, rates = ratesFor(year);
     o = o || {};
     var annual = Math.max(0, num(o.annualSalary));
     var monthlyGross = annual / 12;
@@ -395,9 +411,9 @@
     var taxableMonthly = Math.max(0, monthlyGross - meal);
     var pBase = pensionBase(taxableMonthly);
 
-    var pension = int(pBase * RATES_2026.pension.employer);
-    var health = int(taxableMonthly * RATES_2026.health.employer);
-    var ltci = int(health * RATES_2026.ltci.rateOfHealth);
+    var pension = int(pBase * rates.pension.employer);
+    var health = healthShare(taxableMonthly, rates.health.employer, year);
+    var ltci = premium(health * rates.ltci.rateOfHealth, year);
     var employment = int(taxableMonthly * RATES_2026.employment.employer);
     var stabilityRate = num(o.stabilityRate) >= 0 && o.stabilityRate !== undefined && o.stabilityRate !== null
       ? num(o.stabilityRate)
@@ -461,6 +477,7 @@
 
   var api = {
     RATES_2026: RATES_2026,
+    RATES_2027: RATES_2027,
     LIMITS_2026: LIMITS_2026,
     TAX_BRACKETS: TAX_BRACKETS,
     pensionBase: pensionBase,

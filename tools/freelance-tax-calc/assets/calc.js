@@ -1,9 +1,9 @@
 /*!
- * 3.3% 원천징수 · 프리랜서 종합소득세 계산기 — 계산 엔진
+ * 지급일별 원천징수 · 프리랜서 종합소득세 계산기 — 계산 엔진
  * 순수 함수만 담는다. DOM에 의존하지 않으므로 그대로 테스트할 수 있다.
  *
  * 기준 (2026년 12월 확인)
- *  - 소득세법 제127조·제129조 — 사업소득 원천징수: 소득세 3% + 지방소득세 0.3% = 3.3%
+ *  - 소득세법 제127조·제129조 — 2026 일반 사업소득 원천징수: 소득세 3% + 지방소득세 0.3% = 3.3%
  *  - 소득세법 제55조 — 종합소득세 기본세율 6~45% 8구간, 지방소득세는 소득세의 10%
  *  - 소득세법 제47조 — 근로소득공제(한도 2,000만원)
  *  - 소득세법 제50조 — 기본공제 1명당 150만원
@@ -140,7 +140,7 @@
   /* ---------------------------------------------------------- 3.3% 원천징수 */
 
   /** 사업소득 3.3% 원천징수 (소득세 3% + 지방소득세 0.3%) */
-  function withholding(grossAmount) {
+  function historicalWithholding(grossAmount) {
     var gross = Math.max(0, num(grossAmount));
     var incomeTax = int(gross * RULES.withholding.income);
     var localTax = int(incomeTax * 0.10);
@@ -157,14 +157,133 @@
   }
 
   /** 3.3% 떼고 실수령액이 net이 되려면 계약금액은 얼마인가 */
-  function contractFromNet(netAmount) {
+  function historicalContract(netAmount) {
     var net = Math.max(0, num(netAmount));
     var gross = net / (1 - RULES.withholding.income - RULES.withholding.local);
     var rounded = Math.round(gross / 10) * 10;
-    return { contract: rounded, net: withholding(rounded).net, requestedNet: net };
+    return { contract: rounded, net: historicalWithholding(rounded).net, requestedNet: net };
   }
 
   /* ------------------------------------------------------------- 필요경비 */
+
+  // Act 22151, addendum §16. Domestic payments to residents only.
+  // The one-argument API remains a reproducible historical calculation.
+  var MAX_WON = 1000000000000;
+  var CATEGORIES = ['general', 'medical', 'insurance', 'door', 'sponsored', 'beverage', 'athlete', 'excluded', 'noAgent'];
+
+  function checkedWon(x) {
+    if (typeof x === 'string' && /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(x)) x = Number(x.replace(/,/g, ''));
+    if (!Number.isSafeInteger(x) || x < 0 || x > MAX_WON) throw new RangeError('amount');
+    return x;
+  }
+
+  function paymentRule(o) {
+    var d = o && o.paymentDate;
+    if (typeof d !== 'string' || !/^202[67]-[01]\d-[0-3]\d$/.test(d) ||
+        !Number.isFinite(Date.parse(d + 'T00:00:00Z')) ||
+        new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) !== d) throw new RangeError('date');
+    if (CATEGORIES.indexOf(o.category) === -1 || (o.resident !== undefined && o.resident !== true)) throw new RangeError('scope');
+    var pct = o.category === 'excluded' || o.category === 'noAgent' ? 0 :
+      o.category === 'athlete' ? 20 : d >= '2027-01-01' && o.category === 'general' ? 2 : 3;
+    return { paymentDate: d, category: o.category, percent: pct, combined: pct * 11 / 10,
+      legacy: d < '2027-01-01' && o.category === 'general' };
+  }
+
+  function amounts(g, n, l) {
+    return { gross: g, incomeTax: n, localTax: l, total: n + l, net: g - n - l,
+      effectiveRate: g ? n / g : 0, totalRate: g ? (n + l) / g : 0 };
+  }
+
+  function pricePayment(g, rule) {
+    if (rule.legacy) return historicalWithholding(g);
+    // Per-payment KRW 10 approximation. §86 small-amount exemption does
+    // not cover recurring personal services under Decree §149-3.
+    var n = Math.floor(g * rule.percent / 1000) * 10;
+    if (rule.category === 'medical' && n < 1000) n = 0;
+    return amounts(g, n, Math.floor(n / 100) * 10);
+  }
+
+  function withholding(gross, o) {
+    if (o === undefined) return historicalWithholding(gross);
+    return pricePayment(checkedWon(gross), paymentRule(o));
+  }
+
+  function contractFromNet(net, o) {
+    if (o === undefined) return historicalContract(net);
+    net = checkedWon(net);
+    var rule = paymentRule(o);
+    if (rule.legacy) return historicalContract(net);
+    // Net drops at tax steps. Scan local candidates around the unrounded
+    // gross (error < 21 / 0.78), plus the untaxed medical branch.
+    var center = net * 1000 / (1000 - rule.percent * 11);
+    var best = null;
+    function consider(g) {
+      if (g < net || g > MAX_WON) return;
+      if (pricePayment(g, rule).net !== net) return;
+      if (best === null || Math.abs(g - center) < Math.abs(best - center)) best = g;
+    }
+    consider(net);
+    for (var g = Math.max(net, Math.floor(center) - 32); g <= Math.ceil(center) + 1; g++) consider(g);
+    if (best === null) throw new RangeError('range');
+    return { contract: best, net: pricePayment(best, rule).net, requestedNet: net };
+  }
+
+  function taxPair(x, cap) {
+    if (!x || typeof x !== 'object') throw new RangeError('pair');
+    var n = checkedWon(x.incomeTax), l = checkedWon(x.localTax);
+    if (n + l > cap) throw new RangeError('cap');
+    return amounts(cap, n, l);
+  }
+
+  function annualWithholding(gross, o) {
+    if (!o || typeof o !== 'object') throw new RangeError('scope');
+    if (o.payments === undefined && o.paymentDate === undefined && o.category === undefined &&
+        o.actualBusiness === undefined && o.resident === undefined) {
+      if (o.actualEmployee !== undefined || o.otherPaid !== undefined) throw new RangeError('date');
+      return historicalWithholding(gross);
+    }
+    gross = checkedWon(gross);
+    if (o.resident !== undefined && o.resident !== true) throw new RangeError('scope');
+    if (o.payments === undefined) {
+      var simple = withholding(gross, o);
+      return o.actualBusiness === undefined ? simple : taxPair(o.actualBusiness, gross);
+    }
+    if (!Array.isArray(o.payments) || !o.payments.length || o.actualBusiness !== undefined ||
+        o.paymentDate !== undefined || o.category !== undefined) throw new RangeError('mixed');
+    var sum = 0, n = 0, l = 0, ids = new Set();
+    for (var i = 0; i < o.payments.length; i++) {
+      var row = o.payments[i];
+      if (!row || typeof row !== 'object') throw new RangeError('mixed');
+      if (row.id !== undefined) {
+        if (typeof row.id !== 'string' || !row.id.trim() || ids.has(row.id)) throw new RangeError('duplicate');
+        ids.add(row.id);
+      }
+      var w = withholding(row.gross, row);
+      if (row.actual !== undefined) w = taxPair(row.actual, w.gross);
+      sum += w.gross;
+      if (sum > gross) throw new RangeError('sum');
+      n += w.incomeTax;
+      l += w.localTax;
+    }
+    if (sum !== gross) throw new RangeError('sum');
+    return amounts(gross, n, l);
+  }
+
+  function settle(tax, business, o, employee) {
+    var wage = o.actualEmployee === undefined ?
+      (employee ? amounts(employee.grossAnnual, employee.determined, employee.localTax) : amounts(0, 0, 0)) :
+      taxPair(o.actualEmployee, employee ? employee.grossAnnual : 0);
+    var other = o.otherPaid === undefined ? amounts(0, 0, 0) : taxPair(o.otherPaid, MAX_WON);
+    var n = business.incomeTax + wage.incomeTax + other.incomeTax;
+    var l = business.localTax + wage.localTax + other.localTax;
+    return { national: n, local: l, total: n + l, employee: wage.total, other: other.total,
+      nationalDue: tax.determined - n, localDue: tax.localTax - l };
+  }
+
+  function hasPaymentInfo(o) {
+    return ['paymentDate','category','payments','actualBusiness','actualEmployee','otherPaid','resident']
+      .some(function (k) { return o[k] !== undefined; });
+  }
 
   function presetOf(code) {
     for (var i = 0; i < EXPENSE_PRESETS.length; i++) {
@@ -477,7 +596,7 @@
   /**
    * 프리랜서(사업소득) 연간 현금 계산
    *  수입 - 경비 - 국민연금(지역) - 건강보험(지역) - 종합소득세(5월 정산)
-   *  원천징수 3.3%는 종합소득세의 선납이므로 최종 세액에서 빼고 계산한다.
+   *  원천징수액은 종합소득세의 선납이므로 최종 세액에서 빼고 계산한다.
    */
   function freelancePlan(o) {
     o = o || {};
@@ -499,8 +618,10 @@
       pensionDeduction: pension.annual,
       yellowFund: o.yellowFund
     });
-    var withheld = withholding(income);
-    var extra = tax.totalTax - withheld.total;   // 양수면 5월 추가납부, 음수면 환급
+    var withheld = annualWithholding(hasPaymentInfo(o) ? o.income : income, o);
+    if (o.actualEmployee !== undefined) throw new RangeError('scope');
+    var balance = settle(tax, withheld, o);
+    var extra = tax.totalTax - balance.total;   // 양수면 5월 추가납부, 음수면 환급
     // 경비율은 세금 계산용 추정치라 현금 지출과 다르다. 실제 사업 경비를 따로 받으면 그 값을 쓴다.
     var hasCashExpense = o.cashExpense !== undefined && o.cashExpense !== null && String(o.cashExpense) !== '';
     var cashExpense = hasCashExpense ? Math.max(0, num(o.cashExpense)) : plan.expense;
@@ -515,6 +636,7 @@
       health: health,
       tax: tax,
       withheld: withheld,
+      ...(hasPaymentInfo(o) ? { settlement: balance, prepaid: balance.total } : {}),
       extra: extra,
       netAnnual: netAnnual,
       netMonthly: netAnnual / 12,
@@ -540,17 +662,19 @@
     var target = employee.netAnnual;
     var lo = 0;
     var hi = Math.max(gross * 4, 50000000);
-    var top = freelancePlan(Object.assign({}, o, { income: hi }));
+    var hypothetical = Object.assign({}, o);
+    ['payments','paymentDate','category','actualBusiness','otherPaid','resident'].forEach(function (k) { delete hypothetical[k]; });
+    var top = freelancePlan(Object.assign({}, hypothetical, { income: hi }));
     var found = top.netAnnual >= target;
     if (found) {
       for (var i = 0; i < 60; i++) {
         var mid = (lo + hi) / 2;
-        var r = freelancePlan(Object.assign({}, o, { income: mid }));
+        var r = freelancePlan(Object.assign({}, hypothetical, { income: mid }));
         if (r.netAnnual >= target) hi = mid; else lo = mid;
       }
     }
     var required = Math.ceil(hi / 10000) * 10000;
-    var check = freelancePlan(Object.assign({}, o, { income: required }));
+    var check = freelancePlan(Object.assign({}, hypothetical, { income: required }));
 
     return {
       grossAnnual: gross,
@@ -607,8 +731,9 @@
     var localTax = int(determined * 0.10);
     var finalTotal = determined + localTax;
 
-    var withheldSide = withholding(sideIncome);
-    var prepaid = employee.totalTax + withheldSide.total;
+    var withheldSide = annualWithholding(hasPaymentInfo(o) ? o.sideIncome : sideIncome, o);
+    var balance = settle({determined: determined, localTax: localTax}, withheldSide, o, employee);
+    var prepaid = balance.total;
     var diff = finalTotal - prepaid;
 
     var outside = Math.max(0, sideBusinessIncome - RULES.outsideIncomeThreshold);
@@ -649,7 +774,8 @@
       finalTotal: finalTotal,
       withheldSide: withheldSide,
       prepaid: prepaid,
-      prepaidEmployee: employee.totalTax,
+      prepaidEmployee: balance.employee,
+      ...(hasPaymentInfo(o) ? { settlement: balance } : {}),
       diff: diff,
       healthExtra: healthExtra,
       effectiveRate: totalIncome > 0 ? finalTotal / totalIncome : 0,
@@ -671,6 +797,8 @@
     bracketTax: bracketTax,
     bracketOf: bracketOf,
     childCredit: childCredit,
+    paymentRule: paymentRule,
+    annualWithholding: annualWithholding,
     withholding: withholding,
     contractFromNet: contractFromNet,
     presetOf: presetOf,

@@ -4,7 +4,7 @@
  * Pure functions only, no DOM: the same code runs in the page and in the tests.
  * Based on the Korean salary engine (tools/salary-calc) so both pages agree.
  *
- * 2026 rules used here
+ * Defaults to H1 2027. Legacy 2026 comparison rules
  *  - National Pension: 9.5% of the standard monthly income, employee 4.75%
  *    (the 2025 pension reform adds 0.5%p a year from 2026; floor ₩410,000, cap ₩6,590,000)
  *  - Health insurance: 7.19% of monthly pay, employee 3.595%
@@ -32,6 +32,20 @@
     stabilityDefault: 0.0025,
     severanceRate: 1 / 12
   };
+
+  // January–June 2027 contribution limits. Keep legacy calls with year: 2026 reproducible.
+  var RATES_2027 = Object.assign({}, RATES_2026, {
+    pension: { total: 0.10, employee: 0.05, employer: 0.05, minBase: 410000, maxBase: 6590000 },
+    ltci: { rateOfHealth: 0.1390 }
+  });
+  function ratesFor(year) { return Number(year) === 2026 ? RATES_2026 : RATES_2027; }
+  function premium(value, year) {
+    return Number(year) === 2026 ? int(value) : int(value / 10) * 10;
+  }
+  function healthShare(taxable, rate, year) {
+    var raw = taxable * rate;
+    return Number(year) === 2026 || taxable <= 0 ? int(raw) : clamp(premium(raw, year), 10080, 4715790);
+  }
 
   var LIMITS_2026 = {
     mealNonTaxable: 200000,
@@ -89,16 +103,17 @@
   /** National Pension base: rounded down to ₩1,000, then floor and cap applied. */
   function pensionBase(monthlyTaxable) {
     var base = Math.floor(Math.max(0, num(monthlyTaxable)) / 1000) * 1000;
-    if (base <= 0) return 0;
+    if (num(monthlyTaxable) <= 0) return 0;
     return clamp(base, RATES_2026.pension.minBase, RATES_2026.pension.maxBase);
   }
 
-  function employeePremiums(monthlyTaxable) {
+  function employeePremiums(monthlyTaxable, year) {
+    var rates = ratesFor(year);
     var taxable = Math.max(0, num(monthlyTaxable));
     var pBase = pensionBase(taxable);
-    var pension = int(pBase * RATES_2026.pension.employee);
-    var health = int(taxable * RATES_2026.health.employee);
-    var ltci = int(health * RATES_2026.ltci.rateOfHealth);
+    var pension = int(pBase * rates.pension.employee);
+    var health = healthShare(taxable, rates.health.employee, year);
+    var ltci = premium(health * rates.ltci.rateOfHealth, year);
     var employment = int(taxable * RATES_2026.employment.employee);
     return {
       taxableMonthly: taxable,
@@ -242,7 +257,7 @@
     var withholding = num(o.withholding) || 1;
     if ([0.8, 1, 1.2].indexOf(withholding) < 0) withholding = 1;
 
-    var premiums = employeePremiums(taxableMonthly);
+    var premiums = employeePremiums(taxableMonthly, o.year);
     if (o.pensionExempt) {
       premiums.pension = 0;
       premiums.pensionBase = 0;
@@ -302,7 +317,7 @@
     var meal = Math.min(Math.max(0, num(o.mealAllowance)), LIMITS_2026.mealNonTaxable, monthlyGross);
     // Insurance is still charged on pay without the non-taxable meal allowance.
     var premiumBase = Math.max(0, monthlyGross - meal);
-    var premiums = employeePremiums(premiumBase);
+    var premiums = employeePremiums(premiumBase, o.year);
     if (o.pensionExempt) {
       premiums.pension = 0;
       premiums.pensionBase = 0;
@@ -407,6 +422,7 @@
 
   /** Monthly cost of employing one person: wages plus the employer's share. */
   function employerCost(o) {
+    var year = o && o.year, rates = ratesFor(year);
     o = o || {};
     var annual = Math.max(0, num(o.annualSalary));
     var monthlyGross = annual / 12;
@@ -414,9 +430,9 @@
     var taxableMonthly = Math.max(0, monthlyGross - meal);
     var pBase = pensionBase(taxableMonthly);
 
-    var pension = int(pBase * RATES_2026.pension.employer);
-    var health = int(taxableMonthly * RATES_2026.health.employer);
-    var ltci = int(health * RATES_2026.ltci.rateOfHealth);
+    var pension = int(pBase * rates.pension.employer);
+    var health = healthShare(taxableMonthly, rates.health.employer, year);
+    var ltci = premium(health * rates.ltci.rateOfHealth, year);
     var employment = int(taxableMonthly * RATES_2026.employment.employer);
     var stabilityRate = o.stabilityRate !== undefined && o.stabilityRate !== null
       ? num(o.stabilityRate) : RATES_2026.stabilityDefault * 100;
@@ -468,6 +484,7 @@
 
   var api = {
     RATES_2026: RATES_2026,
+    RATES_2027: RATES_2027,
     LIMITS_2026: LIMITS_2026,
     TAX_BRACKETS: TAX_BRACKETS,
     FLAT_RATE: FLAT_RATE,

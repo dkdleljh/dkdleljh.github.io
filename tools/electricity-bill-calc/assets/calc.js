@@ -316,6 +316,7 @@
       energy1: energy1, energy2: energy2, energy3: energy3, superCharge: superCharge,
       energy: energy, climate: climate, fuel: fuel, subtotal: subtotal,
       hasDiscount: hasDiscount,
+      welfareKey: welfareKey, householdKey: householdKey,
       extraReduction: extraReduction,
       extraReductionLimit: voltage === 'high' ? CONSTANTS.extraReduceHigh : CONSTANTS.extraReduceLow,
       afterExtra: afterExtra,
@@ -337,10 +338,10 @@
     ];
     if (core.isSuperSeason) targets.push({ boundary: CONSTANTS.superThreshold, nextTier: 3, label: '슈퍼유저 구간' });
     for (var i = 0; i < targets.length; i++) {
-      if (kwh < targets[i].boundary) {
+      if (kwh <= targets[i].boundary) {
         var t = targets[i];
-        var atBoundary = computeCore({ kwh: t.boundary, month: core.month, voltage: core.voltage });
-        var over = computeCore({ kwh: t.boundary + 1, month: core.month, voltage: core.voltage });
+        var atBoundary = computeCore({ kwh: t.boundary, month: core.month, voltage: core.voltage, welfare: core.welfareKey, household: core.householdKey });
+        var over = computeCore({ kwh: t.boundary + 1, month: core.month, voltage: core.voltage, welfare: core.welfareKey, household: core.householdKey });
         return {
           exists: true,
           boundary: t.boundary,

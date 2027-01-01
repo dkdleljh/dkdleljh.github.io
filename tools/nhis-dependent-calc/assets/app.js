@@ -249,7 +249,7 @@
       ['재산보험료부과점수', r.property.score],
       ['재산분 건강보험료', r.property.premium],
       ['건강보험료 합계', r.health],
-      ['노인장기요양보험료 (건보료 × 13.14%)', r.ltci],
+      ['노인장기요양보험료 (건보료 × 약 13.90%)', r.ltci],
       ['월 합계', r.total]
     ];
     setHTML('rg-breakdown', rows.map(function (row) {
@@ -267,11 +267,11 @@
 
     setHTML('rg-income-table', INCOME_SAMPLES.map(function (annual) {
       var inc = C.incomeMonthly({ business: annual });
-      var ltci = Math.round(inc.premium * C.BASIS.ltciOfHealth);
+      var estimate = C.regionalPremium({income: {business: annual}});
       return '<tr><th scope="row">' + (annual ? money(annual) : '소득 없음') + '</th>' +
         '<td>' + won(inc.monthly) + '</td>' +
-        '<td>' + won(inc.premium) + '</td>' +
-        '<td>' + won(inc.premium + ltci) + '</td></tr>';
+        '<td>' + won(estimate.health) + '</td>' +
+        '<td>' + won(estimate.health + estimate.ltci) + '</td></tr>';
     }).join(''));
   }
 
