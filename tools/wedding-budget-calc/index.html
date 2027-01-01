@@ -1,0 +1,706 @@
+---
+layout: null
+title: 결혼 준비 예산 · 축의금·식대 손익 계산기 (총예산 배분·하객 손익분기·D-Day 체크리스트)
+permalink: /tools/wedding-budget-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b0b11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>결혼 준비 예산 · 축의금·식대 손익 계산기 (총예산 배분·하객 손익분기·D-Day 체크리스트)</title>
+<meta name="description" content="결혼 준비 총예산을 예식장·스드메·신혼여행·예물/예단·혼수/가전·예비비로 배분하고 양가 지원금과 커플 부담 비율, 월 저축액을 계산합니다. 보증인원·실제 하객·1인당 식대·평균 축의금·답례품으로 축의금·식대 손익과 손익분기 하객 수, 보증인원 미달 시뮬레이션, 예식일 D-Day 체크리스트·계약금 진행률까지 한 화면에서 확인하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/wedding-budget-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="결혼 준비 예산 · 축의금·식대 손익 계산기 (총예산 배분·하객 손익분기·D-Day 체크리스트)">
+<meta property="og:description" content="총예산 항목별 배분과 분담 비율, 보증인원·식대·축의금 손익과 손익분기 하객 수, 예식일 D-Day 준비 체크리스트와 계약금 진행률을 한 번에 계산합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/wedding-budget-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 결혼 준비 예산 · 축의금·식대 손익 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="결혼 준비 예산 · 축의금·식대 손익 계산기 (총예산 배분·하객 손익분기·D-Day 체크리스트)">
+<meta name="twitter:description" content="결혼 준비 총예산 배분, 축의금·식대 손익과 손익분기 하객 수, 보증인원 미달 시뮬레이션, D-Day 체크리스트를 한 화면에서 계산합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20270101-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="stylesheet" href="../../assets/css/toss-cta.css?v=20261219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23be123c'/%3E%3Cpath d='M16 21c-4.2-3-7-5.2-7-8.4A4 4 0 0 1 16 10a4 4 0 0 1 7 2.6c0 3.2-2.8 5.4-7 8.4z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "결혼 준비 예산 · 축의금·식대 손익 계산기",
+  "url": "https://dkdleljh.github.io/tools/wedding-budget-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "결혼 준비 총예산을 예식장·스드메·신혼여행·예물/예단·혼수/가전·기타 예비비로 배분해 과부족을 확인하고, 양가 지원금과 본인/상대방 분담 비율·월 저축액을 계산합니다. 보증인원·실제 하객·1인당 식대·평균 축의금·답례품으로 축의금·식대 손익과 손익분기 하객 수, 보증인원 미달 시뮬레이션, 예식일 D-Day 준비 체크리스트와 계약금 진행률까지 제공하는 무료 계산기입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "결혼 준비 예산 · 축의금·식대 손익 계산기", "item": "https://dkdleljh.github.io/tools/wedding-budget-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "결혼 준비 예산은 어떻게 나누는 것이 좋나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "정해진 비율은 없지만, 이 계산기는 예식장·스드메(스튜디오·드레스·메이크업)·신혼여행·예물/예단·혼수/가전·기타 예비비 6개 항목으로 나누어 비중을 보여 줍니다. 예비비는 항목 합계의 10% 이상을 권장하며, 총예산 목표를 넘으면 항목 비중대로 줄이는 예시 금액을 제시합니다. 화면의 실속형·표준형·프리미엄 금액은 직접 수정할 수 있는 예시 기본값입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "양가 지원금과 커플 부담은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "항목 합계에서 신랑측 지원금과 신부측 지원금을 뺀 금액이 커플 부담 합계입니다. 여기에 본인 부담 비율(기본 50%)을 곱해 본인 몫과 상대방 몫으로 나누고, 남은 준비 개월 수로 나누어 매달 모아야 할 저축액을 보여 줍니다. 양가 지원금이 항목 합계보다 많으면 커플 부담은 0원으로 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "보증인원과 실제 하객 수가 다르면 식대는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "예식장은 보증인원(최소 보장 인원)을 기준으로 식대를 청구하는 경우가 많아, 실제 하객이 보증인원보다 적어도 보증인원만큼 식대가 나옵니다. 이 계산기는 기본적으로 두 값 중 큰 쪽(보증인원 기준)으로 식대를 계산하고, 화면에서 '실제 하객 기준'으로 바꿀 수도 있습니다. 보증인원보다 적게 온 빈자리 식대와, 보증인원을 넘겨 온 하객의 추가 식대를 따로 알려 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "축의금·식대 손익과 손익분기 하객 수는 어떻게 구하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총 축의금 = 실제 하객 수 × 평균 축의금, 총 비용 = 식대 + 홀 대관료 + 꽃장식·연출비 + 답례품 + 기타 비용입니다. 손익은 총 축의금에서 총 비용을 뺀 값입니다. 하객 1명당 순기여(평균 축의금 − 1인당 식대 − 답례품 단가)가 0보다 크면 손익분기 하객 수 = 올림(고정비 ÷ 하객 1명당 순기여)로 구합니다. 순기여가 0 이하면 아무리 하객이 와도 고정비를 회수할 수 없어 '손익분기 없음'으로 표시합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "축의금은 평균 얼마로 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "관계와 지역에 따라 차이가 커서 정답은 없습니다. 이 계산기의 기본값(평균 축의금 10만원, 1인당 식대 7만원, 답례품 1만원)은 계산해 보기 위한 예시이며, 본인 하객 구성에 맞게 직접 수정하세요. 5만·7만·10만·12만원처럼 시나리오를 바꿔 보며 손익을 비교할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "예식일 D-Day 체크리스트와 계약금·중도금·잔금은 어떻게 관리되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "예식일을 입력하면 오늘 기준 D-Day와 현재 준비 단계(D-12개월 이상 ~ D-Day 전후)를 계산합니다. 6단계 29개 준비 항목 중 예식장·스드메·신혼여행·본식 스냅·잔금 등 결제 단계가 있는 항목에는 계약금·중도금·잔금 표시가 붙고, 체크하면 결제 완료로 집계됩니다. 체크 상태는 이 기기의 브라우저 저장소(localStorage)에만 저장됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 예산·하객·축의금 정보는 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 입력값을 서버로 보내지 않고 브라우저 안에서만 처리합니다. D-Day 체크리스트만 이 기기의 브라우저 저장소(localStorage)에 저장되며 외부로 전송되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기는 공식 통계나 정부 기준을 적용한 계산기인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 정부·공공기관·업체를 대표하지 않는 비공식 참고용 계산기입니다. 항목별 예산 금액과 하객·식대·축의금 기본값은 계산을 돕기 위한 예시 기본값이며, 실제 비용은 지역·시즌·업체·하객 규모에 따라 달라지므로 계약 전 업체 견적과 약관을 직접 확인하세요." }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=10"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">결혼 준비 예산 · 축의금·식대 손익 · D-Day 체크리스트 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <aside class="policy-notice" role="note" aria-label="비공식 참고용 안내">
+    <strong>안내 · 비공식 참고용 계산기</strong>
+    <p>이 계산기는 <b>정부·공공기관·예식 업체를 대표하지 않으며, 공식 서비스가 아닌 비공식 참고용 계산기</b>입니다. 항목별 예산 금액(실속형·표준형·프리미엄)과 하객·식대·축의금 기본값은 <b>직접 수정할 수 있는 예시 기본값</b>이며, 실제 비용은 지역·시즌·업체·하객 규모에 따라 크게 달라집니다. 계약 전에는 업체 견적서와 계약서의 보증인원·식대·취소·환불 조건을 꼭 확인하세요.</p>
+  </aside>
+
+  <section class="hero">
+    <p class="eyebrow">총예산 배분 · 분담 비율 · 축의금·식대 손익 · 보증인원 시뮬레이션 · D-Day 체크리스트</p>
+    <h1>결혼 준비, 예산은 어떻게 나누고 축의금은 얼마나 남을까?</h1>
+    <p class="lede"><b>총예산을 6개 항목으로 배분</b>해 목표 대비 과부족을 확인하고, <b>양가 지원금과 본인·상대방 분담 비율, 월 저축액</b>을 계산합니다. <b>보증인원·실제 하객·1인당 식대·평균 축의금·답례품 단가</b>로 <b>축의금·식대 손익과 손익분기 하객 수</b>, <b>보증인원 미달 시뮬레이션</b>을 보고, <b>예식일 D-Day 체크리스트와 계약금·중도금·잔금 진행률</b>까지 한 화면에서 정리하세요.</p>
+    <ul class="hero-facts">
+      <li><b>① 총예산 배분</b> 예식장 · 스드메 · 신혼여행 · 예물/예단 · 혼수/가전 · 기타 예비비 6개 항목의 금액·비중과 목표 대비 과부족</li>
+      <li><b>② 분담 계산</b> 신랑측·신부측 지원금을 빼고 본인·상대방 비율로 나눈 부담액과 남은 개월 수 기준 월 저축 목표</li>
+      <li><b>③ 하객 손익</b> 총 축의금 − (식대 + 대관료 + 꽃장식·연출 + 답례품 + 기타) = 손익, 손익분기 하객 수</li>
+      <li><b>④ 보증인원 시뮬레이션</b> 보증인원의 60~110% 하객 시나리오별 식대·축의금·순손익과 기준 대비 차이</li>
+      <li><b>⑤ D-Day 체크리스트</b> 예식일 입력 → D-Day와 6단계 29개 준비 항목, 계약금·중도금·잔금 체크 진행률(이 기기에 저장)</li>
+      <li><b>모든 기본값은 예시</b> 실속형 3,000만 · 표준형 5,000만 · 프리미엄 1억 원은 참고용 예시 금액이며 직접 수정할 수 있습니다</li>
+    </ul>
+    <p class="app-link">결혼 준비와 함께 확인하세요 — <a href="https://dkdleljh.github.io/tools/jeonse-calc/"><b>전세 vs 월세·HUG 계산기</b></a>, <a href="https://dkdleljh.github.io/tools/cheongyak-calc/"><b>청약 가점·특별공급 자가진단기</b></a>, <a href="https://dkdleljh.github.io/tools/parental-leave-calc/"><b>육아휴직 급여 계산기</b></a>, <a href="https://dkdleljh.github.io/tools/travel-duty-calc/"><b>해외여행 면세·환율 계산기</b></a>, <a href="https://dkdleljh.github.io/tools/bonjeon-calculator/"><b>본전 계산기</b></a>, <a href="https://byzenith.tistory.com/"><b>byzenith 블로그</b></a></p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="true">① 총예산·항목 배분</button>
+    <button class="tab" role="tab" id="tab-gift" aria-controls="panel-gift" aria-selected="false" tabindex="-1">② 하객·축의금·식대 손익</button>
+    <button class="tab" role="tab" id="tab-timeline" aria-controls="panel-timeline" aria-selected="false" tabindex="-1">③ D-Day 체크리스트</button>
+  </div>
+
+  <!-- ============================================ 1. 총예산·항목별 배분 -->
+  <section class="panel" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget">
+
+    <div class="card">
+      <h2>총예산 목표와 항목별 금액</h2>
+      <div class="pf-grid is-3">
+        <div class="field">
+          <label for="bd-target">총예산 목표 (원)</label>
+          <input id="bd-target" type="number" inputmode="numeric" min="0" step="1000000" value="50000000" autocomplete="off">
+          <p class="hint">결혼 준비 전체에 쓰려는 예산 목표입니다.</p>
+        </div>
+        <div class="field">
+          <label for="bd-groom-support">신랑측 지원금 (원)</label>
+          <input id="bd-groom-support" type="number" inputmode="numeric" min="0" step="1000000" value="10000000" autocomplete="off">
+          <p class="hint">신랑측 부모·가족이 보태는 금액(예시).</p>
+        </div>
+        <div class="field">
+          <label for="bd-bride-support">신부측 지원금 (원)</label>
+          <input id="bd-bride-support" type="number" inputmode="numeric" min="0" step="1000000" value="10000000" autocomplete="off">
+          <p class="hint">신부측 부모·가족이 보태는 금액(예시).</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;font-size:0.95rem;">규모 프리셋 <small style="font-weight:400;color:var(--muted);">— 예시 기본값, 선택 후 직접 수정 가능</small></h3>
+      <div class="kwh-chips" role="group" aria-label="규모 프리셋 선택">
+        <button type="button" class="preset-chip kwh-chip" data-set='{"bd-target":"30000000","bd-venue":"7000000","bd-sdme":"6000000","bd-honeymoon":"5000000","bd-jewelry":"5000000","bd-home":"5000000","bd-reserve":"2000000"}'>실속형 · 3,000만 (예시)</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"bd-target":"50000000","bd-venue":"15000000","bd-sdme":"10000000","bd-honeymoon":"8000000","bd-jewelry":"8000000","bd-home":"7000000","bd-reserve":"2000000"}'>표준형 · 5,000만 (예시)</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"bd-target":"100000000","bd-venue":"30000000","bd-sdme":"20000000","bd-honeymoon":"18000000","bd-jewelry":"15000000","bd-home":"12000000","bd-reserve":"5000000"}'>프리미엄 · 1억 (예시)</button>
+      </div>
+
+      <div class="pf-grid is-3" style="margin-top:14px;">
+        <div class="field">
+          <label for="bd-venue">예식장 (원)</label>
+          <input id="bd-venue" type="number" inputmode="numeric" min="0" step="1000000" value="15000000" autocomplete="off">
+          <p class="hint">홀 사용료·대관·진행·음향. 식대는 ② 하객·식대 탭에서 계산합니다.</p>
+        </div>
+        <div class="field">
+          <label for="bd-sdme">스드메 (원)</label>
+          <input id="bd-sdme" type="number" inputmode="numeric" min="0" step="1000000" value="10000000" autocomplete="off">
+          <p class="hint">스튜디오·드레스·메이크업 (헤어·본식 스냅 포함).</p>
+        </div>
+        <div class="field">
+          <label for="bd-honeymoon">신혼여행 (원)</label>
+          <input id="bd-honeymoon" type="number" inputmode="numeric" min="0" step="1000000" value="8000000" autocomplete="off">
+          <p class="hint">항공권·숙박·현지 경비.</p>
+        </div>
+        <div class="field">
+          <label for="bd-jewelry">예물·예단 (원)</label>
+          <input id="bd-jewelry" type="number" inputmode="numeric" min="0" step="1000000" value="8000000" autocomplete="off">
+          <p class="hint">예물(반지·시계 등)·예단·이바지.</p>
+        </div>
+        <div class="field">
+          <label for="bd-home">혼수·가전 (원)</label>
+          <input id="bd-home" type="number" inputmode="numeric" min="0" step="1000000" value="7000000" autocomplete="off">
+          <p class="hint">가전·가구·생활용품·신혼집 준비.</p>
+        </div>
+        <div class="field">
+          <label for="bd-reserve">기타·예비비 (원)</label>
+          <input id="bd-reserve" type="number" inputmode="numeric" min="0" step="1000000" value="2000000" autocomplete="off">
+          <p class="hint">청첩장·답례품·본식 스냅·돌발 지출 예비비(10% 이상 권장).</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;font-size:0.95rem;">분담 조건</h3>
+      <div class="pf-grid is-2">
+        <div class="field">
+          <label for="bd-my-ratio">본인 부담 비율 (커플 부담 중, %)</label>
+          <input id="bd-my-ratio" type="number" inputmode="numeric" min="0" max="100" step="5" value="50" autocomplete="off">
+          <p class="hint">나머지 %는 상대방 몫이 됩니다. (예: 50 → 반반)</p>
+        </div>
+        <div class="field">
+          <label for="bd-months">결혼까지 남은 개월 수</label>
+          <input id="bd-months" type="number" inputmode="numeric" min="0" max="120" step="1" value="12" autocomplete="off">
+          <p class="hint">남은 개월 수로 커플 부담을 나눠 월 저축 목표를 계산합니다.</p>
+        </div>
+      </div>
+      <p class="hint">모든 금액은 원 단위이며, 실제 비용은 지역·업체·시즌에 따라 달라집니다. 기본 금액은 예시 기본값입니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>예산 배분 결과</h2>
+        <span class="tag" id="bd-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="bd-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="bd-warn"></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>총예산 목표</small>
+          <strong id="bd-stat-target">–</strong>
+          <small>목표 예산</small>
+        </div>
+        <div class="stat">
+          <small>항목 합계</small>
+          <strong id="bd-stat-total">–</strong>
+          <small>6개 항목 합계</small>
+        </div>
+        <div class="stat">
+          <small>목표 대비 과부족</small>
+          <strong id="bd-stat-diff">–</strong>
+          <small>초과 / 여유</small>
+        </div>
+        <div class="stat">
+          <small>양가 지원 후 커플 부담</small>
+          <strong id="bd-stat-couple">–</strong>
+          <small>항목 합계 − 양가 지원</small>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;">항목별 금액·비중</h3>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>6개 항목의 금액과 항목 합계 대비 비중</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">비중</th></tr>
+          </thead>
+          <tbody id="bd-rows">
+            <tr><td colspan="3">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:18px;">비용 분담 (양가 지원 · 본인/상대방 · 월 저축)</h3>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>양가 지원금과 본인·상대방 분담, 남은 개월 수 기준 월 저축 목표</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">금액</th></tr>
+          </thead>
+          <tbody id="bd-split-rows">
+            <tr><td colspan="2">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>결과 요약 복사</h3>
+      <textarea id="bd-copy-text" class="dl-text" rows="14" readonly aria-label="결혼 준비 예산 배분 계산 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="bd-copy" class="btn-primary">결과 복사</button>
+        <button type="button" id="bd-reset" class="btn-ghost">기본값으로</button>
+        <span class="copy-status" id="bd-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>이 계산기가 가정한 것 · 빠진 것</h2>
+      <div class="callout">
+        <h3>가정</h3>
+        <ul>
+          <li>항목 합계는 예식장·스드메·신혼여행·예물/예단·혼수/가전·기타 예비비 6개 금액의 단순 합계입니다. 식대는 ② 하객·식대 손익 탭에서 따로 계산하므로 예식장 항목에는 넣지 않았습니다.</li>
+          <li>목표 대비 과부족 = 항목 합계 − 총예산 목표입니다. 초과하면 항목 비중대로 나눠 줄이는 예시 금액을 보여 줍니다(실제 조정은 직접 입력).</li>
+          <li>커플 부담 = max(0, 항목 합계 − 신랑측 지원금 − 신부측 지원금). 본인 부담 = 커플 부담 × 본인 비율(반올림), 상대방 부담 = 커플 부담 − 본인 부담.</li>
+          <li>월 저축 목표 = 각자 부담액 ÷ 남은 개월 수(원 단위 올림). 남은 개월 수가 0이면 계산하지 않습니다.</li>
+          <li>실속형 3,000만원 · 표준형 5,000만원 · 프리미엄 1억원은 공식 통계가 아닌 <b>예시 기본값</b>입니다. 지역·시즌·업체에 맞게 직접 수정하세요.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>빠진 것 · 주의</h3>
+        <ul>
+          <li>예식장 식대·봉사료·부가세, 답례품·청첩장·본식 스냅 비용은 ② 하객·식대 탭과 별도로 직접 나누어 입력해야 합니다.</li>
+          <li>혼수·가전·신혼집 보증금·대출 이자, 예단 반환·이바지, 취소·위약금은 반영하지 않았습니다.</li>
+          <li>양가 지원금은 증여세 과세 여부와 무관하게 단순 분담 계산에만 씁니다. 세금 상담은 전문가에게 받으세요.</li>
+          <li>이 계산 결과는 참고용이며 계약이나 법적 효력이 없습니다. 계약 전 견적서·계약서의 보증인원·식대·취소 조건을 확인하세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="budget"></div>
+  </section>
+
+  <!-- ============================================ 2. 하객·축의금·식대 손익 -->
+  <section class="panel" id="panel-gift" role="tabpanel" aria-labelledby="tab-gift" hidden>
+
+    <div class="card">
+      <h2>하객·식대·축의금 조건</h2>
+      <div class="pf-grid is-4">
+        <div class="field">
+          <label for="gf-guaranteed">보증인원 (명)</label>
+          <input id="gf-guaranteed" type="number" inputmode="numeric" min="0" step="10" value="200" autocomplete="off">
+          <p class="hint">예식장 계약 시 정한 최소 보장 인원.</p>
+        </div>
+        <div class="field">
+          <label for="gf-guests">예상 실제 하객 수 (명)</label>
+          <input id="gf-guests" type="number" inputmode="numeric" min="0" step="10" value="180" autocomplete="off">
+          <p class="hint">실제로 올 것으로 예상하는 하객 수.</p>
+        </div>
+        <div class="field">
+          <label for="gf-meal">1인당 식대 (원)</label>
+          <input id="gf-meal" type="number" inputmode="numeric" min="0" step="1000" value="70000" autocomplete="off">
+          <p class="hint">예식장 식대 단가(예시).</p>
+        </div>
+        <div class="field">
+          <label for="gf-gift">평균 축의금 (원)</label>
+          <input id="gf-gift" type="number" inputmode="numeric" min="0" step="10000" value="100000" autocomplete="off">
+          <p class="hint">하객 1명당 평균 축의금(예시). 5만·7만·10만·12만으로 바꿔 보세요.</p>
+        </div>
+        <div class="field">
+          <label for="gf-hall">홀 대관료 (원)</label>
+          <input id="gf-hall" type="number" inputmode="numeric" min="0" step="100000" value="3000000" autocomplete="off">
+          <p class="hint">홀 대관·사용료(식대와 별도).</p>
+        </div>
+        <div class="field">
+          <label for="gf-decor">꽃장식·연출비 (원)</label>
+          <input id="gf-decor" type="number" inputmode="numeric" min="0" step="100000" value="2000000" autocomplete="off">
+          <p class="hint">플라워·조명·영상 등 연출 비용.</p>
+        </div>
+        <div class="field">
+          <label for="gf-favor">답례품 단가 (원)</label>
+          <input id="gf-favor" type="number" inputmode="numeric" min="0" step="1000" value="10000" autocomplete="off">
+          <p class="hint">하객 1명당 답례품 비용.</p>
+        </div>
+        <div class="field">
+          <label for="gf-extra">기타 비용 (원)</label>
+          <input id="gf-extra" type="number" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+          <p class="hint">청첩장·본식 스냅 등 그 밖의 비용.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;font-size:0.95rem;">식대 부과 기준</h3>
+      <div class="radio-row" role="radiogroup" aria-label="식대 부과 기준">
+        <label class="chk-inline"><input type="radio" name="gf-bill" id="gf-bill-max" value="max" checked> 보증인원 기준 (보증인원과 실제 하객 중 큰 쪽)</label>
+        <label class="chk-inline"><input type="radio" name="gf-bill" id="gf-bill-actual" value="actual"> 실제 하객 기준</label>
+      </div>
+
+      <div class="kwh-chips" role="group" aria-label="하객·식대 시나리오 빠른 선택">
+        <button type="button" class="preset-chip kwh-chip" data-set='{"gf-guaranteed":"200","gf-guests":"180","gf-meal":"70000","gf-hall":"3000000","gf-decor":"2000000","gf-gift":"100000","gf-favor":"10000","gf-extra":"0","gf-bill-max":"1","gf-bill-actual":"0"}'>기본: 보증 200 · 실제 180 · 식대 7만 · 축의금 10만</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"gf-guaranteed":"100","gf-guests":"95","gf-meal":"60000","gf-hall":"1500000","gf-decor":"1000000","gf-gift":"80000","gf-favor":"8000","gf-extra":"0","gf-bill-max":"1","gf-bill-actual":"0"}'>소규모: 보증 100 · 실제 95 · 식대 6만 · 축의금 8만</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"gf-guaranteed":"400","gf-guests":"360","gf-meal":"80000","gf-hall":"5000000","gf-decor":"3500000","gf-gift":"100000","gf-favor":"12000","gf-extra":"0","gf-bill-max":"1","gf-bill-actual":"0"}'>대규모: 보증 400 · 실제 360 · 식대 8만 · 축의금 10만</button>
+        <button type="button" class="preset-chip kwh-chip" data-set='{"gf-guaranteed":"200","gf-guests":"200","gf-meal":"70000","gf-hall":"3000000","gf-decor":"2000000","gf-gift":"70000","gf-favor":"10000","gf-extra":"0","gf-bill-max":"1","gf-bill-actual":"0"}'>축의금 7만 · 하객 200명 정원</button>
+      </div>
+      <p class="hint">식대 = 식대 부과 인원 × 1인당 식대. 보증인원 기준이면 실제 하객이 보증인원보다 적어도 보증인원만큼 식대가 부과됩니다. 기본값은 예시입니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>축의금·식대 손익 결과</h2>
+        <span class="tag" id="gf-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="gf-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="gf-warn"></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>총 축의금</small>
+          <strong id="gf-stat-gift">–</strong>
+          <small>실제 하객 × 평균 축의금</small>
+        </div>
+        <div class="stat">
+          <small>총 비용</small>
+          <strong id="gf-stat-cost">–</strong>
+          <small>식대 + 고정비 + 답례품</small>
+        </div>
+        <div class="stat">
+          <small>손익 (축의금 − 비용)</small>
+          <strong id="gf-stat-net">–</strong>
+          <small>흑자 / 부담</small>
+        </div>
+        <div class="stat">
+          <small>손익분기 하객 수</small>
+          <strong id="gf-stat-breakeven">–</strong>
+          <small>고정비 ÷ 하객 1명당 순기여</small>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;">비용·축의금 내역</h3>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>총 비용(식대·대관료·꽃장식·답례품·기타)과 총 축의금, 손익</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody id="gf-rows">
+            <tr><td colspan="3">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:18px;">보증인원 대비 하객 수 시뮬레이션</h3>
+      <p class="hint">보증인원(또는 기준 인원)의 60·70·80·90·100·110%가 왔을 때의 식대·축의금·순손익입니다. 보증인원 미달분은 빈자리 식대가 그대로 발생합니다.</p>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>하객 수 시나리오별 순손익 (기준: 보증인원 100%)</caption>
+          <thead>
+            <tr><th scope="col">기준</th><th scope="col">하객 수</th><th scope="col">식대</th><th scope="col">축의금</th><th scope="col">순손익</th><th scope="col">100% 대비</th></tr>
+          </thead>
+          <tbody id="gf-sim-rows">
+            <tr><td colspan="6">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>결과 요약 복사</h3>
+      <textarea id="gf-copy-text" class="dl-text" rows="14" readonly aria-label="축의금·식대 손익 계산 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="gf-copy" class="btn-primary">결과 복사</button>
+        <button type="button" id="gf-reset" class="btn-ghost">기본값으로</button>
+        <span class="copy-status" id="gf-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>이 계산기가 가정한 것 · 빠진 것</h2>
+      <div class="callout">
+        <h3>가정</h3>
+        <ul>
+          <li>식대 부과 인원 = 보증인원 기준이면 max(보증인원, 실제 하객), 실제 하객 기준이면 실제 하객 수입니다.</li>
+          <li>총 비용 = 식대 + 홀 대관료 + 꽃장식·연출비 + 기타 비용 + (실제 하객 × 답례품 단가). 총 축의금 = 실제 하객 수 × 평균 축의금.</li>
+          <li>손익 = 총 축의금 − 총 비용. 양수면 흑자, 음수면 그만큼 실질 부담입니다.</li>
+          <li>하객 1명당 순기여 = 평균 축의금 − 1인당 식대 − 답례품 단가. 순기여 &gt; 0이면 손익분기 하객 수 = 올림((홀 대관료 + 꽃장식·연출비 + 기타 비용) ÷ 순기여)입니다.</li>
+          <li>시뮬레이션 표는 보증인원의 60~110%를 반올림한 하객 수로 계산하며, 100% 행을 기준으로 차이를 표시합니다.</li>
+          <li>모든 기본값(보증 200명·실제 180명·식대 7만·축의금 10만·답례품 1만 등)은 <b>예시 기본값</b>입니다.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>빠진 것 · 주의</h3>
+        <ul>
+          <li>축의금은 세금·증여와 무관하게 단순 합계로만 계산합니다. 축의금에 붙는 부가세·봉사료(10~20%)나 카드 수수료는 직접 비용에 반영해 주세요.</li>
+          <li>하객마다 축의금이 다르거나 가족·지인 축의금이 따로 있다면 평균값을 조정해 입력하세요.</li>
+          <li>예식장의 보증인원 할인·추가 인원 단가, 취소 위약금, 식대 외 음료·주류 비용은 반영하지 않았습니다.</li>
+          <li>실제 정산 금액은 예식장·업체 계약서와 최종 식수·하객 수에 따라 달라집니다. 참고용으로만 사용하세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="gift"></div>
+  </section>
+
+  <!-- ============================================ 3. D-Day 체크리스트·계약금 -->
+  <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+
+    <div class="card">
+      <h2>예식일과 D-Day</h2>
+      <div class="pf-grid is-2">
+        <div class="field">
+          <label for="tl-date">예식일</label>
+          <input id="tl-date" type="date">
+          <p class="hint">예식 날짜를 입력하면 오늘 기준 D-Day와 준비 단계를 계산합니다.</p>
+        </div>
+        <div class="field">
+          <div class="stat" style="height:100%;">
+            <small>D-Day</small>
+            <strong class="bd-dday" id="tl-dday">–</strong>
+            <small id="tl-date-label">예식일을 입력하면 계산됩니다.</small>
+          </div>
+        </div>
+      </div>
+      <div class="stat-grid is-3" style="margin-top:14px;">
+        <div class="stat">
+          <small>지금 준비 단계</small>
+          <strong id="tl-phase-label">–</strong>
+          <small>예식일 기준 6단계</small>
+        </div>
+        <div class="stat">
+          <small>체크리스트 진행률</small>
+          <strong id="tl-progress">0 / 29 완료 (0%)</strong>
+          <small>29개 항목</small>
+        </div>
+        <div class="stat">
+          <small>결제 단계 진행</small>
+          <strong id="tl-pay-progress">결제 단계 0 / 10 완료 · 계약금 0/4 · 중도금 0/2 · 잔금 0/4</strong>
+          <small>계약금 · 중도금 · 잔금</small>
+        </div>
+      </div>
+      <div class="chk-bar" style="margin-top:14px;"><span id="tl-bar"></span></div>
+      <p class="hint">체크 상태는 이 기기의 브라우저 저장소(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>시기별 준비 체크리스트 (계약금·중도금·잔금)</h2>
+        <button type="button" id="tl-reset" class="btn-ghost">체크 초기화</button>
+      </div>
+      <p class="hint" id="tl-save-msg" role="status"></p>
+      <div id="tl-list">
+        <p class="hint">체크리스트를 불러오는 중입니다.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>체크리스트 사용 안내</h2>
+      <div class="callout">
+        <h3>이렇게 사용하세요</h3>
+        <ul>
+          <li>예식일을 입력하면 오늘 기준 D-Day와 현재 단계(D-12개월 이상 · D-12~9개월 · D-9~6개월 · D-6~3개월 · D-3~1개월 · D-Day 전후)가 표시되고, 지금 단계에는 '지금 여기' 표시가 붙습니다.</li>
+          <li>결제 단계가 있는 항목에는 <b>계약금·중도금·잔금</b> 배지가 붙습니다. 체크하면 결제 완료로 집계되어 계약금·중도금·잔금별 진행 수가 올라갑니다.</li>
+          <li>단계 구분은 일반적인 결혼 준비 순서를 참고용으로 정리한 것이며, 업체·지역·개인 일정에 따라 순서와 시기는 달라질 수 있습니다.</li>
+          <li>체크 상태는 이 브라우저에만 저장됩니다. 다른 기기나 브라우저에서는 보이지 않으며, '체크 초기화'로 모두 지울 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>주의</h3>
+        <ul>
+          <li>계약금·중도금·잔금 비율과 납부 시점은 업체 계약서마다 다릅니다. 결제 전 계약서의 금액·일정·취소·환불 조건을 꼭 확인하세요.</li>
+          <li>이 체크리스트는 참고용이며 빠진 항목(예: 예복·한복, 부케, 사회자 식사, 교통·주차 등)이 있을 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="timeline"></div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="faq-list" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>결혼 준비 예산은 어떻게 나누는 것이 좋나요?</summary>
+      <p>정해진 비율은 없지만, 이 계산기는 <b>예식장·스드메·신혼여행·예물/예단·혼수/가전·기타 예비비</b> 6개 항목으로 나누어 비중을 보여 줍니다. 예비비는 항목 합계의 <b>10% 이상</b>을 권장하며, 총예산 목표를 넘으면 항목 비중대로 줄이는 예시 금액을 제시합니다. 실속형·표준형·프리미엄 금액은 직접 수정할 수 있는 예시 기본값입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>양가 지원금과 커플 부담은 어떻게 계산하나요?</summary>
+      <p>항목 합계에서 <b>신랑측 지원금과 신부측 지원금</b>을 뺀 금액이 커플 부담 합계입니다. 여기에 <b>본인 부담 비율</b>(기본 50%)을 곱해 본인 몫과 상대방 몫으로 나누고, 남은 준비 개월 수로 나누어 매달 모아야 할 <b>월 저축 목표</b>를 계산합니다. 양가 지원금이 항목 합계보다 많으면 커플 부담은 0원입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>보증인원과 실제 하객 수가 다르면 식대는 어떻게 되나요?</summary>
+      <p>예식장은 <b>보증인원(최소 보장 인원)</b>을 기준으로 식대를 청구하는 경우가 많아, 실제 하객이 보증인원보다 적어도 보증인원만큼 식대가 나옵니다. 기본은 두 값 중 큰 쪽(<b>보증인원 기준</b>)으로 계산하고, '실제 하객 기준'으로 바꿀 수 있습니다. 빈자리 식대와 보증인원을 넘긴 추가 식대를 따로 알려 줍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>축의금·식대 손익과 손익분기 하객 수는 어떻게 구하나요?</summary>
+      <p><b>총 축의금 = 실제 하객 수 × 평균 축의금</b>, <b>총 비용 = 식대 + 홀 대관료 + 꽃장식·연출비 + 답례품 + 기타 비용</b>입니다. 손익은 총 축의금에서 총 비용을 뺀 값입니다. 하객 1명당 순기여(평균 축의금 − 1인당 식대 − 답례품 단가)가 0보다 크면 <b>손익분기 하객 수 = 올림(고정비 ÷ 하객 1명당 순기여)</b>로 구하고, 0 이하면 '손익분기 없음'으로 표시합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>축의금은 평균 얼마로 넣어야 하나요?</summary>
+      <p>관계와 지역에 따라 차이가 커서 정답은 없습니다. 기본값(평균 축의금 10만원, 1인당 식대 7만원, 답례품 1만원)은 계산해 보기 위한 <b>예시</b>이며, 5만·7만·10만·12만원처럼 바꿔 보며 손익을 비교해 보세요.</p>
+    </details>
+    <details class="faq">
+      <summary>D-Day 체크리스트와 계약금·중도금·잔금은 어떻게 관리되나요?</summary>
+      <p>예식일을 입력하면 오늘 기준 <b>D-Day</b>와 현재 준비 단계(D-12개월 이상 ~ D-Day 전후)를 계산합니다. 6단계 29개 항목 중 결제 단계가 있는 항목에는 <b>계약금·중도금·잔금</b> 배지가 붙고, 체크하면 결제 완료로 집계됩니다. 체크 상태는 이 기기의 브라우저 저장소(localStorage)에만 저장됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입력한 예산·하객·축의금 정보는 서버로 전송되나요?</summary>
+      <p>아니요. 모든 계산은 입력값을 서버로 보내지 않고 브라우저 안에서만 처리합니다. D-Day 체크리스트만 이 기기의 localStorage에 저장되며 외부로 전송되지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>이 계산기는 공식 통계나 정부 기준을 적용한 계산기인가요?</summary>
+      <p>아니요. 정부·공공기관·업체를 대표하지 않는 <b>비공식 참고용 계산기</b>입니다. 항목별 예산과 하객·식대·축의금 기본값은 예시 기본값이며, 실제 비용은 지역·시즌·업체·하객 규모에 따라 달라지므로 계약 전 업체 견적과 약관을 직접 확인하세요.</p>
+    </details>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">결혼 준비 예산을 세웠다면, 이어서 챙겨 보세요</h2>
+    <p class="ns-lead">신혼집 전세·청약, 육아휴직 급여, 신혼여행 면세 한도와 본전 계산기까지 한 번에 확인하세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+        <span class="ns-badge">신혼집</span>
+        <span class="ns-title">전세 vs 월세 · HUG 보증보험 계산기</span>
+        <span class="ns-desc">전세대출 이자·보증료와 월세를 비교하고 HUG 보증보험 가능성을 확인합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/cheongyak-calc/">
+        <span class="ns-badge">청약</span>
+        <span class="ns-title">청약 가점 · 특별공급 자가진단기</span>
+        <span class="ns-desc">무주택기간·부양가족·통장 가입기간으로 청약 가점과 신혼부부 특공 자격을 진단합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/parental-leave-calc/">
+        <span class="ns-badge">육아</span>
+        <span class="ns-title">육아휴직 급여 · 6+6 부모육아휴직 계산기</span>
+        <span class="ns-desc">육아휴직 급여와 6+6 부모육아휴직, 출산휴가 급여를 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/travel-duty-calc/">
+        <span class="ns-badge">신혼여행</span>
+        <span class="ns-title">해외여행 면세 한도 · 환율·카드 수수료 계산기</span>
+        <span class="ns-desc">면세 한도·예상 관세와 환전·카드·DCC 수수료를 비교합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="ns-badge">본전 계산기</span>
+        <span class="ns-title">본전 계산기</span>
+        <span class="ns-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://byzenith.tistory.com/">
+        <span class="ns-badge">생활 정보 블로그</span>
+        <span class="ns-title">byzenith.tistory.com</span>
+        <span class="ns-desc">결혼·신혼집·세금·정부지원금·생활 금융 이야기를 글로 정리합니다.</span>
+        <span class="ns-go">글 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+        <span class="related-title">전세 vs 월세 · HUG 보증보험 계산기</span>
+        <span class="related-desc">전세대출 이자·보증료와 월세를 연간 비용으로 비교하고 HUG 가입 가능성을 확인합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/cheongyak-calc/">
+        <span class="related-title">청약 가점 · 특별공급 자가진단기</span>
+        <span class="related-desc">청약 가점과 신혼부부·생애최초 특별공급 자격을 진단합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/parental-leave-calc/">
+        <span class="related-title">육아휴직 급여 · 6+6 부모육아휴직 계산기</span>
+        <span class="related-desc">육아휴직 급여와 6+6 부모육아휴직, 출산휴가 급여를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/travel-duty-calc/">
+        <span class="related-title">해외여행 면세 한도 · 환율·카드 수수료 계산기</span>
+        <span class="related-desc">면세 한도·예상 관세와 환전·카드·DCC 수수료, 국가별 체크리스트를 확인합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
+        <span class="related-title">2027 연차 · 황금연휴 휴가 설계기</span>
+        <span class="related-desc">2027 공휴일과 연차를 조합해 가장 긴 황금연휴를 설계합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그 (byzenith)</span>
+        <span class="related-desc">결혼·신혼집·세금·정부지원금·생활 금융 이야기를 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tripbyzenith.tistory.com/">
+        <span class="related-title">여행 블로그 (tripbyzenith)</span>
+        <span class="related-desc">해외여행 준비물·면세·환전·여행 경비 이야기를 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <ul>
+      <li>이 계산기는 <b>비공식 참고용 계산기</b>로, 정부·공공기관·예식 업체를 대표하지 않습니다.</li>
+      <li><b>예산 배분</b>: 6개 항목(예식장·스드메·신혼여행·예물/예단·혼수/가전·기타 예비비)의 단순 합계와 비중, 목표 대비 과부족, 양가 지원금 차감 후 커플 부담이자 본인 비율(0~100%) 분담, 남은 개월 수 기준 월 저축 목표(원 단위 올림)를 계산합니다.</li>
+      <li><b>하객 손익</b>: 식대 부과 인원은 '보증인원 기준'이면 max(보증인원, 실제 하객), '실제 하객 기준'이면 실제 하객 수입니다. 총 비용 = 식대 + 홀 대관료 + 꽃장식·연출비 + 기타 비용 + 실제 하객 × 답례품 단가, 총 축의금 = 실제 하객 수 × 평균 축의금입니다.</li>
+      <li><b>손익분기 하객 수</b> = 올림(고정비 ÷ (평균 축의금 − 1인당 식대 − 답례품 단가)), 순기여가 0 이하면 '없음'.</li>
+      <li><b>D-Day</b>: 예식일과 오늘 날짜의 일수 차이(UTC 날짜 기준)로 계산합니다. 준비 단계는 D-12개월 이상(&gt;365일) · D-12~9개월 · D-9~6개월 · D-6~3개월 · D-3~1개월 · D-Day 전후(0일 이하)의 6단계입니다.</li>
+      <li><b>기본값</b>: 실속형 3,000만원 · 표준형 5,000만원 · 프리미엄 1억원과 하객·식대·축의금·답례품 금액은 모두 <b>예시 기본값</b>이며 화면에서 직접 수정할 수 있습니다.</li>
+    </ul>
+    <p class="fine">이 계산기는 정부·공공기관·예식 업체와 제휴·승인 관계가 없는 비공식 참고용 계산기입니다. 실제 비용·식대·축의금·환불 규정은 업체 계약서와 견적서를 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다(D-Day 체크리스트는 이 기기에만 저장).</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20270101-1"></script>
+<script src="assets/app.js?v=20270101-1"></script>
+</body>
+</html>
