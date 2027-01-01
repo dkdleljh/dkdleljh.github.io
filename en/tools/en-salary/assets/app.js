@@ -124,7 +124,7 @@
         setText(id, '–');
       });
       setHTML('bd-body', '');
-      setText('flat-verdict', 'Enter a salary to compare the 19% flat rate.');
+      setText('flat-verdict', 'Enter a salary to compare the 21% flat rate.');
       setHTML('flat-body', '');
       return;
     }
@@ -180,7 +180,7 @@
     var better = f.better;
     var main;
     if (better === 'flat') {
-      main = 'The 19% flat rate leaves ' + money(Math.abs(f.diffAnnual)) + ' more a year';
+      main = 'The 21% flat rate leaves ' + money(Math.abs(f.diffAnnual)) + ' more a year';
     } else if (better === 'progressive') {
       main = 'The normal progressive tax leaves ' + money(Math.abs(f.diffAnnual)) + ' more a year';
     } else {
@@ -189,7 +189,7 @@
     setText('flat-verdict', main);
     setText('flat-note',
       'Progressive: ' + money(f.progressive.annualNet) + ' a year in hand. '
-      + '19% flat rate: ' + money(f.flat.annualNet) + '. '
+      + '21% flat rate: ' + money(f.flat.annualNet) + '. '
       + (better === 'flat'
         ? 'Your salary is high enough that giving up every deduction still pays.'
         : 'At this salary the deductions and non-taxable meal allowance are worth more than the lower rate.'));
@@ -198,7 +198,7 @@
     var rows = salaries.map(function (s) {
       var opts = Object.assign({ annualSalary: s }, options());
       var cmp = C.compareFlatRate(opts);
-      var win = cmp.better === 'flat' ? '19% flat' : (cmp.better === 'progressive' ? 'Progressive' : 'Same');
+      var win = cmp.better === 'flat' ? '21% flat' : (cmp.better === 'progressive' ? 'Progressive' : 'Same');
       return '<tr>'
         + '<td>' + money(s) + '</td>'
         + '<td>' + money(cmp.progressive.monthlyNet) + '</td>'
@@ -289,7 +289,7 @@
       'Local income tax: ' + money(r.monthlyLocalTax),
       'Net monthly pay: ' + money(r.monthlyNet),
       'Net annual pay: ' + money(r.annualNet),
-      '19% flat rate would leave: ' + money(f.flat.monthlyNet) + ' a month',
+      '21% flat rate would leave: ' + money(f.flat.monthlyNet) + ' a month',
       'dkdleljh.github.io/en/tools/en-salary/'
     ];
     var text = lines.join('\n');

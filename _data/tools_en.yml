@@ -58,14 +58,14 @@
   name: "Korea Salary & Take-Home Pay Calculator"
   short_name: "Take-home pay"
   url: "/en/tools/en-salary/"
-  summary: "What a Korean salary leaves in your account after the four insurances and income tax — with the 19% flat rate for foreign employees beside it."
+  summary: "What a Korean salary leaves in your account after the four insurances and income tax — with the 21% flat rate for foreign employees beside it."
   badges:
-    - "2026 contribution rates"
-    - "Progressive vs 19% flat"
+    - "2027 contribution rates"
+    - "Progressive vs 21% flat"
     - "Raise comparison"
     - "Saved in your browser"
   icon: "💵"
-  updated: "2026-12-31"
+  updated: "2027-01-01"
   status: live
   note: ""
 
@@ -97,9 +97,9 @@
     - "Average wage"
     - "Severance income tax"
     - "Unused annual leave"
-    - "2026 minimum wage"
+    - "2027 minimum wage"
   icon: "📄"
-  updated: "2026-12-14"
+  updated: "2027-01-01"
   status: live
   note: ""
 

@@ -15,10 +15,10 @@
  *    child tax credit (§59-2, children aged 9+ for 2026 income), standard tax credit ₩130,000
  *  - Tax rates 6–45% in eight brackets; local income tax is 10% of income tax
  *  - Non-taxable meal allowance: ₩200,000 a month (§12③)
- *  - Foreign employee flat rate: 19% of wage income plus 1.9% local income tax, with no
+ *  - Foreign employee flat rate: 21% of wage income plus 2.1% local income tax, with no
  *    non-taxable allowances, deductions or credits (Restriction of Special Taxation Act
  *    §18-2). Available to foreign executives/employees who first started working in Korea
- *    on or before 2026-12-31, for tax years ending within 20 years of that first day.
+ *    on or before 2029-12-31, for tax years ending within 20 years of that first day.
  */
 (function (global) {
   'use strict';
@@ -68,12 +68,17 @@
     [Infinity, 0.45, 65940000]
   ];
 
-  var FLAT_RATE = {
+  var FLAT_RATE_2026 = {
     income: 0.19,
     localShare: 0.10,
     firstWorkDeadline: '2026-12-31',
     years: 20
   };
+  // Restriction of Special Taxation Act, Article 18-2, effective for 2027 wage income.
+  var FLAT_RATE = Object.assign({}, FLAT_RATE_2026, {income: 0.21, firstWorkDeadline: '2029-12-31'});
+  function flatRules(o) {
+    return o && Number(o.year) === 2026 ? FLAT_RATE_2026 : FLAT_RATE;
+  }
 
   /* ------------------------------------------------------------- helpers */
 
@@ -303,10 +308,10 @@
     };
   }
 
-  /* ---------------------------------------------- foreign 19% flat rate */
+  /* ---------------------------------------------- foreign 21% flat rate */
 
   /**
-   * The 19% flat-rate option for foreign employees.
+   * The 21% flat-rate option for foreign employees.
    * Tax is on the whole wage (non-taxable allowances do not apply), and the 4 insurances
    * still come out of the pay, because they are contributions, not taxes.
    */
@@ -324,10 +329,11 @@
       premiums.total = premiums.health + premiums.ltci + premiums.employment;
     }
 
-    var incomeTaxAnnual = int(annual * FLAT_RATE.income);
-    var localTaxAnnual = int(incomeTaxAnnual * FLAT_RATE.localShare);
-    var monthlyIncomeTax = int(monthlyGross * FLAT_RATE.income);
-    var monthlyLocalTax = int(monthlyIncomeTax * FLAT_RATE.localShare);
+    var rule = flatRules(o);
+    var incomeTaxAnnual = int(annual * rule.income);
+    var localTaxAnnual = int(incomeTaxAnnual * rule.localShare);
+    var monthlyIncomeTax = int(monthlyGross * rule.income);
+    var monthlyLocalTax = int(monthlyIncomeTax * rule.localShare);
     var monthlyDeduction = premiums.total + monthlyIncomeTax + monthlyLocalTax;
 
     return {
@@ -348,7 +354,7 @@
   }
 
   /**
-   * Progressive vs 19% flat rate for the same salary.
+   * Progressive vs 21% flat rate for the same salary.
    * Returns both, which one leaves more in hand, and the yearly difference.
    */
   function compareFlatRate(o) {
@@ -362,7 +368,7 @@
       diffMonthly: diffAnnual / 12,
       better: Math.abs(diffAnnual) < 1000 ? 'same' : (diffAnnual > 0 ? 'flat' : 'progressive'),
       taxSaving: progressive.tax.totalTax - flat.totalTax,
-      deadline: FLAT_RATE.firstWorkDeadline
+      deadline: flatRules(o).firstWorkDeadline
     };
   }
 
@@ -488,6 +494,7 @@
     LIMITS_2026: LIMITS_2026,
     TAX_BRACKETS: TAX_BRACKETS,
     FLAT_RATE: FLAT_RATE,
+    FLAT_RATE_2026: FLAT_RATE_2026,
     num: num,
     int: int,
     round: round,

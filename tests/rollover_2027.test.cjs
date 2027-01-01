@@ -111,3 +111,23 @@ test('electricity tier boundary and next kWh keep the same discount',()=>{
     }
   }
 });
+
+test('foreign employee election by income year, local tax, deadline and examples',()=>{
+  const c = engine('en/tools/en-salary/assets');
+  const input = {annualSalary:80000000,mealAllowance:200000,dependents:1,children:0};
+  const f = c.compareFlatRate(input);
+  const old = c.compareFlatRate({...input,year:2026});
+  assert.equal(f.flat.incomeTaxAnnual,16800000);
+  assert.equal(f.flat.localTaxAnnual,1680000);
+  assert.equal(f.flat.totalTax,18480000);
+  assert.equal(f.deadline,'2029-12-31');
+  assert.equal(old.flat.totalTax,16720000);
+  assert.equal(old.deadline,'2026-12-31');
+  assert.equal(f.diffAnnual,-10921344);
+  assert.equal(c.compareFlatRate({...input,annualSalary:200000000}).diffAnnual,856176);
+  assert.equal(c.flatRate({...input,annualSalary:0}).totalTax,0);
+  const html = fs.readFileSync(path.join(root,'en/tools/en-salary/index.html'),'utf8');
+  assert.match(html,/21% flat/);
+  assert.doesNotMatch(html,/19% flat|31 December 2026/);
+  assert.match(html,/7\.19%/);
+});
