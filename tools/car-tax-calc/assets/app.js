@@ -74,7 +74,8 @@
       kind: val('acq-kind') || 'normal',
       price: val('acq-price'),
       marketPrice: val('acq-market'),
-      year: val('acq-year') || '2026'
+      year: val('acq-year') || C.BASIS.year,
+      evEligible: val('acq-kind') !== 'ev' || val('acq-ev-eligible') !== 'no'
     };
   }
 
@@ -305,12 +306,17 @@
   }
 
   function renderAcq() {
-    var r = C.acquisition(acqInput());
-    var grid = C.acquisitionGrid({ year: r.year });
+    var input = acqInput();
+    var r = C.acquisition(input);
+    var eligibility = $('acq-ev-field');
+    if (eligibility) eligibility.hidden = r.kind !== 'ev';
+    var grid = C.acquisitionGrid(input);
+    setText('aq-caption', r.year + '년 신차 취득세 비교 · 부가세 포함 가격 · ' +
+      (input.evEligible ? '고시 대상 전기차 기준' : '전기차 감면 제외'));
 
     var tagText, tagKind = '';
     if (r.credit > 0) { tagText = '감면 ' + won(r.credit) + ' 적용'; tagKind = 'good'; }
-    else if (r.kind === 'ev' && r.year > 2026) { tagText = '전기차 감면 일몰(2027년)'; tagKind = 'bad'; }
+    else if (r.kind === 'ev' && input.evEligible && r.year > 2029) { tagText = '감면 재확인 필요'; }
     else if (r.kind === 'hybrid') { tagText = '하이브리드 감면 종료'; }
     else { tagText = '감면 없음'; }
     setTag('aq-verdict', tagText, tagKind);
@@ -320,8 +326,7 @@
       ' × ' + pctInt(r.rate) + ' = ' + won(r.tax));
     setText('aq-next', '납부할 취득세 ' + won(r.final) + (r.credit > 0 ? ' (감면 ' + won(r.credit) + ' 반영)' : '') +
       ' · 자동차 취득세에는 지방교육세·농어촌특별세가 없습니다');
-    setText('aq-note', '등록 공채 매입비·번호판 대행료 등 부대비용은 제외 · ' + r.creditReason +
-      (r.kind === 'ev' && r.year === 2026 ? ' · 2027년 연장안은 국회 계류 중(2026.12.22 기준 미확정)' : ''));
+    setText('aq-note', '등록 공채 매입비·번호판 대행료 등 부대비용은 제외 · ' + r.creditReason);
 
     setText('aq-base', won(r.base));
     setText('aq-tax', won(r.tax));
@@ -422,7 +427,7 @@
 
   var PROFILE_FIELDS = ['pf-kind', 'pf-cc', 'pf-reg-year', 'pf-reg-month', 'pf-tax-year'];
   var TEN_FIELDS = ['ten-cc', 'ten-years'];
-  var ACQ_FIELDS = ['acq-type', 'acq-kind', 'acq-price', 'acq-market', 'acq-year'];
+  var ACQ_FIELDS = ['acq-type', 'acq-kind', 'acq-price', 'acq-market', 'acq-year', 'acq-ev-eligible'];
 
   function bindFields(ids, slot) {
     ids.forEach(function (id) {
