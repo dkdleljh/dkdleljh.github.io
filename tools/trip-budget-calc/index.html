@@ -1,0 +1,745 @@
+---
+layout: null
+title: 여행 경비 예산 · 1/N 더치페이 정산 계산기 (총예산 배분·최소 송금 정산·D-Day 체크리스트)
+permalink: /tools/trip-budget-calc/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07121f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>여행 경비 예산 · 1/N 더치페이 정산 계산기 (총예산 배분·최소 송금 정산·D-Day 체크리스트)</title>
+<meta name="description" content="여행 경비 총예산을 항공/교통·숙박·식비·현지 교통·관광/액티비티·쇼핑/기념품·여행자보험/통신·예비비 8개 항목으로 배분하고 1인당·1일당 경비와 과부족을 계산합니다. 여행지 프리셋(국내·일본·동남아·유럽)과 현지 통화·환율 입력을 지원하며, 그룹 1/N 더치페이 정산으로 멤버별 부담액과 최소 이체 횟수 송금 경로를 구하고, 출발일 D-Day와 일별 권장 지출 한도, 여행 준비 체크리스트까지 한 화면에서 정리하세요.">
+<link rel="canonical" href="https://dkdleljh.github.io/tools/trip-budget-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="여행 경비 예산 · 1/N 더치페이 정산 계산기 (총예산 배분·최소 송금 정산·D-Day 체크리스트)">
+<meta property="og:description" content="여행 경비 8개 항목 예산 배분과 1인당·1일당 경비, 그룹 1/N 더치페이 정산과 최소 이체 횟수 송금 경로, 일별 권장 지출 한도와 출발일 D-Day 체크리스트를 한 번에 계산합니다.">
+<meta property="og:url" content="https://dkdleljh.github.io/tools/trip-budget-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Zenith Tools">
+<meta property="og:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zenith 도구 허브 — 여행 경비 예산 · 1/N 더치페이 정산 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여행 경비 예산 · 1/N 더치페이 정산 계산기 (총예산 배분·최소 송금 정산·D-Day 체크리스트)">
+<meta name="twitter:description" content="여행 경비 예산 8개 항목 배분, 그룹 1/N 더치페이 최소 송금 정산, 일별 권장 지출 한도, D-Day 체크리스트를 한 화면에서 계산합니다.">
+<meta name="twitter:image" content="https://dkdleljh.github.io/assets/img/og-card.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9544791777233942" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/style.css?v=20270102-1">
+<link rel="stylesheet" href="../../assets/css/next-step.css?v=20261216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Crect x='8' y='12' width='16' height='11' rx='2.5' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M12.5 12V10.5A1.5 1.5 0 0 1 14 9h4a1.5 1.5 0 0 1 1.5 1.5V12M12 16.5h8' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "여행 경비 예산 · 1/N 더치페이 정산 계산기",
+  "url": "https://dkdleljh.github.io/tools/trip-budget-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "여행 경비 총예산을 항공/교통·숙박·식비·현지 교통·관광/액티비티·쇼핑/기념품·여행자보험/통신·예비비 8개 항목으로 배분해 1인당·1일당 경비와 목표 대비 과부족을 계산합니다. 여행지 프리셋과 현지 통화·환율 입력을 지원하고, 그룹 1/N 더치페이 정산으로 멤버별 부담액·차액과 최소 이체 횟수 송금 경로를 구하며, 출발일 D-Day·일별 권장 지출 한도·여행 준비 체크리스트까지 제공하는 무료 계산기입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "Zenith", "url": "https://dkdleljh.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Zenith", "item": "https://dkdleljh.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "도구", "item": "https://dkdleljh.github.io/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "여행 경비 예산 · 1/N 더치페이 정산 계산기", "item": "https://dkdleljh.github.io/tools/trip-budget-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "여행 경비 예산은 어떻게 나누는 것이 좋나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "정해진 비율은 없지만, 이 계산기는 항공/교통·숙박·식비·현지 교통·관광/액티비티·쇼핑/기념품·여행자보험/통신·예비비 8개 항목으로 나누어 금액·비중·1인당 금액을 보여 줍니다. 예비비는 항목 합계의 10% 이상을 권장하며, 총예산 목표를 넘으면 항목 비중대로 줄이는 예시 금액을 제시합니다. 화면의 국내·일본·동남아·유럽 프리셋 금액은 직접 수정할 수 있는 예시 기본값입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "여행지 프리셋 금액과 환율은 실제 시세인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 프리셋 금액과 환율은 계산을 돕기 위한 예시 기본값이며 실시간 시세가 아닙니다. 실제 항공권·숙박 요금과 환율은 시기·예약처·카드사에 따라 달라지므로, 프리셋을 고른 뒤 각 항목 금액과 환율을 실제 견적·환율로 직접 수정해 사용하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "현지 통화로 입력하려면 어떻게 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "입력 통화에서 일본 엔(JPY)·미국 달러(USD)·유로(EUR)·태국 바트(THB) 등 12개 통화 중 하나를 고르면 항목 금액을 그 통화 단위로 입력할 수 있습니다. 환율 칸에 1 외화가 몇 원인지 입력하면 원(KRW)으로 환산한 합계·1인당·1일당 금액이 계산됩니다. 통화를 바꾸면 입력된 금액이 새 통화로 자동 환산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1/N 더치페이 정산은 어떻게 계산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "결제마다 낸 사람·금액·통화·참여자를 입력하면, 금액을 참여자 수로 나눠 1/N로 부담액을 배분합니다. 나누어떨어지지 않는 나머지 1원은 참여자 순서대로 앞사람에게 1원씩 더해 합계가 정확히 맞도록 합니다. 멤버별로 '결제한 금액 − 부담할 금액'을 계산해 받을 돈과 낼 돈을 구하고, 1인당 평균 부담과의 차이도 보여 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "최소 이체 횟수 정산(송금 경로)은 어떻게 정하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "낼 사람(차액이 음수)과 받을 사람(차액이 양수)을 금액이 큰 순서로 정렬한 뒤, 가장 많이 낼 사람과 가장 많이 받을 사람을 짝지어 적은 금액만큼 송금하도록 반복합니다. 예를 들어 4명이면 보통 3번 이하의 송금으로 모두 정산되며, 계산 결과에 '누가 누구에게 얼마'를 순서대로 보여 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "일별 권장 지출 한도는 어떻게 계산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "(총예산 목표 − 선지출 − 예비비) ÷ 여행 일수(박 수 + 1)로 계산합니다. 선지출은 여행 전에 결제하는 항공/교통·숙박·여행자보험/통신이고, 예비비는 손대지 않고 남겨 둘 돈입니다. 총예산 목표를 입력하지 않으면 항목 합계를 기준으로 계산하며, 계획한 식비·현지 교통·관광/액티비티·쇼핑/기념품 합계와 비교해 하루 여유 또는 부족분을 알려 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "출발일 D-Day와 여행 준비 체크리스트는 어떻게 관리되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "출발일을 입력하면 오늘 기준 D-Day와 현재 준비 단계(D-30일 이상 ~ 출발일 이후 6단계)를 계산합니다. 6단계 31개 준비 항목 중 결제 단계가 있는 항목에는 예약금·잔금 표시가 붙고, 체크하면 결제 완료로 집계됩니다. 체크 상태는 이 기기의 브라우저 저장소(localStorage)에만 저장되어 새로고침해도 유지됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 예산·결제 내역은 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 예산·환율·멤버·결제 내역 등 모든 계산은 입력값을 서버로 보내지 않고 브라우저 안에서만 처리합니다. 출발일 체크리스트의 체크 상태만 이 기기의 localStorage에 저장되며 외부로 전송되지 않습니다." }
+    }
+  ]
+}
+</script>
+<script defer src="../../assets/zenith_analytics.js?v=10"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://dkdleljh.github.io/">ZENITH<span>TOOLS</span></a>
+    <span class="head-meta">여행 경비 예산 배분 · 1/N 더치페이 정산 · 일별 지출 한도 · D-Day 체크리스트 · 입력값은 브라우저 안에서만 계산됩니다</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <aside class="policy-notice" role="note" aria-label="비공식 참고용 안내">
+    <strong>안내 · 비공식 참고용 계산기</strong>
+    <p>이 계산기는 <b>항공사·여행사·환전 업체를 대표하지 않으며, 공식 서비스가 아닌 비공식 참고용 계산기</b>입니다. 여행지 프리셋의 항목 금액과 환율은 <b>직접 수정할 수 있는 예시 기본값</b>이며, 실제 항공권·숙박 요금과 환율·카드 수수료는 시기·지역·예약처에 따라 달라집니다. 예약·환전 전에는 실제 견적과 약관, 카드사 고시 환율을 꼭 확인하세요.</p>
+  </aside>
+
+  <section class="hero">
+    <p class="eyebrow">총예산 배분 · 현지 통화·환율 · 그룹 1/N 더치페이 · 최소 송금 횟수 · 일별 지출 한도 · D-Day 체크리스트</p>
+    <h1>여행 경비, 예산은 어떻게 나누고 1/N 정산은 누가 누구에게 보낼까?</h1>
+    <p class="lede"><b>여행 경비를 8개 항목으로 배분</b>해 목표 예산 대비 과부족과 <b>1인당·1일당 경비</b>를 확인하고, <b>현지 통화·환율</b>로 입력해 원화로 환산합니다. <b>여행 멤버와 공동 결제 내역</b>을 넣으면 <b>멤버별 부담액과 최소 이체 횟수 송금 경로</b>를 계산하고, <b>출발일 D-Day 체크리스트와 일별 권장 지출 한도</b>까지 한 화면에서 정리하세요.</p>
+    <ul class="hero-facts">
+      <li><b>① 총예산·항목 배분</b> 항공/교통 · 숙박 · 식비 · 현지 교통 · 관광/액티비티 · 쇼핑/기념품 · 여행자보험/통신 · 예비비 8개 항목의 금액·비중·1인당, 목표 대비 과부족</li>
+      <li><b>② 여행지 프리셋 · 현지 통화</b> 국내 2박3일 · 일본 3박4일 · 동남아 4박5일 · 유럽 7박8일 예시와 12개 통화·환율 직접 수정</li>
+      <li><b>③ 1/N 더치페이 정산</b> 멤버 추가·삭제, 공동 결제별 낸 사람·금액·통화·참여자(전체/선택), 멤버별 결제액·부담액·차액</li>
+      <li><b>④ 최소 이체 횟수 정산</b> 낼 사람과 받을 사람을 짝지어 가장 적은 송금 횟수로 정리한 송금 경로(A → B 금액)</li>
+      <li><b>⑤ 일별 권장 지출 한도</b> (목표 예산 − 선지출 − 예비비) ÷ 여행 일수, DAY별 한도·누적 한도와 부족 경고</li>
+      <li><b>⑥ D-Day 체크리스트</b> 출발일 입력 → D-Day와 6단계 31개 준비 항목(예약금·잔금 배지), 진행률(이 기기에 저장)</li>
+      <li><b>모든 기본값은 예시</b> 프리셋 금액·환율은 참고용 예시이며 직접 수정할 수 있습니다</li>
+    </ul>
+    <p class="app-link">여행 준비와 함께 확인하세요 — <a href="https://dkdleljh.github.io/tools/travel-duty-calc/"><b>해외여행 면세 한도·환율 계산기</b></a>, <a href="https://dkdleljh.github.io/tools/annual-leave-calc/"><b>2027 연차·황금연휴 휴가 설계기</b></a>, <a href="https://dkdleljh.github.io/tools/bonjeon-calculator/"><b>본전 계산기</b></a>, <a href="https://dkdleljh.github.io/tools/wedding-budget-calc/"><b>결혼 준비 예산 계산기</b></a>, <a href="https://byzenith.tistory.com/"><b>byzenith 블로그</b></a>, <a href="https://tripbyzenith.tistory.com/"><b>tripbyzenith 여행 블로그</b></a></p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab" role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="true">① 총예산·항목 배분</button>
+    <button class="tab" role="tab" id="tab-split" aria-controls="panel-split" aria-selected="false" tabindex="-1">② 1/N 더치페이 정산</button>
+    <button class="tab" role="tab" id="tab-checklist" aria-controls="panel-checklist" aria-selected="false" tabindex="-1">③ 일별 예산·준비 체크리스트</button>
+  </div>
+
+  <!-- ============================================ 1. 총예산·항목별 배분 -->
+  <section class="panel" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget">
+
+    <div class="card">
+      <h2>총예산 목표와 항목별 금액</h2>
+      <p class="hint" id="bd-unit-note">항목 금액 입력 단위: ¥ JPY (1 JPY = 9.5원)</p>
+      <div class="pf-grid is-4">
+        <div class="field">
+          <label for="bd-target">총예산 목표 (원)</label>
+          <input id="bd-target" type="number" inputmode="numeric" min="0" step="100000" value="2500000" autocomplete="off">
+          <p class="hint">여행 전체에 쓰려는 예산 목표(원).</p>
+        </div>
+        <div class="field">
+          <label for="bd-people">인원 수 (명)</label>
+          <input id="bd-people" type="number" inputmode="numeric" min="1" max="50" step="1" value="2" autocomplete="off">
+          <p class="hint">함께 떠나는 인원.</p>
+        </div>
+        <div class="field">
+          <label for="bd-nights">박 수 (박)</label>
+          <input id="bd-nights" type="number" inputmode="numeric" min="0" max="365" step="1" value="3" autocomplete="off">
+          <p class="hint">여행 일수 = 박 수 + 1 (3박 4일).</p>
+        </div>
+        <div class="field">
+          <label for="bd-currency">입력 통화</label>
+          <select id="bd-currency">
+            <option value="KRW">대한민국 원 (KRW)</option>
+            <option value="JPY" selected>일본 엔 (JPY)</option>
+            <option value="USD">미국 달러 (USD)</option>
+            <option value="EUR">유로 (EUR)</option>
+            <option value="THB">태국 바트 (THB)</option>
+            <option value="TWD">대만 달러 (TWD)</option>
+            <option value="SGD">싱가포르 달러 (SGD)</option>
+            <option value="HKD">홍콩 달러 (HKD)</option>
+            <option value="CNY">중국 위안 (CNY)</option>
+            <option value="GBP">영국 파운드 (GBP)</option>
+            <option value="AUD">호주 달러 (AUD)</option>
+            <option value="PHP">필리핀 페소 (PHP)</option>
+          </select>
+          <p class="hint">항목 금액을 입력할 통화. 바꾸면 금액이 환산됩니다.</p>
+        </div>
+      </div>
+      <div class="pf-grid is-2" style="margin-top:12px;">
+        <div class="field">
+          <label for="bd-rate">환율 — 1 외화 = 몇 원? (예시 환율, 직접 수정)</label>
+          <input id="bd-rate" type="number" inputmode="decimal" min="0.0001" step="0.01" value="9.5" autocomplete="off">
+          <p class="hint">현지 통화 1단위를 원으로 바꾸는 <b>예시 환율</b>입니다. 실제 카드사·환전소 환율로 고쳐 입력하세요. 원화(KRW)이면 1입니다.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;font-size:0.95rem;">여행지 프리셋 <small style="font-weight:400;color:var(--muted);">— 예시 기본값, 선택 후 직접 수정 가능</small></h3>
+      <div class="kwh-chips" role="group" aria-label="여행지 프리셋 선택">
+        <button type="button" class="preset-chip kwh-chip" data-preset="domestic">국내 2박3일 (예시)</button>
+        <button type="button" class="preset-chip kwh-chip" data-preset="japan">일본 도쿄/오사카 3박4일 (예시)</button>
+        <button type="button" class="preset-chip kwh-chip" data-preset="asia">동남아 4박5일 (예시)</button>
+        <button type="button" class="preset-chip kwh-chip" data-preset="europe">유럽 7박8일 (예시)</button>
+      </div>
+      <p class="hint">프리셋은 여행지별 <b>예시 금액·환율</b>을 채워 넣는 버튼입니다. 실제 견적·환율에 맞게 각 항목을 고치세요.</p>
+
+      <h3 style="margin-top:18px;font-size:0.95rem;">항목별 금액 <small style="font-weight:400;color:var(--muted);">— 선택한 입력 통화 단위</small></h3>
+      <div class="pf-grid is-4" style="margin-top:12px;">
+        <div class="field">
+          <label for="bd-amt-flights">항공/교통</label>
+          <input id="bd-amt-flights" type="number" inputmode="decimal" min="0" step="any" value="74000" autocomplete="off">
+          <p class="hint">왕복 항공권·공항철도·KTX·렌터카 등 (여행 전 결제).</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-lodging">숙박</label>
+          <input id="bd-amt-lodging" type="number" inputmode="decimal" min="0" step="any" value="60000" autocomplete="off">
+          <p class="hint">호텔·게스트하우스 (박 수 × 1박 요금, 여행 전 결제).</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-food">식비</label>
+          <input id="bd-amt-food" type="number" inputmode="decimal" min="0" step="any" value="48000" autocomplete="off">
+          <p class="hint">현지 식사·카페·편의점.</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-local">현지 교통</label>
+          <input id="bd-amt-local" type="number" inputmode="decimal" min="0" step="any" value="12000" autocomplete="off">
+          <p class="hint">지하철·버스·택시·교통패스.</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-tours">관광/액티비티</label>
+          <input id="bd-amt-tours" type="number" inputmode="decimal" min="0" step="any" value="20000" autocomplete="off">
+          <p class="hint">입장권·투어·체험.</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-shopping">쇼핑/기념품</label>
+          <input id="bd-amt-shopping" type="number" inputmode="decimal" min="0" step="any" value="15000" autocomplete="off">
+          <p class="hint">기념품·면세점·선물.</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-insurance">여행자보험/통신</label>
+          <input id="bd-amt-insurance" type="number" inputmode="decimal" min="0" step="any" value="5000" autocomplete="off">
+          <p class="hint">여행자보험·로밍·eSIM·유심 (여행 전 결제).</p>
+        </div>
+        <div class="field">
+          <label for="bd-amt-reserve">예비비</label>
+          <input id="bd-amt-reserve" type="number" inputmode="decimal" min="0" step="any" value="26000" autocomplete="off">
+          <p class="hint">돌발 지출·환율 변동 대비 (10% 이상 권장).</p>
+        </div>
+      </div>
+      <p class="hint">모든 금액은 '입력 통화' 기준이며 원(KRW)으로 자동 환산됩니다. 기본 금액은 예시 기본값입니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>예산 배분 결과</h2>
+        <span class="tag" id="bd-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="bd-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="bd-warn"></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>총예산 목표</small>
+          <strong id="bd-stat-target">–</strong>
+          <small>원(KRW) 기준</small>
+        </div>
+        <div class="stat">
+          <small>항목 합계</small>
+          <strong id="bd-stat-total">–</strong>
+          <small>8개 항목 합계 (원 환산)</small>
+        </div>
+        <div class="stat">
+          <small>목표 대비 과부족</small>
+          <strong id="bd-stat-diff">–</strong>
+          <small>초과 / 여유</small>
+        </div>
+        <div class="stat">
+          <small>1인당 경비</small>
+          <strong id="bd-stat-perperson">–</strong>
+          <small>항목 합계 ÷ 인원</small>
+        </div>
+      </div>
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>1일당 경비</small>
+          <strong id="bd-stat-perday">–</strong>
+          <small>항목 합계 ÷ 여행 일수</small>
+        </div>
+        <div class="stat">
+          <small>1인당 1일당</small>
+          <strong id="bd-stat-perpersonday">–</strong>
+          <small>항목 합계 ÷ 인원 ÷ 일수</small>
+        </div>
+        <div class="stat">
+          <small>예비비 비율</small>
+          <strong id="bd-stat-reserve">–</strong>
+          <small>권장 10% 이상</small>
+        </div>
+        <div class="stat">
+          <small>현지 통화 합계</small>
+          <strong id="bd-stat-local">–</strong>
+          <small>입력 통화 기준</small>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;">항목별 금액·1인당·비중</h3>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>8개 항목의 원화 환산 금액, 1인당 금액과 항목 합계 대비 비중</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">1인당</th><th scope="col">비중</th></tr>
+          </thead>
+          <tbody id="bd-rows">
+            <tr><td colspan="4">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>결과 요약 복사</h3>
+      <textarea id="bd-copy-text" class="dl-text" rows="14" readonly aria-label="여행 경비 예산 배분 계산 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="bd-copy" class="btn-primary">결과 복사</button>
+        <button type="button" id="bd-reset" class="btn-ghost">기본값으로</button>
+        <span class="copy-status" id="bd-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>이 계산기가 가정한 것 · 빠진 것</h2>
+      <div class="callout">
+        <h3>가정</h3>
+        <ul>
+          <li>항목 합계는 항공/교통·숙박·식비·현지 교통·관광/액티비티·쇼핑/기념품·여행자보험/통신·예비비 8개 금액의 단순 합계입니다.</li>
+          <li>원화 환산 금액 = 입력 금액 × 환율(원 단위 반올림). 입력 통화가 KRW이면 환율은 1로 계산합니다.</li>
+          <li>목표 대비 과부족 = 항목 합계 − 총예산 목표입니다. 초과하면 항목 비중대로 나눠 줄이는 예시 금액을 보여 줍니다(실제 조정은 직접 입력).</li>
+          <li>1인당 경비 = 항목 합계 ÷ 인원, 1일당 경비 = 항목 합계 ÷ (박 수 + 1), 1인당 1일당은 항목 합계 ÷ 인원 ÷ 일수입니다.</li>
+          <li>예비비 권장액 = 항목 합계의 10%(올림). 예비비가 이보다 적으면 경고를 표시합니다.</li>
+          <li>국내 2박3일 · 일본 3박4일 · 동남아 4박5일 · 유럽 7박8일 프리셋 금액과 환율은 공식 통계가 아닌 <b>예시 기본값</b>입니다. 실제 견적에 맞게 직접 수정하세요.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>빠진 것 · 주의</h3>
+        <ul>
+          <li>환율은 실시간 시세가 아닌 고정 예시값입니다. 카드사 해외이용 수수료·DCC(원화결제) 수수료·환전 수수료는 따로 반영하지 않았습니다.</li>
+          <li>여행자보험·로밍·eSIM·유심·액티비티는 항목별로 뭉쳐 입력하므로 세부 견적은 직접 나누어 확인하세요.</li>
+          <li>유류할증료·좌석 지정료·수하물 추가 요금, 숙박 도시세·리조트피, 팁·봉사료는 포함하지 않았습니다.</li>
+          <li>이 계산 결과는 참고용이며 실제 청구 금액과 다를 수 있습니다. 예약 전 약관과 취소·환불 조건을 확인하세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="budget"></div>
+  </section>
+
+  <!-- ============================================ 2. 그룹 1/N 더치페이 정산 -->
+  <section class="panel" id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>여행 멤버</h2>
+        <button type="button" id="sp-add-member" class="btn-ghost">+ 멤버 추가</button>
+      </div>
+      <p class="hint">함께 여행하는 사람을 추가하거나 이름을 바꿀 수 있습니다. (기본은 예시 4명)</p>
+      <div class="sp-member-row" id="sp-members"></div>
+      <p class="hint">멤버를 삭제하면 그 사람이 낸 결제 내역도 함께 삭제됩니다. 새로 추가한 멤버는 기존 결제의 참여자에 자동으로 들어가지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>공동 결제 내역</h2>
+        <button type="button" id="sp-add-expense" class="btn-ghost">+ 결제 추가</button>
+      </div>
+      <p class="hint">누가 얼마를 냈는지, 통화와 참여자를 고르면 1/N로 나눠 정산합니다. 금액이 비어 있는 줄은 계산에서 빠집니다. '전체'를 누르면 모든 멤버가 참여합니다.</p>
+      <div id="sp-expenses"></div>
+      <p class="hint sp-note" id="sp-note" role="status"></p>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>정산 결과</h2>
+        <span class="tag" id="sp-verdict">–</span>
+      </div>
+      <p class="status-line"><span class="detail" id="sp-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="sp-warn"></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>총 결제 금액</small>
+          <strong id="sp-stat-total">–</strong>
+          <small>원(KRW) 환산 합계</small>
+        </div>
+        <div class="stat">
+          <small>결제 건수</small>
+          <strong id="sp-stat-count">–</strong>
+          <small>금액을 입력한 결제</small>
+        </div>
+        <div class="stat">
+          <small>1인당 평균 부담</small>
+          <strong id="sp-stat-avg">–</strong>
+          <small>총 결제 ÷ 멤버 수</small>
+        </div>
+        <div class="stat">
+          <small>최소 송금 횟수</small>
+          <strong id="sp-stat-transfers">–</strong>
+          <small>정산에 필요한 이체 수</small>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;">멤버별 결제·부담·차액</h3>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>멤버별로 낸 금액(결제한 금액), 1/N로 부담할 금액, 그 차액(받을 돈 / 낼 돈)</caption>
+          <thead>
+            <tr><th scope="col">멤버</th><th scope="col">결제한 금액</th><th scope="col">부담할 금액</th><th scope="col">정산 차액</th></tr>
+          </thead>
+          <tbody id="sp-balance-rows">
+            <tr><td colspan="4">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:18px;">송금 내역 (최소 이체 횟수 정산)</h3>
+      <p class="hint">낼 사람과 받을 사람을 큰 금액부터 짝지어, 가장 적은 횟수로 정산되는 송금 경로를 계산합니다.</p>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>누가 누구에게 얼마를 보내면 정산이 끝나는지 순서대로 표시합니다</caption>
+          <thead>
+            <tr><th scope="col">순번</th><th scope="col">보내는 사람</th><th scope="col">받는 사람</th><th scope="col">금액</th></tr>
+          </thead>
+          <tbody id="sp-transfer-rows">
+            <tr><td colspan="4">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>정산 내역 복사</h3>
+      <textarea id="sp-copy-text" class="dl-text" rows="16" readonly aria-label="여행 1/N 더치페이 정산 결과 요약"></textarea>
+      <div class="copy-row">
+        <button type="button" id="sp-copy" class="btn-primary">정산 내역 복사</button>
+        <button type="button" id="sp-reset" class="btn-ghost">예시로 되돌리기</button>
+        <span class="copy-status" id="sp-copy-status"></span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>이 계산기가 가정한 것 · 빠진 것</h2>
+      <div class="callout">
+        <h3>가정</h3>
+        <ul>
+          <li>결제 1건의 원화 금액 = 입력 금액 × 환율(원 단위 반올림). 통화별 환율은 예산 탭에서 고친 현지 통화 환율을 먼저 쓰고, 다른 통화는 예시 환율을 씁니다.</li>
+          <li>결제 1건의 부담액 = 원화 금액 ÷ 참여자 수. 나누어떨어지지 않으면 1원 단위 나머지를 참여자 순서대로 앞사람에게 1원씩 더해, 부담액 합계가 결제 금액과 정확히 같도록 합니다.</li>
+          <li>정산 차액 = 결제한 금액 − 부담할 금액. 양수면 받을 돈, 음수면 낼 돈입니다. 모든 멤버의 차액 합계는 항상 0입니다.</li>
+          <li>최소 이체 횟수 정산은 낼 사람과 받을 사람을 금액이 큰 순서로 짝지어 송금하는 방식(그리디)입니다. 일반적인 경우 멤버 수 − 1회 이하의 송금으로 정산됩니다.</li>
+          <li>1인당 평균 부담 = 총 결제 금액 ÷ 멤버 수(원 단위 반올림)로, 실제 부담액과는 1원 정도 다를 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>빠진 것 · 주의</h3>
+        <ul>
+          <li>카드 수수료·해외이용 수수료·환전 수수료·팁은 반영하지 않았습니다. 필요하면 결제 금액에 미리 더해 입력하세요.</li>
+          <li>결제 시점의 실제 카드 청구액은 카드사 환율과 수수료에 따라 달라질 수 있습니다. 환율은 예시값입니다.</li>
+          <li>같은 결제를 여러 사람이 나눠 냈거나 일부만 환불된 경우에는 결제를 나누어 입력하거나 남은 금액만 입력하세요.</li>
+          <li>정산 내역은 새로고침하면 예시 데이터로 돌아갑니다(체크리스트만 이 기기에 저장).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="split"></div>
+  </section>
+
+  <!-- ============================================ 3. 일별 예산·준비 체크리스트 -->
+  <section class="panel" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+
+    <div class="card">
+      <h2>출발일과 D-Day</h2>
+      <div class="pf-grid is-2">
+        <div class="field">
+          <label for="ck-date">출발일</label>
+          <input id="ck-date" type="date">
+          <p class="hint">출발 날짜를 입력하면 오늘 기준 D-Day와 준비 단계를 계산합니다.</p>
+        </div>
+        <div class="field">
+          <div class="stat" style="height:100%;">
+            <small>D-Day</small>
+            <strong class="bd-dday" id="ck-dday">–</strong>
+            <small id="ck-date-label">출발일을 입력하면 계산됩니다.</small>
+          </div>
+        </div>
+      </div>
+      <div class="stat-grid is-3" style="margin-top:14px;">
+        <div class="stat">
+          <small>지금 준비 단계</small>
+          <strong id="ck-phase-label">–</strong>
+          <small>출발일 기준 6단계</small>
+        </div>
+        <div class="stat">
+          <small>체크리스트 진행률</small>
+          <strong id="ck-progress">0 / 31 완료 (0%)</strong>
+          <small>31개 항목</small>
+        </div>
+        <div class="stat">
+          <small>결제 단계 진행</small>
+          <strong id="ck-pay-progress">결제 단계 0 / 7 완료 · 예약금 0/4 · 잔금 0/3</strong>
+          <small>예약금 · 잔금</small>
+        </div>
+      </div>
+      <div class="chk-bar" style="margin-top:14px;"><span id="ck-bar"></span></div>
+      <p class="hint">체크 상태는 이 기기의 브라우저 저장소(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>일별 권장 지출 한도</h2>
+      <p class="hint">① 총예산·항목 배분 탭의 예산과 이 탭의 출발일(날짜 표시용)로 계산합니다.</p>
+      <p class="status-line"><span class="detail" id="ck-detail">값을 입력하면 계산됩니다.</span></p>
+      <p class="next-line" id="ck-warn"></p>
+
+      <div class="stat-grid is-4">
+        <div class="stat">
+          <small>선지출 (항공·숙박·보험)</small>
+          <strong id="ck-stat-prepaid">–</strong>
+          <small>여행 전 결제</small>
+        </div>
+        <div class="stat">
+          <small>예비비</small>
+          <strong id="ck-stat-reserve">–</strong>
+          <small>손대지 않고 남겨 둘 돈</small>
+        </div>
+        <div class="stat">
+          <small>현지에서 쓸 수 있는 돈</small>
+          <strong id="ck-stat-pool">–</strong>
+          <small>목표 − 선지출 − 예비비</small>
+        </div>
+        <div class="stat">
+          <small>하루 권장 한도</small>
+          <strong id="ck-stat-daily">–</strong>
+          <small>1인당 하루 <span id="ck-stat-daily-person">–</span></small>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px;">DAY별 권장 지출 한도</h3>
+      <div class="table-wrap">
+        <table class="rates cards-table sim-table">
+          <caption>여행 일수만큼 하루 권장 한도와 누적 한도를 표시합니다 (식비·현지 교통·관광/액티비티·쇼핑/기념품)</caption>
+          <thead>
+            <tr><th scope="col">일차</th><th scope="col">날짜</th><th scope="col">권장 한도</th><th scope="col">1인당</th><th scope="col">누적 한도</th></tr>
+          </thead>
+          <tbody id="ck-day-rows">
+            <tr><td colspan="5">값을 입력하면 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="result-head">
+        <h2>여행 준비·예산 체크리스트 (예약금·잔금)</h2>
+        <button type="button" id="ck-reset" class="btn-ghost">체크 초기화</button>
+      </div>
+      <p class="hint" id="ck-save-msg" role="status"></p>
+      <div id="ck-list">
+        <p class="hint">체크리스트를 불러오는 중입니다.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>일별 한도·체크리스트 사용 안내</h2>
+      <div class="callout">
+        <h3>이렇게 사용하세요</h3>
+        <ul>
+          <li>출발일을 입력하면 오늘 기준 D-Day와 현재 단계(D-30일 이상 · D-30~D-14일 · D-14~D-7일 · D-7~D-3일 · D-3~D-1일 · 출발일 이후)가 표시되고, 지금 단계에는 '지금 여기' 표시가 붙습니다.</li>
+          <li>예약금·잔금 같은 결제 단계가 있는 항목에는 <b>예약금·잔금</b> 배지가 붙습니다. 체크하면 결제 완료로 집계되어 단계별 진행 수가 올라갑니다.</li>
+          <li>하루 권장 한도 = (목표 예산 − 선지출 − 예비비) ÷ 여행 일수(박 수 + 1)입니다. 식비·현지 교통·관광/액티비티·쇼핑/기념품을 이 금액 안에서 쓰면 예산 안에 들어옵니다. 목표 예산을 비우면 항목 합계를 기준으로 계산합니다.</li>
+          <li>체크 상태는 이 브라우저에만 저장되어 새로고침해도 유지됩니다. 다른 기기에서는 보이지 않으며, '체크 초기화'로 모두 지울 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>주의</h3>
+        <ul>
+          <li>단계 구분은 일반적인 해외여행 준비 순서를 참고용으로 정리한 것이며, 목적지·비자·항공사 규정에 따라 달라질 수 있습니다.</li>
+          <li>예약금·잔금 비율과 납부 시점은 항공사·숙소·투어 업체마다 다릅니다. 결제 전 약관의 금액·일정·취소·환불 조건을 꼭 확인하세요.</li>
+          <li>이 체크리스트는 참고용이며 빠진 항목(예: 비자·예방접종, 렌터카 국제운전면허증 등)이 있을 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-ait-retention="checklist"></div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="faq-list" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>여행 경비 예산은 어떻게 나누는 것이 좋나요?</summary>
+      <p>정해진 비율은 없지만, 이 계산기는 <b>항공/교통·숙박·식비·현지 교통·관광/액티비티·쇼핑/기념품·여행자보험/통신·예비비</b> 8개 항목으로 나누어 금액·비중·1인당 금액을 보여 줍니다. 예비비는 항목 합계의 <b>10% 이상</b>을 권장하며, 총예산 목표를 넘으면 항목 비중대로 줄이는 예시 금액을 제시합니다. 국내·일본·동남아·유럽 프리셋 금액은 직접 수정할 수 있는 예시 기본값입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>여행지 프리셋 금액과 환율은 실제 시세인가요?</summary>
+      <p>아니요. 모든 프리셋 금액과 환율은 계산을 돕기 위한 <b>예시 기본값</b>이며 실시간 시세가 아닙니다. 실제 항공권·숙박 요금과 환율은 시기·예약처·카드사에 따라 달라지므로, 프리셋을 고른 뒤 각 항목 금액과 환율을 실제 견적·환율로 직접 수정해 사용하세요.</p>
+    </details>
+    <details class="faq">
+      <summary>현지 통화로 입력하려면 어떻게 하나요?</summary>
+      <p><b>입력 통화</b>에서 일본 엔(JPY)·미국 달러(USD)·유로(EUR)·태국 바트(THB) 등 12개 통화 중 하나를 고르면 항목 금액을 그 통화 단위로 입력할 수 있습니다. <b>환율</b> 칸에 1 외화가 몇 원인지 입력하면 원(KRW)으로 환산한 합계·1인당·1일당 금액이 계산됩니다. 통화를 바꾸면 입력된 금액이 새 통화로 자동 환산됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>1/N 더치페이 정산은 어떻게 계산되나요?</summary>
+      <p>결제마다 낸 사람·금액·통화·참여자를 입력하면, 금액을 참여자 수로 나눠 1/N로 부담액을 배분합니다. 나누어떨어지지 않는 나머지 1원은 참여자 순서대로 앞사람에게 1원씩 더해 합계가 정확히 맞도록 합니다. 멤버별로 <b>결제한 금액 − 부담할 금액</b>을 계산해 받을 돈과 낼 돈을 구하고, 1인당 평균 부담과의 차이도 보여 줍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>최소 이체 횟수 정산(송금 경로)은 어떻게 정하나요?</summary>
+      <p>낼 사람(차액이 음수)과 받을 사람(차액이 양수)을 금액이 큰 순서로 정렬한 뒤, 가장 많이 낼 사람과 가장 많이 받을 사람을 짝지어 적은 금액만큼 송금하도록 반복합니다. 예를 들어 4명이면 보통 3번 이하의 송금으로 모두 정산되며, 결과에 <b>누가 누구에게 얼마</b>를 보내면 되는지 순서대로 표시합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>일별 권장 지출 한도는 어떻게 계산되나요?</summary>
+      <p><b>(총예산 목표 − 선지출 − 예비비) ÷ 여행 일수(박 수 + 1)</b>로 계산합니다. 선지출은 여행 전에 결제하는 항공/교통·숙박·여행자보험/통신이고, 예비비는 손대지 않고 남겨 둘 돈입니다. 총예산 목표를 입력하지 않으면 항목 합계를 기준으로 계산하며, 계획한 식비·현지 교통·관광/액티비티·쇼핑/기념품 합계와 비교해 하루 여유 또는 부족분을 알려 줍니다.</p>
+    </details>
+    <details class="faq">
+      <summary>출발일 D-Day와 여행 준비 체크리스트는 어떻게 관리되나요?</summary>
+      <p>출발일을 입력하면 오늘 기준 <b>D-Day</b>와 현재 준비 단계(D-30일 이상 ~ 출발일 이후 6단계)를 계산합니다. 6단계 31개 준비 항목 중 결제 단계가 있는 항목에는 <b>예약금·잔금</b> 표시가 붙고, 체크하면 결제 완료로 집계됩니다. 체크 상태는 이 기기의 브라우저 저장소(localStorage)에만 저장되어 새로고침해도 유지됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>입력한 예산·결제 내역은 서버로 전송되나요?</summary>
+      <p>아니요. 예산·환율·멤버·결제 내역 등 모든 계산은 입력값을 서버로 보내지 않고 브라우저 안에서만 처리합니다. 출발일 체크리스트의 체크 상태만 이 기기의 localStorage에 저장되며 외부로 전송되지 않습니다.</p>
+    </details>
+  </section>
+
+  <!-- 계산 결과 다음 행동 -->
+  <section class="next-step" aria-labelledby="ns-title">
+    <p class="ns-eyebrow">다음 행동</p>
+    <h2 id="ns-title">여행 경비 예산을 세웠다면, 이어서 챙겨 보세요</h2>
+    <p class="ns-lead">면세 한도와 환율·카드 수수료, 연차·황금연휴, 본전 계산기와 결혼 준비 예산까지 한 번에 확인하세요.</p>
+    <div class="ns-grid">
+      <a class="ns-card is-primary" href="https://dkdleljh.github.io/tools/travel-duty-calc/">
+        <span class="ns-badge">해외여행</span>
+        <span class="ns-title">해외여행 면세 한도 · 환율·카드 수수료 계산기</span>
+        <span class="ns-desc">기본 면세 $800, 예상 관세와 환전·카드·DCC 수수료를 비교합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
+        <span class="ns-badge">휴가</span>
+        <span class="ns-title">2027 연차 · 황금연휴 휴가 설계기</span>
+        <span class="ns-desc">2027 공휴일과 연차를 조합해 가장 긴 황금연휴를 설계합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="ns-badge">본전 계산기</span>
+        <span class="ns-title">본전 계산기</span>
+        <span class="ns-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://dkdleljh.github.io/tools/wedding-budget-calc/">
+        <span class="ns-badge">결혼 준비</span>
+        <span class="ns-title">결혼 준비 예산 · 축의금·식대 손익 계산기</span>
+        <span class="ns-desc">총예산 6개 항목 배분과 양가 지원·분담 비율, 축의금·식대 손익과 D-Day 체크리스트를 계산합니다.</span>
+        <span class="ns-go">계산해 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://tripbyzenith.tistory.com/">
+        <span class="ns-badge">여행 블로그</span>
+        <span class="ns-title">tripbyzenith.tistory.com</span>
+        <span class="ns-desc">해외여행 준비물·면세·환전·여행 경비 이야기를 정리합니다.</span>
+        <span class="ns-go">글 보기 →</span>
+      </a>
+      <a class="ns-card" href="https://byzenith.tistory.com/">
+        <span class="ns-badge">생활 정보 블로그</span>
+        <span class="ns-title">byzenith.tistory.com</span>
+        <span class="ns-desc">결혼·신혼집·세금·정부지원금·생활 금융 이야기를 글로 정리합니다.</span>
+        <span class="ns-go">글 보기 →</span>
+      </a>
+    </div>
+    <p class="ns-note"><strong>광고 안내</strong> 이 페이지에는 광고가 포함되어 있습니다. 광고를 통한 구매·신청 시 운영자에게 수익이 발생할 수 있고, 이용자가 내는 금액은 달라지지 않습니다.</p>
+  </section>
+
+  <section class="related">
+    <h2>다른 도구</h2>
+    <div class="related-grid">
+      <a class="related-card" href="https://dkdleljh.github.io/tools/travel-duty-calc/">
+        <span class="related-title">해외여행 면세 한도 · 환율·카드 수수료 계산기</span>
+        <span class="related-desc">면세 한도·예상 관세와 환전·카드·DCC 수수료, 국가별 체크리스트를 확인합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/wedding-budget-calc/">
+        <span class="related-title">결혼 준비 예산 · 축의금·식대 손익 계산기</span>
+        <span class="related-desc">총예산 6개 항목 배분과 분담 비율, 축의금·식대 손익과 D-Day 체크리스트를 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/annual-leave-calc/">
+        <span class="related-title">2027 연차 · 황금연휴 휴가 설계기</span>
+        <span class="related-desc">2027 공휴일과 연차를 조합해 가장 긴 황금연휴를 설계합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/bonjeon-calculator/">
+        <span class="related-title">본전 계산기</span>
+        <span class="related-desc">이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가로 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/salary-calc/">
+        <span class="related-title">연봉 실수령액 · 4대보험 계산기</span>
+        <span class="related-desc">4대보험과 소득세를 빼고 매달 통장에 들어오는 실수령액을 계산합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://dkdleljh.github.io/tools/jeonse-calc/">
+        <span class="related-title">전세 vs 월세 · HUG 보증보험 계산기</span>
+        <span class="related-desc">전세대출 이자·보증료와 월세를 연간 비용으로 비교하고 HUG 가입 가능성을 확인합니다.</span>
+        <span class="related-go">계산해 보기 →</span>
+      </a>
+      <a class="related-card" href="https://byzenith.tistory.com/">
+        <span class="related-title">블로그 (byzenith)</span>
+        <span class="related-desc">결혼·신혼집·세금·정부지원금·생활 금융 이야기를 글로 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+      <a class="related-card" href="https://tripbyzenith.tistory.com/">
+        <span class="related-title">여행 블로그 (tripbyzenith)</span>
+        <span class="related-desc">해외여행 준비물·면세·환전·여행 경비 이야기를 정리합니다.</span>
+        <span class="related-go">글 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>기준과 가정</h2>
+    <ul>
+      <li>이 계산기는 <b>비공식 참고용 계산기</b>로, 항공사·여행사·환전 업체를 대표하지 않습니다.</li>
+      <li><b>예산 배분</b>: 8개 항목(항공/교통·숙박·식비·현지 교통·관광/액티비티·쇼핑/기념품·여행자보험/통신·예비비)의 원화 환산 금액(입력 금액 × 환율, 원 단위 반올림) 합계와 비중, 목표 대비 과부족, 1인당·1일당·1인당 1일당 경비, 예비비 권장액(합계의 10% 올림)을 계산합니다.</li>
+      <li><b>1/N 정산</b>: 결제 금액 ÷ 참여자 수를 내림한 몫을 기본 부담액으로 하고, 나머지 1원은 참여자 순서대로 앞사람에게 1원씩 더합니다. 정산 차액 = 결제한 금액 − 부담할 금액이며 합계는 0입니다.</li>
+      <li><b>최소 이체 횟수</b>: 낼 사람과 받을 사람을 금액 내림차순으로 짝지어 송금하는 그리디 방식으로 송금 경로(A → B, 금액)를 만듭니다.</li>
+      <li><b>일별 권장 지출 한도</b>: (총예산 목표 또는 항목 합계 − 선지출[항공/교통·숙박·여행자보험/통신] − 예비비) ÷ 여행 일수(박 수 + 1), 원 단위 내림.</li>
+      <li><b>D-Day</b>: 출발일과 오늘 날짜의 일수 차이(UTC 날짜 기준)로 계산합니다. 준비 단계는 D-30일 이상(&gt;30일) · D-30~D-14일 · D-14~D-7일 · D-7~D-3일 · D-3~D-1일 · 출발일 이후(0일 이하)의 6단계입니다.</li>
+      <li><b>기본값</b>: 국내 2박3일 · 일본 3박4일 · 동남아 4박5일 · 유럽 7박8일 프리셋의 금액과 환율(JPY 9.5원, THB 43원, EUR 1,570원 등)은 모두 <b>예시 기본값</b>이며 화면에서 직접 수정할 수 있습니다.</li>
+    </ul>
+    <p class="fine">이 계산기는 항공사·여행사·환전 업체와 제휴·승인 관계가 없는 비공식 참고용 계산기입니다. 실제 항공권·숙박·환율·카드 청구액은 예약처와 카드사 고시 기준을 확인하세요. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다(출발일 체크리스트는 이 기기에만 저장).</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 ZENITH · <a href="https://dkdleljh.github.io/">dkdleljh.github.io</a> · <a href="https://dkdleljh.github.io/privacy/">개인정보처리방침</a> · <a href="https://dkdleljh.github.io/terms/">이용약관</a> · <a href="mailto:dev.zenith.official@gmail.com">문의</a></span>
+  </div>
+</footer>
+
+<script src="assets/calc.js?v=20270102-1"></script>
+<script src="assets/app.js?v=20270102-1"></script>
+</body>
+</html>
