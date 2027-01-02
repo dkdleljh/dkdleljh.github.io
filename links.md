@@ -76,6 +76,7 @@ Dev.Zenith가 직접 만들고 직접 플레이하는 Android 게임 두 편입�
 - [정보통신기술자 등급 (토스 미니앱)](https://tossminiapp.com/d/kica-grade-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 기술자·감리원 등급과 승급 시점을 바로 계산합니다
 - [건강보험 피부양자 (토스 미니앱)](https://tossminiapp.com/d/nhis-dependent-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 같은 계산을 바로 할 수 있습니다
 - [건강보험료 정산 (토스 미니앱)](https://tossminiapp.com/d/nhis-settlement-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 4월 연말정산 추가납부·환급액과 12회 분할납부 회차표, 퇴직정산을 바로 계산합니다
+- [결혼 준비 예산 (토스 미니앱)](https://tossminiapp.com/d/wedding-budget-calc) — 앱인토스(토스) 미니앱. 토스 앱에서 설치 없이 결혼 준비 총예산 6개 항목 배분과 축의금·식대 손익·손익분기 하객 수, D-Day 체크리스트를 바로 계산합니다
 - [본전 계산기](https://tossminiapp.com/d/bonjeon-calculator) — 앱인토스(토스) 미니앱. 이용권·구독료와 산 물건이 본전을 넘었는지 회당 단가와 남은 횟수로 계산
 
 ## English tools
