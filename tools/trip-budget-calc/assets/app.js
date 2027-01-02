@@ -270,7 +270,7 @@
     });
     renderMembers();
     renderExpenses();
-    renderSplit();
+    recalc('sp', renderSplit);
     setText('sp-note', m.name + ' 님을 멤버에서 뺐습니다.' + (removed ? ' 이분이 낸 결제 ' + removed + '건도 함께 삭제했습니다.' : ''));
   }
 
@@ -280,7 +280,7 @@
     split.members.push({ id: id, name: '멤버 ' + (split.members.length + 1) });
     renderMembers();
     renderExpenses();
-    renderSplit();
+    recalc('sp', renderSplit);
     setText('sp-note', '새 멤버는 기존 결제의 참여자에 자동으로 들어가지 않습니다. 참여자를 눌러 추가하세요.');
   }
 
@@ -334,7 +334,7 @@
       participants: split.members.map(function (m) { return m.id; })
     });
     renderExpenses();
-    renderSplit();
+    recalc('sp', renderSplit);
     setText('sp-note', '빈 결제를 추가했습니다. 낸 사람·금액·참여자를 입력하세요.');
   }
 
@@ -731,7 +731,7 @@
         if (!id) return;
         var m = memberById(id);
         if (m) m.name = String(t.value || '').trim() || m.name;
-        renderSplit();
+        recalc('sp', renderSplit);
       });
       membersHost.addEventListener('change', function (ev) {
         var t = ev && ev.target;
@@ -740,7 +740,7 @@
         var m = memberById(id);
         if (m) m.name = String(t.value || '').trim() || ('멤버 ' + (split.members.indexOf(m) + 1));
         renderExpenses();
-        renderSplit();
+        recalc('sp', renderSplit);
       });
       membersHost.addEventListener('click', function (ev) {
         var t = ev && ev.target;
@@ -757,14 +757,14 @@
       if (aid) {
         var e = expenseById(aid);
         if (e) e.amount = String(t.value);
-        renderSplit();
+        recalc('sp', renderSplit);
         return;
       }
       var mid = t.getAttribute('data-memo');
       if (mid) {
         var e2 = expenseById(mid);
         if (e2) e2.memo = String(t.value);
-        renderSplit();
+        recalc('sp', renderSplit);
       }
     });
     expensesHost.addEventListener('change', function (ev) {
@@ -774,14 +774,14 @@
       if (pid) {
         var e = expenseById(pid);
         if (e) e.payerId = String(t.value);
-        renderSplit();
+        recalc('sp', renderSplit);
         return;
       }
       var cid = t.getAttribute('data-cur');
       if (cid) {
         var e2 = expenseById(cid);
         if (e2) e2.currency = String(t.value);
-        renderSplit();
+        recalc('sp', renderSplit);
       }
     });
     expensesHost.addEventListener('click', function (ev) {
@@ -791,7 +791,7 @@
       if (del) {
         split.expenses = split.expenses.filter(function (e) { return e.id !== del; });
         renderExpenses();
-        renderSplit();
+        recalc('sp', renderSplit);
         setText('sp-note', '결제 내역 1건을 삭제했습니다.');
         return;
       }
@@ -802,7 +802,7 @@
         e.participants = split.members.map(function (m) { return m.id; });
         setText('sp-note', '');
         renderExpenses();
-        renderSplit();
+        recalc('sp', renderSplit);
         return;
       }
       var part = t.getAttribute('data-part');
@@ -823,7 +823,7 @@
         e2.participants = parts;
         setText('sp-note', '');
         renderExpenses();
-        renderSplit();
+        recalc('sp', renderSplit);
       }
     });
   })();
